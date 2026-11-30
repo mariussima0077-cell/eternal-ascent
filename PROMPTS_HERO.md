@@ -22,3 +22,7 @@ Descrierea eroului (la fel în toate prompturile): „young heroic knight, chibi
 Tăietură orizontală, IMPACT la cadrul 4, cadrul 8 = poziția idle. În joc: `atk[0]` (8 cadre, `hit` = cadrul impactului).
 
 **Mecanica DOUBLE / TRIPLE attack nu există încă în joc** (doar contorul COMBO de kill-uri). De propus lui Marius cum se declanșează (ex. șansă din stat-uri / echipament) când avem animațiile.
+✅ Poza #4 primită (`art/04_hero_attack1.png`). Cadrele NU stăteau în grilă (urma de la cadrul 4 trecea în celula vecină) → `tools/cut_free.py` (separă după spațiile goale, mărește ×1,305 ca să fie cât idle, picioarele la (300, 470) în celule 768×512, scoate verdele și din urmele semi-transparente). Ieșire `art/hero/f1_atk1/0-7.png`; idle refăcut la fel în `art/hero/f1_idle/`. Previzualizare `art/hero/f1_atk1_preview.gif`.
+
+## #5 – HERO DOUBLE ATTACK (trimis 30 nov) – referință `art/ref/05_hero_double_ref.jpg`
+8 cadre: impact 1 la cadrul 3 (tăietură în jos), impact 2 la cadrul 6 (tăietură în sus), 8 = idle. În prompt cerem explicit ca fiecare cadru să stea în celula lui (ca să nu mai iasă ca la #4).

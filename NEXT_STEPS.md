@@ -16,7 +16,7 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 **Urmează:**
 1. ✅ #2 IDLE primit și tăiat (`art/hero/f1_idle/`). ⏳ Prompt #3 HERO RUN și #4 ATTACK 1 trimise (referințe `art/ref/03_…`, `04_…`) – aștept pozele. Eroul nou intră în joc când avem idle + run + atac 1 + atac 2 (ca să nu amestecăm stilurile).
-2. Apoi, pe rând (câte un prompt): #5 DOUBLE ATTACK, #6 TRIPLE ATTACK (cerute de Marius 30 nov – mecanica nu există încă, de propus), apoi #4 atac 1, #5 atac 2, #6 ultimate (eroul), #7 efectul ultimate, #8 lovit/KO. După forma 1 → formele 2-4 (`HERO_SKINS`), monștrii, pets, drone.
+2. Apoi, pe rând (câte un prompt): #5 DOUBLE ATTACK, #6 TRIPLE ATTACK (cerute de Marius 30 nov – mecanica nu există încă în joc, de propus), #7 ultimate (eroul), #8 efectul ultimate, #9 lovit/KO. După forma 1 → formele 2-4 (`HERO_SKINS`), monștrii, pets, drone.
 
 **Lipsesc:** poza #3, iconița aplicației făcută de Marius (acum e provizorie).
 

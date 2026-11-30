@@ -51,3 +51,12 @@ Doar eroul (+ flăcările lipite de sabie/corp), 8 cadre: aprinde sabia → aura
 - ✅ #8-2 primit (`art/08_2_hero_ult_part2.png` → `art/hero/f1_ult2/`, ×1,21 ca partea 1, `ROW0=1` = rândul cu eroul în aer păstrează înălțimea). PARTEA 2 – săritura + rotirea (pozițiile 3, 4, 5 → 8 cadre), referință `art/ref/08_2_ult_part2_ref.jpg` – trimis 30 nov
 - #8-3 PARTEA 3 – căderea, IMPACT, revenirea (pozițiile 5, 6, 7, 8 → 8 cadre, impact la cadrul 4), referință `art/ref/08_3_ult_part3_ref.jpg` – trimis 30 nov
 Fără cadre interpolate / efecte adăugate de Claude (regula lui Marius de la Torque).
+- ✅ #8-3 primit (`art/08_3_hero_ult_part3.png` → `art/hero/f1_ult3/`, auto ×1,282 pe cadrul 8 = idle).
+✅✅ **v0.67.0:** ultimate DRAGONFIRE WRATH în **24 cadre** (`assets/hero_f1_ult.webp`, 8×3 celule 480×400; `ult` = frames 24, fd .085, hit 19 = cadrul 4 din partea 3). Previzualizare `art/hero/f1_ult_preview.gif`.
+
+## Ce am folosit la Torque Empire pentru skilluri (verificat 30 nov, la cererea lui Marius) – de aplicat și aici
+1. Efectul ultimate-ului desenat PE FIECARE MONSTRU (nu în gol), 24 cadre, fond negru (`fx24_hero.py`, `fx24Img` în battle.js), puțin mai mic și transparent.
+2. După ultimate: un STATUS pe monștri după rol (ex. BURN 4 s), cu efect pe monstru + iconiță de status (`MST`, `burnOn` în battle.js), pozele făcute de Marius.
+3. Fără efecte adăugate de Claude (cadre interpolate, flash, banner, zoom) – doar pozele lui.
+4. Unelte de curățat: `fade_cell.py` (efect tăiat drept la marginea celulei → estompare ovală), `clean_bits.py` (bucăți din celula vecină), `fix_gold_halo.py` (strălucire galben-verzuie după scoaterea verdelui – rezolvat deja în `tools/cut_free.py`).
+Plan Eternal Ascent: #9 efectul DRAGONFIRE pe fiecare monstru (8 cadre, apoi 3 părți = 24), #10 BURN (efect pe monstru + iconiță), apoi lovit/KO.

@@ -15,7 +15,7 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 - 30 nov: pornit refacerea animațiilor eroului de la zero (metoda din `PROMPTS_HERO.md`): #1 concept → #1b concept chibi ✅ (`art/01b_hero_concept_chibi.png`).
 
 **Urmează:**
-1. ✅ #2 IDLE primit și tăiat (`art/hero/f1_idle/`). ⏳ Prompt #3 HERO RUN trimis (referință `art/ref/03_hero_run_ref.jpg`) – aștept poza. Eroul nou intră în joc când avem idle + run + atac 1 + atac 2 (ca să nu amestecăm stilurile).
+1. ✅ #2 IDLE primit și tăiat (`art/hero/f1_idle/`). ⏳ Prompt #3 HERO RUN și #4 ATTACK 1 trimise (referințe `art/ref/03_…`, `04_…`) – aștept pozele. Eroul nou intră în joc când avem idle + run + atac 1 + atac 2 (ca să nu amestecăm stilurile).
 2. Apoi, pe rând (câte un prompt): #4 atac 1, #5 atac 2, #6 ultimate (eroul), #7 efectul ultimate, #8 lovit/KO. După forma 1 → formele 2-4 (`HERO_SKINS`), monștrii, pets, drone.
 
 **Lipsesc:** poza #3, iconița aplicației făcută de Marius (acum e provizorie).

@@ -17,3 +17,6 @@ Descrierea eroului (la fel în toate prompturile): „young heroic knight, chibi
 
 ## #3 – HERO RUN (trimis 30 nov) – referință `art/ref/03_hero_run_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, aceeași mărime ca idle, spre DREAPTA, ciclu de alergare pe loc cu sabia ținută.
+
+## #4 – HERO ATTACK 1 (trimis 30 nov, înainte de poza #3) – referință `art/ref/04_hero_attack1_ref.jpg`
+Tăietură orizontală, IMPACT la cadrul 4, cadrul 8 = poziția idle. În joc: `atk[0]` (8 cadre, `hit` = cadrul impactului).

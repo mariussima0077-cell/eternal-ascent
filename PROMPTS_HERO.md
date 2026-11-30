@@ -12,3 +12,8 @@ Descrierea eroului (la fel în toate prompturile): „young heroic knight, chibi
 
 ## #2 – HERO IDLE (trimis 30 nov) – referință `art/ref/02_hero_idle_ref.jpg` (poza din mijloc)
 1536x1024, 4×2 cadre de 384×512, fond verde, privește spre DREAPTA, buclă de respirație cu sabia în mâini.
+✅ Poza #2 primită (`art/02_hero_idle.png`) → tăiată în `art/hero/f1_idle/0-7.png` (`tools/cut_sheet.py`, picioarele toate la y=466, nimic tăiat), previzualizare `art/hero/f1_idle_preview.gif`.
+**Decizie:** în joc punem eroul nou abia când avem idle + run + cele 2 atacuri (altfel stă în stilul nou și merge/atacă în pixel-art vechi). Apoi o planșă nouă `hs0` (grilă) + `box` nou în `HERO_SKINS[0]`.
+
+## #3 – HERO RUN (trimis 30 nov) – referință `art/ref/03_hero_run_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, aceeași mărime ca idle, spre DREAPTA, ciclu de alergare pe loc cu sabia ținută.

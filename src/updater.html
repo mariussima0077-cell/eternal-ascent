@@ -1,0 +1,40 @@
+<!-- EA-UPDATER: banner UPDATE la pornire (pus în index.html de tools/build.py) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0708">
+<style>
+#eaUpd{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:rgba(6,3,4,.82);font-family:"Cinzel","Times New Roman",serif;color:#f3e9dc}
+#eaUpd .b{width:min(82vw,340px);padding:22px 20px 20px;text-align:center;border:2px solid #8a6424;border-radius:14px;background:linear-gradient(#1c0f10,#0b0708);box-shadow:0 0 30px rgba(232,194,122,.25)}
+#eaUpd h3{margin:0 0 6px;font-size:20px;letter-spacing:3px;color:#e8c27a}
+#eaUpd p{margin:0 0 14px;font-size:13px;opacity:.85}
+#eaUpd .t{height:12px;border:1px solid #8a6424;border-radius:7px;overflow:hidden;background:#120809}
+#eaUpd .f{height:100%;width:0;background:linear-gradient(90deg,#8a6424,#e8c27a);transition:width .15s}
+#eaUpd .n{margin-top:8px;font-size:12px;opacity:.8}
+</style>
+<div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
+<script>
+window.EA_VER='__EA_VER__';
+(function(){
+  var K='eaup_files';
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
+  try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+  async function check(){
+    if(!('caches' in window))return;
+    var r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    var j=await r.json();if(!j.v||!j.files)return;
+    var have={};try{have=JSON.parse(ls(K)||'{}')}catch(e){}
+    if(j.v===window.EA_VER){if(!ls(K))ls(K,JSON.stringify(j.files));return}
+    try{if(sessionStorage.getItem('eaup_try')===j.v)return;sessionStorage.setItem('eaup_try',j.v)}catch(e){}
+    var todo=Object.keys(j.files).filter(function(p){return have[p]!==j.files[p]});
+    var box=document.getElementById('eaUpd'),fill=box.querySelector('.f'),num=box.querySelector('.n');
+    box.style.display='flex';
+    var c=await caches.open('ea'),base=location.href.split('?')[0].split('#')[0].replace(/[^\/]*$/,''),done=0,i=0;
+    async function one(){while(i<todo.length){var p=todo[i++];var res=await fetch(p+'?fresh='+j.files[p],{cache:'no-store'});if(!res.ok)throw new Error(p);await c.put(base+p,res);done++;var pc=Math.round(done*100/todo.length);fill.style.width=pc+'%';num.textContent=pc+'%'}}
+    await Promise.all([one(),one(),one(),one()]);
+    ls(K,JSON.stringify(j.files));
+    setTimeout(function(){location.reload()},300);
+  }
+  function go(){check().catch(function(){var b=document.getElementById('eaUpd');if(b)b.style.display='none'})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
+<!-- /EA-UPDATER -->

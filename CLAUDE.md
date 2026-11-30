@@ -1,0 +1,14 @@
+# Eternal Ascent – instrucțiuni pentru Claude
+
+Al treilea joc al lui Marius (RPG fantasy dark, un erou, monștri pe valuri, pets, drone, guardians, dungeons, events). Pornit ca artefact Claude (v61, nov 2026), mutat aici pe 30 nov 2026. Aceeași strategie de lucru ca la Torque Empire și Nova Loot.
+
+- Starea și pașii următori: `NEXT_STEPS.md` (ține-l la zi la fiecare update).
+- **Notiță la sfârșitul FIECĂRUI răspuns**: ce am făcut acum, ce urmează, ce poze / iconițe / pagini lipsesc. Aceeași listă și în `NEXT_STEPS.md`.
+- Marius vorbește română și lucrează de pe telefon. Jocul e în engleză.
+- Jocul: `index.html` (cod) + `assets/` (pozele). **La fiecare update**: schimbă codul / pozele, rulează `python3 tools/build.py X.Y.Z` (versiune mai mare – pune bannerul UPDATE și scrie `version.json` cu hash-ul fiecărui fișier), testează pe telefon simulat (360 px lățime), urcă pe `main`. Jucătorii primesc update-ul la pornire: bannerul UPDATE descarcă doar fișierele schimbate (cache `ea`, `sw.js`) și repornește.
+- Nu edita blocul `<!-- EA-UPDATER -->` din `index.html` de mână: se schimbă în `src/updater.html`.
+- Nu reseta salvarea (`localStorage`, cheile `ea_*`; `eaup_*` sunt ale updater-ului).
+- **Pozele noi sunt ale lui Marius (ChatGPT)**. Ce e desenat din cod trebuie înlocuit treptat cu pozele lui.
+- **Prompturi ChatGPT**: bloc separat de copiat, stilul inclus în FIECARE prompt, numele elementului și numărul promptului în prompt și pe poza de referință, mărimea verificată întâi și scrisă lângă prompt. Personaje/iconițe pe verde #00FF00, efecte de lumină pe negru #000000. Poza de referință se trimite direct în chat (nu linkuri).
+- Aplicația Android: `android-app/` (Capacitor 8, `com.eternalascent.game`, pe tot ecranul, deschide https://mariussima0077-cell.github.io/eternal-ascent/). Se construiește singură cu `.github/workflows/android.yml` → pagina **Releases** (`EternalAscent-test-N.apk`). Iconița / splash: `tools/android_icons.py`.
+- Secretele (chei de semnare, parole) stau doar în Google Drive, niciodată aici (repository public).

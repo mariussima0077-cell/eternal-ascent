@@ -42,3 +42,6 @@ Damage (cerut de Marius 30 nov): atac normal = 1× (+ **Normal ATK DMG** `normDm
 
 ## #8 – HERO ULTIMATE „DRAGONFIRE WRATH” (forma 1, `ULT_NAMES[0]`) – trimis 30 nov – referință `art/ref/08_hero_ult_ref.jpg`
 Doar eroul (+ flăcările lipite de sabie/corp), 8 cadre: aprinde sabia → aura de dragon → saltul → rotire în aer → coboară → IMPACT (cadrul 6, sabia în pământ) → revenire. Explozia mare = separat la #9 (fond negru). În joc acum: `hu0.webp` (16 cadre, hit 11).
+✅ Poza #8 primită (`art/08_hero_ult.png`) → `art/hero/f1_ult/` (grid, ×1,249) → `assets/hero_f1_ult.webp` (4×2, 480×400). **v0.66.0:** `HERO_SKINS[0].ult` = {8 cadre, fd .17, hit 5 (cadrul 6 = sabia în pământ), box = box-ul eroului}. `hu0.webp` nu mai e folosit.
+### #8b – ULTIMATE IN-BETWEENS (trimis 30 nov, Marius: „mai multe cadre ca să fie lină”) – referință `art/ref/08b_hero_ult_inbetween_ref.jpg`
+8 cadre noi A-H: A=1→2, B=2→3, C=3→4, D=4→5, E=5→6, F=6 mai puternic (flash), G=6→7, H=7→8. În joc ordinea: 1 A 2 B 3 C 4 D 5 E 6 F G 7 H 8 = 16 cadre, fd ~.11, hit = cadrul 6.

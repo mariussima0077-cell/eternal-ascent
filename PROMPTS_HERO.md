@@ -2,7 +2,7 @@
 
 Metoda de la Torque Empire / Nova Loot: întâi o PREZENTARE (concept) a eroului, apoi planșele de animație pe rând (câte un prompt, cu poza de referință numerotată).
 Eroul acum: 4 forme (`HERO_SKINS`, `hs0..3` + ultimate `hu0..3`), fiecare cu idle 8, walk 8, 2 atacuri × 8, ultimate 16. Stil vechi = pixel-art mic → nou = pictat lucios (ca ecranul de titlu, proporții chibi-eroice).
-Ordinea: #1 concept forma 1 → #2 idle → #3 run → #4 atac 1 → #5 atac 2 → #6 ultimate → #7 efectul ultimate → #8 lovit/KO … apoi formele 2-4, monștrii, pets, drone.
+Ordinea (schimbată 30 nov, cerința lui Marius: trebuie DOUBLE și TRIPLE attack): #1 concept → #2 idle → #3 run → #4 atac simplu → #5 DOUBLE ATTACK (2 lovituri, 8 cadre, impact la 3 și 6) → #6 TRIPLE ATTACK (3 lovituri, 8 cadre, impact la 2, 4 și 7) → #7 ultimate → #8 efectul ultimate → #9 lovit/KO … apoi formele 2-4, monștrii, pets, drone.
 
 ## #1 – HERO CONCEPT (trimis 30 nov) – referință `art/ref/01_hero_concept_ref.jpg`
 Mărime: 1536x1024 (3 poze de ~512 px lățime; în joc eroul are ~110 px pe telefon de 360 px → ×3 ≈ 330 px, deci planșele de 384x512 ajung).
@@ -20,3 +20,5 @@ Descrierea eroului (la fel în toate prompturile): „young heroic knight, chibi
 
 ## #4 – HERO ATTACK 1 (trimis 30 nov, înainte de poza #3) – referință `art/ref/04_hero_attack1_ref.jpg`
 Tăietură orizontală, IMPACT la cadrul 4, cadrul 8 = poziția idle. În joc: `atk[0]` (8 cadre, `hit` = cadrul impactului).
+
+**Mecanica DOUBLE / TRIPLE attack nu există încă în joc** (doar contorul COMBO de kill-uri). De propus lui Marius cum se declanșează (ex. șansă din stat-uri / echipament) când avem animațiile.

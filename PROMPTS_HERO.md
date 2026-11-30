@@ -39,3 +39,6 @@ Decizie (Marius: „facem alta, ștergi restul, le luăm pe rând”): hartă no
 1024x1536 (portret) → în joc ca fundal (cover). Linia picioarelor la 85 % din înălțime.
 ✅ Poza #7 primită (`art/07_map1.png` → `assets/map1.jpg`). **v0.65.0:** harta 1 la toate capitolele (`NEW_MAPS` după `FIELDS` în index.html – efectele vechi scoase, cascada/sclipirea apei repoziționate). Drumul plat = 70-90 % din înălțime, eroul la 85 %.
 Damage (cerut de Marius 30 nov): atac normal = 1× (+ **Normal ATK DMG** `normDmg`), double combo = 2 lovituri × 1 = 2× (+ **Double Combo DMG** `dblDmg`), triple combo = 3 lovituri × 2 = 6× = de 3 ori un double (+ **Triple Combo DMG** `tplDmg`). Cele 3 statistici există în cod (`v('normDmg')` etc.), dar încă nu apar în echipament / pagina de statistici.
+
+## #8 – HERO ULTIMATE „DRAGONFIRE WRATH” (forma 1, `ULT_NAMES[0]`) – trimis 30 nov – referință `art/ref/08_hero_ult_ref.jpg`
+Doar eroul (+ flăcările lipite de sabie/corp), 8 cadre: aprinde sabia → aura de dragon → saltul → rotire în aer → coboară → IMPACT (cadrul 6, sabia în pământ) → revenire. Explozia mare = separat la #9 (fond negru). În joc acum: `hu0.webp` (16 cadre, hit 11).

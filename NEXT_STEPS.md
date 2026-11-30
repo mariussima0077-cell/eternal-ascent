@@ -19,7 +19,7 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 **Urmează:**
 1. ✅ v0.64.0: DOUBLE (15 % +0,1 %/level, max 40 %) și TRIPLE attack (5 % +0,05 %/level, max 20 %, ultima lovitură ×1,5) – `h.dbl`/`h.tpl` (+ `v('dbl')`/`v('tpl')` din echipament, încă fără substat-uri; de adăugat în echipament și pe pagina de statistici).
 2. ✅ v0.65.0: harta 1 nouă (vedere laterală) la toate capitolele + damage: normal 1×, double 2×, triple 6× (+ Normal ATK DMG / Double Combo DMG / Triple Combo DMG, de pus în echipament și pe pagina de statistici).
-3. Următorul: primul skill (ultimate) #8, efectul #9, lovit/KO #10. Celelalte hărți pe rând (fiecare capitol: `NEW_MAPS[id]`). Apoi formele 2-4 (`HERO_SKINS[1..3]`, `FORM_SKIN`), monștrii, pets, drone.
+3. ⏳ Prompt #8 ULTIMATE (eroul, DRAGONFIRE WRATH) trimis – aștept poza. Apoi efectul #9, lovit/KO #10. Celelalte hărți pe rând (fiecare capitol: `NEW_MAPS[id]`). Apoi formele 2-4 (`HERO_SKINS[1..3]`, `FORM_SKIN`), monștrii, pets, drone.
 
 **Lipsesc:** pozele ultimate / efect / KO, hărțile capitolelor 2+, iconița aplicației făcută de Marius (acum e provizorie).
 

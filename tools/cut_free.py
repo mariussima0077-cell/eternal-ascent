@@ -69,7 +69,7 @@ if __name__ == '__main__':
         rowbot = {r: max(body(segs[k])[1] for k in range(r * 4, r * 4 + 4)) for r in range(rows)}   # linia picioarelor pe fiecare rând
     for i, s in enumerate(segs):
         cx, bot, _ = body(s)
-        if grid: cx, bot = cx0, rowbot[i // 4]
+        if grid: cx, bot = cx0, (rowbot[0] if os.environ.get('ROW0') else rowbot[i // 4])   # ROW0=1: rândurile cu eroul în aer folosesc linia rândului de sus
         im = Image.fromarray(s); im = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
         cell = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
         ox, oy = round(AX - cx * sc), round(BASE - bot * sc)

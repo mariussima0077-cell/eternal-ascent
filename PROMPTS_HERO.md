@@ -29,3 +29,5 @@ Tăietură orizontală, IMPACT la cadrul 4, cadrul 8 = poziția idle. În joc: `
 
 ## #6 – HERO TRIPLE ATTACK (trimis 30 nov) – referință `art/ref/06_hero_triple_ref.jpg`
 8 cadre: impact 1 la cadrul 2 (orizontal), impact 2 la cadrul 4 (orizontal invers), impact 3 la cadrul 7 (lovitura grea de sus în pământ, cu crăpătură și scântei), 8 = idle.
+✅ Pozele #3 run, #5 double, #6 triple primite (`art/03_…`, `05_…`, `06_…`) → tăiate cu `tools/cut_free.py` (celule 768×640, picioarele la (300, 598); run și triple în modul `grid` = păstrează săritura / balansul; scale: atk1 ×1,302, double ×1,115, triple ×1,206, run ×1,05).
+✅✅ **v0.63.0 (30 nov): eroul nou forma 1 în joc** – `tools/build_hero_sheet.py f1` → `assets/hero_f1.webp` (8×5, celule 480×400: idle, run, atk1, double, triple). `HERO_SKINS[0]`: box {w 1.5844, h 1.4797, x −0.1789, y −0.4246}, `atk` = [atk1 hit 3, double hit 2, triple hit 1] – deocamdată se rotesc doar vizual (damage-ul ca înainte, o lovitură). Ultimate-ul (`hu0`) e încă cel vechi.

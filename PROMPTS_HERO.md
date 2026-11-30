@@ -26,3 +26,6 @@ Tăietură orizontală, IMPACT la cadrul 4, cadrul 8 = poziția idle. În joc: `
 
 ## #5 – HERO DOUBLE ATTACK (trimis 30 nov) – referință `art/ref/05_hero_double_ref.jpg`
 8 cadre: impact 1 la cadrul 3 (tăietură în jos), impact 2 la cadrul 6 (tăietură în sus), 8 = idle. În prompt cerem explicit ca fiecare cadru să stea în celula lui (ca să nu mai iasă ca la #4).
+
+## #6 – HERO TRIPLE ATTACK (trimis 30 nov) – referință `art/ref/06_hero_triple_ref.jpg`
+8 cadre: impact 1 la cadrul 2 (orizontal), impact 2 la cadrul 4 (orizontal invers), impact 3 la cadrul 7 (lovitura grea de sus în pământ, cu crăpătură și scântei), 8 = idle.

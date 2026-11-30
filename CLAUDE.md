@@ -3,6 +3,7 @@
 Al treilea joc al lui Marius (RPG fantasy dark, un erou, monștri pe valuri, pets, drone, guardians, dungeons, events). Pornit ca artefact Claude (v61, nov 2026), mutat aici pe 30 nov 2026. Aceeași strategie de lucru ca la Torque Empire și Nova Loot.
 
 - Starea și pașii următori: `NEXT_STEPS.md` (ține-l la zi la fiecare update).
+- **Salvează pe GitHub la sfârșitul FIECĂRUI pas** (regula lui Marius, 30 nov): `NEXT_STEPS.md` + prompturile + pozele, ca un chat nou să știe unde am rămas. Un singur prompt odată, pe rând.
 - **Notiță la sfârșitul FIECĂRUI răspuns**: ce am făcut acum, ce urmează, ce poze / iconițe / pagini lipsesc. Aceeași listă și în `NEXT_STEPS.md`.
 - Marius vorbește română și lucrează de pe telefon. Jocul e în engleză.
 - Jocul: `index.html` (cod) + `assets/` (pozele). **La fiecare update**: schimbă codul / pozele, rulează `python3 tools/build.py X.Y.Z` (versiune mai mare – pune bannerul UPDATE și scrie `version.json` cu hash-ul fiecărui fișier), testează pe telefon simulat (360 px lățime), urcă pe `main`. Jucătorii primesc update-ul la pornire: bannerul UPDATE descarcă doar fișierele schimbate (cache `ea`, `sw.js`) și repornește.

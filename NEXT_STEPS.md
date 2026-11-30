@@ -12,8 +12,12 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 - Update la pornire: bannerul UPDATE (stil auriu) descarcă doar fișierele schimbate, service worker `sw.js` (jocul merge și fără net după prima pornire), manifest pe tot ecranul.
 - APK Capacitor (`com.eternalascent.game`, pe tot ecranul, ecranul rămâne aprins), iconiță provizorie (fața eroului din `title.jpg`) și splash din `loading_bg` (`tools/android_icons.py`, originale în `art/`).
 
-**Urmează:**
-1. Marius pornește GitHub Pages (Settings → Pages → Branch `main` / root) și instalează APK-ul din Releases.
-2. Refacerea animațiilor (erou, monștri, pets, drone) cu pozele lui Marius din ChatGPT – pe rând, cu prompturi numerotate.
+- 30 nov: pornit refacerea animațiilor eroului de la zero (metoda din `PROMPTS_HERO.md`): #1 concept → #1b concept chibi ✅ (`art/01b_hero_concept_chibi.png`).
 
-**Lipsesc:** iconița aplicației făcută de Marius (acum e provizorie), planșele noi de animații.
+**Urmează:**
+1. ⏳ Prompt #2 HERO IDLE trimis (referință `art/ref/02_hero_idle_ref.jpg`) – aștept poza de la Marius → decupare 8 cadre → în joc.
+2. Apoi, pe rând (câte un prompt): #3 run, #4 atac 1, #5 atac 2, #6 ultimate (eroul), #7 efectul ultimate, #8 lovit/KO. După forma 1 → formele 2-4 (`HERO_SKINS`), monștrii, pets, drone.
+
+**Lipsesc:** poza #2, iconița aplicației făcută de Marius (acum e provizorie).
+
+**Regula lui Marius (30 nov):** la sfârșitul fiecărui pas se salvează tot pe GitHub (`NEXT_STEPS.md`, `PROMPTS_HERO.md`, pozele în `art/`), ca un chat nou să știe exact unde am rămas. Un singur prompt odată.

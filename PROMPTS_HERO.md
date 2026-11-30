@@ -6,3 +6,9 @@ Ordinea: #1 concept forma 1 → #2 idle → #3 run → #4 atac 1 → #5 atac 2 �
 
 ## #1 – HERO CONCEPT (trimis 30 nov) – referință `art/ref/01_hero_concept_ref.jpg`
 Mărime: 1536x1024 (3 poze de ~512 px lățime; în joc eroul are ~110 px pe telefon de 360 px → ×3 ≈ 330 px, deci planșele de 384x512 ajung).
+✅ Poza #1 primită (`art/01_hero_concept.png`, proporții realiste) → refăcută chibi #1b ✅ (`art/01b_hero_concept_chibi.png`) = **referința pentru toate animațiile eroului (forma 1)**.
+
+Descrierea eroului (la fel în toate prompturile): „young heroic knight, chibi-heroic proportions (head about 1/4 of the body), silver-white spiky hair, glowing red eyes, scar on the left cheek, long red scarf, dark purple-black plate armor with gold trim and red diamond gems, gold shoulder guards, red cape with gold pattern, black gauntlets, armored boots with gold toes, big dark greatsword with gold guard and a glowing red cracked crystal core”.
+
+## #2 – HERO IDLE (trimis 30 nov) – referință `art/ref/02_hero_idle_ref.jpg` (poza din mijloc)
+1536x1024, 4×2 cadre de 384×512, fond verde, privește spre DREAPTA, buclă de respirație cu sabia în mâini.

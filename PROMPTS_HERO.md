@@ -37,3 +37,5 @@ Cauza: hărțile vechi (941×1672, `CHAPTERS[].img`, ex. `f_village.jpg`) au dru
 Decizie (Marius: „facem alta, ștergi restul, le luăm pe rând”): hartă nouă în vedere laterală, pământ plat pe toată lățimea, în stilul eroului. Harta 1 nouă se folosește la TOATE capitolele până le facem pe rând pe celelalte.
 ### #7 – BATTLE MAP 1 (trimis 30 nov) – referință `art/ref/07_map1_ref.jpg`
 1024x1536 (portret) → în joc ca fundal (cover). Linia picioarelor la 85 % din înălțime.
+✅ Poza #7 primită (`art/07_map1.png` → `assets/map1.jpg`). **v0.65.0:** harta 1 la toate capitolele (`NEW_MAPS` după `FIELDS` în index.html – efectele vechi scoase, cascada/sclipirea apei repoziționate). Drumul plat = 70-90 % din înălțime, eroul la 85 %.
+Damage (cerut de Marius 30 nov): atac normal = 1× (+ **Normal ATK DMG** `normDmg`), double combo = 2 lovituri × 1 = 2× (+ **Double Combo DMG** `dblDmg`), triple combo = 3 lovituri × 2 = 6× = de 3 ori un double (+ **Triple Combo DMG** `tplDmg`). Cele 3 statistici există în cod (`v('normDmg')` etc.), dar încă nu apar în echipament / pagina de statistici.

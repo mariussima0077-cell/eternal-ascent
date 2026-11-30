@@ -18,8 +18,9 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 **Urmează:**
 1. ✅ v0.64.0: DOUBLE (15 % +0,1 %/level, max 40 %) și TRIPLE attack (5 % +0,05 %/level, max 20 %, ultima lovitură ×1,5) – `h.dbl`/`h.tpl` (+ `v('dbl')`/`v('tpl')` din echipament, încă fără substat-uri; de adăugat în echipament și pe pagina de statistici).
-2. ⏳ Prompt #7 BATTLE MAP 1 trimis (`art/ref/07_map1_ref.jpg`) – harta nouă în vedere laterală, apoi folosită la toate capitolele; celelalte hărți pe rând. Apoi primul skill (ultimate) #8, efectul #9, lovit/KO #10. Apoi formele 2-4 (`HERO_SKINS[1..3]`, `FORM_SKIN`), monștrii, pets, drone.
+2. ✅ v0.65.0: harta 1 nouă (vedere laterală) la toate capitolele + damage: normal 1×, double 2×, triple 6× (+ Normal ATK DMG / Double Combo DMG / Triple Combo DMG, de pus în echipament și pe pagina de statistici).
+3. Următorul: primul skill (ultimate) #8, efectul #9, lovit/KO #10. Celelalte hărți pe rând (fiecare capitol: `NEW_MAPS[id]`). Apoi formele 2-4 (`HERO_SKINS[1..3]`, `FORM_SKIN`), monștrii, pets, drone.
 
-**Lipsesc:** poza #7 (harta 1), pozele ultimate / efect / KO, iconița aplicației făcută de Marius (acum e provizorie).
+**Lipsesc:** pozele ultimate / efect / KO, hărțile capitolelor 2+, iconița aplicației făcută de Marius (acum e provizorie).
 
 **Regula lui Marius (30 nov):** la sfârșitul fiecărui pas se salvează tot pe GitHub (`NEXT_STEPS.md`, `PROMPTS_HERO.md`, pozele în `art/`), ca un chat nou să știe exact unde am rămas. Un singur prompt odată.

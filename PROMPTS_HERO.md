@@ -724,3 +724,42 @@ Animation facing LEFT: 1 standing · 2 the front fist starts glowing with magma 
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (wings, halo and tail too), same size as the fly sheet, the bird at the same height.
 Animation: 1 flying · 2 wings pulling up high, head back · 3 beak opening, fire gathering in the throat · 4 wings beating down · 5 IMPACT: it spits a big fireball / blast of flame far to the LEFT · 6 the flame fading · 7 wings rising again · 8 back to flying (same as fly frame 1). Fire red, orange and gold, NOT green. Do NOT draw lines between the cells. No text, no ground, no shadow, no other objects.
 ```
+✅ Attack cap. 4 primite (#56 ×1,13, #60 ×1,07, #65 ×1,08). Loviturile ieșeau în celula vecină → **`tools/regrid.py`** (mută bucățile în celule mai late după poziția picioarelor; la colos granițele puse de mână: rândul 2 = 0/440/832/1179) apoi `cut_free … grid`. **v0.158.0: scorpionul, Magma Colossus și Ignis NOI în joc** (walk + attack; MELTDOWN / SOLAR FLARE folosesc deocamdată atacul; phoenixul zboară: `foot:-.14`).
+
+## #57 – LAVA SCORPION HIT + DEATH – referință `art/ref/57_scorp_ref.jpg`
+```
+#57 – LAVA SCORPION HIT + DEATH – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same lava scorpion as in the reference and in its walk sheet (black volcanic rock shell, glowing orange lava cracks, orange crystal spikes, two big pincers, curled tail with a glowing molten stinger, glowing yellow eyes).
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the tail too), same size as the walk, on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 hit – flinches back, small sparks · 2 back to standing · 3 big hit – knocked back, pincers up · 4 flipping onto its side · 5 falling on its back, legs up · 6 lying on its back, small lava splash · 7 legs curling, the lava glow fading · 8 lying still, dead, dark rock with no glow. No text, no ground, no shadow, no other objects.
+```
+
+## #61 – MAGMA COLOSSUS – MELTDOWN – referință `art/ref/61_magma_ref.jpg`
+În joc: la ~7 s lovește pământul, lovitură grea + topește armura eroului 6 s; impactul la cadrul 6.
+```
+#61 – MAGMA COLOSSUS – MELTDOWN – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same Magma Colossus as in the reference and in its walk sheet (hulking giant of dark volcanic rock, glowing orange magma cracks, bright molten core, obsidian horns, glowing eyes and mouth, bronze bands on the huge rock fists, smoke and fire on the shoulders). Use the RIGHT pose of the reference (both fists raised).
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (smoke and lava too), same size as the walk, on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 standing · 2 the core glows brighter, lava dripping from the fists · 3 raising both fists high · 4 fists high over the head, roaring, fire bursting from the shoulders · 5 slamming both fists down · 6 IMPACT: the ground explodes in front of him to the LEFT – a big wave of molten lava and fire · 7 lava splashes falling, smoke · 8 back to standing. Orange, red and yellow lava, NOT green. No text, no ground, no shadow, no other objects.
+```
+
+## #62 – MAGMA COLOSSUS HIT + DEATH – referință `art/ref/62_magma_death_ref.jpg`
+```
+#62 – MAGMA COLOSSUS HIT + DEATH – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same Magma Colossus as in the reference and in its walk sheet (hulking giant of dark volcanic rock, glowing orange magma cracks, bright molten core, obsidian horns, bronze bands on the huge rock fists, smoke and fire on the shoulders).
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell, same size as the walk, on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 hit – recoils, rock chips and sparks · 2 back to standing · 3 big hit – the core cracks and flickers · 4 staggering, lava spilling out of the cracks · 5 falling to its knees · 6 collapsing backward to the RIGHT, breaking apart · 7 a pile of rocks with lava cooling · 8 a still pile of dark cold rocks, no glow, a little smoke. No text, no ground, no shadow, no other objects.
+```
+
+## #66 – IGNIS – SOLAR FLARE – referință `art/ref/66_phoenix_ref.jpg`
+În joc: la ~7 s lovitură grea + eroul atacă 40 % mai încet 5 s; impactul la cadrul 6.
+```
+#66 – IGNIS, THE UNDYING PHOENIX – SOLAR FLARE – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same fire phoenix as in the reference and in its fly sheet (body of living fire, wings of red, orange and gold flame feathers, golden spiked halo, golden armor, golden talons, long flaming tail). Side view, facing LEFT in every frame.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (wings, halo, tail and flare too), same size as the fly sheet, the bird at the same height.
+Animation: 1 flying · 2 wings rising, the chest core glowing white-gold · 3 wings spread wide, a small sun forming in front of its chest · 4 the sun growing, golden rays · 5 the sun at full size, blinding · 6 IMPACT: a huge solar flare blast of white-gold fire shoots far to the LEFT · 7 the flare fading, sparks · 8 back to flying. Gold, white and orange, NOT green. No text, no ground, no shadow, no other objects.
+```
+
+## #67 – IGNIS – DEATH + REBIRTH – referință `art/ref/67_phoenix_death_ref.jpg`
+În joc: prima dată când moare renaște din cenușă cu 50 % HP (cadrele 1-8), a doua oară moare de tot (cadrele 1-5).
+```
+#67 – IGNIS, THE UNDYING PHOENIX – DEATH + REBIRTH – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same fire phoenix as in the reference and in its fly sheet (body of living fire, wings of red, orange and gold flame feathers, golden spiked halo, golden armor, golden talons, long flaming tail). Side view, facing LEFT.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell.
+Animation: 1 hit – recoils in the air, feathers of fire flying · 2 big hit – wings folding, falling · 3 falling down, the flames dimming · 4 crashing into a heap of embers · 5 a small pile of grey ashes with a few red embers (lowest point of the frame) · 6 a small flame bursts up from the ashes · 7 a pillar of fire rising, the phoenix shape reforming inside it · 8 the phoenix reborn, wings spread wide, flying again. Fire red, orange and gold, grey ashes, NOT green. Do NOT draw lines between the cells. No text, no ground, no shadow, no other objects.
+```

@@ -95,7 +95,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.114.0';
+window.EA_VER='0.115.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -121,6 +121,7 @@ window.EA_VER='0.114.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5315,7 +5316,7 @@ const DRONE_FORMS=[   // v0.84: formele noi ale lui Marius (#D1), o poză fiecar
   {n:'Arcane Sphere',lv:1,cap:50,stars:1,sheet:"assets/drone_f1.webp",nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.8,.5],fw:336,fh:244,s:.563,ph:268},
   {n:'Arcane Drone',lv:50,cap:100,stars:3,sheet:"assets/drone_f2.webp",nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.7,.52],fw:354,fh:317,s:.586,ph:273},
   {n:'Arcane Exemplar',lv:100,cap:150,stars:5,sheet:"assets/drone_f3.webp",nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.72,.52],fw:359,fh:336,s:.606,ph:293},
-  {n:'Arcane Overdrive',lv:150,cap:300,stars:6,sheet:"assets/drone_f4.webp",nf:8,idle:8,eye:[.72,.56],fw:375,fh:411,s:.616,ph:308}];
+  {n:'Arcane Overdrive',lv:150,cap:300,stars:6,sheet:"assets/drone_f4.webp",nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.72,.56],fw:388,fh:411,s:.616,ph:308}];
 const DRONE_EVO=[{dg:1500,gold:rnd2(goldCost(60)*15)},{dg:6000,gold:rnd2(goldCost(130)*15)},{dg:15000,gold:rnd2(goldCost(200)*15)}], DRONE_STARTER=150, DRONE_MAX=300;   // v53: Lv.300, upgrades at Lv.50 / 100 / 150
 if(P_.dg==null) P_.dg=0;
 function droneOn(){ return !!(P_.drone&&P_.drone.lv) }

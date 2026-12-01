@@ -77,3 +77,7 @@ Ordinea: #D5 idle (plutire 8 cadre) → #D6 atac ARCANE BOLT (8 cadre, trage din
 
 ## #D15 – ARCANE OVERDRIVE (forma 4) ATTACK (trimis 1 dec) – referință `art/ref/D15_drone_ref.jpg` (cadrul 1 = `art/drone/f4_idle/0.png`)
 Apoi #D16: raza ARCANE OVERDRIVE (`droneBeam`, la 12 s pe toți monștrii, acum `.dbeam` CSS).
+✅ Poza #D15 primită (`art/drone/D15_drone4_attack.png`) → cutie comună 388×411, `assets/drone_f4.webp` (16 cadre). ✅✅ **v0.115.0:** forma 4 trage animat. **TOATE CELE 4 FORME ANIMATE** (plutire + atac).
+
+## #D16 – ARCANE OVERDRIVE raza (trimis 1 dec) – referință `art/ref/D16_drone_ref.jpg` (`tools/make_ref_drone_beam.py`)
+1536x1024, **2 coloane × 4 rânduri, celule 768×256**, fond NEGRU: rază orizontală de la marginea STÂNGĂ (sursa, ochiul) la marginea DREAPTĂ; 1-2 pornește subțire, 3-5 plină cu inele de rune și scântei, 6-8 se subțiază și dispare. În joc înlocuiește `.dbeam` (`droneBeam`), întinsă de la ochi până la marginea ecranului.

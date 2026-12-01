@@ -44,3 +44,7 @@ Ordinea: #D5 idle (plutire 8 cadre) → #D6 atac ARCANE BOLT (8 cadre, trage din
 
 ## #D6 – DRONE ATTACK „ARCANE BOLT” (trimis 1 dec) – referință `art/ref/D6_drone_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, verde, spre DREAPTA: 1-3 ochiul se încarcă → 4 TRAGE (flash la ochi, mic recul înapoi) → 5-7 revine → 8 = ca 1. Doar flash-ul la ochi, proiectilul = #D7 separat. În joc: la fiecare bolt (`droneBolt`, clasa `fire`), cadrul 4 = pleacă proiectilul.
+✅ Poza #D6 primită (`art/drone/D6_drone_attack.png`) → `tools/cut_drone_sheet.py` (idle + atac în aceeași cutie 336×244) → `art/drone/f1_idle/`, `art/drone/f1_atk/`, `assets/drone_f1.webp` (16 cadre: 0-7 idle, 8-15 atac). ✅✅ **v0.96.0:** la fiecare bolt drona face animația de tragere (.065 s/cadru), proiectilul pleacă la cadrul 4 (flash-ul) din ochi (`eye:[.8,.5]`); efectul CSS de recul `fire` nu mai e folosit la forma 1. `DRONE_FORMS[0]`: `nf:16, idle:8, atk:{a:8,n:8,shot:3}`.
+
+## #D7 – ARCANE BOLT proiectilul (trimis 1 dec) – referință `art/ref/D7_drone_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, fond NEGRU, doar lumină: bolt spre DREAPTA (miez alb-albastru + coadă albastră), buclă de 8 cadre cât zboară. În joc: înlocuiește `.dbolt` (CSS), rotit spre monstru, negru → transparent.

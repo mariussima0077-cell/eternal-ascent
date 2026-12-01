@@ -69,3 +69,9 @@ Plan Eternal Ascent: #9 efectul DRAGONFIRE pe fiecare monstru (8 cadre, apoi 3 p
 Flăcări mici în buclă PE monstru (8 cadre, fond negru), cât timp arde (4 s, damage în timp). Apoi iconița de status (#10b).
 ✅ #10 primit ca GIF (`art/10_burn.gif`, 8 cadre) → `assets/fx_burn.webp` (4×2 celule 192×256, negru → transparent). **v0.70.0:** `BURN` + `burnOn(t)` în index.html: după valul de damage al ultimate-ului, fiecare monstru rămas arde 4 s (flăcările în buclă lipite de monstru, `.burnfx`) și ia 25 % ATK pe secundă.
 ## #10b – iconița BURN (deasupra barei de viață a monstrului) – trimis 1 dec. 1024x1024, fond verde; în joc ~18 px.
+✅ #10b iconița BURN (`art/10b_burn_icon.png` → `assets/ui/st_burn.webp`, 18 px deasupra monstrului cât arde).
+**v0.71.0 (1 dec, Marius):** eroul ~12 % mai mic (box {w 1.392, h 1.30, x −0.1037, y −0.2567}, și la ult; `.hbars` top 11 %), **bara de ultimate** sub viața eroului (`#ultBar`, se umple cu încărcarea, aurie când e gata).
+Marius (1 dec): monștrii „nu au legătură” cu eroul când atacă → trebuie refăcuți. Încep cu GOBLIN (capitolul 1: goblin 4+4 cadre, orc mini-boss, boss cu toporul).
+
+# MONȘTRII (aceeași metodă: concept → walk 8 → attack 8 → hit/death)
+## #12 – GOBLIN CONCEPT – trimis 1 dec – referință `art/ref/12_goblin_concept_ref.jpg` (goblinul vechi + eroul nou ca stil). Privește spre STÂNGA (vine spre erou).

@@ -19,8 +19,9 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 **Urmează:**
 1. ✅ v0.64.0: DOUBLE (15 % +0,1 %/level, max 40 %) și TRIPLE attack (5 % +0,05 %/level, max 20 %, ultima lovitură ×1,5) – `h.dbl`/`h.tpl` (+ `v('dbl')`/`v('tpl')` din echipament, încă fără substat-uri; de adăugat în echipament și pe pagina de statistici).
 2. ✅ v0.65.0: harta 1 nouă (vedere laterală) la toate capitolele + damage: normal 1×, double 2×, triple 6× (+ Normal ATK DMG / Double Combo DMG / Triple Combo DMG, de pus în echipament și pe pagina de statistici).
-3. ✅ v0.67.0: ultimate DRAGONFIRE WRATH în 24 cadre (3 părți). ✅ v0.68.0: efectul #9 pe fiecare monstru (8 cadre). ✅ v0.69.0: efectul pe monstru în 24 cadre. ✅ v0.70.0: BURN 4 s după ultimate (flăcările lui pe monstru, 25 % ATK/s). ⏳ #10b iconița BURN trimisă; apoi #11 lovit/KO erou. Apoi #10 BURN (efect + iconiță status, ca la Torque), #11 lovit/KO. Celelalte hărți pe rând (fiecare capitol: `NEW_MAPS[id]`). Apoi formele 2-4 (`HERO_SKINS[1..3]`, `FORM_SKIN`), monștrii, pets, drone.
+3. ✅ v0.67.0: ultimate DRAGONFIRE WRATH în 24 cadre (3 părți). ✅ v0.68.0: efectul #9 pe fiecare monstru (8 cadre). ✅ v0.69.0: efectul pe monstru în 24 cadre. ✅ v0.70.0: BURN 4 s după ultimate (flăcările lui pe monstru, 25 % ATK/s). ✅ #10b iconița BURN. ✅ v0.71.0: eroul ~12 % mai mic + bara de ultimate.
+4. ⏳ MONȘTRII refăcuți (Marius: „nu au legătură” cu eroul): #12 GOBLIN concept trimis → walk, attack, hit/death; apoi orc, boss, ceilalți. #11 lovit/KO erou mai târziu. Apoi #10 BURN (efect + iconiță status, ca la Torque), #11 lovit/KO. Celelalte hărți pe rând (fiecare capitol: `NEW_MAPS[id]`). Apoi formele 2-4 (`HERO_SKINS[1..3]`, `FORM_SKIN`), monștrii, pets, drone.
 
-**Lipsesc:** poza #10b iconiță BURN, #11 KO, #10 burn, #11 KO, hărțile capitolelor 2+, iconița aplicației făcută de Marius (acum e provizorie).
+**Lipsesc:** poza #12 goblin concept, #11 KO erou, #10 burn, #11 KO, hărțile capitolelor 2+, iconița aplicației făcută de Marius (acum e provizorie).
 
 **Regula lui Marius (30 nov):** la sfârșitul fiecărui pas se salvează tot pe GitHub (`NEXT_STEPS.md`, `PROMPTS_HERO.md`, pozele în `art/`), ca un chat nou să știe exact unde am rămas. Un singur prompt odată.

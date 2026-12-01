@@ -20,3 +20,13 @@ IMPORTANT: ALL plates, cards and buttons EMPTY – no text, no numbers, no lette
 ✅✅ **v0.136.0: fereastra de REZULTAT nouă** (Spire + Boss Rush): `openDgResult()` în `#dgrscreen` (în loc de panoul vechi `dgres`). Sus titlul (ETERNAL SPIRE / BOSS RUSH), placa mare: CLEARED! / DEFEATED / YOU LEFT THE DUNGEON, rândul „Highest floor X / 500” (sau Bosses defeated), 5 cartonașe XP · GOLD · PROMOTION · ESSENCE · GEARS (cele fără câștig estompate), placa lată: itemele primite, butonul CONTINUE. Pozițiile = pixelii pozei originale (funcția `P(x0,y0,x1,y1)`).
 
 ## Urmează: #S2 butonul LEAVE + bannerul FLOOR CLEARED, apoi monștrii Spire-ului.
+
+## #S2 – LEAVE BUTTON + FLOOR CLEARED BANNER (trimis 1 dec) – referință `art/ref/S2_leave_banner_ref.jpg` (`tools/make_ref_spire.py`)
+1536x1024 pe verde. 1 = butonul ‹ LEAVE DUNGEON (acum din cod, blocul „v0.135”), 2 = bannerul care apare în mijlocul luptei la fiecare etaj câștigat (acum doar textul mic „FLOOR CLEARED”). Textele le scrie codul.
+```
+#S2 LEAVE BUTTON + FLOOR CLEARED BANNER – Eternal Ascent. Mobile game UI parts sheet, 1536x1024, pure flat green #00FF00 background, follow the attached sketch exactly (same 2 parts, same shapes, same positions and sizes), do NOT draw the labels.
+Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone and dark metal with gold trim, small red gems and glowing purple runes, matching a chibi knight hero in black-gold armor with a red cape and the Eternal Spire (a magic tower floating among purple clouds).
+1 LEAVE BUTTON – a horizontal rounded button plate, dark red-purple with a gold rim; on its left a small square gold-framed icon: an open dark doorway with a glowing arrow pointing out to the left; the rest of the plate empty and dark.
+2 FLOOR CLEARED BANNER – a wide triumphant horizontal banner: a dark purple ornate plate with gold wings/flourishes on both ends, a small gold crest with a glowing purple tower sticking out at the top center, soft purple light rays and sparkles behind it; the wide center empty and dark.
+IMPORTANT: no text, no numbers, no letters; the center of both parts empty. Everything outside the 2 parts pure green. Clean edges, high detail, no watermark.
+```

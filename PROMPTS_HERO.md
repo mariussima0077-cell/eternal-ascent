@@ -92,3 +92,5 @@ Plan: O hartă nouă pe capitol (aceeași așezare ca harta 1: vedere laterală,
 ```
 ✅ #13 primit (`art/13_goblin_walk.png` → `art/mon/goblin_walk/`, `MON=1` + separare după spații – piciorul din cadrul 1 trecea în celula vecină). Previzualizare `art/mon/goblin_walk_preview.gif`.
 ## #14 – GOBLIN ATTACK (trimis 1 dec) – referință `art/ref/14_goblin_attack_ref.jpg`, 8 cadre, spre STÂNGA, bâta ajunge mult în față (la erou), impact la cadrul 5.
+✅ #14 primit (`art/14_goblin_attack.png`, goblinul mai mic în planșă → ×1,237 ca la walk; `AX=420` ca bâta să încapă spre stânga). **v0.72.0:** goblinul NOU în joc – `assets/mon_goblin.webp` (8×2 celule 480×400: walk / attack), `ENEMY.goblin` = grid + box {w 1.89, h 1.69, x −0.5336, y −0.5891}, `noflip`, attack 8 cadre hit 4 (bâta jos).
+## #15 – GOBLIN HIT + DEATH (trimis 1 dec) – referință `art/ref/15_goblin_death_ref.jpg`: cadre 1-2 lovit, 3-8 moare (cade pe spate spre dreapta).

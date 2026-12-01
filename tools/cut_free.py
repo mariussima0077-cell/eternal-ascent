@@ -5,7 +5,7 @@
 import sys, os
 import numpy as np
 from PIL import Image
-CW, CH, AX, BASE = 768, 640, 300, 598
+CW, CH, AX, BASE = 768, 640, int(os.environ.get("AX", 300)), 598   # AX=420 pentru monștri care lovesc spre stânga
 def key(path):
     # scoate verdele: alfa din cât de verde e pixelul, apoi „de-amestecă” culoarea (urmele semi-transparente rămân portocalii, nu galben-verzi)
     im = np.array(Image.open(path).convert('RGB')).astype(np.float32)

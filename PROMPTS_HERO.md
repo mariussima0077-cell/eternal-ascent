@@ -420,3 +420,18 @@ Animation facing LEFT: 1 stance · 2 the club starts glowing with toxic yellow-p
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (antlers, claws and the eruption too), same size as the walk, on the same ground line.
 Animation facing LEFT: 1 standing · 2 the chest core glows brighter · 3 both arms rising, roaring · 4 arms high over the head, mud starts bubbling at its feet · 5 slamming both hands down · 6 IMPACT: the swamp erupts in front of him to the LEFT – a big wave of brown mud, roots and yellow slime bursting up · 7 the eruption falling down, the core glowing (he heals) · 8 back to standing. Mud brown and yellow, NOT bright green. No text, no ground, no shadow, no other objects.
 ```
+✅ #29 / #33 / #38 primite (`art/29_crawler_death.png` ×1,03 → `art/mon/crawler_die/`, `art/33_troll_slam.png` ×1,1 → `troll_skill/`, `art/38_bogking_eruption.png` ×1,05 → `bogking_skill/`). **v0.140.0:** planșele au 3 rânduri: crawler walk/attack/**hurt [16,17] + die [18-23]** – ✅ CRAWLER GATA; troll și Bog King walk/attack/**skill [16-23] (impact cadrul 6)** = TOXIC SLAM și BOG ERUPTION noi.
+
+## #34 – SWAMP TROLL HIT + DEATH (PREGĂTIT 1 dec) – referință `art/ref/34_troll_death_ref.jpg`
+```
+#34 – SWAMP TROLL HIT + DEATH – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same swamp troll as in the reference and in its walk sheet (hulking grey-blue troll, tusks, glowing yellow eyes, matted hair with weeds and yellow slime, wood and bone armor with skulls, red loincloth, huge spiked wooden club). Use the LEFT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the club too), same size as the walk, on the same ground line.
+Animation facing LEFT: 1 hit – flinches back, eyes shut, small slime splash · 2 back in its stance · 3 big hit – staggers backward, club slipping · 4 drops the club, falling to its knees · 5 falling backward to the RIGHT · 6 hits the ground on its back, mud splash · 7 lying on its back, the club beside it · 8 lying still, dead, eyes dark. No text, no ground, no shadow, no other objects.
+```
+
+## #39 – BOG KING HIT + DEATH (PREGĂTIT 1 dec) – referință `art/ref/39_bogking_death_ref.jpg`
+```
+#39 – THE ANCIENT BOG KING HIT + DEATH – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Bog King as in the reference and in its walk sheet (huge swamp giant of dark rotten wood and roots, branch antlers, moss beard, red mushrooms, skulls, glowing yellow-green chest core, massive clawed wooden hands). Use the LEFT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (antlers and claws too), same size as the walk, on the same ground line.
+Animation facing LEFT: 1 hit – recoils, wood chips flying · 2 back to standing · 3 big hit – the chest core cracks and flickers · 4 staggering, roaring, pieces of bark falling · 5 collapsing to its knees · 6 falling backward to the RIGHT, branches snapping · 7 lying on the ground, the core fading · 8 a still pile of dark wood, moss and roots, the core dark. No text, no ground, no shadow, no other objects.
+```

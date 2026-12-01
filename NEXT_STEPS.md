@@ -19,7 +19,7 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 **Urmează:**
 1. ✅ v0.64.0: DOUBLE (15 % +0,1 %/level, max 40 %) și TRIPLE attack (5 % +0,05 %/level, max 20 %, ultima lovitură ×1,5) – `h.dbl`/`h.tpl` (+ `v('dbl')`/`v('tpl')` din echipament, încă fără substat-uri; de adăugat în echipament și pe pagina de statistici).
 2. ✅ v0.65.0: harta 1 nouă (vedere laterală) la toate capitolele + damage: normal 1×, double 2×, triple 6× (+ Normal ATK DMG / Double Combo DMG / Triple Combo DMG, de pus în echipament și pe pagina de statistici).
-3. ✅ v0.67.0: ultimate DRAGONFIRE WRATH în 24 cadre (3 părți). ✅ v0.68.0: efectul #9 pe fiecare monstru (8 cadre). ⏳ #9 în 3 părți (24 cadre): #9-1 trimis. Apoi #10 BURN (efect + iconiță status, ca la Torque), #11 lovit/KO. Celelalte hărți pe rând (fiecare capitol: `NEW_MAPS[id]`). Apoi formele 2-4 (`HERO_SKINS[1..3]`, `FORM_SKIN`), monștrii, pets, drone.
+3. ✅ v0.67.0: ultimate DRAGONFIRE WRATH în 24 cadre (3 părți). ✅ v0.68.0: efectul #9 pe fiecare monstru (8 cadre). ⏳ #9 în 3 părți (24 cadre): #9-1 și #9-2 trimise (aștept pozele), apoi #9-3. Apoi #10 BURN (efect + iconiță status, ca la Torque), #11 lovit/KO. Celelalte hărți pe rând (fiecare capitol: `NEW_MAPS[id]`). Apoi formele 2-4 (`HERO_SKINS[1..3]`, `FORM_SKIN`), monștrii, pets, drone.
 
 **Lipsesc:** pozele #9-1…#9-3, #10 burn, #11 KO, hărțile capitolelor 2+, iconița aplicației făcută de Marius (acum e provizorie).
 

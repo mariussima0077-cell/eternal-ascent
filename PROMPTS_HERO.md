@@ -396,3 +396,27 @@ Animation facing LEFT: 1 stance with the club low · 2 lifting the club · 3 clu
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (antlers and claws too), same size as the walk, feet on the same ground line.
 Animation facing LEFT: 1 standing · 2 pulling the left claw back · 3 leaning forward, claw raised · 4 big claw swipe starting · 5 IMPACT: the claw swipes far to the LEFT with a brown-green slash trail and flying moss · 6 follow-through · 7 pulling back · 8 back to standing (same as walk frame 1). No text, no ground, no shadow, no other objects.
 ```
+✅ Attack primite: `art/28_crawler_attack.png`, `art/32_troll_attack.png`, `art/37_bogking_attack.png` (liniile grilei scoase; scale ca walk: crawler ×1,05, troll ×1,18, Bog King ×1,05) → `art/mon/<nume>_attack/`. **v0.134.0: monștrii capitolului 2 NOI în joc** – `assets/mon_crawler.webp`, `mon_troll.webp`, `mon_bogking.webp` (8×2: walk / attack hit 4, celule 480×400), `ENEMY.crawler` h .66, `troll` h .95, `bogking` h 1.09, grid + box ca goblinul, `noflip`; TOXIC SLAM / BOG ERUPTION folosesc deocamdată cadrele atacului (`skill`). Fără `hurt`/`die` încă (dispar ca înainte). Capitolul 2 nu mai e înlocuit cu goblin/orc/boss.
+
+## #29 – SWAMP CRAWLER HIT + DEATH (PREGĂTIT 1 dec) – referință `art/ref/29_crawler_ref.jpg`
+```
+#29 – SWAMP CRAWLER HIT + DEATH – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same swamp crawler as in the reference and in its walk sheet (low four-legged swamp lizard-toad, glowing red eyes, orange bony spikes, warty murky teal-brown skin, dripping yellow slime).
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell, same size as the walk, on the same ground line.
+Animation facing LEFT: 1 hit – flinches back, eyes shut, small slime splash · 2 back in its standing pose · 3 big hit – knocked back, head thrown up · 4 rolling onto its side · 5 falling on its back to the RIGHT, legs up · 6 lying on its back, small mud splash · 7 legs twitching, eyes fading · 8 lying still, dead, eyes dark. No text, no ground, no shadow, no other objects.
+```
+
+## #33 – SWAMP TROLL – TOXIC SLAM (PREGĂTIT 1 dec) – referință `art/ref/33_troll_ref.jpg`
+În joc: skillul la ~6 s (lovitură grea + otrăvire 4 s), lovitura la cadrul 6.
+```
+#33 – SWAMP TROLL TOXIC SLAM – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same swamp troll as in the reference and in its walk sheet (hulking grey-blue troll, tusks, glowing yellow eyes, matted hair with weeds and yellow slime, wood and bone armor with skulls, red loincloth, huge spiked wooden club). Use the RIGHT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the club and the burst too), same size as the walk, on the same ground line.
+Animation facing LEFT: 1 stance · 2 the club starts glowing with toxic yellow-purple slime · 3 both arms raise the club high, roaring · 4 the club drips glowing poison · 5 slamming down · 6 IMPACT: the club smashes the ground to the LEFT, a big toxic yellow-purple poison burst and bubbles · 7 poison cloud fading, club on the ground · 8 back to the stance. The poison must be yellow and purple, NOT bright green. No text, no ground, no shadow, no other objects.
+```
+
+## #38 – BOG KING – BOG ERUPTION (PREGĂTIT 1 dec) – referință `art/ref/38_bogking_ref.jpg`
+În joc: skillul la ~7 s (lovitură mare, sparge scutul eroului, se vindecă 10 %), lovitura la cadrul 6.
+```
+#38 – THE ANCIENT BOG KING – BOG ERUPTION – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Bog King as in the reference and in its walk sheet (huge swamp giant of dark rotten wood and roots, branch antlers, moss beard, red mushrooms, skulls, glowing yellow-green chest core, massive clawed wooden hands). Use the RIGHT pose of the reference (both arms raised).
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (antlers, claws and the eruption too), same size as the walk, on the same ground line.
+Animation facing LEFT: 1 standing · 2 the chest core glows brighter · 3 both arms rising, roaring · 4 arms high over the head, mud starts bubbling at its feet · 5 slamming both hands down · 6 IMPACT: the swamp erupts in front of him to the LEFT – a big wave of brown mud, roots and yellow slime bursting up · 7 the eruption falling down, the core glowing (he heals) · 8 back to standing. Mud brown and yellow, NOT bright green. No text, no ground, no shadow, no other objects.
+```

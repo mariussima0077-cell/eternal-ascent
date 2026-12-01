@@ -50,3 +50,8 @@ De reparat la pagina nouă (#P9): textul de jos zice „Lv.30, Lv.60, Lv.100”,
 
 ## #P7 – PET FX „LUNAR BARRIER” scutul pe EROU (trimis 1 dec) – referință `art/ref/P7_pet_barrierfx_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, fond NEGRU, doar lumină: luna apare → lumina cade → cerc de rune pe jos → DOMUL se formează → DOM MAX (cadrul 5 = scutul pornește) → strălucește → se stinge → scântei. Pe erou, la fiecare LUNAR BARRIER.
+✅ Poza #P7 primită (`art/pet/P7_pet_barrierfx.png`; rândul de jos coborât 62 px pe linia pământului → `_aligned`) → `assets/fx_petbarrier.webp` (4×2, 192×256).
+✅✅ **v0.81.0:** LUNAR BARRIER – domul pe erou (`PETSH`, `petShFx`: centrul eroului, înălțime 1,42× eroul, pământul domului la picioarele lui), scutul (+ vindecarea) pornește la cadrul 5 (`petBarrier0`). Efectele petului cu `mix-blend-mode:screen` (lumină, nu întunecă eroul). ⚠️ Celălalt chat a urcat și el un „v0.80.0” după al meu → v0.81.0 le conține pe amândouă.
+
+## #P8 – PET SKILL ICONS (trimis 1 dec) – referință `art/ref/P8_pet_icons_ref.jpg`
+1536x1024, 3×2 iconițe de 512×512 pe verde, ramă rotundă aurie: 1 MOON CLAW, 2 LUNAR BARRIER, 3 MOON BOND (+ATK/HP), 4 TWIN CLAW (lovește și al 2-lea monstru, forma 2), 5 MOONLIGHT HEAL (vindecare, forma 3), 6 STAR CLAW (20 % ×3, forma 4). Pentru pagina PET SKILLS nouă și pagina PETS.

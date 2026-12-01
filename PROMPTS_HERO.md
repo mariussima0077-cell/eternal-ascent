@@ -568,3 +568,6 @@ Each banner: bold shiny 3D metallic gold letters with dark red outline and orang
 row 1 "DOUBLE KILL" – gold letters, small sparks; row 2 "TRIPLE KILL" – gold letters with orange fire edges; row 3 "QUADRA KILL" – gold-red letters with flames and two small crossed swords behind; row 4 "PENTA KILL" – brightest, gold-red letters wrapped in fire, small fire dragon wings spreading from both ends of the plate.
 Spell the text exactly. Crisp clean edges, nothing touching the row borders.
 ```
+
+✅ #A1 primit (`art/app_icon.png`). **v0.152.0:** iconița aplicației Android (`tools/android_icons.py art/app_icon.png art/splash_src.png` – splash = ecranul de încărcare nou `loading2`) + `icons/icon-192/512.png` (web). APK nou pe pagina Releases.
+✅ #K1 primit (`art/K1_kill_banners.png`). **v0.152.0:** `assets/ui/kill_double|triple|quad|penta.webp` (600 px lățime, tăiate pe bucăți conectate – săbiile QUADRA intrau în rândul TRIPLE), `killBanner()` pornit iar.

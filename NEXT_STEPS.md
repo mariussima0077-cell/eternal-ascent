@@ -99,7 +99,9 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 
 - 1 dec, **v0.151.0: petul ÎN FAȚA eroului** (Marius: „pet să fie în față, eroul puțin în spate sau mai sus”) – petul jos, puțin înainte (`PET_DX` .26, `.arena .petw` z 64, bottom −3 % cellh), eroul mai sus în planul din spate (`.arena .knight` bottom +13 % cellh). Regula din `CLAUDE.md` actualizată.
 
-**Lipsesc (cu aspect provizoriu din cod):** bannerele KILL, pagina ETERNAL SPIRE (`openSpire`), monștrii capitolelor 3-8 (acum goblin/orc/boss), iconița aplicației.
+- 1 dec, **v0.152.0: iconița aplicației nouă (#A1)** – Android (APK nou în Releases, splash = ecranul de încărcare nou) + iconițele web; **bannerele DOUBLE / TRIPLE / QUADRA / PENTA KILL noi (#K1)**, pornite iar.
+
+**Lipsesc (cu aspect provizoriu din cod):** pagina ETERNAL SPIRE (`openSpire`), monștrii capitolelor 3-8 (acum goblin/orc/boss).
 
 - 1 dec: **BOSS RUSH – monștrii noi** (Marius: „facem boss rush”) → planul în `PROMPTS_RUSH.md`: 3 boss-i (Molten Titan, Malzarek, Dreadtide) + 3 minioni, rețeta de la cap. 1. ✅ #B1 concept Molten Titan. ✅ #B2 walk. ✅ #B3 attack. ✅ #B4 MAGMA ERUPTION. ⏳ #B5 hit + death trimis.
 

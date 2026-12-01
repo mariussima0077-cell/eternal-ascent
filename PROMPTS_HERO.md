@@ -435,3 +435,25 @@ Animation facing LEFT: 1 hit – flinches back, eyes shut, small slime splash ·
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (antlers and claws too), same size as the walk, on the same ground line.
 Animation facing LEFT: 1 hit – recoils, wood chips flying · 2 back to standing · 3 big hit – the chest core cracks and flickers · 4 staggering, roaring, pieces of bark falling · 5 collapsing to its knees · 6 falling backward to the RIGHT, branches snapping · 7 lying on the ground, the core fading · 8 a still pile of dark wood, moss and roots, the core dark. No text, no ground, no shadow, no other objects.
 ```
+✅ #34 / #39 primite (`art/34_troll_death.png` ×1,07, `art/39_bogking_death.png` ×1,02 – liniile grilei scoase) → `art/mon/troll_die/`, `bogking_die/`. **v0.141.0:** planșele troll / Bog King au 4 rânduri (walk / attack / skill / hurt [24,25] + die [26-31]). ✅✅ **CAPITOLUL 2 COMPLET** (crawler, Swamp Troll, The Ancient Bog King).
+
+# MONȘTRII CAPITOLULUI 3 – The Crystal Depths (1 dec)
+Vechii: `golem` (normal), `dwarf` (mini „CRYSTAL WARDEN”, skill CRYSTAL WARD), `cking` (boss „THE AMETHYST KING”, skill AMETHYST CALL – cheamă golemi). Numerotare: golem #40 concept → #41 walk → #42 attack → #43 hit+death · warden #44 → #45 → #46 → #47 CRYSTAL WARD → #48 · Amethyst King #49 → #50 → #51 → #52 AMETHYST CALL → #53. Stilul = monștrii noi din capitolul 2.
+
+## #40 – CRYSTAL GOLEM CONCEPT (PREGĂTIT 1 dec) – referință `art/ref/40_golem_concept_ref.jpg`
+```
+#40 – CRYSTAL GOLEM CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 2 monsters in the reference. A crystal golem for chapter 3 (The Crystal Depths, a glowing crystal cave): a stocky, round living rock creature of dark grey stone, big heavy fists, glowing blue-purple crystal clusters growing from its shoulders and back, small glowing blue eyes, cracks with soft blue light (idea from the old pixel golem in the reference, redrawn cute-scary in the new style). No green on it.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle, 2 walking, 3 punching forward with a big stone fist; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
+```
+
+## #44 – CRYSTAL WARDEN CONCEPT (mini-boss, PREGĂTIT 1 dec) – referință `art/ref/44_dwarf_concept_ref.jpg`
+```
+#44 – CRYSTAL WARDEN CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 2 mini-boss in the reference. The chapter 3 mini-boss: a big, stocky dwarf guardian of the crystal mines, heavy dark steel armor covered in glowing blue and purple crystals, a thick braided grey beard with small crystal beads, a horned helmet with a glowing crystal, glowing blue eyes, holding a huge crystal-headed war hammer and a small round shield (idea from the old pixel warden in the reference, redrawn in the new style). No green on it.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle with hammer and shield, 2 walking, 3 raising the shield while a glowing blue crystal barrier forms around him; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
+```
+
+## #49 – THE AMETHYST KING CONCEPT (boss, PREGĂTIT 1 dec) – referință `art/ref/49_cking_concept_ref.jpg`
+```
+#49 – THE AMETHYST KING CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 2 boss in the reference. The chapter 3 boss (The Crystal Depths): a huge majestic crystal giant king, a body of dark stone and shining amethyst purple crystals, a tall crown of sharp purple crystals with gold, a long royal cape of gold and dark purple, massive crystal fists with gold rings, glowing violet eyes and a glowing purple crystal heart (idea from the old pixel Amethyst King in the reference, redrawn majestic and scary in the new style). No green on it.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle, 2 walking heavily, 3 raising one fist high, calling crystals from the ground with purple light; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
+```

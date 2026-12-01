@@ -79,17 +79,18 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
   - **Resursele și itemele vechi:** o singură dată (`P_.rw129`) BAG + echipamentul golite, gems / es / scr / gsc / arc / dve / rt / gue / ac / gc = 0; gems nu se mai câștigă. Rămân: gold, XP, pietrele de PROMOTION, PET ESSENCE, DRONE GEARS.
   - ⚠ `EA_ASSETS` (lista de preîncărcare din `index.html`) **nu** e scrisă de `tools/build.py` – trebuie ținută la zi de mână (acum = doar pozele care există).
 - 1 dec: Marius lucrează cu **2 chaturi ChatGPT în paralel**: #U8 (iconița atacului de bază) + #R1 (PET ESSENCE, DRONE GEARS, butoanele CHARACTER / DUNGEONS) – ambele prompturi în `PROMPTS_HERO.md`. Apoi încă 2 chaturi: #R2 HUD-ul de luptă + #R3 ecranul de încărcare (prompturi gata).
-- **Ordinea pozelor (Marius: „cu ce e mai ușor, pe rând”):** #U8 iconița atacului de bază → PET ESSENCE `ic_pet` → butoanele CHARACTER / DUNGEONS → HUD-ul de luptă (bara de sus, ramele HP) → ecranul de încărcare → pagina BAG → DUNGEONS / SPIRE → monștrii capitolelor 2-8.
+- **Ordinea pozelor (Marius: „cu ce e mai ușor, pe rând”):** #U8 iconița atacului de bază → PET ESSENCE `ic_pet` → butoanele CHARACTER / DUNGEONS → HUD-ul de luptă (bara de sus, ramele HP) → ecranul de încărcare → pagina BAG → DUNGEONS / SPIRE → monștrii capitolelor 3-8.
 
 - ✅✅ v0.130.0: #U8 atac de bază + #R1 (PET ESSENCE, DRONE GEARS, CHARACTER / DUNGEONS). ✅✅ v0.131.0: #R2 HUD-ul de luptă + #R3 ecranul de încărcare (detalii în `PROMPTS_HERO.md`).
 - 1 dec: **RAMELE DE GRAD ALE ECHIPAMENTULUI** (Marius) → #G1 trimis (`PROMPTS_GEAR.md`, referința `art/ref/G1_rarity_frames_ref.jpg`): 7 rame Normal→Transcendent + slotul gol, interiorul verde. ✅✅ **v0.132.0: ramele de grad noi în joc** (BAG, pagina eroului, fereastra itemului, drop-uri; `fr_e` slotul gol păstrat pentru pagina BAG nouă).
 
 - ✅✅ v0.133.0: #R4 pagina BAG + #R5 fereastra itemului + #R6 pagina DUNGEONS (pe tot ecranul, detalii în `PROMPTS_HERO.md`).
 
-- ⏳ **MONȘTRII CAPITOLULUI 2** (1 dec): ✅ conceptele #26 crawler, #30 troll, #35 Bog King → ✅ walk #27 / #31 / #36 → ✅ attack → ✅✅ **v0.139.0: crawler, troll și Bog King NOI în joc** → ✅✅ v0.140.0: crawler GATA (+ moarte), TOXIC SLAM + BOG ERUPTION noi → ⏳ #34 troll + #39 Bog King hit+death (prompturi gata).
+- ⏳ **MONȘTRII CAPITOLULUI 2** (1 dec): ✅ conceptele #26 crawler, #30 troll, #35 Bog King → ✅ walk #27 / #31 / #36 → ✅ attack → ✅✅ **v0.139.0: crawler, troll și Bog King NOI în joc** → ✅✅ v0.140.0: crawler GATA (+ moarte), TOXIC SLAM + BOG ERUPTION noi → ✅✅ v0.141.0: troll + Bog King hit+death → **CAPITOLUL 2 COMPLET**.
+- ⏳ **MONȘTRII CAPITOLULUI 3** (Crystal Depths): concepte #40 golem, #44 Crystal Warden, #49 Amethyst King – prompturi + referințe gata în `PROMPTS_HERO.md`.
 - 1 dec, **v0.135.0: SPIRE** (Marius: „treci la spire”) – bara cu etajul + butonul LEAVE DUNGEON se văd iar în Spire / Boss Rush (erau ascunse, nu puteai ieși). ✅✅ v0.136.0 #S1 fereastra de rezultat nouă, ✅✅ v0.137.0 #S2 butonul LEAVE + bannerul FLOOR CLEARED – planul în `PROMPTS_SPIRE.md` (#S1 rezultat → #S2 LEAVE + FLOOR CLEARED → monștrii Spire-ului).
 
-**Lipsesc (cu aspect provizoriu din cod):** pagina ETERNAL SPIRE (`openSpire`), monștrii capitolelor 2-8 (acum goblin/orc/boss), iconița aplicației.
+**Lipsesc (cu aspect provizoriu din cod):** pagina ETERNAL SPIRE (`openSpire`), monștrii capitolelor 3-8 (acum goblin/orc/boss), iconița aplicației.
 
 - 1 dec: **BOSS RUSH – monștrii noi** (Marius: „facem boss rush”) → planul în `PROMPTS_RUSH.md`: 3 boss-i (Molten Titan, Malzarek, Dreadtide) + 3 minioni, rețeta de la cap. 1. ✅ #B1 concept Molten Titan. ✅ #B2 walk. ✅ #B3 attack. ✅ #B4 MAGMA ERUPTION. ⏳ #B5 hit + death trimis.
 

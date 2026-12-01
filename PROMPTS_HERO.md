@@ -128,3 +128,15 @@ Row 1 (top) = EMPTY bar: ornate gold frame, round emblem on the left with a red-
 Row 2 (bottom) = FULL bar: exactly the same frame, emblem and label, the track filled with glowing fire energy, deep orange on the left to bright gold on the right, small flame swirls inside.
 The bar is a bit thinner than the HP bar (about 70 % of its height) and about 1300 px wide. No other text, no other objects, crisp clean edges, nothing touching the picture edges.
 ```
+
+
+## PAGINA EROULUI – remake total (1 dec 2026, Marius)
+Cerut: „scoate Divine, Relics, Artefacts, Enhance, păstrăm doar Bag, Pets și Drones, pagina de erou remake total” (+ Awakening scos, ales de Marius).
+✅ v0.100.0: sistemele scoase (cod vechi oprit `*_old`, salvările nu se strică). Bara din dreapta = doar Pets / Drones / Bag (provizoriu, până vine pagina nouă).
+Planul paginii noi (ca la DRONES #D2): #H1 fundalul paginii (plăci GOALE) → codul pune: nume + Lv + stele, POWER, XP / GOLD / PROMOTION, eroul chibi ANIMAT (idle din `hero_f1.webp`) pe piedestal, 8 sloturi de echipament (4 stânga, 4 dreapta), STATS (HP, ATK, DEF, CRIT, DOUBLE, TRIPLE), rândul SKILLS (4 sloturi rotunde: ultimate, berserk, shield, atac – apeși = detalii), butoanele PETS / DRONES / BAG, LEVEL UP + MAX. Apoi #H2 iconițele butoanelor PETS/DRONES/BAG dacă cele vechi nu se potrivesc.
+
+### #H1 – HERO PAGE (trimis 1 dec) – referință `art/ref/H1_hero_page_ref.jpg` (`tools/make_ref_hero_page.py`)
+Mărime: 1024x1536 (portret). Pagina veche: `cs_header` + `cs_lvpanel` + rama din CSS, cu portretul vechi (cavaler realist, nu chibi).
+```
+#H1 HERO PAGE – Eternal Ascent. Mobile game UI screen background, 1024x1536 portrait, follow the attached layout sketch exactly (same plates, same positions). Style: dark fantasy RPG UI, polished 2D game art, deep purple-black stone and dark metal frames with gold trim, small red gems and glowing gold runes, matching a chibi knight hero in black-gold armor with a red cape. Top: wide ornate title plate (dragon crest on the left), small round X close button on the right, below it a smaller POWER plate with crossed swords. Under it 3 small counter plates side by side. Center: big showcase window with a dark throne hall background and a glowing gold-red round pedestal at the bottom (no character, the hero is added by code), 4 square gear slot frames on the left and 4 on the right. Below: wide STATS plate, then a row of 4 round skill slot frames joined by a thin gold line, then 3 wide button plates side by side, at the bottom a big LEVEL UP panel with a large gold button and a smaller MAX button on its right. IMPORTANT: ALL plates, buttons and slots EMPTY – no text, no numbers, no letters, no icons, no character (the game adds them). Clean edges, high detail, no watermark.
+```

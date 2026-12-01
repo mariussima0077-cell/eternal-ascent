@@ -19,7 +19,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.99.0';
+window.EA_VER='0.100.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -45,6 +45,8 @@ window.EA_VER='0.99.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
+
 
 
 
@@ -554,7 +556,7 @@ body.ingame .wrap,body.ingame .backdrop,body.ingame #btnSound{display:none}
   background:linear-gradient(180deg,#a3161b,#57080c);border:2px solid #e0b05a;clip-path:polygon(6% 0,94% 0,100% 50%,94% 100%,6% 100%,0 50%);box-shadow:0 4px 12px rgba(0,0,0,.6)}
 .c3-power svg{width:28px;height:28px}.c3-power span{font:800 clamp(13px,3.8vw,17px) var(--display);color:#f3e2c0;letter-spacing:.06em}
 .c3-power b{font:900 clamp(20px,6vw,28px) var(--display);color:#ffd84a;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 #3a0a06}
-.c3-res{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(5px,1.6vw,10px)}
+.c3-res{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(5px,1.6vw,10px)}
 .c3-rc{position:relative;display:grid;justify-items:center;gap:0;padding:6px 2px 6px;border-radius:9px;min-width:0;
   background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--g) 28%,transparent),transparent 70%),linear-gradient(180deg,#1b1424,#0e0a14);
   border:1.5px solid #c8973f;box-shadow:inset 0 0 0 1px #2b1f12,0 0 10px color-mix(in srgb,var(--g) 25%,transparent)}
@@ -3543,7 +3545,7 @@ function heroStats(lv=P_.level,cls=P_.cls,gear=true){const k=1+.06*(lv-1), m=Mat
     crit:Math.min(.75,.10+.01*(cls-1)+v('crit')),critDmg:1.5+.002*(lv-1)+.08*(cls-1)+v('critDmg'),res:Math.min(.7,.02*(cls-1)+v('res')),dbl:Math.min(.4,.15+.001*(lv-1)+v('dbl')),tpl:Math.min(.2,.05+.0005*(lv-1)+v('tpl')),dblDmg:v('dblDmg'),tplDmg:v('tplDmg'),normDmg:v('normDmg')};   /* v0.65: Double / Triple Attack chance + Normal ATK DMG, Double / Triple Combo DMG */
   if(gear&&window.__v60){ st.maxHp=Math.round(st.maxHp*(1+(sb.hpPct||0))); st.atk=Math.round(st.atk*(1+(sb.atkPct||0))); st.def=Math.round(st.def*(1+(sb.defPct||0))) }   // v60: a separate multiplier, like the pet bond
   if(gear){ const pb=away('pet')?0:petBond(); st.maxHp=Math.round(st.maxHp*(1+pb)); st.atk=Math.round(st.atk*(1+pb)) }
-  if(AWK){ const A=AWK[P_.awk||0]; st.maxHp=Math.round(st.maxHp*A.m); st.atk=Math.round(st.atk*A.m); st.def=Math.round(st.def*A.m); st.critDmg+=A.cd }   // v51 awakening
+  if(AWK){ const A=AWK[0];   /* v0.99: Awakening scos */ st.maxHp=Math.round(st.maxHp*A.m); st.atk=Math.round(st.atk*A.m); st.def=Math.round(st.def*A.m); st.critDmg+=A.cd }   // v51 awakening
   if(gear){ const da=away('drone'), db=da?0:droneBond(), L=da?{crit:0,cd:0}:droneLens(); st.atk=Math.round(st.atk*(1+db)); st.crit=Math.min(.85,st.crit+L.crit); st.critDmg+=L.cd }   // v51 drone
   st.aspd=1.15*100/st.spd; return st}
 function heroPower(st){return Math.round(st.maxHp*.5+st.atk*8+st.def*6+(st.spd-100)*5+st.crit*1000+(st.critDmg-1)*300+st.res*800)}
@@ -4041,7 +4043,8 @@ function rollItem(slot,r,ch){
   P_.nid=(P_.nid||0)+1;
   return {id:P_.nid,s:slot,r,ch:r===LTD?1:ch,m,sub,e:0,name:r===LTD?LIMITED[slot]:`${PREF[Math.min(r,6)]} ${pick(NAMES[slot])}`} }
 /* v47: enhancement lives on the SLOT (P_.se), so a +10 stays when you swap items. It applies to Legendary+ items in that slot. */
-function slotE(s){ return (P_.se&&P_.se[s])||0 }
+function slotE(){ return 0 }   // v0.99: Enhance scos (Marius) – P_.se rămâne în salvare
+function slotE_old(s){ return (P_.se&&P_.se[s])||0 }
 function enhLv(it){ return it&&it.r>=R_LEG?slotE(it.s):0 }
 function itemStats(it){ const o={}, e=enhLv(it), em=1+.08*e, es=1+.04*e;
   it.m.forEach(([k,v])=>o[k]=(o[k]||0)+v*em); it.sub.forEach(([k,v])=>o[k]=(o[k]||0)+v*es); return o }
@@ -4598,7 +4601,7 @@ function renderChar(){
   document.getElementById('csSub').textContent=`LV.${L} · ${CLASSES[P_.cls-1].toUpperCase()}`;
   const se=document.getElementById('csStars'); se.innerHTML=starsHtml(P_.cls); se.setAttribute('aria-label',`Class ${P_.cls} of ${CLASSES.length}`);
   document.getElementById('csPower').textContent=fmt(heroPower(st));
-  document.getElementById('csRes').innerHTML=[['xp','XP',P_.xp,'#d2a8ff'],['gold','Gold',P_.gold,'#ffd36a'],['stone','Promotion',P_.stones||0,'#9fdcff'],['es','Enhance',P_.es||0,'#ffb27a']]
+  document.getElementById('csRes').innerHTML=[['xp','XP',P_.xp,'#d2a8ff'],['gold','Gold',P_.gold,'#ffd36a'],['stone','Promotion',P_.stones||0,'#9fdcff']]   /* v0.99: fără Enhance */
     .map(r=>{ const t=fmt(r[2]); return `<div class="c3-rc2 uimg u-rc_${r[0]}" style="--g:${r[3]}" role="img" aria-label="${r[1]}: ${t}"><b class="${t.length>9?'xxs':t.length>6?'xs':t.length>4?'sm':''}">${t}</b></div>` }).join('');
   renderSlots();
   const A=document.getElementById('csAct'), sh_=(h,n)=>h>=n?'':'short';
@@ -4617,11 +4620,9 @@ function renderChar(){
   document.querySelector('.rl[data-d="bag"] .nbadge').hidden=!SLOTS.some(k=>P_.bag.some(x=>x.s===k&&deltaFor(x)>0));
   const pb=document.querySelector('.rl[data-d="pets"]'); pb.classList.toggle('locked',!petOn()); pb.querySelector('.nbadge').hidden=!petAlert();
   const db=document.querySelector('.rl[data-d="drones"]'); db.classList.toggle('locked',!droneOn()); db.querySelector('.nbadge').hidden=!droneAlert();
-  document.querySelector('.rl[data-d="awaken"] .nbadge').hidden=!canAwaken();
-  document.querySelector('.rl[data-d="artefacts"] .nbadge').hidden=!arAlert('a'); document.querySelector('.rl[data-d="relics"] .nbadge').hidden=!arAlert('r');
   const pw=document.getElementById('csPower'); pw.className=pw.textContent.length>7?'sm':'';
 }
-const RAIL=[['pets','Pets'],['drones','Drones'],['skills','Skills'],['enhance','Enhance'],['awaken','Awakening'],['bag','Bag'],['artefacts','Artefacts'],['relics','Relics'],['divine','Divine']];
+const RAIL=[['pets','Pets'],['drones','Drones'],['bag','Bag']];   // v0.99: doar Pets, Drones, Bag (Marius)
 document.getElementById('csRail').innerHTML=RAIL.map(([k,n,soon])=>`<button class="rl ${soon?'locked soon':''}" data-d="${k}" aria-label="${n}${soon?', coming soon':''}"><i class="uimg u-mn_${k}"></i><span>${n}</span><b class="nbadge" hidden>!</b>${soon?'<em class="rsoon">SOON</em>':''}</button>`).join('');
 function skillsSheet(){ const st=heroStats(), SK=skillShield(), sh=Math.round(st.maxHp*SK.pct);
   const row=(ic,name,tag,txt)=>`<div class="sk3-row"><i class="sk3-ic uimg u-${ic}"></i><div class="sk3-tx"><div class="sk3-n">${name}</div>${tag?`<span class="sk3-tag">${tag}</span>`:''}<p>${txt}</p></div></div>`;
@@ -4780,7 +4781,7 @@ let isArm=false;
 function closeItemSheet(){ xHide(itemscreen); sfxClick(); refreshScreens() }
 function openItemSheet(it){ if(!it) return; isArm=false; xShow(itemscreen); renderItemSheet(it); itemscreen.scrollTop=0 }
 function renderItemSheet(it){
-  const eqd=isEquipped(it), d=eqd?0:deltaFor(it), v=salvageValue(it), st=itemStats(it), e=enhLv(it), leg=it.r>=R_LEG, R_=RAR[it.r];
+  const eqd=isEquipped(it), d=eqd?0:deltaFor(it), v=salvageValue(it), st=itemStats(it), e=enhLv(it), leg=false, R_=RAR[it.r];   // v0.99: fără Enhance
   const val=k=>it.sub.filter(x=>x[0]===k).reduce((a,x)=>a+x[1],0)*(1+.04*e);
   const rows=it.sub.map(([k])=>`<div class="r">${SICON(k)}<span>${STAT[k][0]} <em>+${fmtStat(k,val(k))}</em></span></div>`).join('')||'<div class="none">No bonus stats</div>';
   const pw=eqd?`<span>Power: <em>equipped</em></span>`:`<span>Power: <em class="${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${fmt(Math.abs(d))}</em></span>`;
@@ -5120,7 +5121,8 @@ function applyUltSkin(){ const f=P_.awk||0, U=ULT_SETS[f], b=U.box; ULT.frames=U
   applySkin(FORM_SKIN[f]);
   heroEl.classList.remove('awk1','awk2','awk3','awk4'); if(f) heroEl.classList.add('awk'+f) }
 applyUltSkin();
-function canAwaken(){ const A=AWK[(P_.awk||0)+1]; return !!A && (P_.ac||0)>=A.cr }
+function canAwaken(){ return false }   // v0.99: Awakening scos (Marius)
+function canAwaken_old(){ const A=AWK[(P_.awk||0)+1]; return !!A && (P_.ac||0)>=A.cr }
 function awakenNow(){ if(!canAwaken()) return false; const A=AWK[P_.awk+1]; P_.ac-=A.cr; P_.awk++; saveP(); applyUltSkin();
   if(C.hero) refreshHeroStats(); renderTop(true); renderPowerChip(); return true }
 
@@ -5586,7 +5588,8 @@ function colTotals(){ const o={hero:0,pet:0,drone:0,found:0,rows:0,full:0};
     for(const id in A.own){ const r=+id.split('_')[0]; o.hero+=COL_B[r]/100; o.found++ }
     colRows(k).forEach(n=>{ if(n>=6){ o.rows++; o.hero+=COL_ROW } else all=false }); if(all){ o.full++; o.hero+=COL_ALL } }
   o.pet=o.drone=o.hero; return o }
-function compBonus(){ const o={pet:0,drone:0}; for(const k of ['a','r']){ const A=arK(k); for(const id in A.own){ const r=+id.split('_')[0], v=arComp(r,A.own[id]); o.pet+=v; o.drone+=v } }
+function compBonus(){ return {pet:0,drone:0} }   // v0.99: fără bonus pet/drone de la artefacte
+function compBonus_old(){ const o={pet:0,drone:0}; for(const k of ['a','r']){ const A=arK(k); for(const id in A.own){ const r=+id.split('_')[0], v=arComp(r,A.own[id]); o.pet+=v; o.drone+=v } }
   const c=colTotals(); o.pet+=c.pet; o.drone+=c.drone; return o }
 function arVal(k,i,r,lv){ const K=arK(k).K[i], v=AR_BASE[r]*K.m*(1+.08*(Math.max(1,lv)-1)); return K.flat?v:v/100 }
 function arTxt(k,i,v){ const K=arK(k).K[i]; return K.flat?`+${v.toFixed(1)} ${K.n}`:`+${(v*100).toFixed(v<.1?2:1)}% ${K.n}` }
@@ -5595,14 +5598,17 @@ function arImg(k,r,i){ return (AR_IMG&&AR_IMG[`${arK(k).pre}_${r}_${i}`])||'' }
 function resonance(){ let L=0; for(const v of Object.values(P_.rels||{})) L+=v; return {L,tier:Math.floor(L/RES_STEP)} }
 function arTotals(k){ const A=arK(k), o={}; for(const id in A.own){ const [r,i]=id.split('_').map(Number); const key=A.K[i].k; o[key]=(o[key]||0)+arVal(k,i,r,A.own[id]) } return o }
 function resBonus(){ const t=resonance().tier, o={atkPct:t*.01,hpPct:t*.01,defPct:t*.01}; RES_MS.forEach(([n,k,v])=>{ if(t>=n) o[k]=(o[k]||0)+v }); return o }
-function arBonus(){ const o={}, c=colTotals(); for(const s of [arTotals('a'),arTotals('r'),resBonus(),{atkPct:c.hero,hpPct:c.hero}]) for(const k in s) o[k]=(o[k]||0)+s[k]; return o }
+function arBonus(){ return {} }   // v0.99: Artefacts, Relics, Resonance, Collection scoase (Marius)
+function arBonus_old(){ const o={}, c=colTotals(); for(const s of [arTotals('a'),arTotals('r'),resBonus(),{atkPct:c.hero,hpPct:c.hero}]) for(const k in s) o[k]=(o[k]||0)+s[k]; return o }
 function arRoll(t){ t=Math.min(1,Math.max(0,t)); return wpick(AR_W.map((v,i)=>v*Math.pow(1+2*t,i))) }
-function arGain(k,r,i){ const A=arK(k), id=r+'_'+i;
+function arGain(){ return {} }   // v0.99: nu mai cad artefacte / relicve
+function arGain_old(k,r,i){ const A=arK(k), id=r+'_'+i;
   if(!A.own[id]){ A.own[id]=1; return {nu:1} }
   P_[A.cur]=(P_[A.cur]||0)+AR_DUP[r]; return {sh:AR_DUP[r]} }
 function arFound(k,r,i,g){ if(!g.nu) return; DN.push({ar:k,r,i}); if(!dnBusy) dnNext(); if(C.hero) refreshHeroStats(); renderPowerChip() }
 function arCan(k,id){ const A=arK(k), lv=A.own[id]; if(!lv) return false; const r=+id.split('_')[0]; return lv<AR_MAX[r] && (P_[A.cur]||0)>=arCost(r,lv) }
-function arAlert(k){ const A=arK(k); return Object.keys(A.own).some(id=>arCan(k,id)) }
+function arAlert(){ return false }
+function arAlert_old(k){ const A=arK(k); return Object.keys(A.own).some(id=>arCan(k,id)) }
 function arUp(k,id,n){ const A=arK(k), r=+id.split('_')[0]; let c=0; while(arCan(k,id)&&(!n||c<n)){ P_[A.cur]-=arCost(r,A.own[id]); A.own[id]++; c++ } return c }
 function arUpgradeAll(k){ let c=0; for(let g=0;g<5000;g++){ const A=arK(k); let best=null, bc=Infinity;
     for(const id in A.own){ if(!arCan(k,id)) continue; const cc=arCost(+id.split('_')[0],A.own[id]); if(cc<bc){ bc=cc; best=id } }
@@ -5765,8 +5771,10 @@ function dwCap(o){ return SYS_BAL.dw.capPerStar*o.st }
 function dwNeed(w){ const o=dwOwn(w.id); if(!o) return SYS_BAL.dw.unlock[dwT(w)]; if(o.st>=5) return 0; return SYS_BAL.dw.star[dwT(w)][o.st-1] }
 function dwPass(w,o){ o=o||dwOwn(w.id); if(!o) return 0; const B=SYS_BAL.dw; return B.pass[dwT(w)]*(1+B.passLv*(o.lv-1))*(1+B.passSt*(o.st-1)) }
 function dwSt(id){ const o=dwOwn(id); return o?o.st:0 }
-function dwOn(){ return expDoneCh()>=SYS_BAL.ar.unlockCh }
-function dwBonus(){ const o={}; if(!P_.dw) return o; for(const w of DW){ const p=dwPass(w); if(!p) continue; o.atkPct=(o.atkPct||0)+p; o.hpPct=(o.hpPct||0)+p; o[w.x[0]]=(o[w.x[0]]||0)+p*w.x[1] } return o }
+function dwOn(){ return false }   // v0.99: Divine Weapons scoase (Marius)
+function dwOn_old(){ return expDoneCh()>=SYS_BAL.ar.unlockCh }
+function dwBonus(){ return {} }
+function dwBonus_old(){ const o={}; if(!P_.dw) return o; for(const w of DW){ const p=dwPass(w); if(!p) continue; o.atkPct=(o.atkPct||0)+p; o.hpPct=(o.hpPct||0)+p; o[w.x[0]]=(o[w.x[0]]||0)+p*w.x[1] } return o }
 function sysBonus(){ const a=dwBonus(), g=gdBonus(); for(const k in g) if(k!=='gold') a[k]=(a[k]||0)+g[k]; return a }
 function goldMul(){ return 1+(gdBonus().gold||0) }
 function dwCd(w){ const s=dwSt(w.id); return w.cd-(w.id==='spear'&&s>=4?2:w.id==='bow'&&s>=5?2:w.id==='hammer'&&s>=5?3:0) }

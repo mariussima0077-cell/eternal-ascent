@@ -39,7 +39,10 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 7. ⏳ **EROUL: bara de ultimate nouă + pasivele** (1 dec, Marius) → planul în `PROMPTS_HERO.md` („BARA DE ULTIMATE NOUĂ + PASIVELE”, prompturi `#U…`). ⏳ #U1 bara ULT trimis (`art/ref/U1_ult_bar_ref.jpg`) → #U2 iconița BERSERK → #U3 activare → #U4 aura → #U5 iconița SHIELD → #U6 scutul pe erou → iconița ULT nouă.
 
-**Lipsesc:** poza #U1 bara ULT, iconițele + efectele pasivelor (Bloodfire Berserk, Indomitable Shield – acum vechi / CSS), poza #D10 idle forma 2 dronă, poza #P18 urlet Moon Guardian, monștrii capitolului 2, #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
+- 1 dec, v0.100.0: **DIVINE, RELICS, ARTEFACTS, ENHANCE, AWAKENING scoase** (Marius: „păstrăm doar Bag, Pets și Drones”). `arBonus()`/`compBonus()`/`dwBonus()` = fără bonus, `arGain()` = nu mai cad artefacte/relicve, `dwOn()` = false, `slotE()` = 0 (fără +Enhance pe sloturi, fără butonul ENHANCE în fereastra itemului), `canAwaken()` = false și eroul folosește `AWK[0]`. Bara eroului: Pets, Drones, Bag. Cutia „Enhance” scoasă de pe pagină. Codul vechi oprit (`*_old`). ⏳ De decis: Enhance Stones ✦ încă vin din salvage (nu mai folosesc la nimic) și cristalele de Awakening din dungeon.
+- ⏳ **PAGINA EROULUI – remake total** (1 dec): planul și promptul #H1 în `PROMPTS_HERO.md` („PAGINA EROULUI”), referința `art/ref/H1_hero_page_ref.jpg`. Aștept poza #H1 de la Marius.
+
+**Lipsesc:** poza #H1 pagina eroului, poza #U1 bara ULT, iconițele + efectele pasivelor (Bloodfire Berserk, Indomitable Shield – acum vechi / CSS), poza #D10 idle forma 2 dronă, poza #P18 urlet Moon Guardian, monștrii capitolului 2, #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
 
 **⚠️ 3 chaturi lucrează în paralel (monștri/hărți + pet + dronă):** `git pull` chiar înainte de `tools/build.py`, versiunea = următoarea după cea de pe `main`.
 

@@ -323,3 +323,8 @@ IMPORTANT: ALL plates, slots, boxes and buttons EMPTY – no text, no numbers, n
 Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone and dark metal frames with gold trim, small red gems and glowing purple runes, matching a chibi knight hero in black-gold armor with a red cape. Top: wide ornate title plate with a dark tower emblem, small round X close button on its right. Under it: 3 ornate tab card frames side by side. Then a BIG ornate showcase window frame whose inside is PURE FLAT GREEN #00FF00 (the dungeon picture is added by code). Under it: a wide empty info plate, then a thinner empty plate, and at the bottom a big gold button.
 IMPORTANT: ALL plates, tabs and buttons EMPTY – no text, no numbers, no letters, no icons (the game adds them); the inside of the showcase window is pure green. Clean edges, high detail, no watermark.
 ```
+
+✅ #R4 / #R5 / #R6 primite (`art/res/R4_bag.png`, `R5_item.png`, `R6_dungeons.png`). **v0.133.0:**
+- **BAG** (`assets/ui/bag_bg.webp` 746×1536, x 139–885): `renderBag()` rescris (`.bg4`, `.b4-*`): titlu, X, contor, AUTO EQUIP, 9 filtre (ALL + iconițele `it_*`), grila cu itemele, DROP RATES, CLOSE. Pe tot ecranul.
+- **Fereastra itemului** (`assets/ui/is_bg2.webp` 924×1449, verdele din jur = transparent): clasa `.is2`, titlul ITEM, un singur buton EQUIP/UNEQUIP + CLOSE (SWAP/SALVAGE scoase). `isBox` scos din `STRETCH`.
+- **DUNGEONS** (`assets/ui/dg_bg3.webp` 721×1536, vitrina transparentă): `renderDungeons()` rescris (`.dg3`, `.d3-*`): 3 file, vitrina = harta dungeon-ului (`map_spire/map_rush/map_resdg` în `::before`, pagina în `::after` deasupra), numele, descrierea, placa mică (best / intrări), ENTER (ENTER FLOOR n la Spire).

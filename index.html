@@ -116,7 +116,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.132.0';
+window.EA_VER='0.133.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -142,6 +142,7 @@ window.EA_VER='0.132.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -1825,7 +1826,7 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .panel-wrap::after,.xscreen::after,.petscreen::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   box-shadow:inset 0 0 0 2px rgba(232,194,122,.45),inset 0 0 0 6px rgba(10,5,12,.9),inset 0 0 0 7px rgba(232,194,122,.25),inset 0 0 90px rgba(0,0,0,.85)}
 .dgscreen{--pbg:url(assets/ui/dg_bg.webp)}.spirescreen{--pbg:url(assets/ui/spire_bg.webp)}.newsscreen{--pbg:url(assets/ui/news_bg.webp)}.itemscreen{--pbg:url(assets/ui/is_bg.webp)}
-.pskscreen{--pbg:url(assets/ui/pet/psk_page.webp)}.bagscreen{--pbg:url(assets/ui/bag_mid.webp)}.petscreen{--pbg:url(assets/ui/pet_bg3.webp)}
+.pskscreen{--pbg:url(assets/ui/pet/psk_page.webp)}.bagscreen{--pbg:url(assets/ui/bag_bg.webp)}.petscreen{--pbg:url(assets/ui/pet_bg3.webp)}
 .xscreen{overflow-y:auto;overscroll-behavior:contain;padding:var(--sat) 0 var(--sab)}
 .itemscreen,.pskscreen{background:var(--pagebg)!important}
 /* art pages: as big as the screen allows, never stretched, never cut */
@@ -2785,6 +2786,60 @@ button.ex-slot{cursor:pointer}
 .ld-pct{top:81.95%!important}
 .ld-hit{background:none!important;box-shadow:none!important;top:88.2%!important;height:3.9%!important}
 #ldAcc{left:6.1%!important;width:27%!important}#ldSet{left:36.7%!important;width:27%!important}#ldCred{left:67.3%!important;width:27%!important}
+
+/* v0.132 (#R4): pagina BAG nouă */
+.bg4{position:relative;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .4857));aspect-ratio:746/1536;margin:auto;background:url(assets/ui/bag_bg.webp) 0 0/100% 100% no-repeat;container-type:inline-size;color:#fff}
+.bagscreen:has(.bg4){display:grid;place-items:center}
+.bg4 .b4t{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:var(--display);text-shadow:0 .4cqw .4cqw #000}
+.bg4 .b4-title{left:18%;top:5%;width:64%;height:4%;font-weight:900;font-size:7cqw;letter-spacing:.14em;color:#fff3cf;text-shadow:0 0 2cqw rgba(255,120,60,.6),0 .5cqw .5cqw #000}
+.bg4 .b4-x{left:87%;top:4.7%;width:9.5%;height:4.6%;border-radius:50%;background:none;box-shadow:none}
+.bg4 .b4-cnt{left:6%;top:11%;width:28%;height:3.8%;font-weight:900;font-size:5cqw;color:#f6d58e}.bg4 .b4-cnt.full{color:#ff7a5a}
+.bg4 .b4-auto{left:54%;top:11%;width:40%;height:3.8%;border-radius:3cqw;font-weight:900;font-size:4.6cqw;letter-spacing:.08em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6);background:none;box-shadow:none}
+.bg4 .b4-f{position:absolute;top:16.5%;width:9%;height:4.7%;translate:-50% 0;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:2cqw}
+.bg4 .b4-f i{width:78%;height:78%;background-size:contain;background-repeat:no-repeat;background-position:center;filter:brightness(.75) saturate(.8)}
+.bg4 .b4-f b{font:900 3.4cqw/1 var(--display);color:#d8c9a0}
+.bg4 .b4-f.on{box-shadow:0 0 0 .6cqw #ffd36a,0 0 3cqw rgba(255,200,90,.9)}.bg4 .b4-f.on i{filter:none}.bg4 .b4-f.on b{color:#fff3cf}
+.bg4 .b4-grid{position:absolute;left:7%;top:25%;width:86%;height:59%;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(5,1fr);gap:2.4cqw;align-content:start;padding:1cqw}
+.bg4 .b4-grid .pick{position:relative;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer}
+.bg4 .b4-grid .pick .ibox{width:100%;height:100%}
+.bg4 .b4-grid .pick .up{position:absolute;right:-6%;top:-6%;width:34%;height:34%;border-radius:20%;display:grid;place-items:center;font:900 3cqw/1 sans-serif;font-style:normal;color:#fff;background:linear-gradient(180deg,#56e46a,#139a2a)}
+.bg4 .b4-grid .empty{grid-column:1/-1;text-align:center;font:italic 500 4cqw var(--body);opacity:.75;margin-top:10%}
+.bg4 .b4-odds{left:66%;top:85.1%;width:25%;height:2.9%;font-weight:800;font-size:2.8cqw;letter-spacing:.04em;color:#ffe4a8;background:none;box-shadow:none}
+.bg4 .b4-close{left:26%;top:92.3%;width:48%;height:4.9%;border-radius:3cqw;font-weight:900;font-size:5.6cqw;letter-spacing:.14em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6);background:none;box-shadow:none}
+
+/* v0.132 (#R5): fereastra itemului nouă – assets/ui/is_bg2.webp (924x1449, transparentă în jur) */
+.is.is2{aspect-ratio:924/1449!important;background:url(assets/ui/is_bg2.webp) 0 0/100% 100% no-repeat!important;border-radius:0!important;box-shadow:none!important}
+.isw:has(.is2){width:min(100vw,calc((100dvh - var(--sat) - var(--sab) - 20px) * .6377))}
+.is2 .is2-t{position:absolute;left:26%;top:9.5%;width:48%;height:5%;display:grid;place-items:center;font:900 5.6cqw/1 var(--display);letter-spacing:.16em;color:#fff3cf;text-shadow:0 0 2cqw rgba(255,120,60,.6),0 .5cqw .5cqw #000}
+.is2 .ibox{left:13%!important;top:20.2%!important;width:18%!important;height:auto!important;aspect-ratio:1}
+.is2 .is-slot{left:79%!important;top:20%!important;width:8%!important;height:5.2%!important}
+.is2 .is-name{left:41%!important;right:13%!important;top:20.3%!important}
+.is2 .is-rar{left:41%!important;right:12%!important;top:24.2%!important}
+.is2 .is-main{left:41%!important;right:12%!important;top:27.2%!important;height:4%!important;gap:3cqw!important}.is2 .is-main b{font-size:4.2cqw!important}.is2 .is-main svg{width:5cqw!important;height:5cqw!important}
+.is2 .is-box.is-base{left:12%!important;top:37%!important;width:76%!important;height:20.5%!important;justify-content:flex-start;padding-top:2cqw;overflow:hidden}
+.is2 .is-box.is-info{left:12%!important;top:63.3%!important;width:76%!important;height:11.5%!important;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:1.6cqw 3cqw}
+.is2 .is-box .r{font-size:3.6cqw!important}
+.is2 .is-btn.l{left:11.5%!important;top:81.5%!important;width:35.5%!important;height:6%!important;background:none!important;box-shadow:none!important;color:#3a1c00!important;font-size:5cqw!important;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)!important}
+.is2 .is2-close{position:absolute;left:53%;top:81.5%;width:36%;height:6%;background:none!important;box-shadow:none!important;display:grid;place-items:center;font:900 5cqw/1 var(--display)!important;letter-spacing:.12em;color:#e8e0ff!important;text-shadow:0 .4cqw .4cqw #000}
+.is2 .is2-close::after,.is2 .is-btn.l::after{content:none!important}
+
+/* v0.132 (#R6): pagina DUNGEONS nouă */
+.dg3{position:relative;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .4694));aspect-ratio:721/1536;margin:auto;container-type:inline-size;color:#fff}
+.dgscreen:has(.dg3){display:grid;place-items:center}
+.dg3::before{content:"";position:absolute;left:6%;top:21.4%;width:88%;height:42.2%;background:#0b0716 var(--map) center 40%/cover no-repeat;z-index:0}
+.dg3::after{content:"";position:absolute;inset:0;background:url(assets/ui/dg_bg3.webp) 0 0/100% 100% no-repeat;z-index:1;pointer-events:none}
+.dg3>*{z-index:2}
+.dg3 .d3t{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--display);text-shadow:0 .4cqw .4cqw #000}
+.dg3 .d3-title{left:17%;top:4.6%;width:66%;height:4.8%;font-weight:900;font-size:6.8cqw;letter-spacing:.12em;color:#fff3cf;text-shadow:0 0 2cqw rgba(170,90,255,.8),0 .5cqw .5cqw #000}
+.dg3 .d3-x{left:88.7%;top:5.1%;width:8.7%;height:4.1%;border-radius:50%;background:none;box-shadow:none}
+.dg3 .d3-x::after{content:"✕";display:grid;place-items:center;height:100%;font:900 5cqw/1 sans-serif;color:#ffe9d0;text-shadow:0 0 1cqw #000}
+.dg3 .d3-tab{top:13%;width:28%;height:6%;font-weight:900;font-size:3.5cqw;letter-spacing:.05em;color:#d6c8ee;background:none;box-shadow:none;border-radius:2cqw;white-space:normal;line-height:1.1}
+.dg3 .d3-tab.on{color:#fff3cf;box-shadow:0 0 0 .6cqw #ffd36a,0 0 3cqw rgba(255,200,90,.9)}
+.dg3 .d3-name{left:8%;top:57%;width:84%;height:5%;font-weight:900;font-size:6cqw;letter-spacing:.1em;color:#fff3cf;text-shadow:0 0 2cqw rgba(170,90,255,.9),0 .5cqw .6cqw #000,0 0 3cqw #000}
+.dg3 .d3-info{left:10%;top:67.5%;width:80%;height:10.5%;font-weight:700;font-size:3.8cqw;line-height:1.35;color:#e8e2ff;white-space:normal}
+.dg3 .d3-info em,.dg3 .d3-sm em{font-style:normal;color:#ffd36a}.dg3 .d3-sm .no{color:#ff8a7a}
+.dg3 .d3-sm{left:9%;top:81.6%;width:82%;height:3.8%;font-weight:800;font-size:3.6cqw;color:#cfe3ff;white-space:nowrap}
+.dg3 .d3-go{left:23.5%;top:89%;width:53%;height:5.5%;border-radius:2cqw;background:none;box-shadow:none;font-weight:900;font-size:5cqw;letter-spacing:.08em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)}
 </style>
 
 <div class="loader" id="loader" role="progressbar" aria-label="Loading game files" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -5130,11 +5185,11 @@ function renderItemSheet(it){
   const val=k=>it.sub.filter(x=>x[0]===k).reduce((a,x)=>a+x[1],0)*(1+.04*e);
   const rows=it.sub.map(([k])=>`<div class="r">${SICON(k)}<span>${STAT[k][0]} <em>+${fmtStat(k,val(k))}</em></span></div>`).join('')||'<div class="none">No bonus stats</div>';
   const pw=eqd?`<span>Power: <em>equipped</em></span>`:`<span>Power: <em class="${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${fmt(Math.abs(d))}</em></span>`;
-  const right=eqd?(leg?`<button class="hit3 is-btn r" id="isR" ${slotE(it.s)>=ENH_MAX?'disabled':''}>ENHANCE<small>${slotE(it.s)>=ENH_MAX?'MAX +'+ENH_MAX:'+'+slotE(it.s)+' → +'+(slotE(it.s)+1)}</small></button>`
+  const right=true?'':eqd?(leg?`<button class="hit3 is-btn r" id="isR" ${slotE(it.s)>=ENH_MAX?'disabled':''}>ENHANCE<small>${slotE(it.s)>=ENH_MAX?'MAX +'+ENH_MAX:'+'+slotE(it.s)+' → +'+(slotE(it.s)+1)}</small></button>`
       :`<button class="hit3 is-btn r" id="isR">SWAP<small>see your bag</small></button>`)
     :'';   /* v0.128: fără SALVAGE în fereastra itemului */
-  isBox.style.setProperty('--rc',R_.c);
-  isBox.innerHTML=`${iconHtml(it)}<i class="is-slot" style="--rc:${R_.c};--m:url(${UI['it_'+it.s]})"></i>
+  isBox.style.setProperty('--rc',R_.c); isBox.classList.add('is2');   /* v0.132 (#R5): fereastra nouă */
+  isBox.innerHTML=`<b class="is2-t">ITEM</b>${iconHtml(it)}<i class="is-slot" style="--rc:${R_.c};--m:url(${UI['it_'+it.s]})"></i>
     <div class="is-name">${it.name}${eqd&&e?` <em>+${e}</em>`:''}</div>
     <div class="is-rar">${R_.n} ${SLOT_NAME[it.s]} · ${it.r===LTD?'Limited':'Ch.'+it.ch}</div>
     <div class="is-main">${it.m.map(([k])=>`<span>${SICON(k)}<b>${STAT[k][0]} +${fmtStat(k,st[k])}</b></span>`).join('')}</div>
@@ -5144,7 +5199,7 @@ function renderItemSheet(it){
       <div class="r">${gl('☰')}<span>Chapter: <em>${it.r===LTD?'Limited':it.ch}</em></span></div>
       <div class="r">${gl('⚡')}${pw}</div></div>
     <button class="hit3 is-btn l" id="isL">${eqd?'UNEQUIP':'EQUIP'}</button>${right}
-    <button class="hit3" id="isClose" style="left:32.8%;top:85%;width:34.4%;height:9%" aria-label="Close"></button>`;
+    <button class="hit3 is2-close" id="isClose" aria-label="Close">CLOSE</button>`;
   let ex='';
   if(leg){ const sl=slotE(it.s);
     if(eqd && sl<ENH_MAX){ const c=enhCost(it), ch=enhChance(it), [k]=it.m[0], b=itemStats({...it}); P_.se[it.s]=sl+1; const n=itemStats(it); P_.se[it.s]=sl; if(!sl) delete P_.se[it.s];
@@ -5169,21 +5224,21 @@ function renderItemSheet(it){
 /* ---------- BAG ---------- */
 const bagscreen=document.getElementById('bagscreen'), bagBox=document.getElementById('bagBox');
 function openBag(f){ if(f) bagFilter=f; xShow(bagscreen); renderBag() }
+/* v0.132 (#R4): pagina BAG nouă pe tot ecranul – fundalul lui Marius assets/ui/bag_bg.webp (746x1536), pozițiile în % din poză */
 function renderBag(){
   const list=P_.bag.filter(x=>bagFilter==='all'||x.s===bagFilter).sort((a,b)=>b.r-a.r||b.ch-a.ch);
-  const keys=['all',...SLOTS];
-  bagBox.innerHTML=`<div class="bg3-top uimg u-bag_top"><b class="bg3-cnt ${P_.bag.length>=BAG_MAX?'full':''}">${P_.bag.length} / ${BAG_MAX}</b>
-      <button class="hit3" id="bgAuto" style="left:34.4%;top:47.5%;width:34.3%;height:19.5%" aria-label="Auto equip"></button>
-      <button class="hit3" id="bgSalv" style="left:70%;top:47.5%;width:26%;height:19.5%" aria-label="Salvage"></button>
-      ${keys.map((k,i)=>`<button class="bf3 ${i?'':'all'} ${bagFilter===k?'on':''} ${i?'uimg u-it_'+k:''}" data-bf="${k}" aria-label="${i?SLOT_NAME[k]:'All'}" aria-pressed="${bagFilter===k}"
-        style="left:${i?((201+(i-1)*138.3)/13.56).toFixed(2):'3.98'}%;width:${i?'9.37':'10.18'}%"></button>`).join('')}</div>
-    <div class="bg3-mid"><div class="bg3-grid">${list.map(it=>`<button class="pick" data-bi="${it.id}" aria-label="${it.name}, ${RAR[it.r].n}">${iconHtml(it)}${deltaFor(it)>0?'<em class="up">▲</em>':''}</button>`).join('')||'<p class="empty">Nothing here yet. Monsters drop items in battle.</p>'}</div>
-      <button class="bg3-odds" id="bgOdds">DROP RATES %</button></div>
-    <div class="bg3-bot uimg u-bag_bot"><button class="hit3" id="bgClose" style="left:28.8%;top:19%;width:42%;height:43%" aria-label="Close"></button></div>`;
-  const q=id=>document.getElementById(id);
+  const keys=['all',...SLOTS], FX=[8.85,19.1,29.35,39.6,49.85,60.1,70.35,80.6,90.85];
+  bagBox.className='bg4';
+  bagBox.innerHTML=`<b class="b4t b4-title">BAG</b><button class="hit3 b4-x" id="bgX" aria-label="Close"></button>
+    <b class="b4t b4-cnt ${P_.bag.length>=BAG_MAX?'full':''}">${P_.bag.length} / ${BAG_MAX}</b>
+    <button class="hit3 b4t b4-auto" id="bgAuto" aria-label="Auto equip">AUTO EQUIP</button>
+    ${keys.map((k,i)=>`<button class="b4-f ${bagFilter===k?'on':''}" data-bf="${k}" aria-label="${i?SLOT_NAME[k]:'All'}" aria-pressed="${bagFilter===k}" style="left:${FX[i]}%">${i?`<i class="uimg u-it_${k}"></i>`:'<b>ALL</b>'}</button>`).join('')}
+    <div class="b4-grid">${list.map(it=>`<button class="pick" data-bi="${it.id}" aria-label="${it.name}, ${RAR[it.r].n}">${iconHtml(it)}${deltaFor(it)>0?'<em class="up">▲</em>':''}</button>`).join('')||'<p class="empty">Nothing here yet. Monsters drop items in battle.</p>'}</div>
+    <button class="hit3 b4t b4-odds" id="bgOdds">DROP RATES %</button>
+    <button class="hit3 b4t b4-close" id="bgClose" aria-label="Close">CLOSE</button>`;
+  const q=id=>document.getElementById(id), close=()=>{ sfxClick(); xHide(bagscreen); if(!cscreen.hidden) renderChar() };
   q('bgAuto').onclick=()=>{ sfxClick(); autoEquip(); renderBag() };
-  q('bgSalv').onclick=()=>{};   /* v0.128: SALVAGE scos */
-  q('bgClose').onclick=()=>{ sfxClick(); xHide(bagscreen); if(!cscreen.hidden) renderChar() };
+  q('bgClose').onclick=close; q('bgX').onclick=close;
   q('bgOdds').onclick=()=>{ sfxClick(); openOdds() };
   bagBox.querySelectorAll('[data-bf]').forEach(b=>b.onclick=()=>{ bagFilter=b.dataset.bf; sfxClick(); renderBag() });
   bagBox.querySelectorAll('[data-bi]').forEach(b=>b.onclick=()=>{ sfxClick(); openItemSheet(P_.bag.find(x=>x.id===+b.dataset.bi)) });
@@ -5267,25 +5322,25 @@ function storyCh(){ return posOf(Math.max(P_.best||1,P_.battle||1,battle||1)).ch
 function dgPool(){ const ch=storyCh(), real=CHAPTERS.filter(c=>c.n<=ch); return real.length?real:[CHAPTERS[0]] }
 const fieldImg=id=>FIELDS.find(f=>f.id===id).img;
 function openDungeons(tab){ if(tab) dgTab=tab; xShow(dgscreen); renderDungeons() }
-function renderDungeons(){ const day=dgDay(), left=k=>Math.max(0,DG_TRIES-day[k]);   // v51: one full picture per mode
-  const b=P_.spire||0;
-  const info={spire:`<b class="dg2-fl"><em>${b}</em> / ${SPIRE_MAX}</b>`,
-    rush:`<div class="dg2-info">Best <em>${P_.rush||0}</em>/${RUSH_MAX} · Start ${rushCp()+1} · Entries <span class="${left('rush')?'':'no'}">${left('rush')}/${DG_TRIES}</span></div>`,
-    res:`<div class="dg2-info">Best golem <em>Lv.${P_.resBest||0}</em> · Entries <span class="${left('res')?'':'no'}">${left('res')}/${DG_TRIES}</span></div>`}[dgTab];
-  dgBox.className='dg dg2 uimg u-dg2_'+dgTab;
-  const TB={spire:[16.6,21.4,26.5,30.6],rush:[16.4,22.2,27.7,32.4],res:[16.6,22.4,27.6,32.2]}[dgTab];   // tab edges on each picture
-  const EXT={spire:[30.75,2.1,21.8],rush:[33.2,2.3,21.3],res:[33.1,2.7,20.1]}[dgTab];   // v59: 4th mode card (Expeditions) under the 3 drawn ones
-  dgBox.innerHTML=[['spire',TB[0],TB[1]-TB[0]-.4,'The Eternal Spire'],['rush',TB[1],TB[2]-TB[1]-.4,'Boss Rush'],['res',TB[2],TB[3]-TB[2],'Resource Dungeon']].map(([k,t,h,n])=>
-      `<button class="hit3 dg-tab ${dgTab===k?'on':''}" data-dg="${k}" style="top:${t}%;height:${h}%" aria-label="${n}" aria-pressed="${dgTab===k}"></button>`).join('')+
-    info+`<button class="hit3" id="dgEnter" style="left:38%;top:90.6%;width:47%;height:5.4%;border-radius:99px" aria-label="Enter ${dgTab==='spire'?'floor '+Math.min(b+1,SPIRE_MAX):''}"></button>`+
-    (false&&dgTab!=='res'?`<button class="dg-rank" id="dgRank" style="top:${EXT[0]+5.2}%" aria-label="Dungeons Ranking"></button>`:'')+
-    (false?`<button class="dg-exp" id="dgExp" style="top:${EXT[0]}%;left:${EXT[1]}%;width:${EXT[2]}%" aria-label="Expeditions"><span class="dgi"><i class="uimg u-ic_pet"></i><i class="uimg u-ic_gear"></i></span><span>Expeditions</span>${expOn()?'':'<i class="uimg u-lock dgl"></i>'}<b class="tdot" id="dgExpDot" hidden>!</b></button>`:'')+
-    `<button class="hit3" id="dgX" style="left:90.4%;top:1.8%;width:8.8%;height:4.2%;border-radius:50%" aria-label="Close"></button>`;
+/* v0.132 (#R6): pagina DUNGEONS nouă pe tot ecranul – assets/ui/dg_bg3.webp (721x1536); vitrina = harta dungeon-ului ales */
+function renderDungeons(){ const day=dgDay(), left=k=>Math.max(0,DG_TRIES-day[k]);
+  const b=P_.spire||0, T=[['spire','ETERNAL SPIRE'],['rush','BOSS RUSH'],['res','RESOURCE']];
+  const D={spire:{map:'map_spire.jpg',t:'THE ETERNAL SPIRE',d:`Climb an endless tower: every floor is a little harder than the last. Big rewards every <em>10 floors</em>.`,
+      sm:`Best floor <em>${b}</em> / ${SPIRE_MAX}`,go:b>=SPIRE_MAX?'CONQUERED':`ENTER FLOOR ${Math.min(b+1,SPIRE_MAX)}`},
+    rush:{map:'map_rush.jpg',t:'BOSS RUSH',d:`Bosses one after another. Your HP <em>carries over</em> between fights – how far can you go?`,
+      sm:`Best <em>${P_.rush||0}</em>/${RUSH_MAX} · Start ${rushCp()+1} · Entries <span class="${left('rush')?'':'no'}">${left('rush')}/${DG_TRIES}</span>`,go:'ENTER'},
+    res:{map:'map_resdg.jpg',t:'RESOURCE DUNGEON',d:`Beat <em>5 waves</em> and the golem for gold, XP, Pet Essence and Drone Gears.`,
+      sm:`Best golem <em>Lv.${P_.resBest||0}</em> · Entries <span class="${left('res')?'':'no'}">${left('res')}/${DG_TRIES}</span>`,go:'ENTER'}}[dgTab];
+  dgBox.className='dg3'; dgBox.style.setProperty('--map',`url(assets/${D.map})`);
+  dgBox.innerHTML=`<b class="d3t d3-title">DUNGEONS</b><button class="hit3 d3-x" id="dgX" aria-label="Close"></button>
+    ${T.map(([k,n],i)=>`<button class="hit3 d3t d3-tab ${dgTab===k?'on':''}" data-dg="${k}" style="left:${[4.5,36,68][i]}%" aria-pressed="${dgTab===k}">${n}</button>`).join('')}
+    <b class="d3t d3-name">${D.t}</b>
+    <div class="d3t d3-info"><span>${D.d}</span></div><div class="d3t d3-sm"><span>${D.sm}</span></div>
+    <button class="hit3 d3t d3-go" id="dgEnter">${D.go}</button>`;
   dgBox.querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>{ sfxClick(); dgTab=b.dataset.dg; renderDungeons() });
   document.getElementById('dgX').onclick=()=>{ sfxClick(); xHide(dgscreen) };
-  { const e=document.getElementById('dgExp'); if(e) e.onclick=()=>{ sfxClick(); openExp() } } if(typeof expDots==='function') expDots();
-  const rb=document.getElementById('dgRank'); if(rb) rb.onclick=()=>{ sfxClick(); openRanking(dgTab) };
   document.getElementById('dgEnter').onclick=()=>{ sfxStart();
+    if(dgTab==='spire'&&b>=SPIRE_MAX) return;
     if(dgTab!=='spire'&&left(dgTab)<=0){ toast('No entries left today. Come back tomorrow!'); return }
     dgStart(dgTab) };
 }
@@ -7676,7 +7731,7 @@ if((P_.rv||0)<7){ P_.rv=7; saveP() }   // v61: new systems created by metaInit()
 const STRETCH={
   spBox:{art:'spire_bg',ar:900/985,rows:[[14.82,1,'assets/f_spire.jpg']]},
   nwBox:{art:'news_bg',ar:900/1009,rows:[[37.46,1],[52.53,1],[66.8,1]]},
-  isBox:{art:'is_bg',ar:900/951,rows:[[15.98,.5],[34.91,1],[65.4,1],[83.28,.6]]},
+  /* isBox: v0.132 fereastra itemului nouă (#R5) – nu se mai întinde */
   pfBox:{art:'profile_bg',ar:1229/1280,rows:[[21.25,.5],[39.14,1],[47.78,1],[61.82,1],[76.35,1],[91.24,.5]]},
   /* psBox: v0.127 pagina PETS nouă pe tot ecranul – nu se mai întinde */
   arBox:{art:'art_bg',ar:941/1671,rows:[[28.49,1],[38.36,1],[47.94,1],[57.75,1],[67.5,1],[77.56,1],[86.0,1]]},
@@ -7718,7 +7773,7 @@ for(const n of ['renderDivine','renderArena','renderGuild','renderExp','openExpR
 /* ===================== v52: LOADING SCREEN =====================
    Every picture of the game is downloaded and decoded while this page is up; the bar shows the real progress.
    At 100% the battle starts by itself. Music starts with the first tap (phones only allow sound after a touch). */
-const EA_ASSETS=["assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_dbl.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_tpl.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/av_hero.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp"];
+const EA_ASSETS=["assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_dbl.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_tpl.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp"];
 (function(){
   const L=document.getElementById('loader'), fill=document.getElementById('ldBox'), pct=document.getElementById('ldPct');
   const sk=HERO_SKINS[FORM_SKIN[P_.awk||0]], list=(Array.isArray(EA_ASSETS)?EA_ASSETS:[]).concat(sk.sheet.startsWith('assets/')&&!EA_ASSETS.includes(sk.sheet)?[sk.sheet,sk.ult.sheet]:[]), t0=performance.now(), MIN=2600; let done=0, shown=0, ready=false, gone=false;

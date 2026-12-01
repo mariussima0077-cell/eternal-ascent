@@ -78,7 +78,9 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - ✅✅ v0.130.0: #U8 atac de bază + #R1 (PET ESSENCE, DRONE GEARS, CHARACTER / DUNGEONS). ✅✅ v0.131.0: #R2 HUD-ul de luptă + #R3 ecranul de încărcare (detalii în `PROMPTS_HERO.md`).
 - 1 dec: **RAMELE DE GRAD ALE ECHIPAMENTULUI** (Marius) → #G1 trimis (`PROMPTS_GEAR.md`, referința `art/ref/G1_rarity_frames_ref.jpg`): 7 rame Normal→Transcendent + slotul gol, interiorul verde. ✅✅ **v0.132.0: ramele de grad noi în joc** (BAG, pagina eroului, fereastra itemului, drop-uri; `fr_e` slotul gol păstrat pentru pagina BAG nouă).
 
-**Lipsesc (cu aspect provizoriu din cod):** pagina BAG + fereastra itemului, DUNGEONS / SPIRE, monștrii capitolelor 2-8 (acum goblin/orc/boss), iconița aplicației.
+- ✅✅ v0.133.0: #R4 pagina BAG + #R5 fereastra itemului + #R6 pagina DUNGEONS (pe tot ecranul, detalii în `PROMPTS_HERO.md`).
+
+**Lipsesc (cu aspect provizoriu din cod):** pagina ETERNAL SPIRE (`openSpire`), monștrii capitolelor 2-8 (acum goblin/orc/boss), iconița aplicației.
 
 **Lista veche:** dronă: iconița meniului (vezi `PROMPTS_DRONE.md`), monștrii capitolului 2, iconița aplicației făcută de Marius (acum e provizorie).
 

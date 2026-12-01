@@ -66,9 +66,17 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - **Iconița aplicației** (provizorie, eroul vechi).
 
 - 1 dec, **v0.128.0: EXPEDIȚIILE, SALVAGE, CLASAMENTUL și RAMELE VECHI ALE ITEMELOR scoase** (Marius: „delete expediții, salvage, toate cadrele de echipamente, clasament”). `expOn()` = false (nici Expedition Gear pe PETS/DRONES), `away()` = false (petul și drona mereu în luptă), butoanele Expeditions și Ranking scoase din DUNGEONS, `openRanking`/`openSalvage` nu mai fac nimic, fără SALVAGE în fereastra itemului, fără auto-salvage (doar când BAG e plin, itemul nou devine gold). Ramele `fr_*` ascunse: raritatea = marginea + lumina în culoarea ei (`.ibox`). Codul vechi rămâne oprit. ⚠ Butonul SALVAGE e încă desenat în poza veche de sus a BAG (dispare cu pagina BAG nouă).
+- 1 dec, **v0.129.0: TOT CE ERA VECHI ȘTERS** (Marius: „delete la tot ce e vechi, resurse etc., păstrăm doar ce am creat și o luăm încet”; ales: pozele vechi + monștrii cap. 2-8 + resursele vechi + itemele vechi):
+  - **354 de poze vechi șterse** din `assets/` (tot ce nu s-a schimbat de la mutarea din artefact; sunt în istoria git, commit `90e79e7`). Rămân ~80 de poze, toate ale lui Marius.
+  - Ce nu are încă poză nouă are un **aspect simplu din cod** (blocul CSS „v0.129” de la sfârșitul stilurilor): încărcarea (map1 + titlu text), bara de sus (avatarul nou `assets/ui/av_hero.webp` tăiat din conceptul chibi #1b, gold cu `hi_gold`, gems ascunse), bara de stage, barele HP/SHD (erou, monștri, boss), cifrele de damage (text, `fireNum`), butoanele CHARACTER / DUNGEONS (avatarul + `map_spire`), BAG (panou + filtrele cu iconițele noi `it_*`), fereastra itemului, DUNGEONS / SPIRE (fundal = hărțile noi), iconițele mici vechi → cele noi (`ic_pet`→`hi_pets`, `ic_gear`→`hi_drones`, `ic_gold/xp/stone`→`hi_*`, `sk_sword`→`it_weapon` până vine #U8).
+  - **Monștrii vechi scoși:** în `spawnEnemy` orice tip vechi devine goblin / orc (mini) / boss din capitolul 1 (și numele: ORC WARCHIEF / BLOODAXE WARLORD), în toate capitolele și dungeon-urile.
+  - **Resursele și itemele vechi:** o singură dată (`P_.rw129`) BAG + echipamentul golite, gems / es / scr / gsc / arc / dve / rt / gue / ac / gc = 0; gems nu se mai câștigă. Rămân: gold, XP, pietrele de PROMOTION, PET ESSENCE, DRONE GEARS.
+  - ⚠ `EA_ASSETS` (lista de preîncărcare din `index.html`) **nu** e scrisă de `tools/build.py` – trebuie ținută la zi de mână (acum = doar pozele care există).
 - **Ordinea pozelor (Marius: „cu ce e mai ușor, pe rând”):** #U8 iconița atacului de bază → PET ESSENCE `ic_pet` → butoanele CHARACTER / DUNGEONS → HUD-ul de luptă (bara de sus, ramele HP) → ecranul de încărcare → pagina BAG → DUNGEONS / SPIRE → monștrii capitolelor 2-8.
 
-**Lipsesc:** dronă: iconița meniului (vezi `PROMPTS_DRONE.md`), monștrii capitolului 2, iconița aplicației făcută de Marius (acum e provizorie).
+**Lipsesc (după v0.129, toate cu aspect provizoriu din cod):** iconița #U8 atac de bază (prompt gata), PET ESSENCE, butoanele CHARACTER / DUNGEONS, bara de sus + barele HP, ecranul de încărcare, pagina BAG + fereastra itemului, DUNGEONS / SPIRE, monștrii capitolelor 2-8 (acum goblin/orc/boss), iconița aplicației.
+
+**Lista veche:** dronă: iconița meniului (vezi `PROMPTS_DRONE.md`), monștrii capitolului 2, iconița aplicației făcută de Marius (acum e provizorie).
 
 
 

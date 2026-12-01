@@ -299,3 +299,27 @@ IMPORTANT: the logo is the ONLY text; the loading bar and the buttons are empty 
 
 ✅ #U8 primit (`art/U8_attack_icon.png` → `assets/ui/sk_sword.webp` 256). ✅ #R1 primit (`art/res/R1_res_icons.png` → `assets/ui/ic_pet.webp`, `ic_gear.webp`, `btn_char2.webp`, `btn_dung2.webp` 192). **v0.130.0:** în joc (butoanele rotunde CHARACTER / DUNGEONS = iconița pe cerc închis cu ramă aurie).
 ✅ #R2 primit (`art/res/R2_hud.png` → tăiat în `assets/ui/hud_top|hud_stage|hud_hero|hud_mob|hud_boss.webp`, verdele din interior = transparent). ✅ #R3 primit (`art/res/R3_loading.png` → tăiat x 141–882 → `assets/ui/loading2.webp` 741×1536). **v0.131.0:** bara de sus (avatarul rotund `av_round.webp` sub inel, gold în placa din dreapta, `--barh` = barw×.1835), placa de stage (`.stpill`), barele HP/SHD ale eroului, monștrilor și boss-ului (rama = `::after` deasupra, umplerea din cod dedesubt, golurile închise ca fundal), ecranul de încărcare pe tot ecranul (bara și cele 3 butoane la pozițiile din poză). Blocul CSS „v0.131” de la sfârșitul stilurilor.
+
+## #R4 – PAGINA BAG pe tot ecranul (PREGĂTIT 1 dec) – referință `art/ref/R4_bag_ref.jpg` (`tools/make_ref_pages_r.py`)
+1024x1536, pagina = ecran de telefon ~708x1536 în mijloc, margini negre. Înlocuiește BAG provizoriu (v0.129): titlu, X, contor, AUTO EQUIP, 9 filtre (iconițele `it_*` puse din cod), fereastra mare cu itemele, DROP RATES, CLOSE.
+```
+#R4 BAG PAGE – Eternal Ascent. Mobile game UI full-screen background, follow the attached layout sketch exactly (same plates, same positions). Image size 1024x1536, but the page itself is a TALL PHONE SCREEN about 708 px wide and the full 1536 px high, centered; the left and right sides outside it are plain pure black #000000 (they will be cut). The page fills its whole tall area from top to bottom.
+Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone and dark metal frames with gold trim and small red gems, matching a chibi knight hero in black-gold armor with a red cape. Top: wide ornate title plate with a leather backpack emblem, small round X close button on its right. Under it: a small counter plate on the left and a wide gold button on the right. Then a row of 9 small square button frames. Then a very big dark window for the item grid (dark, almost plain inside so items are easy to see), with a small button plate in its bottom-right corner. At the very bottom: a wide button plate in the middle.
+IMPORTANT: ALL plates, buttons and slots EMPTY – no text, no numbers, no letters, no icons, no items (the game adds them). Clean edges, high detail, no watermark.
+```
+
+## #R5 – FEREASTRA ITEMULUI (PREGĂTIT 1 dec) – referință `art/ref/R5_item_ref.jpg`
+1024x1536, fereastră pe VERDE (în jur transparent). Înlocuiește `.is` provizoriu: titlu, slotul mare al itemului, zona nume/raritate/stat principal, BONUS STATS, INFO, buton auriu (EQUIP / UNEQUIP) + buton închis (CLOSE).
+```
+#R5 ITEM WINDOW – Eternal Ascent. Mobile game UI popup window, 1024x1536, follow the attached layout sketch exactly (same plates, same positions). Pure flat green #00FF00 background AROUND the window (outside it), the window itself fully opaque.
+Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone and dark metal frame with gold trim and small red gems, matching a chibi knight hero in black-gold armor with a red cape. Inside the window: a small ornate title plate at the top; under it on the left a big square ornate item slot frame, on the right an empty dark area; then a big empty dark box; then a smaller empty dark box; at the bottom two big buttons side by side – the left one gold, the right one dark with a gold rim.
+IMPORTANT: ALL plates, slots, boxes and buttons EMPTY – no text, no numbers, no letters, no icons, no items (the game adds them). Clean edges, high detail, no watermark.
+```
+
+## #R6 – PAGINA DUNGEONS pe tot ecranul (PREGĂTIT 1 dec) – referință `art/ref/R6_dungeons_ref.jpg`
+1024x1536, ecran de telefon în mijloc, margini negre. Înlocuiește DUNGEONS provizoriu: titlu, X, 3 file (Eternal Spire / Boss Rush / Resource Dungeon), vitrina mare cu interiorul VERDE (codul pune acolo harta dungeon-ului ales: `map_spire` / `map_rush` / `map_resdg`), placa de info, placa mică (intrări / cel mai bun etaj), butonul ENTER.
+```
+#R6 DUNGEONS PAGE – Eternal Ascent. Mobile game UI full-screen background, follow the attached layout sketch exactly (same plates, same positions). Image size 1024x1536, but the page itself is a TALL PHONE SCREEN about 708 px wide and the full 1536 px high, centered; the left and right sides outside it are plain pure black #000000 (they will be cut). The page fills its whole tall area from top to bottom.
+Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone and dark metal frames with gold trim, small red gems and glowing purple runes, matching a chibi knight hero in black-gold armor with a red cape. Top: wide ornate title plate with a dark tower emblem, small round X close button on its right. Under it: 3 ornate tab card frames side by side. Then a BIG ornate showcase window frame whose inside is PURE FLAT GREEN #00FF00 (the dungeon picture is added by code). Under it: a wide empty info plate, then a thinner empty plate, and at the bottom a big gold button.
+IMPORTANT: ALL plates, tabs and buttons EMPTY – no text, no numbers, no letters, no icons (the game adds them); the inside of the showcase window is pure green. Clean edges, high detail, no watermark.
+```

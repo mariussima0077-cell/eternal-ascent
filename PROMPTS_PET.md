@@ -95,3 +95,8 @@ Descriere: „big proud silver-white wolf with two large glowing crystal-blue fe
 ✅ Poza #P17 primită (`art/pet/P17_guardian_attack.png`) → ×0,97 → `art/pet/f3_atk/0-7.png`.
 ### #P18 – MOON GUARDIAN SKILL „LUNAR BARRIER” (trimis 1 dec) – referință `art/ref/P18_guardian_skill_ref.jpg`
 Ca #P5/#P14 + aripile larg deschise la URLET MAX și o strălucire albastru-verde (de la forma 3 scutul și vindecă – GUARDIAN LIGHT).
+✅ Poza #P18 primită (`art/pet/P18_guardian_skill.png`) → 1:1 → `art/pet/f3_skill/0-7.png`.
+✅✅ **v0.103.0 (1 dec): MOON GUARDIAN nou în joc (forma 3, Lv.100)** – `assets/pet3_f3.webp` (32 cadre), `PET_FORMS[2]` `h:.95` (aripile îl fac mai mic în celulă), efectele și pentru forma 3 (`PETFX[2]`, `PETSH[2]`). Testat Lv.110 forma 3: luptă + pagina PETS – 0 erori.
+
+## Forma 4 CELESTIAL MOON WOLF – #P19 idle → #P20 run → #P21 atac → #P22 urlet
+Descriere: „majestic silver-white wolf, final form: large crystal-blue and purple feather wings, a floating golden halo ring with a glowing crescent moon behind its head, starlight sparkles in its fur, rich gold armor with blue gems on chest, shoulders and legs, glowing light-blue eyes, blue crescent-moon mark on the forehead, long glowing comet-like tail”. Cel mai lat → lupul și mai mic în celulă.

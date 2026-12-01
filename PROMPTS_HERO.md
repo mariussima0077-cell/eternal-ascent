@@ -214,11 +214,23 @@ Animation: 1 golden sparks on the ground at the feet · 2 glowing golden hexagon
 ```
 ✅ #U6 primit (`art/U6_shield_dome.png` → `assets/fx_shdome.webp` cu `tools/fx_black.py … 4 2 0.5`, pământul la y 420/512). **v0.119.0:** `SHDOME` / `shDomeEl` (în `heroEl`, ca aura Berserk): la pasivul Aegis (`shDomeStart()`) cadrele 1-5 se joacă o dată, apoi cadrele 5-6 alternează la opacitate .45 cât timp eroul are scut (orice scut, și cel de la pet), la final 7-8 și dispare. Scutul vechi care se rotea (`orbitEl`) + cercul CSS (`auraEl`) apar doar pe LOW FX.
 
-## #U7 – iconița ULT DRAGONFIRE WRATH (eroul nou) – PREGĂTIT 1 dec – referință `art/ref/U7_ult_icon_ref.jpg`
+## #U7 – iconița ULT DRAGONFIRE WRATH (eroul nou) – trimis 1 dec – referință `art/ref/U7_ult_icon_ref.jpg`
 1024x1024, fond verde, aceeași ramă ca #U2/#U5; în joc `assets/ui/ult_icon.webp` (acum eroul vechi) + `sk_ult` pe pagina SKILLS / butonul ULT.
 ```
 #U7 – DRAGONFIRE WRATH ultimate skill icon – Eternal Ascent. Glossy painted dark-fantasy mobile RPG style, exactly the same square gold frame with rounded corners and small red gem on top as the shield icon in the reference, same hero: young heroic knight, chibi-heroic proportions, silver-white spiky hair, glowing red eyes, scar on the left cheek, long red scarf, dark purple-black plate armor with gold trim and red diamond gems, big dark greatsword with a glowing red cracked crystal core.
 Size 1024x1024, flat pure green #00FF00 background around the icon.
 Inside the frame: dark crimson and black background with glowing embers, the hero from the chest up, fierce battle cry, swinging his greatsword covered in fire, a huge roaring dragon made of orange-gold flames coiling behind him and over his shoulder (the same fire dragon as in his ultimate in the reference), its open jaws above the hero's head. Strongest and most epic of his icons.
 No text, no letters, no small extra symbols, crisp clean edges, the icon centered and about 900 px wide.
+```
+
+✅ #U7 primit (`art/U7_ult_icon.png`). **v0.120.0:** `assets/ui/sk_ult.webp` 256×256 (iconița întreagă cu rama, verdele scos) pe rândul SKILLS al paginii eroului + `assets/ui/ult_icon.webp` 256×256 (doar interiorul, fără ramă – pentru locurile rotunde / panoul SKILLS vechi). **Toate cele 4 iconițe de skill sunt noi** (ULT, Berserk, Shield, atacul).
+
+## #H4 – SLOTURILE GOALE ALE ECHIPAMENTULUI – PREGĂTIT 1 dec – referință `art/ref/H4_gear_slots_ref.jpg`
+1536x1024, 4×2 celule de 384×512 pe verde, fără ramă (rama e pe fundalul paginii). În joc: `assets/ui/slot_weapon|helm|armor|gloves|boots|ring|amulet|cape.webp` (acum siluete gri vechi), în cele 8 sloturi goale ale paginii eroului.
+```
+#H4 – EMPTY GEAR SLOT ICONS – Eternal Ascent. Glossy painted dark-fantasy mobile RPG UI style, matching the hero page in the reference (deep purple-black stone and dark metal with gold trim, small red gems).
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 cells, each cell 384x512, one icon centered in each cell, about 300 px wide, every icon fully inside its cell.
+Each icon is a simple engraved silhouette of an empty equipment slot: dark bronze-gold metal relief with a soft warm golden glow on the edges, slightly faded (it marks an EMPTY slot), seen from the front, clean readable shape.
+Order: 1 greatsword (weapon) · 2 knight helmet · 3 chest plate armor · 4 pair of armored gauntlets · 5 pair of armored boots · 6 ring with a small gem · 7 amulet on a chain · 8 cape.
+NO frame, NO square plate, NO background inside the icons, no text, no numbers, no plus signs, crisp clean edges.
 ```

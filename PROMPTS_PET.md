@@ -105,3 +105,5 @@ Descriere: „majestic silver-white wolf, final form: large crystal-blue and pur
 ✅ Poza #P20 primită (`art/pet/P20_celestial_run.png`) → ×0,96 → `art/pet/f4_run/0-7.png`.
 ### #P21 – CELESTIAL ATTACK (trimis 1 dec) – referință `art/ref/P21_celestial_attack_ref.jpg`
 Ca #P17 + o stea aurie mică la impact (forma 4 are STAR CLAW / CELESTIAL JUDGMENT: 20 % lovitură ×3).
+✅ Poza #P21 primită (`art/pet/P21_celestial_attack.png`; rândurile planșei aveau linii de pământ diferite: sus 420, jos 391 → aliniate separat) → `art/pet/f4_atk/0-7.png`.
+### #P22 – CELESTIAL SKILL „LUNAR BARRIER” (trimis 1 dec) – referință `art/ref/P22_celestial_skill_ref.jpg`

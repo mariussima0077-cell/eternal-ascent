@@ -374,3 +374,25 @@ Animation: a heavy slow walk cycle in place, facing LEFT, big heavy steps, body 
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (antlers and claws too), same size in all frames, feet on the same ground line near the bottom of each cell.
 Animation: a slow, very heavy giant walk cycle in place, facing LEFT, big stomping steps, arms swinging, moss swaying, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
 ```
+✅ Walk primite: `art/27_crawler_walk.png`, `art/31_troll_walk.png`, `art/36_bogking_walk.png` (ChatGPT a desenat liniile albe ale grilei → margine de 8 px a fiecărei celule făcută verde, apoi `AX=420 MON=1 tools/cut_free.py … 2 1.0 0 grid`) → `art/mon/crawler_walk/`, `troll_walk/`, `bogking_walk/` (0-7, 768×640). Scale-ul final se pune în `ENEMY.<nume>.h` când intră în joc (după attack).
+
+## #28 – SWAMP CRAWLER ATTACK (PREGĂTIT 1 dec) – referință `art/ref/28_crawler_attack_ref.jpg`
+```
+#28 – SWAMP CRAWLER ATTACK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same swamp crawler as in the reference and in its walk sheet (low four-legged swamp lizard-toad, glowing red eyes, orange bony spikes, warty murky teal-brown skin, dripping yellow slime). Use the RIGHT pose of the reference for the bite.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell, same size as the walk, feet on the same ground line.
+Animation facing LEFT: 1 crouch back · 2 tense, mouth opening · 3 jump forward · 4 lunging bite, jaws wide open, far to the left · 5 IMPACT: jaws snap shut far forward, slime splash · 6 pulling back · 7 landing · 8 back to the standing pose (same as walk frame 1). No text, no ground, no shadow, no other objects.
+```
+
+## #32 – SWAMP TROLL ATTACK (PREGĂTIT 1 dec) – referință `art/ref/32_troll_attack_ref.jpg`
+```
+#32 – SWAMP TROLL ATTACK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same swamp troll as in the reference and in its walk sheet (hulking grey-blue troll, tusks, glowing yellow eyes, matted hair with weeds and yellow slime, wood and bone armor with skulls, red loincloth, huge spiked wooden club). Use the RIGHT pose of the reference for the raised club.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the club too), same size as the walk, feet on the same ground line.
+Animation facing LEFT: 1 stance with the club low · 2 lifting the club · 3 club high over the head · 4 swinging down, leaning forward · 5 IMPACT: the club smashes the ground far to the LEFT, mud and slime splash · 6 club on the ground · 7 lifting it back · 8 back to the stance (same as walk frame 1). No text, no ground, no shadow, no other objects.
+```
+
+## #37 – BOG KING ATTACK (PREGĂTIT 1 dec) – referință `art/ref/37_bogking_attack_ref.jpg`
+```
+#37 – THE ANCIENT BOG KING ATTACK – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Bog King as in the reference and in its walk sheet (huge swamp giant of dark rotten wood and roots, branch antlers, moss beard, red mushrooms, skulls, small glowing yellow-green chest core, massive clawed wooden hands). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (antlers and claws too), same size as the walk, feet on the same ground line.
+Animation facing LEFT: 1 standing · 2 pulling the left claw back · 3 leaning forward, claw raised · 4 big claw swipe starting · 5 IMPACT: the claw swipes far to the LEFT with a brown-green slash trail and flying moss · 6 follow-through · 7 pulling back · 8 back to standing (same as walk frame 1). No text, no ground, no shadow, no other objects.
+```

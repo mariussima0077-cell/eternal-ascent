@@ -60,3 +60,8 @@ Pagina PET SKILLS de acum = o poză veche cu rânduri desenate (nume + „LV.30/
 
 ## #P9 – PET SKILLS page, fundal (trimis 1 dec) – referință `art/ref/P9_pet_skills_page_ref.jpg`
 1024x1536 portret, stilul paginii PETS (cristale albastru-mov, rame aurii): titlu „PET SKILLS” sus, loc pentru X roșu dreapta sus, 6 rânduri GOALE identice, egal distanțate, fiecare cu un loc rotund gol în stânga (acolo pun iconițele #P8); numele, textul, nivelul și lacătul le scrie jocul.
+✅ Poza #P9 primită (`art/pet/P9_pet_skills_page.png` → `assets/ui/pet/psk_page.webp`, 1024×1536).
+✅✅ **v0.85.0 (1 dec): PET SKILLS nouă** – fundalul lui Marius + cele 6 iconițe #P8 în locurile rotunde; jocul scrie numele, eticheta (BASIC / SKILL / PASSIVE), textul cu cifrele reale și lacătul LV.50/100/150 (rândurile închise gri). Centrele rândurilor: 333/514/696/877/1059/1240 din 1536. Pagina nu se mai „întinde” (scoasă din `STRETCH`). Clase `psk-*` noi (atenție: `.lock`, `.ps`, `small` au deja stiluri globale în joc).
+**Pagina PETS:** textul din bannerul de jos era desenat greșit („Lv.30, Lv.60, Lv.100”) → șters din poză (`assets/ui/pet_bg2.webp`, originalul în `art/ui_orig/pet_bg2_orig.webp`) și scris de joc cu nivelurile reale (`pz-tip`: Lv.50, Lv.100, Lv.150).
+
+## Urmează: formele 2-4 (Lunar Wolf Lv.50, Moon Guardian Lv.100, Celestial Moon Wolf Lv.150) – #P10 concept, apoi idle/run/atac/skill pentru fiecare, ca la forma 1. Apoi posterul NEW PET.

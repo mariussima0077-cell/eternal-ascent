@@ -116,7 +116,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.127.0';
+window.EA_VER='0.128.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -142,6 +142,8 @@ window.EA_VER='0.127.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
+
 
 
 
@@ -2669,6 +2671,10 @@ button.ex-slot{cursor:pointer}
 .ps3 .p3-sk{left:5.5%;top:93.4%;width:51.5%;height:4.4%;border-radius:2cqw;gap:2cqw;font-weight:900;font-size:5.2cqw;letter-spacing:.1em;color:#eaf6ff;text-shadow:0 0 1.6cqw rgba(120,200,255,.9),0 .4cqw .4cqw #000}
 .ps3 .p3-pe{left:61%;top:93.4%;width:35%;height:4.4%;gap:2cqw;font-weight:900;font-size:5.4cqw}
 .ps3 .p3-pe i{width:7cqw;height:7cqw;background-size:contain;background-repeat:no-repeat}
+
+/* v0.128: ramele vechi ale itemelor (fr_*) scoase (Marius) – raritatea = marginea + lumina în culoarea rarității */
+.ibox .ifr,.slot3 .s3fr{display:none!important}
+.ibox{box-shadow:inset 0 0 0 2px var(--rc),0 0 8px color-mix(in srgb,var(--rc) 70%,transparent)!important}
 </style>
 
 <div class="loader" id="loader" role="progressbar" aria-label="Loading game files" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -4251,7 +4257,7 @@ function dropItems(t,ch,mix){
   let w=d.w; if(mix&&t.rank==='boss') w=[0,10,40,35,12,2.5,.5]; else if(mix&&t.rank==='mini') w=[5,35,40,16,4,0,0];
   const x=t.x+t.el.offsetWidth/2;
   for(let i=0;i<n;i++){ const it=rollItem(pick(SLOTS),wpick(w),ch);
-    setTimeout(()=>{ beam(x,it.r); const auto=(P_.autoSalv||0)>it.r;
+    setTimeout(()=>{ beam(x,it.r); const auto=false;
       if(auto || (P_.bag||[]).length>=BAG_MAX){ const g=salvageValue(it); P_.es=(P_.es||0)+g.es; P_.gold+=g.gold; popup(`${RAR[it.r].n} → +${fmt(g.gold)} gold`,'stone',x,arena.clientHeight-t.el.offsetTop-30) }
       else { P_.bag.push(it); popup(it.name,'drop r'+it.r,x,arena.clientHeight-t.el.offsetTop-30); if(it.r>=2) sfxShield(); if(it.r>=R_LEG) dropNote(it) }
       saveP(); if(!cscreen.hidden) renderChar() },650+i*350) }
@@ -4314,7 +4320,7 @@ const svscreen=document.getElementById('svscreen'), svBox=document.getElementByI
 const SV_BTN=[[9.4,43.2,39.5,7.6,22.6,47.1],[51.2,43.2,39.5,7.6,64.8,47.1],[9.4,52.3,39.5,7.8,22.6,56.3],[51.2,52.3,39.5,7.8,64.8,56.3]];   // button box + count text (% of the art)
 const SV_R=[0,1,2,R_LEG];
 const SV_AUTO=['Off','Normal','Up to Rare','Up to Epic'];
-function openSalvage(){ if(svscreen.hidden) xShow(svscreen); renderSalvage() }
+function openSalvage(){ return }   /* v0.128: SALVAGE scos (Marius) */
 function renderSalvage(){
   const list=r=>(P_.bag||[]).filter(x=>x.r<=r), cnt=r=>list(r).length, val=r=>list(r).reduce((a,x)=>a+salvageValue(x).es,0);
   const L=salvLast;
@@ -4709,7 +4715,7 @@ function afkGrant(sec){ sec=Math.max(0,Math.min(window.__v61?afkMax():AFK_MAX,se
   const xp=Math.round(20*cs*sf*kills), gold=Math.round(12*cs*sf*kills*goldMul()), items=[], salv={es:0,gold:0};
   let n=Math.floor(sec/3600*AFK_IPH); if(Math.random()<(sec/3600*AFK_IPH)%1) n++;
   for(let i=0;i<n;i++){ const it=rollItem(pick(SLOTS),rollRar('item'),p.ch);
-    if((P_.autoSalv||0)>it.r || (P_.bag||[]).length>=BAG_MAX){ const g=salvageValue(it); salv.es+=g.es; salv.gold+=g.gold } else { P_.bag.push(it); items.push(it) } }
+    if((P_.bag||[]).length>=BAG_MAX){   /* v0.128: fără auto-salvage; doar când BAG e plin itemul nou devine gold */ const g=salvageValue(it); salv.es+=g.es; salv.gold+=g.gold } else { P_.bag.push(it); items.push(it) } }
   P_.xp+=xp; P_.gold+=gold+salv.gold; P_.es=(P_.es||0)+salv.es; return {sec,xp,gold,items,salv,p} }
 const afkTxt=sec=>{ const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60); return (h?h+'h ':'')+m+'m' };
 function afkCheck(){ if(gameEl.hidden) return; const now=Date.now(), last=+P_.afkT||0;
@@ -5013,7 +5019,7 @@ function renderItemSheet(it){
   const pw=eqd?`<span>Power: <em>equipped</em></span>`:`<span>Power: <em class="${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${fmt(Math.abs(d))}</em></span>`;
   const right=eqd?(leg?`<button class="hit3 is-btn r" id="isR" ${slotE(it.s)>=ENH_MAX?'disabled':''}>ENHANCE<small>${slotE(it.s)>=ENH_MAX?'MAX +'+ENH_MAX:'+'+slotE(it.s)+' → +'+(slotE(it.s)+1)}</small></button>`
       :`<button class="hit3 is-btn r" id="isR">SWAP<small>see your bag</small></button>`)
-    :`<button class="hit3 is-btn r" id="isR">SALVAGE<small>+${v.es} ✦</small></button>`;
+    :'';   /* v0.128: fără SALVAGE în fereastra itemului */
   isBox.style.setProperty('--rc',R_.c);
   isBox.innerHTML=`${iconHtml(it)}<i class="is-slot" style="--rc:${R_.c};--m:url(${UI['it_'+it.s]})"></i>
     <div class="is-name">${it.name}${eqd&&e?` <em>+${e}</em>`:''}</div>
@@ -5039,7 +5045,7 @@ function renderItemSheet(it){
   const q=id=>document.getElementById(id);
   q('isClose').onclick=closeItemSheet;
   q('isL').onclick=()=>{ if(eqd){ unequip(it.s); closeItemSheet() } else { equip(it.id); renderItemSheet(it) } };
-  q('isR').onclick=()=>{ sfxClick();
+  if(q('isR')) q('isR').onclick=()=>{ sfxClick();
     if(eqd&&leg){ const c=enhCost(it); if(P_.gold<c.gold||(P_.es||0)<c.es){ toast('Not enough gold or Enhance Stones ✦'); return } enhance(it); renderItemSheet(it); return }
     if(eqd){ closeItemSheet(); openBag(it.s); return }
     if(!isArm){ isArm=true; const b=q('isR'); b.classList.add('arm'); b.innerHTML='TAP AGAIN<small>to salvage</small>'; return }
@@ -5063,7 +5069,7 @@ function renderBag(){
     <div class="bg3-bot uimg u-bag_bot"><button class="hit3" id="bgClose" style="left:28.8%;top:19%;width:42%;height:43%" aria-label="Close"></button></div>`;
   const q=id=>document.getElementById(id);
   q('bgAuto').onclick=()=>{ sfxClick(); autoEquip(); renderBag() };
-  q('bgSalv').onclick=()=>{ sfxClick(); openSalvage() };
+  q('bgSalv').onclick=()=>{};   /* v0.128: SALVAGE scos */
   q('bgClose').onclick=()=>{ sfxClick(); xHide(bagscreen); if(!cscreen.hidden) renderChar() };
   q('bgOdds').onclick=()=>{ sfxClick(); openOdds() };
   bagBox.querySelectorAll('[data-bf]').forEach(b=>b.onclick=()=>{ bagFilter=b.dataset.bf; sfxClick(); renderBag() });
@@ -5159,12 +5165,12 @@ function renderDungeons(){ const day=dgDay(), left=k=>Math.max(0,DG_TRIES-day[k]
   dgBox.innerHTML=[['spire',TB[0],TB[1]-TB[0]-.4,'The Eternal Spire'],['rush',TB[1],TB[2]-TB[1]-.4,'Boss Rush'],['res',TB[2],TB[3]-TB[2],'Resource Dungeon']].map(([k,t,h,n])=>
       `<button class="hit3 dg-tab ${dgTab===k?'on':''}" data-dg="${k}" style="top:${t}%;height:${h}%" aria-label="${n}" aria-pressed="${dgTab===k}"></button>`).join('')+
     info+`<button class="hit3" id="dgEnter" style="left:38%;top:90.6%;width:47%;height:5.4%;border-radius:99px" aria-label="Enter ${dgTab==='spire'?'floor '+Math.min(b+1,SPIRE_MAX):''}"></button>`+
-    (dgTab!=='res'?`<button class="dg-rank" id="dgRank" style="top:${EXT[0]+5.2}%" aria-label="Dungeons Ranking"></button>`:'')+
-    `<button class="dg-exp" id="dgExp" style="top:${EXT[0]}%;left:${EXT[1]}%;width:${EXT[2]}%" aria-label="Expeditions"><span class="dgi"><i class="uimg u-ic_pet"></i><i class="uimg u-ic_gear"></i></span><span>Expeditions</span>${expOn()?'':'<i class="uimg u-lock dgl"></i>'}<b class="tdot" id="dgExpDot" hidden>!</b></button>`+
+    (false&&dgTab!=='res'?`<button class="dg-rank" id="dgRank" style="top:${EXT[0]+5.2}%" aria-label="Dungeons Ranking"></button>`:'')+
+    (false?`<button class="dg-exp" id="dgExp" style="top:${EXT[0]}%;left:${EXT[1]}%;width:${EXT[2]}%" aria-label="Expeditions"><span class="dgi"><i class="uimg u-ic_pet"></i><i class="uimg u-ic_gear"></i></span><span>Expeditions</span>${expOn()?'':'<i class="uimg u-lock dgl"></i>'}<b class="tdot" id="dgExpDot" hidden>!</b></button>`:'')+
     `<button class="hit3" id="dgX" style="left:90.4%;top:1.8%;width:8.8%;height:4.2%;border-radius:50%" aria-label="Close"></button>`;
   dgBox.querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>{ sfxClick(); dgTab=b.dataset.dg; renderDungeons() });
   document.getElementById('dgX').onclick=()=>{ sfxClick(); xHide(dgscreen) };
-  document.getElementById('dgExp').onclick=()=>{ sfxClick(); openExp() }; if(typeof expDots==='function') expDots();
+  { const e=document.getElementById('dgExp'); if(e) e.onclick=()=>{ sfxClick(); openExp() } } if(typeof expDots==='function') expDots();
   const rb=document.getElementById('dgRank'); if(rb) rb.onclick=()=>{ sfxClick(); openRanking(dgTab) };
   document.getElementById('dgEnter').onclick=()=>{ sfxStart();
     if(dgTab!=='spire'&&left(dgTab)<=0){ toast('No entries left today. Come back tomorrow!'); return }
@@ -5186,7 +5192,8 @@ const RIVALS=['Kael Drakmor','Lyra Ashveil','Varn the Iron','Seris Nightbloom','
 const RANK_VAL={spire:[486,431,377,322,270,224,183,147,116,89,66,47,32,21,13,8,5,3,2,1],rush:[64,55,47,40,34,29,24,20,16,13,10,8,6,5,4,3,2,1,1,1]};
 const RANK_ROWS=[[28.1,5],[34.5,5],[40.75,5],[46.6,4.3],[52,4.3],[57.3,4.3],[62.65,4.3],[68,4.3],[73.35,4.3],[78.9,4.3]];
 let rkMode='spire';
-function openRanking(mode){ if(mode) rkMode=mode; xShow(rankscreen); renderRanking() }
+function openRanking(mode){ return;   /* v0.128: clasamentul scos */
+  if(mode) rkMode=mode; xShow(rankscreen); renderRanking() }
 function renderRanking(){ const me=rkMode==='spire'?(P_.spire||0):(P_.rush||0), list=RANK_VAL[rkMode].map((v,i)=>({n:RIVALS[i],v}));
   if(me>0) list.push({n:heroName(),v:me,me:true}); list.sort((a,b)=>b.v-a.v||(a.me?-1:b.me?1:0));
   const pos=list.findIndex(x=>x.me)+1;
@@ -5563,11 +5570,11 @@ const EXP_BAL={
   duo:1.25, duoReq:1.7, great:.10, fail:.30, base:.75, min:.10, max:.95};
 const EXP_SLOTS=[{k:'pet',n:'Pet'},{k:'drone',n:'Drone'},{k:'x3',n:'Extra slot',gems:500}];
 var EXP_AWAY={pet:false,drone:false};
-function away(w){ return !!(typeof EXP_AWAY!=='undefined'&&EXP_AWAY&&EXP_AWAY[w]) }
+function away(w){ return false }   /* v0.128: fără expediții, petul și drona sunt mereu în luptă */
 function expInit(){ const E=P_.exp=(P_.exp&&typeof P_.exp==='object')?P_.exp:{}; E.run=E.run||{}; E.inv=Array.isArray(E.inv)?E.inv:[];
   E.eq=E.eq||{}; E.eq.pet=E.eq.pet||{}; E.eq.drone=E.eq.drone||{}; E.nid=E.nid||1; E.s3=!!E.s3; E.n=E.n||0; return E }
 function expDoneCh(){ return posOf(Math.max(P_.best||1,1)).ch-1 }               // chapters fully cleared
-function expOn(){ return expDoneCh()>=1 && petOn() }                               // after Chapter 1, together with the drone
+function expOn(){ return false }   /* v0.128: EXPEDIȚIILE scoase (Marius) – nici Expedition Gear */                               // after Chapter 1, together with the drone
 function expRegion(ch){ const C=chapterOf(ch); return ch===1?'Riverside Village':C&&C.title?C.title:'The Gauntlet' }
 function srng(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296 } }
 const CPW=[1,1.3,1.65,2.1];

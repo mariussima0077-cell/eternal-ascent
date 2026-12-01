@@ -65,6 +65,9 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - **Expedițiile** (după capitolul 1: `exp_bg`, `exr_bg`, Expedition Gear pe paginile PETS/DRONES) – sistem vechi încă pornit, de decis.
 - **Iconița aplicației** (provizorie, eroul vechi).
 
+- 1 dec, **v0.128.0: EXPEDIȚIILE, SALVAGE, CLASAMENTUL și RAMELE VECHI ALE ITEMELOR scoase** (Marius: „delete expediții, salvage, toate cadrele de echipamente, clasament”). `expOn()` = false (nici Expedition Gear pe PETS/DRONES), `away()` = false (petul și drona mereu în luptă), butoanele Expeditions și Ranking scoase din DUNGEONS, `openRanking`/`openSalvage` nu mai fac nimic, fără SALVAGE în fereastra itemului, fără auto-salvage (doar când BAG e plin, itemul nou devine gold). Ramele `fr_*` ascunse: raritatea = marginea + lumina în culoarea ei (`.ibox`). Codul vechi rămâne oprit. ⚠ Butonul SALVAGE e încă desenat în poza veche de sus a BAG (dispare cu pagina BAG nouă).
+- **Ordinea pozelor (Marius: „cu ce e mai ușor, pe rând”):** #U8 iconița atacului de bază → PET ESSENCE `ic_pet` → butoanele CHARACTER / DUNGEONS → HUD-ul de luptă (bara de sus, ramele HP) → ecranul de încărcare → pagina BAG → DUNGEONS / SPIRE → monștrii capitolelor 2-8.
+
 **Lipsesc:** dronă: iconița meniului (vezi `PROMPTS_DRONE.md`), monștrii capitolului 2, iconița aplicației făcută de Marius (acum e provizorie).
 
 

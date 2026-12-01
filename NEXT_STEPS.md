@@ -72,7 +72,7 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
   - **Monștrii vechi scoși:** în `spawnEnemy` orice tip vechi devine goblin / orc (mini) / boss din capitolul 1 (și numele: ORC WARCHIEF / BLOODAXE WARLORD), în toate capitolele și dungeon-urile.
   - **Resursele și itemele vechi:** o singură dată (`P_.rw129`) BAG + echipamentul golite, gems / es / scr / gsc / arc / dve / rt / gue / ac / gc = 0; gems nu se mai câștigă. Rămân: gold, XP, pietrele de PROMOTION, PET ESSENCE, DRONE GEARS.
   - ⚠ `EA_ASSETS` (lista de preîncărcare din `index.html`) **nu** e scrisă de `tools/build.py` – trebuie ținută la zi de mână (acum = doar pozele care există).
-- 1 dec: Marius lucrează cu **2 chaturi ChatGPT în paralel**: #U8 (iconița atacului de bază) + #R1 (PET ESSENCE, DRONE GEARS, butoanele CHARACTER / DUNGEONS) – ambele prompturi în `PROMPTS_HERO.md`.
+- 1 dec: Marius lucrează cu **2 chaturi ChatGPT în paralel**: #U8 (iconița atacului de bază) + #R1 (PET ESSENCE, DRONE GEARS, butoanele CHARACTER / DUNGEONS) – ambele prompturi în `PROMPTS_HERO.md`. Apoi încă 2 chaturi: #R2 HUD-ul de luptă + #R3 ecranul de încărcare (prompturi gata).
 - **Ordinea pozelor (Marius: „cu ce e mai ușor, pe rând”):** #U8 iconița atacului de bază → PET ESSENCE `ic_pet` → butoanele CHARACTER / DUNGEONS → HUD-ul de luptă (bara de sus, ramele HP) → ecranul de încărcare → pagina BAG → DUNGEONS / SPIRE → monștrii capitolelor 2-8.
 
 **Lipsesc (după v0.129, toate cu aspect provizoriu din cod):** iconița #U8 atac de bază (prompt gata), PET ESSENCE, butoanele CHARACTER / DUNGEONS, bara de sus + barele HP, ecranul de încărcare, pagina BAG + fereastra itemului, DUNGEONS / SPIRE, monștrii capitolelor 2-8 (acum goblin/orc/boss), iconița aplicației.

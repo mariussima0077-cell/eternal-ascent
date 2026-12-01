@@ -70,3 +70,6 @@ Ordinea: #D5 idle (plutire 8 cadre) → #D6 atac ARCANE BOLT (8 cadre, trage din
 ✅ Poza #D12 primită (`art/drone/D12_drone3_idle.png`) → `cut_drone_sheet.py assets/drone_f3.webp art/drone/f3 idle=…` (cutie 345×336). ✅✅ **v0.106.0:** forma 3 plutește animat (`DRONE_FORMS[2]`: nf 8, s .606, ph 293).
 
 ## #D13 – ARCANE EXEMPLAR (forma 3) ATTACK (trimis 1 dec) – referință `art/ref/D13_drone_ref.jpg` (cadrul 1 = `art/drone/f3_idle/0.png`)
+✅ Poza #D13 primită (`art/drone/D13_drone3_attack.png`) → cutie comună 359×336, `assets/drone_f3.webp` (16 cadre). ✅✅ **v0.109.0:** forma 3 trage animat. **FORMA 3 GATA.**
+
+## #D14 – ARCANE OVERDRIVE (forma 4) IDLE (trimis 1 dec) – referință `art/ref/D14_drone_ref.jpg` (cadrul 1 = `form4.png`)

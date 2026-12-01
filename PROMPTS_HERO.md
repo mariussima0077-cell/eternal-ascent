@@ -101,3 +101,5 @@ Marius (1 dec): monștrii „nu au legătură” cu eroul când atacă → trebu
 ## #23 – BOSS ATTACK (trimis 1 dec) – referință `art/ref/23_boss_attack_ref.jpg`: lovitură orizontală, impact cadrul 5.
 ✅ #23 primit (`art/23_boss_attack.png` → `art/mon/boss_attack/`, ×1,232, AX=440; walk retăiat tot cu AX=440).
 ## #24 – BOSS EARTHSPLITTER (smash, trimis 1 dec) – referință `art/ref/24_boss_smash_ref.jpg`: ridică toporul (telegraf), izbește pământul la cadrul 6 cu undă de șoc + crăpături de lavă (în joc: stun 2,5 s).
+✅ #24 primit (`art/24_boss_smash.png` → `art/mon/boss_smash/`, ×1,287). **v0.91.0:** boss-ul NOU în joc – `assets/mon_boss1.webp` (8×3: walk / attack hit 4 / smash hit 6 = cadrul cu lava), `ENEMY.boss` h .98 (≈1,6 × eroul), noflip, fără foot.
+## #25 – BOSS HIT + DEATH (trimis 1 dec) – referință `art/ref/25_boss_death_ref.jpg`

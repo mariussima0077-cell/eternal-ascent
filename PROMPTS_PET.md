@@ -80,3 +80,6 @@ Descriere: „young silver-white wolf (taller and leaner than the pup), glowing 
 ✅ Poza #P12 primită (`art/pet/P12_wolf_run.png`) → ×1,04 → `art/pet/f2_run/0-7.png` (lupul din run e desenat puțin mai scund/chibi, capul cât la idle).
 ### #P13 – LUNAR WOLF ATTACK (trimis 1 dec) – referință `art/ref/P13_wolf_attack_ref.jpg`
 Ca #P4: ghemuit → înapoi → SALT → ZGÂRIETURA (cadrul 4) → … → 8 = idle.
+✅ Poza #P13 primită (`art/pet/P13_wolf_attack.png`) → ×1,06, mutat 10 px spre stânga ca saltul și ghearele să încapă → `art/pet/f2_atk/0-7.png`. IMPACT = cadrul 4.
+### #P14 – LUNAR WOLF SKILL „LUNAR BARRIER” (trimis 1 dec) – referință `art/ref/P14_wolf_skill_ref.jpg`
+Ca #P5: urlet, URLET MAX la cadrul 5, 8 = idle.

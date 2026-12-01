@@ -549,3 +549,22 @@ DOUBLE / TRIPLE scoase (v0.142) → pe placa STATS acum CRIT DMG și SPEED (prov
 ```
 
 ✅ #H6 primit (`art/hero_page/H6_stat_icons.png`). **v0.149.0:** `assets/ui/hero/hs_cdmg.webp` + `hs_spd.webp` 128×128 pe placa STATS (CRIT DMG, SPEED); `hs_dbl` / `hs_tpl` șterse.
+
+## #A1 – ICONIȚA APLICAȚIEI (PREGĂTIT 1 dec) – referință `art/ref/A1_app_icon_ref.jpg`
+1024x1024, pătrat plin (Android o taie rotund / pătrat rotunjit) → `tools/android_icons.py` (+ originalul în `art/app_icon.png`). Fără text.
+```
+#A1 – ETERNAL ASCENT app icon. Glossy painted dark-fantasy mobile RPG style, chibi-heroic proportions, exactly the same hero and dragon as in the reference: young heroic knight, silver-white spiky hair, glowing red eyes, scar on the left cheek, long red scarf, dark purple-black plate armor with gold trim and red diamond gems, big dark greatsword with a glowing red cracked crystal core; his small fire dragon (dark crimson scales with glowing orange cracks, small gold horns, red gem crown, orange bat wings, flame on the tail tip).
+Size 1024x1024, the picture fills the WHOLE square edge to edge (no frame, no border, no rounded corners, no green background).
+Close-up: the hero's face and shoulders big in the center, fierce confident look, greatsword raised diagonally behind him glowing red, the small fire dragon on his shoulder roaring with a little burst of fire, dark crimson and purple background with glowing embers and a bright orange rim light.
+Keep the hero's face and the dragon inside the central 70% of the image (the corners get cut on phones). No text, no letters, no logo, crisp clean edges, very readable when small.
+```
+
+## #K1 – BANNERELE KILL (PREGĂTIT 1 dec) – referință `art/ref/K1_kill_banners_ref.jpg`
+1536x1024, 4 rânduri de 1536×256, verde. În joc → `assets/ui/kill_double|triple|quad|penta.webp` (`killBanner()`, oprit din v0.142 până vin astea).
+```
+#K1 – KILL STREAK BANNERS – Eternal Ascent. Glossy painted dark-fantasy mobile RPG style, same gold, crimson and red-gem look as the hero's armor and skill icons.
+Size 1536x1024, 4 banners stacked: each banner centered in its own row of 1536x256 (4 rows), follow the attached reference. Pure flat green #00FF00 background, no grid lines, no numbers.
+Each banner: bold shiny 3D metallic gold letters with dark red outline and orange glow, on a short ornate dark crimson-and-gold ribbon plate with small red gems at both ends, about 1000 px wide and 170 px tall. Each one more epic than the previous:
+row 1 "DOUBLE KILL" – gold letters, small sparks; row 2 "TRIPLE KILL" – gold letters with orange fire edges; row 3 "QUADRA KILL" – gold-red letters with flames and two small crossed swords behind; row 4 "PENTA KILL" – brightest, gold-red letters wrapped in fire, small fire dragon wings spreading from both ends of the plate.
+Spell the text exactly. Crisp clean edges, nothing touching the row borders.
+```

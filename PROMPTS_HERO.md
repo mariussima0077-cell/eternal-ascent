@@ -765,3 +765,27 @@ Animation: 1 hit – recoils in the air, feathers of fire flying · 2 big hit �
 ```
 ✅ Primite: #61 MELTDOWN (×1,17), #62 colos moarte (×1,07), #66 SOLAR FLARE (×1,12, cu linii de grilă → 3 px șterși la granițe, tăiat fără regrid), #67 phoenix moarte+renaștere (×1,0). **v0.160.0:** colosul complet (skill [16-23] impact 6, hurt [24,25], die [26-31]); phoenixul: skill = SOLAR FLARE, `die` [24-28] (cade în cenușă), **`rebirth` [24-31]** (cade în cenușă și renaște – prima moarte; animația nu e întreruptă de atac / skill / mers). ⏳ Lipsește doar #57 scorpion lovit+moarte.
 ✅ #57 primit (`art/57_scorp_death.png`, regrid, ×1,0) → `art/mon/scorp_die/`. **v0.162.0:** scorpionul complet (hurt [16,17], die [18-23]). ✅✅ **CAPITOLUL 4 COMPLET** (Lava Scorpion, Magma Colossus, Ignis Phoenix cu REBIRTH). Următorul: capitolul 5 (Marius: „deocamdată atât”, 1 dec 14:23).
+
+# CAPITOLUL 5 = GAUNTLET (fără monștri noi) → CAPITOLUL 6 – THE FROZEN THRONE (1 dec, Marius: „ne apucăm de ceilalți monștri”)
+Capitolul 5 e un amestec din capitolele 1-4 (`mixOf` în index.html) → nu are monștri proprii, e deja gata.
+Capitolul 6: `wolf` (normal), `igolem` GLACIAL SENTINEL (mini, skill GLACIAL ARMOR), `queen` ISOLDE, THE FROST QUEEN (boss, skill BLIZZARD + ICE BARRIER). Acum în joc apar ca goblin/orc/boss (v0.129).
+Numerotare: lup #68 concept → #69 walk → #70 attack → #71 hit+death; Sentinel #72 → #73 walk → #74 attack → #75 GLACIAL ARMOR → #76 hit+death; Isolde #77 → #78 walk → #79 attack → #80 BLIZZARD → #81 hit+death.
+Monștrii vechi (pixel, idee) salvați în `art/ch6/old_*.webp`; referințele cu `tools/make_ref_ch6.py`. ⚠ Lupul nu trebuie să semene cu petul (Moonlight Pup / lupii lunari): lup sălbatic, de gheață, ochi roșii-albaștri, dușman.
+
+## #68 – FROST WOLF CONCEPT – referință `art/ref/68_wolf_concept_ref.jpg`
+```
+#68 – FROST WOLF CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 4 monster in the reference. The normal monster of chapter 6 (The Frozen Throne, a land of ice and snow): a savage feral frost wolf, thick white-and-pale-blue fur, sharp blue ice crystals growing along its back and tail, frost-covered paws with dark claws, snarling jaws with icy fangs, glowing cold blue eyes, small frost mist around it (idea from the old pixel wolf in the reference, redrawn cute-scary in the new style). It must look wild and hostile, not like a cute pet. No green on it.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle and growling, 2 running, 3 lunging forward to bite; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, paws on the same ground line. No text, no ground, no shadow, no other objects.
+```
+
+## #72 – GLACIAL SENTINEL CONCEPT (mini-boss) – referință `art/ref/72_igolem_concept_ref.jpg`
+```
+#72 – GLACIAL SENTINEL CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 4 mini-boss in the reference. The chapter 6 mini-boss: a big hulking ice golem guardian, body of dark blue stone and clear glowing blue ice, heavy silver-steel armor plates with glowing blue runes, a chest plate with a glowing rune diamond, one huge fist encased in a giant ice crystal, jagged ice spikes on the shoulders and head, small glowing white-blue eyes, cold mist around it (idea from the old pixel ice golem in the reference, redrawn in the new style). No green on it.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle, 2 walking heavily, 3 raising the ice fist to slam the ground; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
+```
+
+## #77 – ISOLDE, THE FROST QUEEN CONCEPT (boss) – referință `art/ref/77_queen_concept_ref.jpg`
+```
+#77 – ISOLDE, THE FROST QUEEN CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 4 boss in the reference. The chapter 6 boss (The Frozen Throne): a beautiful but cold and menacing ice queen, long silver-white hair, pale blue skin, glowing icy blue eyes, a tall crown of ice crystals, a long flowing royal gown of deep blue and white with white fur trim and ice crystal shards, large wings of sharp ice crystals on her back, holding a tall silver staff topped with a big glowing snowflake crystal, snowflakes floating around her (idea from the old pixel frost queen in the reference, redrawn majestic and scary in the new style). No green on her.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all in side view facing LEFT: 1 standing idle holding the staff, 2 gliding forward, 3 raising the staff to summon a blizzard; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image (wings and staff too), feet on the same ground line. No text, no ground, no shadow, no other objects.
+```

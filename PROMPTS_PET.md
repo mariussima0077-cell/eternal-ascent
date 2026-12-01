@@ -107,3 +107,9 @@ Descriere: „majestic silver-white wolf, final form: large crystal-blue and pur
 Ca #P17 + o stea aurie mică la impact (forma 4 are STAR CLAW / CELESTIAL JUDGMENT: 20 % lovitură ×3).
 ✅ Poza #P21 primită (`art/pet/P21_celestial_attack.png`; rândurile planșei aveau linii de pământ diferite: sus 420, jos 391 → aliniate separat) → `art/pet/f4_atk/0-7.png`.
 ### #P22 – CELESTIAL SKILL „LUNAR BARRIER” (trimis 1 dec) – referință `art/ref/P22_celestial_skill_ref.jpg`
+✅ Poza #P22 primită (`art/pet/P22_celestial_skill.png`; rândurile cu pământ diferit + lupul așezat din rândul 2 mutat ~25 px spre dreapta → aliniate) → ×0,92 → `art/pet/f4_skill/0-7.png`.
+✅✅ **v0.112.0 (1 dec): CELESTIAL MOON WOLF nou în joc (forma 4, Lv.150)** – `assets/pet4_f4.webp`, `PET_FORMS[3]` `h:1.08`, efectele `PETFX[3]`/`PETSH[3]`. **Toate cele 4 forme ale petului sunt acum pozele lui Marius.** Planșele vechi `assets/pet1..4_sheet.webp` nu mai sunt folosite.
+
+## Urmează: #P23 posterul NEW PET (fereastra la deblocarea petului, `u-pet_poster`) – ultimul pas al petului.
+### #P23 – NEW PET poster (trimis 1 dec) – referință `art/ref/P23_pet_poster_ref.jpg`
+1536x1024. Același aranjament ca posterul vechi (`assets/ui/pet_poster.webp`, 1152×768: puiul mare + „Moonlight Pup / First Pet” + rândul Evolution), dar cu lupii noi și nivelurile corecte Lv.1 / Lv.50 / Lv.100 / Lv.150 (posterul vechi zice greșit Lv.30/60/100).

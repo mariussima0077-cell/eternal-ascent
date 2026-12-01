@@ -52,3 +52,7 @@ Ordinea: #D5 idle (plutire 8 cadre) → #D6 atac ARCANE BOLT (8 cadre, trage din
 
 ## #D8 – ARCANE BOLT impact pe monstru (trimis 1 dec) – referință `art/ref/D8_drone_ref.jpg` (`tools/make_ref_fx_black.py`)
 1536x1024, 4×2 cadre de 384×512, fond NEGRU: 1 atinge → 2 flash → 3-4 explozie rotundă albastră + inel de rune + scântei → 5-7 se stinge → 8 aproape gol. În joc: pe monstru când ajunge boltul (ca MOON CLAW, `petFxOn`).
+✅ Poza #D8 primită (`art/drone/D8_drone_impact.png`) → `tools/fx_black.py … 4 2 0.5` → `assets/fx_dhit.webp` (4×2 celule 192×256). ✅✅ **v0.98.0:** impactul pe monstru când ajunge boltul (`DHITFX`, `droneHitFx`, în punctul de lovire, înălțime .95 × monstrul, .05 s/cadru, ca lumină `screen`; grafică LOW = fără). La toate formele.
+
+## #D9 – CHAIN SPARK fulgerul (trimis 1 dec) – referință `art/ref/D9_drone_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, fond NEGRU: fulger ORIZONTAL albastru-alb de la marginea STÂNGĂ la cea DREAPTĂ a celulei, la mijloc; 1-2 apare, 3-5 maxim, 6-8 se stinge. În joc: întins și rotit de la primul monstru la următorii 2 (forma 2+, fiecare al 3-lea bolt).

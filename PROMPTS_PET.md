@@ -55,3 +55,8 @@ De reparat la pagina nouă (#P9): textul de jos zice „Lv.30, Lv.60, Lv.100”,
 
 ## #P8 – PET SKILL ICONS (trimis 1 dec) – referință `art/ref/P8_pet_icons_ref.jpg`
 1536x1024, 3×2 iconițe de 512×512 pe verde, ramă rotundă aurie: 1 MOON CLAW, 2 LUNAR BARRIER, 3 MOON BOND (+ATK/HP), 4 TWIN CLAW (lovește și al 2-lea monstru, forma 2), 5 MOONLIGHT HEAL (vindecare, forma 3), 6 STAR CLAW (20 % ×3, forma 4). Pentru pagina PET SKILLS nouă și pagina PETS.
+✅ Poza #P8 primită (`art/pet/P8_pet_icons.png`) → verdele scos doar în jurul ramelor (lumina verde de la HEAL rămâne) → `assets/ui/pet/psk_claw|barrier|bond|twin|heal|star.webp` (160×160). Numele din joc rămân: MOON CLAW, LUNAR BARRIER, MOONBOND, TWIN FANG, GUARDIAN LIGHT, CELESTIAL JUDGMENT.
+Pagina PET SKILLS de acum = o poză veche cu rânduri desenate (nume + „LV.30/60/100” greșite, spații mari) → o refacem.
+
+## #P9 – PET SKILLS page, fundal (trimis 1 dec) – referință `art/ref/P9_pet_skills_page_ref.jpg`
+1024x1536 portret, stilul paginii PETS (cristale albastru-mov, rame aurii): titlu „PET SKILLS” sus, loc pentru X roșu dreapta sus, 6 rânduri GOALE identice, egal distanțate, fiecare cu un loc rotund gol în stânga (acolo pun iconițele #P8); numele, textul, nivelul și lacătul le scrie jocul.

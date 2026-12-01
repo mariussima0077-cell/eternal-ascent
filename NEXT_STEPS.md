@@ -30,7 +30,7 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 - 1 dec, v0.80.0: scoasă bara de ultimate cu pătrățele de sub erou (`ultMini`, Marius: „avem 2 bare de ultimate”) – rămâne bara subțire `ultBar` + pietrele de lângă butonul ULT.
 
-**Lipsesc:** poza #D1 cele 4 forme ale dronei, poza #M10 Resource Dungeon, poza #P8 iconițe pet, poza #20 orc hit/death, #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
+**Lipsesc:** poza #D1 cele 4 forme ale dronei, poza #M10 Resource Dungeon, poza #P9 pagina PET SKILLS, poza #20 orc hit/death, #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
 
 **⚠️ 3 chaturi lucrează în paralel (monștri/hărți + pet + dronă):** `git pull` chiar înainte de `tools/build.py`, versiunea = următoarea după cea de pe `main`.
 

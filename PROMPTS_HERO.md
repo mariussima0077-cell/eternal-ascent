@@ -516,3 +516,15 @@ No text, no letters, no hero, crisp clean edges, nothing touching the frame bord
 ```
 
 ✅ #U10b primit (`art/U10b_dragon_fly.png` → `art/dragon/u10b/`). **v0.144.0:** `fx_dragon.webp` are acum 4×4 cadre (384×310): 0-7 zborul lin (#U10b, .055 s/cadru, în buclă), 8-15 suflarea (din #U10 până vine #U10c).
+
+✅ #U10c primit (`art/U10c_dragon_breath.png` → `art/dragon/u10c/`). **v0.145.0:** cadrele 8-15 din `fx_dragon.webp` = suflarea lină, damage-ul pornește la al 4-lea cadru (`fire:3`). **Dragonul are 16 cadre.**
+
+## #U10d – DRAGON FIRE STREAM (PREGĂTIT 1 dec, Marius: „flacără mai lungă?”) – referință `art/ref/U10d_fire_stream_ref.jpg`
+Efect separat pe NEGRU (se pune cu „screen”), 1536x1024, grilă 2×4 (cadre 768×256). Codul îl întinde din gura dragonului până la monștri, în timpul cadrelor de foc.
+```
+#U10d – DRAGON FIRE STREAM effect – Eternal Ascent. Glossy painted dark-fantasy mobile RPG style, the same orange-gold fire as the small fire dragon's breath in the reference (bright yellow-white core, orange and red flames outside, small sparks).
+Size 1536x1024, sprite sheet of 8 frames in a 2x4 grid (2 columns, 4 rows), each frame 768x256, flat pure black #000000 background, no grid lines, no numbers.
+A long horizontal stream of dragon fire breath going from LEFT to RIGHT, always starting at the same point on the left edge (middle height), only fire, no dragon:
+1) small burst at the left, 2) stream grows to one third, 3) stream reaches the middle, 4) full long stream reaching the right side, getting wider at the end, 5) full stream flickering, 6) full stream flickering differently, 7) stream thinning and breaking into sparks, 8) last sparks and a little smoke.
+The fire stays inside each frame, not touching the top, bottom or right border. No text, no letters, crisp clean edges.
+```

@@ -77,3 +77,6 @@ Descriere: „young silver-white wolf (taller and leaner than the pup), glowing 
 ✅ Poza #P11 primită (`art/pet/P11_wolf_idle.png`) → `art/pet/f2_idle/0-7.png` (`tools/pet_place.py`, mărime 1:1, picioarele la 407; lupul e ~4 % mai înalt decât puiul în celulă, în joc îl facem mai mare cu `h`).
 ### #P12 – LUNAR WOLF RUN (trimis 1 dec) – referință `art/ref/P12_wolf_run_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, galop pe loc spre DREAPTA (ca #P3 la pui).
+✅ Poza #P12 primită (`art/pet/P12_wolf_run.png`) → ×1,04 → `art/pet/f2_run/0-7.png` (lupul din run e desenat puțin mai scund/chibi, capul cât la idle).
+### #P13 – LUNAR WOLF ATTACK (trimis 1 dec) – referință `art/ref/P13_wolf_attack_ref.jpg`
+Ca #P4: ghemuit → înapoi → SALT → ZGÂRIETURA (cadrul 4) → … → 8 = idle.

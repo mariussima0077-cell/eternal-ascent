@@ -5,6 +5,48 @@
 /* v0.89 (1 dec, Marius: „scoți EVENTS, NEWS și EMAIL”) */
 #sideAnn,#sideEvent,#sideMail,#btnAnn,#ldAnn{display:none!important}
 
+
+/* v0.160: pagina AFK REWARDS nouă */
+.panel.afk2{gap:12px;align-content:safe center;background:radial-gradient(120% 70% at 50% 30%,rgba(40,70,110,.35),transparent 70%),linear-gradient(180deg,rgba(6,10,18,.55),rgba(14,8,4,.75))!important}
+.afk2 .ak-head{display:flex;align-items:center;justify-content:center;gap:10px}
+.afk2 .ak-head h2{margin:0;white-space:nowrap;letter-spacing:.16em}
+.afk2 .ak-orn{flex:1;max-width:70px;height:2px;background:linear-gradient(90deg,transparent,#d9b36a);position:relative}
+.afk2 .ak-orn::after{content:'';position:absolute;right:-4px;top:-3px;width:8px;height:8px;transform:rotate(45deg);background:#f0cf86;box-shadow:0 0 8px #f0cf86}
+.afk2 .ak-orn.r{transform:scaleX(-1)}
+.afk2 .ak-scene{position:relative;height:clamp(150px,26dvh,230px);border-radius:12px;background-size:cover;background-position:50% 78%;overflow:hidden;
+  border:2px solid #b98a3a;box-shadow:0 0 0 1px #2a1a08,0 0 0 4px rgba(217,179,106,.25),0 10px 30px rgba(0,0,0,.6),inset 0 -40px 50px rgba(0,0,0,.55)}
+.afk2 .ak-scene::before{content:'';position:absolute;inset:0;background:radial-gradient(40% 45% at 42% 80%,rgba(255,170,70,.28),transparent 70%)}
+.afk2 .ak-hero{position:absolute;left:50%;bottom:4%;height:78%;aspect-ratio:480/400;transform:translateX(-58%);background-size:800% 700%;background-repeat:no-repeat;
+  animation:akidle .8s steps(8) infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+@keyframes akidle{from{background-position:0% 0}to{background-position:114.286% 0}}
+.afk2 .ak-stage{position:absolute;left:10px;top:10px;padding:4px 12px;border-radius:20px;background:rgba(10,8,6,.75);border:1px solid #b98a3a;font:700 12px var(--display);letter-spacing:.14em;color:#e9d6ae}
+.afk2 .ak-stage b{color:#ffd84a}
+.afk2 .ak-zz{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:italic 600 14px var(--body);color:#f2e6cc;text-shadow:0 1px 4px #000}
+.afk2 .ak-time{display:grid;gap:6px}
+.afk2 .ak-tl{display:flex;justify-content:space-between;align-items:baseline;font:700 13px var(--display);letter-spacing:.12em;color:#cdbd9c}
+.afk2 .ak-tl b{color:#fff3d6}.afk2 .ak-tl small{font-size:11px;opacity:.75}
+.afk2 .ak-bar{height:10px;border-radius:6px;background:#140e08;border:1px solid #6b5228;overflow:hidden;box-shadow:inset 0 2px 4px #000}
+.afk2 .ak-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(180deg,#ffe48a,#e0a63a 55%,#a8701c);box-shadow:0 0 10px rgba(255,200,80,.6);
+  animation:akfill 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes akfill{from{width:0}}
+.afk2 .ak-res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.afk2 .ak-tile{position:relative;display:grid;justify-items:center;gap:0;padding:10px 6px 9px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(30,24,16,.92),rgba(12,9,6,.95));border:1.5px solid #8a6a30;box-shadow:inset 0 1px 0 rgba(255,230,170,.18),0 6px 18px rgba(0,0,0,.5);animation:akpop .45s .15s both}
+.afk2 .ak-tile.akx{border-color:#7a4fb0;animation-delay:.25s}
+.afk2 .ak-tile i{width:clamp(54px,15vw,72px);aspect-ratio:1;background-size:contain;background-repeat:no-repeat;background-position:center;filter:drop-shadow(0 0 12px rgba(255,200,80,.45))}
+.afk2 .ak-tile.akx i{filter:drop-shadow(0 0 12px rgba(190,110,255,.5))}
+.afk2 .ak-tile b{font:900 clamp(22px,6.4vw,28px) var(--display);color:#ffd84a;text-shadow:0 0 12px rgba(255,200,60,.55),0 2px 0 #3a2404;font-variant-numeric:tabular-nums}
+.afk2 .ak-tile.akx b{color:#f1ddff;text-shadow:0 0 12px rgba(190,110,255,.6),0 2px 0 #220c3a}
+.afk2 .ak-tile span{font:700 12px var(--display);letter-spacing:.24em;color:#cdbd9c}
+@keyframes akpop{from{opacity:0;transform:translateY(8px) scale(.92)}}
+.afk2 .ak-lh{display:flex;align-items:center;gap:10px;font:700 13px var(--display);letter-spacing:.2em;color:#e9d6ae}
+.afk2 .ak-lh::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#8a6a30,transparent)}
+.afk2 .ak-lh b{color:#ffd84a;font-size:11px;letter-spacing:.12em;order:2}.afk2 .ak-lh::after{order:1}
+.afk2 .ak-items{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;border-radius:12px;background:rgba(8,6,4,.6);border:1px solid #4a3a20}
+.afk2 .ak-items .pick{width:100%!important;height:auto!important;aspect-ratio:1;margin:0!important;animation:akpop .4s both}
+.afk2 .ak-none{margin:0;padding:14px;border-radius:12px;background:rgba(8,6,4,.6);border:1px dashed #4a3a20;text-align:center;font:italic 500 14px var(--body);color:#a99a80}
+.afk2 .ak-btns{display:flex;gap:10px;justify-content:center;width:min(100%,560px)}
+.afk2 .ak-btns .lvbtn{flex:1;max-width:220px;margin:0;padding:14px 8px;font-size:15px}
 </style><style>/* ===== v0.103: HERO PAGE nouă (#H1). Toate pozițiile în % din poza 1024×1536 ===== */
 .cscreen{align-items:center}
 .cscreen::before{content:"";position:fixed;inset:-20px;z-index:-1;background:url(assets/ui/hero_pg2.webp) center/cover;filter:blur(14px) brightness(.4) saturate(1.2)}
@@ -146,7 +188,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.160.0';
+window.EA_VER='0.161.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -172,6 +214,7 @@ window.EA_VER='0.160.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5127,12 +5170,21 @@ function afkCheck(){ if(gameEl.hidden) return; const now=Date.now(), last=+P_.af
   if(!wrapEl.hidden||switching||xOpen()){ setTimeout(afkCheck,2500); return }   // wait until no window is open
   P_.afkT=now; const r=afkGrant(sec); saveP(); renderTop(true); sfxStart();
   r.items.sort((a,b)=>deltaFor(b)-deltaFor(a)||b.r-a.r);   // v0.159: cele mai bune primele
-  openPanel(`<h2>AFK REWARDS</h2><p class="empty">You were away <b>${afkTxt(Math.min(sec,afkMax()))}</b>${sec>afkMax()?` (max ${afkMax()/3600}h counted)`:''}. Your hero kept fighting at stage <b>${r.p.ch}-${r.p.st}</b>.</p>
-    <div class="gold-reveal small">${RES_ICON.gold}<b>+${fmt(r.gold+r.salv.gold)}</b><span>Gold</span></div>${resRow({xp:r.xp,es:r.salv.es})}
-    ${r.items.length?`<div class="swaprow center" id="afkItems">${afkIt(r.items)}</div><p class="empty">${r.items.length} item${r.items.length>1?'s':''} went to your bag.</p>${r.items.some(it=>deltaFor(it)>0)?'<button class="lvbtn" id="afkEq">EQUIP BEST ▲</button>':''}`:'<p class="empty">No equipment this time (2 items per hour away).</p>'}
-    <button class="lvbtn promo" id="afkOk">CLAIM</button>`,'afkp'); { const pc=document.getElementById('panelClose'); if(pc) pc.remove() }
-  const bind=()=>document.querySelectorAll('#panel [data-sw]').forEach(b=>b.onclick=()=>{ sfxClick(); const f=allItems().find(x=>x.id===+b.dataset.sw); if(f) openItemSheet(f) }); bind();
-  { const eb=document.getElementById('afkEq'); if(eb) eb.onclick=()=>{ autoEquip(); const box=document.getElementById('afkItems'); if(box){ box.innerHTML=afkIt(r.items); bind() } eb.remove() } }
+  /* v0.160 (Marius: „remake pagină”): pagina AFK nouă – eroul pe harta etapei, timpul pe bară, gold + XP pe plăci, prada în grilă */
+  const FD=FIELDS.find(x=>x.id===stageFieldOf(r.p.ch,r.p.st))||FIELDS[0], cnt=Math.min(sec,afkMax()), tot=r.gold+r.salv.gold, better=r.items.some(it=>deltaFor(it)>0);
+  openPanel(`<div class="ak-head"><i class="ak-orn"></i><h2>AFK REWARDS</h2><i class="ak-orn r"></i></div>
+    <div class="ak-scene" style="background-image:url(${FD.img||'assets/map1.jpg'})"><i class="ak-hero" style="background-image:url(${HERO_SKINS[0].sheet})"></i>
+      <span class="ak-stage">STAGE <b>${r.p.ch}-${r.p.st}</b></span><span class="ak-zz">Your hero kept fighting</span></div>
+    <div class="ak-time"><div class="ak-tl"><span>⏳ AWAY <b>${afkTxt(cnt)}</b></span><small>MAX ${afkMax()/3600}H${sec>afkMax()?' · FULL':''}</small></div><div class="ak-bar"><i style="width:${Math.min(100,cnt/afkMax()*100).toFixed(1)}%"></i></div></div>
+    <div class="ak-res"><div class="ak-tile gold"><i style="background-image:url(${UI.hi_gold})"></i><b data-to="${tot}">+0</b><span>GOLD</span></div>
+      <div class="ak-tile akx"><i style="background-image:url(${UI.hi_xp})"></i><b data-to="${r.xp}">+0</b><span>XP</span></div></div>
+    <div class="ak-lh"><span>LOOT</span><b>${r.items.length} ITEM${r.items.length===1?'':'S'}</b></div>
+    ${r.items.length?`<div class="ak-items" id="afkItems">${afkIt(r.items)}</div>`:'<p class="ak-none">No equipment this time · 2 items per hour away</p>'}
+    <div class="ak-btns">${better?'<button class="lvbtn" id="afkEq">EQUIP BEST ▲</button>':''}<button class="lvbtn promo" id="afkOk">CLAIM</button></div>`,'afkp afk2'); { const pc=document.getElementById('panelClose'); if(pc) pc.remove() }
+  document.querySelectorAll('#panel .ak-tile b[data-to]').forEach(b=>{ const to=+b.dataset.to, t0=performance.now(), D=900;
+    const f=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); b.textContent='+'+fmt(Math.round(to*e)); if(k<1&&b.isConnected) requestAnimationFrame(f) }; requestAnimationFrame(f) });
+  const bind=()=>document.querySelectorAll('#panel [data-sw]').forEach((b,i)=>{ b.style.animationDelay=(.35+i*.06)+'s'; b.onclick=()=>{ sfxClick(); const f=allItems().find(x=>x.id===+b.dataset.sw); if(f) openItemSheet(f) } }); bind();
+  { const eb=document.getElementById('afkEq'); if(eb) eb.onclick=()=>{ sfxClick(); autoEquip(); const box=document.getElementById('afkItems'); if(box){ box.innerHTML=afkIt(r.items); bind() } eb.remove() } }
   document.getElementById('afkOk').onclick=()=>{ sfxClick(); closePanel() } }
 setInterval(()=>{ if(!gameEl.hidden&&document.visibilityState==='visible'){ P_.afkT=Date.now(); saveP() } },20000);   // playing = not AFK
 document.addEventListener('visibilitychange',()=>{ if(gameEl.hidden) return;
@@ -5859,10 +5911,10 @@ function renderAwaken(){ const cur=P_.awk||0, have=P_.ac||0, A=AWK[cur];
    Unlocks after Chapter 1. Levels with Drone Gears (Resource Dungeon, Resource Boxes), evolves at Lv.30 / 60 / 100.
    It hovers behind the hero and fires arcane bolts. */
 const DRONE_FORMS=[   // v0.84: formele noi ale lui Marius (#D1), o poză fiecare (animațiile vin mai târziu); s = înălțimea în luptă (× --cellh), ph = înălțimea pe pagină (px din 1536)
-  {n:'Arcane Sphere',lv:1,cap:50,stars:1,sheet:"assets/drone_f1.webp",nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.8,.5],fw:336,fh:244,s:.563,ph:268},
-  {n:'Arcane Drone',lv:50,cap:100,stars:3,sheet:"assets/drone_f2.webp",nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.7,.52],fw:354,fh:317,s:.586,ph:273},
-  {n:'Arcane Exemplar',lv:100,cap:150,stars:5,sheet:"assets/drone_f3.webp",nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.72,.52],fw:359,fh:336,s:.606,ph:293},
-  {n:'Arcane Overdrive',lv:150,cap:300,stars:6,sheet:"assets/drone_f4.webp",nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.72,.56],fw:388,fh:411,s:.616,ph:308}];
+  {n:'Arcane Sphere',lv:1,cap:50,stars:1,sheet:"assets/drone_f1.webp",nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.8,.5],fw:336,fh:244,s:.48,ph:268},
+  {n:'Arcane Drone',lv:50,cap:100,stars:3,sheet:"assets/drone_f2.webp",nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.7,.52],fw:354,fh:317,s:.5,ph:273},
+  {n:'Arcane Exemplar',lv:100,cap:150,stars:5,sheet:"assets/drone_f3.webp",nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.72,.52],fw:359,fh:336,s:.515,ph:293},
+  {n:'Arcane Overdrive',lv:150,cap:300,stars:6,sheet:"assets/drone_f4.webp",nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.72,.56],fw:388,fh:411,s:.525,ph:308}];
 const DRONE_EVO=[{dg:1500,gold:rnd2(goldCost(60)*15)},{dg:6000,gold:rnd2(goldCost(130)*15)},{dg:15000,gold:rnd2(goldCost(200)*15)}], DRONE_STARTER=150, DRONE_MAX=300;   // v53: Lv.300, upgrades at Lv.50 / 100 / 150
 if(P_.dg==null) P_.dg=0;
 function droneOn(){ return !!(P_.drone&&P_.drone.lv) }

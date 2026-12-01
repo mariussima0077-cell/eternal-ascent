@@ -225,7 +225,7 @@ No text, no letters, no small extra symbols, crisp clean edges, the icon centere
 
 ✅ #U7 primit (`art/U7_ult_icon.png`). **v0.120.0:** `assets/ui/sk_ult.webp` 256×256 (iconița întreagă cu rama, verdele scos) pe rândul SKILLS al paginii eroului + `assets/ui/ult_icon.webp` 256×256 (doar interiorul, fără ramă – pentru locurile rotunde / panoul SKILLS vechi). **Toate cele 4 iconițe de skill sunt noi** (ULT, Berserk, Shield, atacul).
 
-## #H4 – SLOTURILE GOALE ALE ECHIPAMENTULUI – PREGĂTIT 1 dec – referință `art/ref/H4_gear_slots_ref.jpg`
+## #H4 – SLOTURILE GOALE ALE ECHIPAMENTULUI – trimis 1 dec – referință `art/ref/H4_gear_slots_ref.jpg`
 1536x1024, 4×2 celule de 384×512 pe verde, fără ramă (rama e pe fundalul paginii). În joc: `assets/ui/slot_weapon|helm|armor|gloves|boots|ring|amulet|cape.webp` (acum siluete gri vechi), în cele 8 sloturi goale ale paginii eroului.
 ```
 #H4 – EMPTY GEAR SLOT ICONS – Eternal Ascent. Glossy painted dark-fantasy mobile RPG UI style, matching the hero page in the reference (deep purple-black stone and dark metal with gold trim, small red gems).
@@ -233,4 +233,15 @@ Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 cell
 Each icon is a simple engraved silhouette of an empty equipment slot: dark bronze-gold metal relief with a soft warm golden glow on the edges, slightly faded (it marks an EMPTY slot), seen from the front, clean readable shape.
 Order: 1 greatsword (weapon) · 2 knight helmet · 3 chest plate armor · 4 pair of armored gauntlets · 5 pair of armored boots · 6 ring with a small gem · 7 amulet on a chain · 8 cape.
 NO frame, NO square plate, NO background inside the icons, no text, no numbers, no plus signs, crisp clean edges.
+```
+
+✅ #H4 primit (`art/hero_page/H4_gear_slots.png` → `art/hero_page/slots/*.png`). Pozele sunt colorate (nu siluete), așa că au înlocuit **`assets/ui/it_weapon|helm|armor|gloves|boots|ring|amulet|cape.webp`** (200×200) = iconițele itemelor peste tot (sloturi, BAG, fereastra itemului). **v0.121.0:** pe pagina eroului slotul gol arată iconița estompată (`.hp1 .slot3:not(.has) .s3art` opacitate .62, grayscale .3), slotul ocupat o arată plină. Vechile `slot_*.webp` nu mai sunt folosite.
+
+## #11 – HERO HIT + KO (8 cadre, fond verde) – PREGĂTIT 1 dec – referință `art/ref/11_hero_ko_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, privește spre DREAPTA, picioarele pe linia y≈466 ca la idle. În joc: cadrele 1-2 = `hurt` (`heroFlinch()`, acum doar flash CSS), 3-8 = KO când HP ajunge la 0 (`heroEl.classList.add('dead')`, acum doar CSS) → rândul 7 în `hero_f1.webp` (`tools/build_hero_sheet.py`, `rows` + `ko`), tăiat cu `tools/cut_free.py` ca celelalte.
+```
+#11 – HERO HIT + KO – Eternal Ascent. 2D mobile RPG character sprite sheet, glossy painted dark-fantasy style, exactly the same hero as in the reference: young heroic knight, chibi-heroic proportions (head about 1/4 of the body), silver-white spiky hair, glowing red eyes, scar on the left cheek, long red scarf, dark purple-black plate armor with gold trim and red diamond gems, gold shoulder guards, red cape with gold pattern, black gauntlets, armored boots with gold toes, big dark greatsword with gold guard and a glowing red cracked crystal core.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, the hero facing RIGHT, same size as the reference in every frame, every frame fully inside its own cell, feet on the same ground line.
+Animation: 1 hit – flinches back, eyes shut, small red impact spark on the chest · 2 back in his fighting stance · 3 big hit – staggers backward, sword lowering · 4 knees buckle, leaning on the sword · 5 falls backward to the LEFT · 6 hits the ground, small dust puff · 7 lying on his back, sword dropped beside him · 8 lying still, knocked out (KO), cape spread on the ground.
+No text, no ground, no shadow, no other objects, crisp clean edges.
 ```

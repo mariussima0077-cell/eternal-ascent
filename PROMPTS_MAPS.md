@@ -52,7 +52,7 @@ Diferit de #M3 (peștera albastru-mov): aici minele abandonate, cristale verzi-a
 
 ## DUNGEON-URILE (înlocuiesc `f_spire.jpg`, `f_rush.jpg`, `f_resdg.jpg` – câmpurile `spire` / `rush` / `resdg` cu `dg:1` din `FIELDS`)
 Atenție: `f_spire.jpg` e folosit și în panoul Spire (`spBox`) – acolo îl lăsăm, schimbăm doar fundalul de luptă.
-- #M8 Eternal Spire ✅ primit 1 dec (`art/M8_spire.png` → `assets/map_spire.jpg`, v0.82.0; cercul magic = `ring`, flăcările = `glow`; dungeon-urile din `NEW_MAPS` nu mai sunt sărite) · #M9 Boss Rush ✅ primit 1 dec (`art/M9_rush.png` → `assets/map_rush.jpg`, v0.83.0: focul = `emit fire` + `glow`, poarta/luna pulsează, cercul de rune = `ring`) · #M10 Resource Dungeon ⏳ trimis 1 dec
+- #M8 Eternal Spire ✅ primit 1 dec (`art/M8_spire.png` → `assets/map_spire.jpg`, v0.82.0; cercul magic = `ring`, flăcările = `glow`; dungeon-urile din `NEW_MAPS` nu mai sunt sărite) · #M9 Boss Rush ✅ primit 1 dec (`art/M9_rush.png` → `assets/map_rush.jpg`, v0.83.0: focul = `emit fire` + `glow`, poarta/luna pulsează, cercul de rune = `ring`) · #M10 Resource Dungeon ✅ primit 1 dec (`art/M10_resdg.png` → `assets/map_resdg.jpg`, v0.84.0)
 
 ### #M8 – DUNGEON „THE ETERNAL SPIRE” (`spire`) – 1024x1536 (portret) – ✅ primit 1 dec – ref `art/ref/M8_spire_ref.jpg`
 ```
@@ -64,8 +64,13 @@ Atenție: `f_spire.jpg` e folosit și în panoul Spire (`spBox`) – acolo îl l
 #M9 DUNGEON MAP – BOSS RUSH, ARENA OF CHAMPIONS. Game battle background for a mobile fantasy RPG, portrait 1024x1536. Style: exactly like the attached MAP 1, MAP 4 and the SPIRE map – bright, glossy, hand-painted chibi-fantasy mobile game art, rich colors, soft glowing light, clean shapes, high detail. SIDE VIEW (like a 2D side-scroller), NOT perspective: the walkable ground is a FLAT horizontal strip across the WHOLE width from 70% to 90% of the image height (heroes and monsters walk left-right on it, feet at 85% from the top); below 90% only a little foreground (stone edge, small embers). Theme: an epic demon champions' arena – a huge dark red and gold colosseum with a giant horned demon statue and a glowing red portal gate in the middle of the back wall, crowds of tiny shadow spectators on the stands, red war banners with gold trims, fire braziers, a blood-red moon in a dark crimson sky, glowing red rune lines on the dark stone arena floor as the flat ground. Keep the top 12% and the left/right edges calm and simple (menu icons go there). No characters, no monsters, no text, no UI.
 ```
 
-### #M10 – DUNGEON „RESOURCE DUNGEON – THE TREASURE MINE” (`resdg`) – 1024x1536 (portret) – trimis 1 dec – ref `art/ref/M10_resdg_ref.jpg`
+### #M10 – DUNGEON „RESOURCE DUNGEON – THE TREASURE MINE” (`resdg`) – 1024x1536 (portret) – ✅ primit 1 dec – ref `art/ref/M10_resdg_ref.jpg`
 Boss-ul de aici = Treasure Golem care trage un vagonet (`cart`), deci șinele pe podea se potrivesc.
 ```
 #M10 DUNGEON MAP – RESOURCE DUNGEON, THE TREASURE MINE. Game battle background for a mobile fantasy RPG, portrait 1024x1536. Style: exactly like the attached MAP 1, MAP 6 and the SPIRE map – bright, glossy, hand-painted chibi-fantasy mobile game art, rich colors, soft glowing light, clean shapes, high detail. SIDE VIEW (like a 2D side-scroller), NOT perspective: the walkable ground is a FLAT horizontal strip across the WHOLE width from 70% to 90% of the image height (heroes and monsters walk left-right on it, feet at 85% from the top); below 90% only a little foreground (gold coins, gems, small rocks). Theme: a royal treasure vault deep in a mine – a big cave hall full of mountains of gold coins, open treasure chests overflowing with jewels, golden statues, huge glowing blue and purple crystals, wooden mine beams with warm lanterns, a giant round golden vault door in the back wall, sparkling gold dust in the air, a flat stone floor with a straight mine rail track running left-right as the flat ground. Keep the top 12% and the left/right edges calm and simple (menu icons go there). No characters, no monsters, no text, no UI.
 ```
+
+## ✅ GATA (1 dec, v0.84.0): toate hărțile de battle sunt noi
+Capitole: `map1` sat (cap. 1), `map2` mlaștină (2), `map3` peșteră de cristal (3), `map4` vulcan (4), `map5` gheață (6), `map6` mina de cristale (7), `map7` ruinele scufundate (8); Gauntlet (5, 10…) le amestecă. Dungeon-uri: `map_spire`, `map_rush`, `map_resdg`.
+Șterse: toate `f_*.jpg` în afară de `f_spire.jpg` (folosit doar în panoul Spire – `spBox`; se poate înlocui cu `map_spire.jpg` dacă Marius vrea).
+Idei pentru mai târziu (doar dacă cere Marius): câte 2-3 variante pe capitol (acum `swamp1..3` etc. folosesc aceeași hartă), hărți pentru capitolele noi.

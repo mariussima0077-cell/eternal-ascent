@@ -21,3 +21,7 @@ Descrierea petului (la fel în toate prompturile): „small cute but brave chibi
 
 ## #P2 – PET IDLE (trimis 1 dec) – referință `art/ref/P2_pet_idle_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, fond verde, spre DREAPTA, poza 1 din concept, buclă de respirație (8 = ca 1), picioarele pe aceeași linie.
+✅ Poza #P2 primită ca GIF animat 380×508, 8 cadre (`art/pet/P2_pet_idle.gif`) → cadrele în `art/pet/f1_idle/0-7.png` (picioarele la y≈406, calitatea bună).
+
+## #P3 – PET RUN (trimis 1 dec) – referință `art/ref/P3_pet_run_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, spre DREAPTA, galop pe loc (buclă), aceeași mărime ca idle.

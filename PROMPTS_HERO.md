@@ -62,3 +62,8 @@ Fără cadre interpolate / efecte adăugate de Claude (regula lui Marius de la T
 Plan Eternal Ascent: #9 efectul DRAGONFIRE pe fiecare monstru (8 cadre, apoi 3 părți = 24), #10 BURN (efect pe monstru + iconiță), apoi lovit/KO.
 ✅ Poza #9 primită (`art/09_ult_fx.png`). **v0.68.0:** `assets/fx_dragonfire.webp` (marginile celulelor estompate ca `fade_cell.py`, negrul → transparență în poză; `mix-blend-mode:screen` NU merge peste hartă – apare pătrat negru). `ULTFX[0]` + `ultFxOn(t)` în index.html: efectul pe FIECARE monstru (înălțime = 1,55 × monstrul, impact jos), damage-ul de la cadrul 4 al efectului. Explozia CSS veche (`fireboom`) oprită când există planșă.
 ### #9 în 3 părți (24 cadre) ca eroul – ✅ #9-1 primit 1 dec (`art/09_1_fx_part1.png` → `art/fx/dragonfire_p1/`, `tools/cut_fx.py` aliniază cercul pe fiecare rând) – #9-1 trimis 30 nov (pozițiile 1-3, `art/ref/09_1_fx_part1_ref.jpg`), ✅ #9-2 primit (`art/fx/dragonfire_p2/`), #9-2 trimis 1 dec (pozițiile 3-5, `art/ref/09_2_fx_part2_ref.jpg`), #9-3 trimis 1 dec (pozițiile 5-8, `art/ref/09_3_fx_part3_ref.jpg`).
+- ✅ #9-3 primit ca GIF (8 cadre 380×508, `art/09_3_fx_part3.gif` → planșă `art/09_3_fx_part3.png` → `art/fx/dragonfire_p3/`).
+✅✅ **v0.69.0:** efectul DRAGONFIRE în **24 cadre** pe fiecare monstru (`assets/fx_dragonfire.webp` 8×3 celule 288×384; `ULTFX[0]` frames 24, fd .055, impact 11). Previzualizare `art/fx/dragonfire_preview.gif`.
+
+## #10 – BURN (status după ultimate, ca la Torque) – trimis 1 dec – referință `art/ref/10_burn_ref.jpg`
+Flăcări mici în buclă PE monstru (8 cadre, fond negru), cât timp arde (4 s, damage în timp). Apoi iconița de status (#10b).

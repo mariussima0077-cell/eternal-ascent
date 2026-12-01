@@ -13,7 +13,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.68.0';
+window.EA_VER='0.69.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -39,6 +39,7 @@ window.EA_VER='0.68.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -4236,7 +4237,7 @@ const ULT_NAMES=['DRAGONFIRE WRATH','CRIMSON ARC','DRAGONFLAME ASSAULT',"DRAGON 
    enemy in a few pulses, timed with the rest of the hero's own animation, with a small burst on each target. */
 /* v0.68 (Marius, ca la Torque): efectul ultimate-ului desenat PE FIECARE MONSTRU – planșa lui (8 cadre, fond negru → „screen”).
    Damage-ul începe la cadrul de impact al efectului (cadrul 4). */
-const ULTFX=[{sheet:"assets/fx_dragonfire.webp",cols:4,rows:2,frames:8,fd:.075,impact:3,h:1.55}];
+const ULTFX=[{sheet:"assets/fx_dragonfire.webp",cols:8,rows:3,frames:24,fd:.055,impact:11,h:1.55}];   /* 24 cadre (3 părți), impactul = cadrul 4 din partea 2 */
 function ultFxOn(t){ const F=ULTFX[P_.awk||0]; if(!F||!t.el) return 0;
   const mh=t.el.offsetHeight, fh=mh*F.h, fw=fh*.75, el=document.createElement('div'); el.className='ultfx';
   el.style.cssText=`width:${fw}px;height:${fh}px;left:${t.x+(t.knock||0)+t.el.offsetWidth/2-fw/2}px;top:${t.el.offsetTop+(t.y||0)+mh-fh*.89}px;background-image:url(${F.sheet});background-size:${F.cols*100}% ${F.rows*100}%`;

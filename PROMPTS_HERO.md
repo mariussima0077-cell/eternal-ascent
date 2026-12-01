@@ -615,3 +615,28 @@ Animation facing LEFT: 1 stance · 2 raising the hammer · 3 hammer high over th
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (crown and cape too), same size as the walk, feet on the same ground line. Do NOT draw lines between the cells.
 Animation facing LEFT: 1 standing · 2 the front fist glows purple · 3 pulling the fist back · 4 lunging forward · 5 IMPACT: a huge glowing amethyst punch far to the LEFT, purple crystal shards exploding · 6 follow-through · 7 pulling back · 8 back to standing (same as walk frame 1). No text, no ground, no shadow, no other objects.
 ```
+
+(1 dec, Marius: „next” fără poze → pregătite în avans prompturile care nu depind de attack.)
+
+## #43 – CRYSTAL GOLEM HIT + DEATH (PREGĂTIT 1 dec) – referință `art/ref/43_golem_ref.jpg`
+```
+#43 – CRYSTAL GOLEM HIT + DEATH – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same crystal golem as in the reference and in its walk sheet (stocky dark grey stone body, glowing blue-purple crystal clusters, glowing blue eyes and jagged glowing mouth, blue glowing cracks, big stone fists).
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell, same size as the walk, on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 hit – flinches back, small stone chips flying · 2 back to standing · 3 big hit – the chest cracks glow brighter, staggering · 4 falling to its knees, crystals cracking · 5 breaking apart, falling backward to the RIGHT · 6 crashing down, stones and crystal shards scattering · 7 a pile of broken stones, the blue glow fading · 8 a still pile of dark rocks and dull crystals, no glow. No text, no ground, no shadow, no other objects.
+```
+
+## #47 – CRYSTAL WARDEN – CRYSTAL WARD (PREGĂTIT 1 dec) – referință `art/ref/47_dwarf_ref.jpg`
+În joc: la ~7 s lovește cristalele din pământ (lovitură grea) și 5 s are o armură de cristal care întoarce damage-ul; impactul la cadrul 6.
+```
+#47 – CRYSTAL WARDEN – CRYSTAL WARD – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same Crystal Warden as in the reference and in its walk sheet (stocky dwarf, horned steel helmet with a purple crystal, glowing blue eyes, braided grey beard, dark steel and bronze armor with purple crystals, blue crystal war hammer, round bronze shield with a purple crystal star). Use the RIGHT pose of the reference (the crystal barrier).
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (hammer and barrier too), same size as the walk, on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 stance · 2 raising the hammer, the crystals on his armor glow · 3 hammer high · 4 slamming the hammer into the ground · 5 blue crystal spikes burst from the ground in front of him to the LEFT · 6 IMPACT: big crystal spikes at full height, crystal shards flying · 7 he raises the shield and a glowing blue crystal barrier forms around him · 8 standing in the stance, surrounded by a soft glowing blue crystal barrier. Crystals blue and purple, NOT green. No text, no ground, no shadow, no other objects.
+```
+
+## #52 – THE AMETHYST KING – AMETHYST CALL (PREGĂTIT 1 dec) – referință `art/ref/52_cking_ref.jpg`
+În joc: la ~8 s cristalele erup și se ridică 2 golemi de cristal în fața lui; impactul la cadrul 6.
+```
+#52 – THE AMETHYST KING – AMETHYST CALL – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Amethyst King as in the reference and in its walk sheet (huge dark stone giant king, purple beard, glowing violet eyes, crown of gold and purple crystals, purple crystal clusters, glowing amethyst heart, gold armor and bracers, purple-and-gold royal cape, massive stone fists). Use the RIGHT pose of the reference (fist raised, crystals rising).
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (crown, cape and crystals too), same size as the walk, on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 standing · 2 the amethyst heart glows brighter · 3 raising one fist high, purple energy around it · 4 fist high, roaring, purple light swirling · 5 slamming the fist down · 6 IMPACT: big purple amethyst crystals erupt from the ground all around him, purple light burst · 7 the crystals glowing and fading, purple sparks · 8 back to standing. Purple and gold, NOT green. No text, no ground, no shadow, no other objects.
+```

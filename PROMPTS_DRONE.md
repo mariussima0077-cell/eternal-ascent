@@ -33,3 +33,10 @@ Mărime: 1536x1024 (ca posterul vechi 960×640, 3:2). Aceeași așezare ca poste
 
 ## #D4 – DRONE SKILL ICONS (trimis 1 dec) – referință `art/ref/D4_drone_icons_ref.jpg` (`tools/make_ref_drone_icons.py`)
 1024x1024, 2×2 iconițe de 512×512 pe verde, ramă rotundă aurie (ca iconițele petului #P8): 1 ARCANE BOLT, 2 CHAIN SPARK, 3 FOCUS LENS, 4 ARCANE OVERDRIVE. Înlocuiesc SVG-urile din cod (`DSK_ICON`) pe pagina DRONES și în DRONE SKILLS → `assets/ui/drone/dsk_bolt|chain|lens|beam.webp`.
+✅ Poza #D4 primită (`art/drone/D4_drone_icons.png`, 1254×1254) → 2×2, verdele scos → `assets/ui/drone/dsk_bolt|chain|lens|beam.webp` (160×160). ✅✅ **v0.92.0:** iconițele noi pe pagina DRONES (rândurile SKILLS) și în fereastra DRONE SKILLS (`DSK_ICON` = pozele, nu mai sunt SVG).
+
+# ANIMAȚIILE DRONEI (forma 1 întâi)
+Ordinea: #D5 idle (plutire 8 cadre) → #D6 atac ARCANE BOLT (8 cadre, trage din ochi) → #D7 proiectilul bolt (negru) → #D8 impactul pe monstru (negru) → #D9 CHAIN SPARK (fulgerul, negru) → apoi formele 2-4 (+ raza OVERDRIVE la forma 4). Referințele: `tools/make_ref_drone_anim.py`.
+
+## #D5 – DRONE IDLE (trimis 1 dec) – referință `art/ref/D5_drone_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, fond verde, spre DREAPTA, `form1.png` în cadrul 1; plutire ușoară, aripioarele de cristal vibrează, inelul se rotește, ochiul pulsează; 8 → 1 buclă.

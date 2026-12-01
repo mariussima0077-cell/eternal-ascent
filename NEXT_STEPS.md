@@ -23,11 +23,11 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 4. ⏳ MONȘTRII refăcuți (Marius: „nu au legătură” cu eroul): ✅ #12 GOBLIN concept. ✅ #13 GOBLIN WALK. ✅ #14 GOBLIN ATTACK. ✅ v0.72.0: goblinul nou în joc. ✅ #15 hit/death → ✅ v0.75.0 GOBLINUL GATA (lovit + moarte). ✅ #16 ORC concept. ✅ #17 ORC WALK. ⏳ #18 ORC ATTACK trimis → #19 rage, #20 hit/death; apoi orc, boss, ceilalți. #11 lovit/KO erou mai târziu. Celelalte hărți pe rând (fiecare capitol: `NEW_MAPS[id]`). Apoi formele 2-4 (`HERO_SKINS[1..3]`, `FORM_SKIN`), drone.
 5. ⏳ **PETUL refăcut de la zero** (1 dec, Marius: „ca la Torque: pagină, animații, atac, tot”, în paralel cu monștrii – alt chat) → planul și prompturile în `PROMPTS_PET.md`. ✅ #P1 concept (`art/pet/P1_pet_concept.png`). ✅ #P2 idle (`art/pet/f1_idle/`). ✅ #P3 run (`art/pet/f1_run/`). ✅ #P4 atac (`art/pet/f1_atk/`). ✅ #P5 skill. ✅✅ **v0.77.0: Moonlight Pup nou în joc** (idle, run, atac, urlet). ⏳ #P6 efect gheare pe monstru.
 
-- 1 dec, v0.72.0: **hărțile vechi scoase** (22 de poze ale capitolelor, nu aveau legătură cu eroul nou) – toate capitolele pe harta 1 până vin cele noi. Plan: o hartă nouă pe capitol, #M2 MAP 2 Cursed Swamp ✅ (v0.73.0, capitolul 2) → #M3 Crystal Depths ✅ (v0.74.0, cap. 3), #M4 Burning Wastes ✅ (v0.76.0, cap. 4), #M5 Frozen Throne ✅ (v0.78.0, cap. 6), #M6 Crystal Mines ⏳ trimis, #M7 Sunken Ruins, apoi dungeon-urile (Spire, Boss Rush, Resource) – detalii și prompturi în `PROMPTS_MAPS.md`.
+- 1 dec, v0.72.0: **hărțile vechi scoase** (22 de poze ale capitolelor, nu aveau legătură cu eroul nou) – toate capitolele pe harta 1 până vin cele noi. Plan: o hartă nouă pe capitol, #M2 MAP 2 Cursed Swamp ✅ (v0.73.0, capitolul 2) → #M3 Crystal Depths ✅ (v0.74.0, cap. 3), #M4 Burning Wastes ✅ (v0.76.0, cap. 4), #M5 Frozen Throne ✅ (v0.78.0, cap. 6), #M6 Crystal Mines ✅ (v0.79.0, cap. 7), #M7 Sunken Ruins ⏳ trimis, apoi dungeon-urile (Spire, Boss Rush, Resource) – detalii și prompturi în `PROMPTS_MAPS.md`.
 
 - ⚠ 1 dec: v0.76.0 avea un conflict git rămas în `index.html` → jocul nu pornea; reparat în v0.77.0. **Verificați înainte de fiecare push:** `grep -n "^<<<<<<<" index.html` = nimic.
 
-**Lipsesc:** poza #M6 Crystal Mines, harta #M7 + 3 dungeon-uri, poza #P6 efect gheare pet, pozele orcului (#16+), #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
+**Lipsesc:** poza #M7 Sunken Ruins + 3 dungeon-uri, poza #P6 efect gheare pet, pozele orcului (#16+), #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
 
 **⚠️ 2 chaturi lucrează în paralel (monștri/hărți + pet):** `git pull` chiar înainte de `tools/build.py`, versiunea = următoarea după cea de pe `main`.
 

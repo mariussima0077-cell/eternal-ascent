@@ -26,3 +26,6 @@ Mărime: 1024x1536 (portret). Pagina veche `assets/ui/drone_bg.webp` e 841×1870
 Testat pe telefon 360 px (forma 1, forma 3 la EVOLVE, luptă cu toate 4 formele), 0 erori.
 
 ## Urmează: #D3 poster NEW DRONE (fereastra când se deblochează drona, acum `drone_poster.webp` vechi) → #D4 iconițele celor 4 skilluri (acum SVG din cod) → animațiile formei 1 (idle plutire, atac ARCANE BOLT, proiectil, impact).
+
+## #D3 – NEW DRONE POSTER (trimis 1 dec) – referință `art/ref/D3_drone_poster_ref.jpg` (`tools/make_ref_drone_poster.py`)
+Mărime: 1536x1024 (ca posterul vechi 960×640, 3:2). Aceeași așezare ca posterul vechi, dar cu dronele noi și nivelurile corecte (vechiul scria Lv.30/60/100 – greșit; corect Lv.1/50/100/150). În joc: fereastra NEW DRONE! (`droneUnlock`, `u-drone_poster`) → fișier nou `assets/ui/drone_poster2.webp`.

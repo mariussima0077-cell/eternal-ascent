@@ -202,3 +202,14 @@ Size 1024x1024, flat pure green #00FF00 background around the icon.
 Inside the frame: deep blue background, the hero from the chest up, calm and determined, holding his greatsword in front of him, protected by a glowing golden dome-shaped barrier made of dragon-scale hexagons with a golden dragon head emblem on its front, soft blue and gold light around it.
 No text, no letters, no small extra symbols, crisp clean edges, the icon centered and about 900 px wide.
 ```
+✅ #U5 primit (`art/U5_shield_icon.png` → `assets/ui/sk_shield.webp` 256×256). **v0.117.0:** iconița nouă pe pagina SKILLS / pagina eroului.
+
+## #U6 – SCUTUL INDOMITABLE SHIELD pe erou (8 cadre, fond NEGRU) – PREGĂTIT, netrimis încă (Marius s-a oprit 1 dec) – referință `art/ref/U6_shield_dome_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, doar domul (fără erou). În joc: înlocuiește scutul VECHI pixel-art care se rotește (`assets/shield.webp`, `orbitEl`) + cercul roz CSS; se joacă o dată când pasivul ridică scutul (`C.shieldCd`, `play('cast'…)` în bucla de luptă, ~linia „passive Aegis”), ca `petShFx()` (h ~1.42, gy după poză).
+```
+#U6 – INDOMITABLE SHIELD DOME – Eternal Ascent. Visual effect sprite sheet for a 2D mobile RPG, glossy painted dark-fantasy style, the same golden dragon-scale barrier as in the reference icon (glowing golden hexagon dome, golden dragon head emblem, soft blue and gold light).
+Size 1536x1024, pure black #000000 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell.
+Draw ONLY the shield effect, NO character: an empty space the size and shape of a small chibi knight standing in the middle-bottom of each cell (see the grey shape in the reference), and the barrier forming around that space.
+Animation: 1 golden sparks on the ground at the feet · 2 glowing golden hexagons rise from the ground · 3 the hexagons grow up and around into a half dome · 4 the dome closes over the head and a golden dragon head emblem lights up on its front (brightest flash) · 5 the full dome shines · 6 the full dome with soft blue sparkles · 7 the dome fades, hexagons dissolving · 8 only a faint golden glow at the feet. Same size and position in all 8 frames. No text, no ground, no other objects.
+```
+Apoi: iconița ULT nouă (eroul nou, ca #U2/#U5) pentru Dragonfire Wrath (`ui/ult_icon.webp`, acum eroul vechi).

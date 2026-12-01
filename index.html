@@ -6,6 +6,41 @@
 #sideAnn,#sideEvent,#sideMail,#btnAnn,#ldAnn{display:none!important}
 
 
+/* v0.162: pagina AFK cu fundalul lui Marius (#AFK1, assets/ui/afk_bg.webp 716x1536); pozițiile în % din poză */
+.panel.afk3{padding:0!important;display:grid!important;place-items:center;align-content:center;overflow:hidden!important;
+  background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url(assets/ui/afk_bg.webp) center/cover!important}
+.afk3 .ak3{position:relative;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .4661))!important;aspect-ratio:716/1536;container-type:inline-size;
+  background:url(assets/ui/afk_bg.webp) 0 0/100% 100% no-repeat;animation:pagein .28s ease-out}
+.afk3 .ak3>*{position:absolute;box-sizing:border-box;margin:0}
+.afk3 .ak3-t{display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:var(--display);color:#fff3cf}
+.afk3 .ak3-title{left:14.9%;top:6.64%;width:70%;height:3.91%;font-weight:900;font-size:7cqw;letter-spacing:.14em;
+  background:linear-gradient(180deg,#fff6dc,#f0cf86 55%,#c9973f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .5cqw 0 #2a0604)}
+.afk3 .ak3-scene{left:6.4%;top:13.7%;width:87.3%;height:24.1%;border-radius:1.6cqw;overflow:hidden;background-size:cover;background-position:50% 78%;box-shadow:inset 0 -12cqw 10cqw -6cqw rgba(0,0,0,.6)}
+.afk3 .ak3-scene .ak-hero{position:absolute;left:50%;bottom:5%;height:80%;aspect-ratio:480/400;transform:translateX(-58%);background-size:800% 700%;background-repeat:no-repeat;animation:akidle .8s steps(8) infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+.afk3 .ak3-scene .ak-zz{position:absolute;left:0;right:0;bottom:3%;text-align:center;font:italic 600 4cqw var(--body);color:#f2e6cc;text-shadow:0 1px 4px #000}
+.afk3 .ak3-stage{left:8.8%;top:14.91%;width:20%;height:2.3%;border-radius:1cqw;background:linear-gradient(180deg,#3a2a14,#1c140a);border:.4cqw solid #c9973f;box-shadow:0 0 0 .3cqw #2a1a08,0 .6cqw 1.4cqw rgba(0,0,0,.6);font:700 3.1cqw var(--display);letter-spacing:.08em;color:#e9d6ae;z-index:2}
+.afk3 .ak3-stage b{color:#ffd84a;margin-left:.25em}
+.afk3 .ak3-bar{left:15.6%;top:43.1%;width:77.6%;height:2.45%;border-radius:4cqw;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.afk3 .ak3-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4cqw;background:linear-gradient(180deg,#ffe48a,#e0a63a 55%,#a8701c);box-shadow:0 0 3cqw rgba(255,200,80,.6);animation:akfill 1s cubic-bezier(.2,.8,.2,1) both}
+.afk3 .ak3-bar span{position:relative;font:700 3.2cqw var(--display);letter-spacing:.1em;color:#fff;text-shadow:0 0 2px #000,0 1px 3px #000}
+.afk3 .ak3-bar b{color:#fff3d6}
+.afk3 .ak-tile{display:grid;justify-items:center;align-content:center;gap:0;padding:0;background:none;border:0;box-shadow:none;animation:akpop .45s .15s both}
+.afk3 .ak3-g{left:5.2%;top:49.9%;width:41.3%;height:13.9%}.afk3 .ak3-x{left:53.4%;top:49.9%;width:41.6%;height:13.9%;animation-delay:.25s}
+.afk3 .ak-tile i{width:19cqw;aspect-ratio:1;background-size:contain;background-repeat:no-repeat;background-position:center;filter:drop-shadow(0 0 3cqw rgba(255,200,80,.45))}
+.afk3 .ak-tile.akx i{filter:drop-shadow(0 0 3cqw rgba(190,110,255,.55))}
+.afk3 .ak-tile b{font:900 7.2cqw var(--display);color:#ffd84a;text-shadow:0 0 3cqw rgba(255,200,60,.55),0 .5cqw 0 #3a2404;font-variant-numeric:tabular-nums;line-height:1.1}
+.afk3 .ak-tile.akx b{color:#f1ddff;text-shadow:0 0 3cqw rgba(190,110,255,.6),0 .5cqw 0 #220c3a}
+.afk3 .ak-tile span{font:700 3.2cqw var(--display);letter-spacing:.24em;color:#cdbd9c}
+.afk3 .ak3-lh{left:14.8%;top:67.1%;width:70.4%;height:2.5%;font:800 3.6cqw var(--display);letter-spacing:.2em;color:#fff3cf;text-shadow:0 .4cqw 0 #3a0806,0 0 1cqw #000}
+.afk3 .ak3-tray{left:5.8%;top:72.9%;width:88.4%;height:14.6%;overflow-y:auto;display:grid;align-items:center}
+.afk3 .ak-items{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.6cqw;padding:1.6cqw;background:none;border:0}
+.afk3 .ak-items .pick{min-width:0!important;max-width:none!important;width:100%!important;height:auto!important;aspect-ratio:1;margin:0!important;animation:akpop .4s both}
+.afk3 .ak-none{background:none;border:0;padding:0;font:italic 500 3.8cqw var(--body);color:#a99a80;text-align:center}
+.afk3 .ak3-btn{top:91.75%;width:38.6%;height:4.3%;background:none!important;border:0!important;box-shadow:none!important;padding:0;cursor:pointer;
+  font:900 4.2cqw var(--display);letter-spacing:.1em;color:#fff;text-shadow:0 .5cqw 0 rgba(0,0,0,.55),0 0 1cqw rgba(0,0,0,.5)}
+.afk3 .ak3-eq{left:6.85%;color:#3a2404;text-shadow:0 1px 0 rgba(255,240,190,.6)}.afk3 .ak3-ok{left:54.7%}
+.afk3 .ak3-eq[disabled]{font-size:3.4cqw;opacity:.85}
+.afk3 .ak3-btn:active{transform:scale(.96)}
 /* v0.160: pagina AFK REWARDS nouă */
 .panel.afk2{gap:12px;align-content:safe center;background:radial-gradient(120% 70% at 50% 30%,rgba(40,70,110,.35),transparent 70%),linear-gradient(180deg,rgba(6,10,18,.55),rgba(14,8,4,.75))!important}
 .afk2 .ak-head{display:flex;align-items:center;justify-content:center;gap:10px}
@@ -188,7 +223,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.162.0';
+window.EA_VER='0.163.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -214,6 +249,7 @@ window.EA_VER='0.162.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5174,19 +5210,19 @@ function afkCheck(){ if(gameEl.hidden) return; const now=Date.now(), last=+P_.af
   r.items.sort((a,b)=>deltaFor(b)-deltaFor(a)||b.r-a.r);   // v0.159: cele mai bune primele
   /* v0.160 (Marius: „remake pagină”): pagina AFK nouă – eroul pe harta etapei, timpul pe bară, gold + XP pe plăci, prada în grilă */
   const FD=FIELDS.find(x=>x.id===stageFieldOf(r.p.ch,r.p.st))||FIELDS[0], cnt=Math.min(sec,afkMax()), tot=r.gold+r.salv.gold, better=r.items.some(it=>deltaFor(it)>0);
-  openPanel(`<div class="ak-head"><i class="ak-orn"></i><h2>AFK REWARDS</h2><i class="ak-orn r"></i></div>
-    <div class="ak-scene" style="background-image:url(${FD.img||'assets/map1.jpg'})"><i class="ak-hero" style="background-image:url(${HERO_SKINS[0].sheet})"></i>
-      <span class="ak-stage">STAGE <b>${r.p.ch}-${r.p.st}</b></span><span class="ak-zz">Your hero kept fighting</span></div>
-    <div class="ak-time"><div class="ak-tl"><span>⏳ AWAY <b>${afkTxt(cnt)}</b></span><small>MAX ${afkMax()/3600}H${sec>afkMax()?' · FULL':''}</small></div><div class="ak-bar"><i style="width:${Math.min(100,cnt/afkMax()*100).toFixed(1)}%"></i></div></div>
-    <div class="ak-res"><div class="ak-tile gold"><i style="background-image:url(${UI.hi_gold})"></i><b data-to="${tot}">+0</b><span>GOLD</span></div>
-      <div class="ak-tile akx"><i style="background-image:url(${UI.hi_xp})"></i><b data-to="${r.xp}">+0</b><span>XP</span></div></div>
-    <div class="ak-lh"><span>LOOT</span><b>${r.items.length} ITEM${r.items.length===1?'':'S'}</b></div>
-    ${r.items.length?`<div class="ak-items" id="afkItems">${afkIt(r.items)}</div>`:'<p class="ak-none">No equipment this time · 2 items per hour away</p>'}
-    <div class="ak-btns">${better?'<button class="lvbtn" id="afkEq">EQUIP BEST ▲</button>':''}<button class="lvbtn promo" id="afkOk">CLAIM</button></div>`,'afkp afk2'); { const pc=document.getElementById('panelClose'); if(pc) pc.remove() }
+  openPanel(`<div class="ak3"><div class="ak3-t ak3-title">AFK REWARDS</div>
+    <div class="ak3-scene" style="background-image:url(${FD.img||'assets/map1.jpg'})"><i class="ak-hero" style="background-image:url(${HERO_SKINS[0].sheet})"></i><span class="ak-zz">Your hero kept fighting</span></div>
+    <div class="ak3-t ak3-stage">STAGE <b>${r.p.ch}-${r.p.st}</b></div>
+    <div class="ak3-bar"><i style="width:${Math.min(100,cnt/afkMax()*100).toFixed(1)}%"></i><span>AWAY <b>${afkTxt(cnt)}</b> · MAX ${afkMax()/3600}H${sec>afkMax()?' · FULL':''}</span></div>
+    <div class="ak-tile ak3-g"><i style="background-image:url(${UI.hi_gold})"></i><b data-to="${tot}">+0</b><span>GOLD</span></div>
+    <div class="ak-tile akx ak3-x"><i style="background-image:url(${UI.hi_xp})"></i><b data-to="${r.xp}">+0</b><span>XP</span></div>
+    <div class="ak3-t ak3-lh">LOOT · ${r.items.length} ITEM${r.items.length===1?'':'S'}</div>
+    <div class="ak3-tray">${r.items.length?`<div class="ak-items" id="afkItems">${afkIt(r.items)}</div>`:'<p class="ak-none">No equipment this time<br>2 items per hour away</p>'}</div>
+    ${better?'<button class="ak3-btn ak3-eq" id="afkEq">EQUIP BEST ▲</button>':'<button class="ak3-btn ak3-eq" disabled>BEST EQUIPPED ✓</button>'}<button class="ak3-btn ak3-ok" id="afkOk">CLAIM</button></div>`,'afkp afk3');  { const pc=document.getElementById('panelClose'); if(pc) pc.remove() }
   document.querySelectorAll('#panel .ak-tile b[data-to]').forEach(b=>{ const to=+b.dataset.to, t0=performance.now(), D=900;
     const f=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); b.textContent='+'+fmt(Math.round(to*e)); if(k<1&&b.isConnected) requestAnimationFrame(f) }; requestAnimationFrame(f) });
   const bind=()=>document.querySelectorAll('#panel [data-sw]').forEach((b,i)=>{ b.style.animationDelay=(.35+i*.06)+'s'; b.onclick=()=>{ sfxClick(); const f=allItems().find(x=>x.id===+b.dataset.sw); if(f) openItemSheet(f) } }); bind();
-  { const eb=document.getElementById('afkEq'); if(eb) eb.onclick=()=>{ sfxClick(); autoEquip(); const box=document.getElementById('afkItems'); if(box){ box.innerHTML=afkIt(r.items); bind() } eb.remove() } }
+  { const eb=document.getElementById('afkEq'); if(eb) eb.onclick=()=>{ sfxClick(); autoEquip(); const box=document.getElementById('afkItems'); if(box){ box.innerHTML=afkIt(r.items); bind() } eb.disabled=true; eb.removeAttribute("id"); eb.textContent="BEST EQUIPPED ✓" } }
   document.getElementById('afkOk').onclick=()=>{ sfxClick(); closePanel() } }
 setInterval(()=>{ if(!gameEl.hidden&&document.visibilityState==='visible'){ P_.afkT=Date.now(); saveP() } },20000);   // playing = not AFK
 document.addEventListener('visibilitychange',()=>{ if(gameEl.hidden) return;

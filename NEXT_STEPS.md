@@ -23,6 +23,8 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 4. ⏳ MONȘTRII refăcuți (Marius: „nu au legătură” cu eroul): ✅ #12 GOBLIN concept. ⏳ #13 GOBLIN WALK trimis → #14 attack, #15 hit/death; apoi orc, boss, ceilalți. #11 lovit/KO erou mai târziu. Celelalte hărți pe rând (fiecare capitol: `NEW_MAPS[id]`). Apoi formele 2-4 (`HERO_SKINS[1..3]`, `FORM_SKIN`), drone.
 5. ⏳ **PETUL refăcut de la zero** (1 dec, Marius: „ca la Torque: pagină, animații, atac, tot”, în paralel cu monștrii – alt chat) → planul și prompturile în `PROMPTS_PET.md`. ✅ #P1 concept (`art/pet/P1_pet_concept.png`). ⏳ #P2 idle trimis.
 
-**Lipsesc:** poza #P2 idle pet, pozele #13-#15 goblin, #11 KO erou, hărțile capitolelor 2+, iconița aplicației făcută de Marius (acum e provizorie).
+- 1 dec, v0.72.0: **hărțile vechi scoase** (22 de poze ale capitolelor, nu aveau legătură cu eroul nou) – toate capitolele pe harta 1 până vin cele noi. Plan: o hartă nouă pe capitol, #M2 MAP 2 Cursed Swamp trimis → #14 Crystal Depths, #15 Burning Wastes, #16 Frozen Throne, #17 Crystal Mines, #18 Sunken Ruins, apoi dungeon-urile (Spire, Boss Rush, Resource) – detalii în `PROMPTS_HERO.md` („HĂRȚI NOI”).
+
+**Lipsesc:** poza #M2 MAP 2 swamp, hărțile #M3-#M7 + 3 dungeon-uri, poza #P2 idle pet, pozele #13-#15 goblin, #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
 
 **Regula lui Marius (30 nov):** la sfârșitul fiecărui pas se salvează tot pe GitHub (`NEXT_STEPS.md`, `PROMPTS_HERO.md`, pozele în `art/`), ca un chat nou să știe exact unde am rămas. Un singur prompt odată.

@@ -13,7 +13,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.71.0';
+window.EA_VER='0.72.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -39,6 +39,8 @@ window.EA_VER='0.71.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
+
 
 
 
@@ -2843,14 +2845,14 @@ document.getElementById('btnStart').onclick=()=>{sfxStart(); ign.classList.remov
    air:   ambient particles {dust, leaves, motes, embers}
    ===================================================================== */
 const FIELDS=[
- {id:'village',name:'Riverside Village',sub:'THE ROAD BEGINS',img:"assets/f_village.jpg",
+ {id:'village',name:'Riverside Village',sub:'THE ROAD BEGINS',img:"assets/map1.jpg",
   glow:[{x:22.8,y:24.8,w:14,h:9,c:'255,190,90',a:'flick'},{x:80.5,y:33.2,w:7,h:5,c:'255,180,80',a:'flick'},{x:33,y:33.5,w:5,h:3,c:'255,180,80',a:'flick'},{x:43.5,y:34,w:5,h:3,c:'255,180,80',a:'flick'}],
   fall:[{x:79,y:16,w:6,h:9},{x:69,y:24.5,w:6,h:10},{x:80,y:40.5,w:8,h:5.5},{x:51,y:39.5,w:9,h:5}],
   sparkle:[{x:55,y:44,w:40,h:9}],
   sway:[{x:10.6,y:33.5,rx:6,ry:10,ox:10,oy:26}],
   emit:[{k:'smoke',x:90.5,y:24}],
   air:{dust:{n:34,c:'255,235,170'},leaves:{n:7,c:['120,160,40','150,180,50','190,170,60'],from:[0,40,0,15]}}},
- {id:'mine',name:'Crystal Mines',sub:'DEEP BELOW THE MOUNTAIN',img:"assets/f_mine.jpg",
+ {id:'mine',name:'Crystal Mines',sub:'DEEP BELOW THE MOUNTAIN',img:"assets/map1.jpg",
   glow:[{x:21.8,y:17.6,w:16,h:9,c:'255,180,80',a:'flick'},{x:36.7,y:32.3,w:6,h:4,c:'255,170,70',a:'flick'},{x:18.9,y:34.4,w:5,h:3.5,c:'255,170,70',a:'flick'},{x:31,y:36,w:4,h:3,c:'255,170,70',a:'flick'},{x:94.5,y:24.5,w:6,h:4,c:'255,170,70',a:'flick'},
         {x:13.8,y:40,w:22,h:9,c:'90,170,255',a:'pulse'},{x:6.4,y:60,w:22,h:12,c:'80,160,255',a:'slowpulse'},{x:87,y:13,w:20,h:12,c:'170,90,255',a:'slowpulse'},{x:94.6,y:47,w:16,h:10,c:'190,90,255',a:'pulse'},
         {x:93.5,y:83,w:20,h:12,c:'190,90,255',a:'slowpulse'},{x:86.5,y:77,w:9,h:5,c:'255,90,60',a:'pulse'},{x:62.7,y:41.7,w:9,h:4,c:'190,110,255',a:'pulse'},{x:51,y:32.6,w:7,h:4,c:'180,100,255',a:'slowpulse'},{x:42,y:13.8,w:7,h:5,c:'160,110,255',a:'pulse'}],
@@ -2858,7 +2860,7 @@ const FIELDS=[
   rays:{x:55,y:0,w:40,h:30},
   sway:[{x:60.8,y:22,rx:3.5,ry:3.5,ox:60.8,oy:15.8}],
   air:{motes:{n:40,c:['130,190,255','190,120,255','220,200,255']},dust:{n:14,c:'255,210,150'}}},
- {id:'arena',name:'Blood Moon Arena',sub:'WHERE CHAMPIONS FALL',img:"assets/f_arena.jpg",
+ {id:'arena',name:'Blood Moon Arena',sub:'WHERE CHAMPIONS FALL',img:"assets/map1.jpg",
   glow:[{x:81.8,y:13.8,w:40,h:22,c:'255,60,50',a:'slowpulse'},{x:6.4,y:43.8,w:14,h:8,c:'255,140,40',a:'flick'},{x:95.6,y:46.6,w:14,h:8,c:'255,140,40',a:'flick'},
         {x:6.4,y:55.6,w:12,h:7,c:'255,40,70',a:'pulse'},{x:24.4,y:48,w:9,h:6,c:'255,50,70',a:'slowpulse'},{x:85,y:51.4,w:10,h:6,c:'255,50,70',a:'pulse'},{x:91.4,y:75.4,w:18,h:12,c:'255,40,70',a:'slowpulse'},{x:5.3,y:77,w:14,h:9,c:'255,40,70',a:'pulse'},{x:30.8,y:52,w:7,h:4,c:'255,50,70',a:'pulse'}],
   fall:[{x:66,y:27.5,w:12,h:8},{x:66,y:41.5,w:14,h:6}],
@@ -2866,7 +2868,7 @@ const FIELDS=[
   sway:[{x:12.8,y:36,rx:5,ry:9,ox:12.8,oy:28},{x:94.2,y:41,rx:4,ry:7,ox:94.2,oy:35},{x:43.2,y:42,rx:2.5,ry:4,ox:43.2,oy:38.5}],
   emit:[{k:'fire',x:6.4,y:44.5},{k:'fire',x:95.6,y:47}],
   air:{embers:{n:30},leaves:{n:6,c:['200,20,20','230,40,30','170,10,20'],from:[0,45,0,12]}}},
- {id:'autumn',name:'Autumn Ruins',sub:'THE OLD KINGDOM',img:"assets/f_autumn.jpg",
+ {id:'autumn',name:'Autumn Ruins',sub:'THE OLD KINGDOM',img:"assets/map1.jpg",
   glow:[{x:11.7,y:41.5,w:16,h:9,c:'255,150,50',a:'flick'},{x:95.6,y:41.5,w:16,h:9,c:'255,150,50',a:'flick'}],
   fall:[{x:57,y:28.5,w:10,h:9},{x:46.5,y:31,w:4,h:5}],
   sparkle:[{x:58,y:44,w:24,h:5}],
@@ -2874,21 +2876,21 @@ const FIELDS=[
   emit:[{k:'fire',x:11.7,y:41.8},{k:'fire',x:95.6,y:41.8}],
   air:{leaves:{n:14,c:['230,90,20','200,40,20','240,140,30','180,30,20'],from:[0,60,0,18]},dust:{n:12,c:'255,220,170'}}},
  /* ---- chapter 2: The Cursed Swamp ---- */
- {id:'swamp1',ch:2,name:'Lantern Bog',sub:'THE CURSED SWAMP',img:"assets/f_swamp1.jpg",
+ {id:'swamp1',ch:2,name:'Lantern Bog',sub:'THE CURSED SWAMP',img:"assets/map1.jpg",
   glow:[{x:80.8,y:18,w:16,h:9,c:'255,180,70',a:'flick'},{x:28,y:35.3,w:14,h:8,c:'255,170,60',a:'flick'},{x:47.5,y:30,w:8,h:5,c:'255,170,60',a:'flick'},
         {x:8,y:26.5,w:14,h:6,c:'255,140,60',a:'slowpulse'},{x:10.6,y:51.5,w:12,h:6,c:'140,255,80',a:'pulse'},{x:92,y:45.5,w:10,h:5,c:'140,255,80',a:'pulse'},
         {x:86,y:80,w:18,h:9,c:'140,255,80',a:'slowpulse'},{x:64,y:47,w:50,h:7,c:'120,255,80',a:'slowpulse'},{x:70,y:75,w:30,h:7,c:'130,255,90',a:'slowpulse'}],
   sparkle:[{x:50,y:44,w:50,h:6},{x:55,y:73,w:40,h:8}],
   sway:[{x:92,y:24,rx:6,ry:11,ox:92,oy:14},{x:76.6,y:31,rx:3,ry:6,ox:76.6,oy:26}],
   air:{motes:{n:34,c:['170,255,90','220,255,120','120,230,90']},dust:{n:10,c:'170,230,160'}}},
- {id:'swamp2',ch:2,name:'Shrine Boardwalk',sub:'THE CURSED SWAMP',img:"assets/f_swamp2.jpg",
+ {id:'swamp2',ch:2,name:'Shrine Boardwalk',sub:'THE CURSED SWAMP',img:"assets/map1.jpg",
   glow:[{x:18,y:43,w:16,h:9,c:'255,170,60',a:'flick'},{x:78,y:20,w:14,h:8,c:'255,180,70',a:'flick'},{x:50.5,y:32.6,w:7,h:4,c:'255,170,60',a:'flick'},
         {x:75.5,y:36,w:7,h:4,c:'255,170,60',a:'flick'},{x:90,y:60,w:24,h:9,c:'130,255,80',a:'slowpulse'},{x:26.5,y:47,w:30,h:7,c:'130,255,80',a:'slowpulse'},
         {x:21,y:64.6,w:16,h:6,c:'255,140,60',a:'slowpulse'},{x:90,y:53,w:12,h:5,c:'255,140,60',a:'pulse'},{x:61.5,y:31,w:14,h:9,c:'130,255,180',a:'slowpulse'}],
   sparkle:[{x:85,y:60,w:28,h:8},{x:28,y:46,w:30,h:5}],
   sway:[{x:90,y:26,rx:6,ry:11,ox:90,oy:15},{x:46.5,y:34,rx:2.5,ry:4,ox:46.5,oy:31}],
   air:{motes:{n:36,c:['170,255,90','210,255,140','140,255,120']},dust:{n:8,c:'170,230,160'}}},
- {id:'swamp3',ch:2,name:'Bridge of Bones',sub:'THE CURSED SWAMP',img:"assets/f_swamp3.jpg",
+ {id:'swamp3',ch:2,name:'Bridge of Bones',sub:'THE CURSED SWAMP',img:"assets/map1.jpg",
   glow:[{x:10,y:39.5,w:16,h:9,c:'255,170,60',a:'flick'},{x:92,y:39.5,w:16,h:9,c:'255,170,60',a:'flick'},{x:82,y:19,w:12,h:7,c:'255,180,70',a:'flick'},
         {x:36.7,y:35,w:7,h:4,c:'255,170,60',a:'flick'},{x:42,y:48,w:50,h:8,c:'120,255,80',a:'slowpulse'},{x:34,y:76,w:28,h:6,c:'120,255,90',a:'slowpulse'},
         {x:4,y:72.7,w:12,h:6,c:'255,140,60',a:'pulse'},{x:92.5,y:66.4,w:12,h:6,c:'255,140,60',a:'slowpulse'}],
@@ -2897,7 +2899,7 @@ const FIELDS=[
   air:{motes:{n:30,c:['170,255,90','220,255,140']},dust:{n:10,c:'190,240,190'}}}
 ,
  /* ---- chapter 3: The Crystal Depths ---- */
- {id:'cave1',ch:3,name:'Lantern Mine',sub:'THE CRYSTAL DEPTHS',img:"assets/f_cave1.jpg",
+ {id:'cave1',ch:3,name:'Lantern Mine',sub:'THE CRYSTAL DEPTHS',img:"assets/map1.jpg",
   glow:[{x:17.5,y:16.7,w:16,h:9,c:'255,180,70',a:'flick'},{x:71.5,y:27.5,w:12,h:7,c:'255,180,70',a:'flick'},{x:30.5,y:37.4,w:8,h:5,c:'255,170,60',a:'flick'},
         {x:52.8,y:39.5,w:7,h:4,c:'255,170,60',a:'flick'},{x:93.2,y:47.8,w:14,h:8,c:'255,180,70',a:'flick'},{x:28.2,y:46,w:6,h:4,c:'255,170,60',a:'flick'},
         {x:12.8,y:45,w:24,h:12,c:'90,180,255',a:'slowpulse'},{x:92.5,y:18,w:20,h:12,c:'190,110,255',a:'pulse'},{x:8.5,y:77,w:24,h:14,c:'90,170,255',a:'slowpulse'},
@@ -2906,7 +2908,7 @@ const FIELDS=[
   sparkle:[{x:37,y:70,w:30,h:6},{x:55,y:60,w:40,h:6}],
   sway:[{x:17,y:33.5,rx:4.5,ry:7,ox:17,oy:27},{x:91.4,y:31,rx:4.5,ry:7,ox:91.4,oy:25.5}],
   air:{motes:{n:36,c:['130,190,255','190,120,255','220,200,255']},dust:{n:12,c:'255,210,150'}}},
- {id:'cave2',ch:3,name:'Sunken Gate',sub:'THE CRYSTAL DEPTHS',img:"assets/f_cave2.jpg",
+ {id:'cave2',ch:3,name:'Sunken Gate',sub:'THE CRYSTAL DEPTHS',img:"assets/map1.jpg",
   glow:[{x:75.7,y:21,w:14,h:12,c:'120,220,255',a:'slowpulse'},{x:63,y:25.4,w:6,h:4,c:'255,170,60',a:'flick'},{x:85.3,y:24.8,w:6,h:4,c:'255,170,60',a:'flick'},
         {x:59.5,y:43,w:60,h:10,c:'90,220,255',a:'slowpulse'},{x:6.4,y:37.7,w:18,h:12,c:'200,100,255',a:'pulse'},{x:24,y:45.5,w:12,h:7,c:'200,110,255',a:'slowpulse'},
         {x:93.5,y:41.9,w:14,h:9,c:'100,190,255',a:'pulse'},{x:92.5,y:79.5,w:24,h:14,c:'190,100,255',a:'slowpulse'},{x:7.4,y:82.5,w:22,h:14,c:'90,180,255',a:'pulse'},
@@ -2915,7 +2917,7 @@ const FIELDS=[
   sparkle:[{x:50,y:43,w:60,h:7},{x:50,y:55,w:80,h:6}],
   sway:[{x:57.4,y:23.3,rx:3,ry:5,ox:57.4,oy:18.5},{x:92,y:21.2,rx:3,ry:5,ox:92,oy:16.5}],
   air:{motes:{n:40,c:['130,200,255','190,120,255','220,220,255']},dust:{n:8,c:'200,220,255'}}},
- {id:'cave3',ch:3,name:'Mirror Lake',sub:'THE CRYSTAL DEPTHS',img:"assets/f_cave3.jpg",
+ {id:'cave3',ch:3,name:'Mirror Lake',sub:'THE CRYSTAL DEPTHS',img:"assets/map1.jpg",
   glow:[{x:11.5,y:27.2,w:9,h:5,c:'255,180,70',a:'flick'},{x:29.5,y:27.2,w:9,h:5,c:'255,180,70',a:'flick'},{x:24.2,y:29,w:6,h:4,c:'255,170,60',a:'flick'},
         {x:6.4,y:44,w:14,h:8,c:'255,180,70',a:'flick'},{x:36.7,y:50.8,w:14,h:8,c:'255,180,70',a:'flick'},
         {x:27.6,y:38.3,w:14,h:8,c:'200,100,255',a:'pulse'},{x:95.6,y:47.8,w:16,h:12,c:'100,190,255',a:'slowpulse'},{x:6.9,y:67.6,w:18,h:10,c:'100,190,255',a:'pulse'},
@@ -2926,7 +2928,7 @@ const FIELDS=[
   air:{motes:{n:34,c:['130,200,255','190,120,255']},dust:{n:8,c:'255,220,170'}}}
 ,
  /* ---- chapter 4: The Burning Wastes ---- */
- {id:'lava1',ch:4,name:'Dragonbone Pass',sub:'THE BURNING WASTES',img:"assets/f_lava1.jpg",
+ {id:'lava1',ch:4,name:'Dragonbone Pass',sub:'THE BURNING WASTES',img:"assets/map1.jpg",
   glow:[{x:58,y:33,w:22,h:10,c:'255,150,40',a:'pulse'},{x:24.7,y:40.5,w:10,h:6,c:'255,170,60',a:'flick'},{x:71.8,y:36.8,w:10,h:6,c:'255,170,60',a:'flick'},
         {x:9,y:45.5,w:22,h:12,c:'255,60,40',a:'slowpulse'},{x:92,y:61,w:20,h:12,c:'255,60,40',a:'pulse'},{x:6,y:83,w:20,h:12,c:'255,70,40',a:'slowpulse'},
         {x:48,y:62,w:70,h:12,c:'255,120,30',a:'slowpulse'},{x:50,y:82,w:80,h:10,c:'255,110,30',a:'slowpulse'}],
@@ -2934,7 +2936,7 @@ const FIELDS=[
   sway:[{x:89,y:24,rx:6,ry:11,ox:89,oy:14}],
   emit:[{k:'fire',x:24.7,y:40},{k:'fire',x:71.8,y:36.5}],
   air:{embers:{n:40},dust:{n:8,c:'255,180,120'}}},
- {id:'lava2',ch:4,name:'Molten Aqueduct',sub:'THE BURNING WASTES',img:"assets/f_lava2.jpg",
+ {id:'lava2',ch:4,name:'Molten Aqueduct',sub:'THE BURNING WASTES',img:"assets/map1.jpg",
   glow:[{x:30,y:36,w:30,h:16,c:'255,150,40',a:'pulse'},{x:65,y:13,w:22,h:14,c:'255,110,40',a:'slowpulse'},{x:91,y:42,w:10,h:6,c:'255,170,60',a:'flick'},
         {x:6,y:57,w:16,h:9,c:'255,60,40',a:'pulse'},{x:93,y:64,w:16,h:9,c:'255,60,40',a:'slowpulse'},{x:8,y:86,w:20,h:12,c:'255,70,40',a:'pulse'},
         {x:62,y:57,w:16,h:6,c:'255,140,40',a:'slowpulse'},{x:40,y:70,w:60,h:10,c:'255,120,30',a:'slowpulse'}],
@@ -2942,7 +2944,7 @@ const FIELDS=[
   sway:[{x:13,y:13,rx:6,ry:11,ox:13,oy:4},{x:12,y:34,rx:4,ry:8,ox:12,oy:27}],
   emit:[{k:'fire',x:91,y:41.5}],
   air:{embers:{n:44},dust:{n:6,c:'255,180,120'}}},
- {id:'lava3',ch:4,name:'Gate of the Fire King',sub:'THE BURNING WASTES',img:"assets/f_lava3.jpg",
+ {id:'lava3',ch:4,name:'Gate of the Fire King',sub:'THE BURNING WASTES',img:"assets/map1.jpg",
   glow:[{x:50,y:32,w:22,h:12,c:'255,150,40',a:'pulse'},{x:46,y:21.5,w:4,h:2.5,c:'255,200,80',a:'flick'},{x:56,y:21.5,w:4,h:2.5,c:'255,200,80',a:'flick'},
         {x:50,y:45,w:34,h:20,c:'255,110,30',a:'slowpulse'},{x:10.6,y:53,w:14,h:8,c:'255,170,60',a:'flick'},{x:88.6,y:53,w:14,h:8,c:'255,170,60',a:'flick'},
         {x:20.8,y:33,w:10,h:6,c:'255,170,60',a:'flick'},{x:79,y:33,w:10,h:6,c:'255,170,60',a:'flick'},{x:9,y:22,w:8,h:5,c:'255,170,60',a:'flick'},{x:91,y:22,w:8,h:5,c:'255,170,60',a:'flick'},
@@ -2952,7 +2954,7 @@ const FIELDS=[
   air:{embers:{n:48}}}
 ,
  /* ---- chapter 6: The Frozen Throne ---- */
- {id:'ice1',ch:6,name:'Throne of Winter',sub:'THE FROZEN THRONE',img:"assets/f_ice1.jpg",
+ {id:'ice1',ch:6,name:'Throne of Winter',sub:'THE FROZEN THRONE',img:"assets/map1.jpg",
   glow:[{x:50,y:28,w:30,h:16,c:'140,210,255',a:'slowpulse'},{x:50,y:12,w:26,h:12,c:'160,220,255',a:'pulse'},{x:50,y:64,w:46,h:12,c:'120,200,255',a:'slowpulse'},
         {x:3,y:46.5,w:9,h:5,c:'255,170,60',a:'flick'},{x:96,y:46.5,w:9,h:5,c:'255,170,60',a:'flick'},{x:22,y:41,w:7,h:4,c:'255,170,60',a:'flick'},{x:78,y:41,w:7,h:4,c:'255,170,60',a:'flick'},
         {x:8,y:79,w:18,h:12,c:'120,200,255',a:'pulse'},{x:94,y:80,w:16,h:12,c:'120,200,255',a:'slowpulse'},{x:12,y:38,w:12,h:9,c:'120,200,255',a:'pulse'},{x:88,y:39,w:12,h:9,c:'120,200,255',a:'slowpulse'}],
@@ -2960,7 +2962,7 @@ const FIELDS=[
   sway:[{x:8,y:24,rx:5,ry:9,ox:8,oy:15},{x:92,y:24,rx:5,ry:9,ox:92,oy:15}],
   emit:[{k:'fire',x:3,y:45.5},{k:'fire',x:96,y:45.5},{k:'fire',x:22,y:40.5},{k:'fire',x:78,y:40.5}],
   air:{snow:{n:50},motes:{n:20,c:['160,220,255','220,240,255']}}},
- {id:'ice2',ch:6,name:'Glacier Citadel',sub:'THE FROZEN THRONE',img:"assets/f_ice2.jpg",
+ {id:'ice2',ch:6,name:'Glacier Citadel',sub:'THE FROZEN THRONE',img:"assets/map1.jpg",
   glow:[{x:83,y:7,w:16,h:10,c:'220,235,255',a:'slowpulse'},{x:75,y:24,w:16,h:12,c:'140,210,255',a:'pulse'},{x:6,y:42,w:10,h:6,c:'255,170,60',a:'flick'},{x:26.5,y:47,w:8,h:5,c:'255,170,60',a:'flick'},
         {x:65,y:30.5,w:5,h:3,c:'255,170,60',a:'flick'},{x:83,y:30.5,w:5,h:3,c:'255,170,60',a:'flick'},{x:5,y:92,w:14,h:10,c:'120,200,255',a:'pulse'},{x:84,y:92,w:12,h:9,c:'120,200,255',a:'slowpulse'},
         {x:50,y:72,w:60,h:12,c:'120,200,255',a:'slowpulse'}],
@@ -2969,7 +2971,7 @@ const FIELDS=[
   sway:[{x:9,y:30,rx:3.5,ry:7,ox:9,oy:24},{x:24,y:34,rx:3,ry:6,ox:24,oy:28}],
   emit:[{k:'fire',x:6,y:41.5},{k:'fire',x:26.5,y:46.5}],
   air:{snow:{n:55},motes:{n:14,c:['120,255,220','160,220,255']}}},
- {id:'ice3',ch:6,name:'Aurora Wastes',sub:'THE FROZEN THRONE',img:"assets/f_ice3.jpg",
+ {id:'ice3',ch:6,name:'Aurora Wastes',sub:'THE FROZEN THRONE',img:"assets/map1.jpg",
   glow:[{x:96,y:30,w:8,h:5,c:'255,170,60',a:'flick'},{x:5,y:73,w:16,h:12,c:'120,200,255',a:'pulse'},{x:89,y:84,w:16,h:12,c:'120,200,255',a:'slowpulse'},
         {x:6,y:40,w:8,h:6,c:'120,200,255',a:'pulse'},{x:93,y:44,w:6,h:5,c:'120,200,255',a:'slowpulse'}],
   rays:{x:20,y:0,w:70,h:16},
@@ -2979,7 +2981,7 @@ const FIELDS=[
   air:{snow:{n:70}}}
 ,
  /* ---- chapter 7: The Crystal Mines (7-1~7-4 / 7-5 / 7-6~7-10) ---- */
- {id:'gem1',ch:7,name:'Abandoned Mines',sub:'THE CRYSTAL MINES',img:"assets/f_gem1.jpg",
+ {id:'gem1',ch:7,name:'Abandoned Mines',sub:'THE CRYSTAL MINES',img:"assets/map1.jpg",
   glow:[{x:17,y:27.8,w:14,h:8,c:'255,180,70',a:'flick'},{x:33.5,y:16.6,w:10,h:6,c:'255,180,70',a:'flick'},{x:88.4,y:26.5,w:14,h:8,c:'255,180,70',a:'flick'},
         {x:24.4,y:35.8,w:7,h:4,c:'255,170,60',a:'flick'},{x:43,y:35.8,w:7,h:4,c:'255,170,60',a:'flick'},
         {x:6.4,y:7.8,w:16,h:10,c:'200,90,255',a:'slowpulse'},{x:46.8,y:22.7,w:14,h:8,c:'200,90,255',a:'pulse'},{x:59,y:37,w:14,h:8,c:'210,100,255',a:'slowpulse'},
@@ -2990,7 +2992,7 @@ const FIELDS=[
   sparkle:[{x:30,y:45,w:40,h:6},{x:75,y:44,w:30,h:6}],
   sway:[{x:17,y:30,rx:3.5,ry:6,ox:17,oy:24.5},{x:88.4,y:29,rx:3.5,ry:6,ox:88.4,oy:23.5}],
   air:{motes:{n:36,c:['200,110,255','170,90,255','230,180,255']},dust:{n:12,c:'255,210,150'}}},
- {id:'gem2',ch:7,name:'Deep Crystal Vein',sub:'THE CRYSTAL MINES',img:"assets/f_gem2.jpg",
+ {id:'gem2',ch:7,name:'Deep Crystal Vein',sub:'THE CRYSTAL MINES',img:"assets/map1.jpg",
   glow:[{x:20.7,y:19.5,w:14,h:8,c:'255,180,70',a:'flick'},{x:89,y:14.6,w:6,h:4,c:'255,180,70',a:'flick'},{x:76,y:16.2,w:5,h:3,c:'255,180,70',a:'flick'},
         {x:60,y:12,w:22,h:14,c:'120,200,255',a:'slowpulse'},{x:50,y:38,w:44,h:7,c:'90,220,255',a:'slowpulse'},
         {x:6,y:22,w:16,h:10,c:'200,90,255',a:'pulse'},{x:91,y:28,w:14,h:9,c:'200,90,255',a:'slowpulse'},{x:28,y:31,w:10,h:6,c:'200,100,255',a:'pulse'},
@@ -3000,7 +3002,7 @@ const FIELDS=[
   sparkle:[{x:50,y:52,w:80,h:12},{x:50,y:72,w:80,h:12}],
   sway:[{x:20.7,y:21.5,rx:3.5,ry:6,ox:20.7,oy:16}],
   air:{motes:{n:40,c:['130,200,255','200,110,255','220,220,255']},dust:{n:8,c:'200,220,255'}}},
- {id:'gem3',ch:7,name:'The Crystal Core',sub:'THE CRYSTAL MINES',img:"assets/f_gem3.jpg",
+ {id:'gem3',ch:7,name:'The Crystal Core',sub:'THE CRYSTAL MINES',img:"assets/map1.jpg",
   glow:[{x:50,y:24,w:34,h:20,c:'210,100,255',a:'slowpulse'},{x:50,y:12,w:30,h:14,c:'230,150,255',a:'pulse'},
         {x:30.8,y:31.5,w:9,h:6,c:'220,110,255',a:'flick'},{x:68.5,y:31.5,w:9,h:6,c:'220,110,255',a:'flick'},
         {x:50,y:37,w:20,h:6,c:'210,110,255',a:'slowpulse'},{x:6,y:82,w:24,h:14,c:'200,80,255',a:'pulse'},{x:94,y:82,w:22,h:14,c:'200,80,255',a:'slowpulse'},
@@ -3012,7 +3014,7 @@ const FIELDS=[
   air:{motes:{n:44,c:['210,110,255','240,180,255','170,90,255']}}}
 ,
  /* ---- chapter 8: The Sunken Ruins (8-1~8-4 / 8-5 / 8-6~8-10) ---- */
- {id:'sea1',ch:8,name:'Sunken Outskirts',sub:'THE SUNKEN RUINS',img:"assets/f_sea1.jpg",
+ {id:'sea1',ch:8,name:'Sunken Outskirts',sub:'THE SUNKEN RUINS',img:"assets/map1.jpg",
   glow:[{x:60,y:6,w:40,h:14,c:'150,230,255',a:'slowpulse'},{x:50,y:38,w:40,h:8,c:'90,220,255',a:'slowpulse'},
         {x:5,y:92,w:16,h:10,c:'90,170,255',a:'pulse'},{x:94,y:91,w:16,h:10,c:'190,100,255',a:'slowpulse'},
         {x:6,y:38,w:12,h:8,c:'255,90,140',a:'slowpulse'},{x:92,y:42,w:12,h:8,c:'190,90,255',a:'pulse'},{x:80,y:39,w:8,h:5,c:'120,200,255',a:'pulse'},{x:16,y:41,w:8,h:5,c:'120,200,255',a:'slowpulse'}],
@@ -3020,7 +3022,7 @@ const FIELDS=[
   sparkle:[{x:50,y:60,w:80,h:30}],
   sway:[{x:5,y:20,rx:5,ry:14,ox:5,oy:6},{x:93,y:62,rx:4,ry:8,ox:93,oy:55},{x:5,y:72,rx:4,ry:8,ox:5,oy:64}],
   air:{bubbles:{n:22},motes:{n:20,c:['140,230,255','190,250,255']}}},
- {id:'sea2',ch:8,name:'Abyssal Temple',sub:'THE SUNKEN RUINS',img:"assets/f_sea2.jpg",
+ {id:'sea2',ch:8,name:'Abyssal Temple',sub:'THE SUNKEN RUINS',img:"assets/map1.jpg",
   glow:[{x:50,y:22.7,w:26,h:16,c:'120,220,255',a:'slowpulse'},{x:50,y:13,w:12,h:8,c:'160,240,255',a:'pulse'},
         {x:7,y:33,w:12,h:7,c:'120,220,255',a:'flick'},{x:93,y:33,w:12,h:7,c:'120,220,255',a:'flick'},
         {x:30,y:31,w:6,h:4,c:'120,220,255',a:'pulse'},{x:70,y:31,w:6,h:4,c:'120,220,255',a:'slowpulse'},
@@ -3031,7 +3033,7 @@ const FIELDS=[
   sparkle:[{x:50,y:66,w:80,h:24}],
   sway:[{x:6,y:15,rx:5,ry:9,ox:6,oy:7},{x:94,y:15,rx:5,ry:9,ox:94,oy:7}],
   air:{bubbles:{n:24},motes:{n:22,c:['120,220,255','200,250,255']}}},
- {id:'sea3',ch:8,name:'The Drowned Citadel',sub:'THE SUNKEN RUINS',img:"assets/f_sea3.jpg",
+ {id:'sea3',ch:8,name:'The Drowned Citadel',sub:'THE SUNKEN RUINS',img:"assets/map1.jpg",
   glow:[{x:50,y:28,w:22,h:16,c:'120,220,255',a:'slowpulse'},{x:50,y:15,w:30,h:12,c:'150,230,255',a:'pulse'},
         {x:43,y:35.5,w:6,h:4,c:'120,230,255',a:'flick'},{x:57.5,y:35.5,w:6,h:4,c:'120,230,255',a:'flick'},
         {x:19,y:37,w:7,h:4,c:'255,190,90',a:'flick'},{x:81,y:37.5,w:7,h:4,c:'255,190,90',a:'flick'},
@@ -7225,7 +7227,7 @@ for(const n of ['renderDivine','renderArena','renderGuild','renderExp','openExpR
 /* ===================== v52: LOADING SCREEN =====================
    Every picture of the game is downloaded and decoded while this page is up; the bar shows the real progress.
    At 100% the battle starts by itself. Music starts with the first tap (phones only allow sound after a touch). */
-const EA_ASSETS=["assets/hero_f1.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/af_0_0.webp", "assets/af_0_1.webp", "assets/af_0_2.webp", "assets/af_0_3.webp", "assets/af_0_4.webp", "assets/af_0_5.webp", "assets/af_1_0.webp", "assets/af_1_1.webp", "assets/af_1_2.webp", "assets/af_1_3.webp", "assets/af_1_4.webp", "assets/af_1_5.webp", "assets/af_2_0.webp", "assets/af_2_1.webp", "assets/af_2_2.webp", "assets/af_2_3.webp", "assets/af_2_4.webp", "assets/af_2_5.webp", "assets/af_3_0.webp", "assets/af_3_1.webp", "assets/af_3_2.webp", "assets/af_3_3.webp", "assets/af_3_4.webp", "assets/af_3_5.webp", "assets/af_4_0.webp", "assets/af_4_1.webp", "assets/af_4_2.webp", "assets/af_4_3.webp", "assets/af_4_4.webp", "assets/af_4_5.webp", "assets/af_5_0.webp", "assets/af_5_1.webp", "assets/af_5_2.webp", "assets/af_5_3.webp", "assets/af_5_4.webp", "assets/af_5_5.webp", "assets/bogking_sheet.webp", "assets/boss_sheet.webp", "assets/cart_sheet.webp", "assets/cking_sheet.webp", "assets/clizard_sheet.webp", "assets/coral_sheet.webp", "assets/crawler_sheet.webp", "assets/demon_sheet.webp", "assets/drone1_sheet.webp", "assets/drone2_sheet.webp", "assets/drone3_sheet.webp", "assets/drone4_sheet.webp", "assets/dwarf_sheet.webp", "assets/f_arena.jpg", "assets/f_autumn.jpg", "assets/f_cave1.jpg", "assets/f_cave2.jpg", "assets/f_cave3.jpg", "assets/f_gem1.jpg", "assets/f_gem2.jpg", "assets/f_gem3.jpg", "assets/f_ice1.jpg", "assets/f_ice2.jpg", "assets/f_ice3.jpg", "assets/f_lava1.jpg", "assets/f_lava2.jpg", "assets/f_lava3.jpg", "assets/f_mine.jpg", "assets/f_resdg.jpg", "assets/f_rush.jpg", "assets/f_sea1.jpg", "assets/f_sea2.jpg", "assets/f_sea3.jpg", "assets/f_spire.jpg", "assets/f_swamp1.jpg", "assets/f_swamp2.jpg", "assets/f_swamp3.jpg", "assets/f_village.jpg", "assets/fwolf_sheet.webp", "assets/geode_sheet.webp", "assets/goblin_sheet.webp", "assets/golem_sheet.webp", "assets/hero_berserk.webp", "assets/igolem_sheet.webp", "assets/levi_sheet.webp", "assets/lgolem_sheet.webp", "assets/lizard_sheet.webp", "assets/magma_sheet.webp", "assets/maw_sheet.webp", "assets/orc_sheet.webp", "assets/pet1_sheet.webp", "assets/pet2_sheet.webp", "assets/pet3_sheet.webp", "assets/pet4_sheet.webp", "assets/phoenix_sheet.webp", "assets/pirate_sheet.webp", "assets/prowler_sheet.webp", "assets/queen_sheet.webp", "assets/rl_0_0.webp", "assets/rl_0_1.webp", "assets/rl_0_2.webp", "assets/rl_0_3.webp", "assets/rl_0_4.webp", "assets/rl_0_5.webp", "assets/rl_1_0.webp", "assets/rl_1_1.webp", "assets/rl_1_2.webp", "assets/rl_1_3.webp", "assets/rl_1_4.webp", "assets/rl_1_5.webp", "assets/rl_2_0.webp", "assets/rl_2_1.webp", "assets/rl_2_2.webp", "assets/rl_2_3.webp", "assets/rl_2_4.webp", "assets/rl_2_5.webp", "assets/rl_3_0.webp", "assets/rl_3_1.webp", "assets/rl_3_2.webp", "assets/rl_3_3.webp", "assets/rl_3_4.webp", "assets/rl_3_5.webp", "assets/rl_4_0.webp", "assets/rl_4_1.webp", "assets/rl_4_2.webp", "assets/rl_4_3.webp", "assets/rl_4_4.webp", "assets/rl_4_5.webp", "assets/rl_5_0.webp", "assets/rl_5_1.webp", "assets/rl_5_2.webp", "assets/rl_5_3.webp", "assets/rl_5_4.webp", "assets/rl_5_5.webp", "assets/scorp_sheet.webp", "assets/shield.webp", "assets/side0.webp", "assets/side1.webp", "assets/side2.webp", "assets/sover_sheet.webp", "assets/stagebar2.webp", "assets/stalker_sheet.webp", "assets/title.jpg", "assets/topbar2.webp", "assets/troll_sheet.webp", "assets/ui/ann_banner.webp", "assets/ui/ann_card.webp", "assets/ui/ann_emblem.webp", "assets/ui/art_bg.webp", "assets/ui/awf0.webp", "assets/ui/awf1.webp", "assets/ui/awf2.webp", "assets/ui/awf3.webp", "assets/ui/awk2_bg.webp", "assets/ui/awk_bg.webp", "assets/ui/awsk0.webp", "assets/ui/awsk1.webp", "assets/ui/awsk2.webp", "assets/ui/awsk3.webp", "assets/ui/bag_bot.webp", "assets/ui/bag_mid.webp", "assets/ui/bag_sl.webp", "assets/ui/bag_sr.webp", "assets/ui/bag_top.webp", "assets/ui/bf_0.webp", "assets/ui/bf_1.webp", "assets/ui/bf_2.webp", "assets/ui/bf_3.webp", "assets/ui/bf_4.webp", "assets/ui/bf_5.webp", "assets/ui/bf_6.webp", "assets/ui/bf_7.webp", "assets/ui/bf_all.webp", "assets/ui/bsk_art.webp", "assets/ui/btn61.webp", "assets/ui/btn_arena.webp", "assets/ui/btn_char.webp", "assets/ui/btn_dung.webp", "assets/ui/btn_guild.webp", "assets/ui/cd_aegis.webp", "assets/ui/cd_storm.webp", "assets/ui/cd_void.webp", "assets/ui/chest_gold.webp", "assets/ui/chest_gold_s.webp", "assets/ui/chest_item.webp", "assets/ui/chest_item_s.webp", "assets/ui/cp_drake.webp", "assets/ui/cp_fox.webp", "assets/ui/cp_owl.webp", "assets/ui/crest.webp", "assets/ui/crest2.webp", "assets/ui/cs_header.webp", "assets/ui/cs_lvpanel.webp", "assets/ui/dg2_res.webp", "assets/ui/dg2_rush.webp", "assets/ui/dg2_spire.webp", "assets/ui/dg_bg.webp", "assets/ui/dg_rush_t.webp", "assets/ui/dg_spire_t.webp", "assets/ui/dg_tab.webp", "assets/ui/digits.webp", "assets/ui/drone_bg.webp", "assets/ui/drone_poster.webp", "assets/ui/dw_bow.webp", "assets/ui/dw_hammer.webp", "assets/ui/dw_scythe.webp", "assets/ui/dw_shield.webp", "assets/ui/dw_spear.webp", "assets/ui/dw_sword.webp", "assets/ui/eg_charm.webp", "assets/ui/eg_collar.webp", "assets/ui/eg_core.webp", "assets/ui/eg_module.webp", "assets/ui/eg_top.webp", "assets/ui/ev_roulette.webp", "assets/ui/exp_bg.webp", "assets/ui/exr_bg.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/gboss.webp", "assets/ui/ge_0.webp", "assets/ui/ge_1.webp", "assets/ui/ge_2.webp", "assets/ui/ge_3.webp", "assets/ui/ge_4.webp", "assets/ui/ge_5.webp", "assets/ui/gu_dragon.webp", "assets/ui/gu_knight.webp", "assets/ui/gu_oracle.webp", "assets/ui/gu_phoenix.webp", "assets/ui/gu_titan.webp", "assets/ui/gu_valk.webp", "assets/ui/hb_boss_frame.webp", "assets/ui/hb_boss_hp.webp", "assets/ui/hb_boss_sh.webp", "assets/ui/hb_hero_frame.webp", "assets/ui/hb_hero_hp.webp", "assets/ui/hb_hero_sh.webp", "assets/ui/hb_mob_frame.webp", "assets/ui/hb_mob_hp.webp", "assets/ui/i_atk.webp", "assets/ui/i_cdm.webp", "assets/ui/i_crt.webp", "assets/ui/i_def.webp", "assets/ui/i_hp.webp", "assets/ui/i_power.webp", "assets/ui/i_res.webp", "assets/ui/i_spd.webp", "assets/ui/ic_ac.webp", "assets/ui/ic_arc.webp", "assets/ui/ic_dve.webp", "assets/ui/ic_dwf.webp", "assets/ui/ic_es.webp", "assets/ui/ic_evt.webp", "assets/ui/ic_gc.webp", "assets/ui/ic_gear.webp", "assets/ui/ic_gem.webp", "assets/ui/ic_gift.webp", "assets/ui/ic_gold.webp", "assets/ui/ic_gsc.webp", "assets/ui/ic_gue.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_rt.webp", "assets/ui/ic_scr.webp", "assets/ui/ic_stone.webp", "assets/ui/ic_tkt.webp", "assets/ui/ic_xp.webp", "assets/ui/is_bg.webp", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_penta.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_triple.webp", "assets/ui/lg_0.webp", "assets/ui/lg_1.webp", "assets/ui/lg_2.webp", "assets/ui/lg_3.webp", "assets/ui/lg_4.webp", "assets/ui/lg_5.webp", "assets/ui/lg_6.webp", "assets/ui/loading_bg.webp", "assets/ui/loading_fill.webp", "assets/ui/lock.webp", "assets/ui/login_head.webp", "assets/ui/mn_artefacts.webp", "assets/ui/mn_awaken.webp", "assets/ui/mn_bag.webp", "assets/ui/mn_divine.webp", "assets/ui/mn_drones.webp", "assets/ui/mn_enhance.webp", "assets/ui/mn_pets.webp", "assets/ui/mn_relics.webp", "assets/ui/mn_skills.webp", "assets/ui/nav_awaken.webp", "assets/ui/nav_character.webp", "assets/ui/nav_costume.webp", "assets/ui/nav_enhance.webp", "assets/ui/nav_equipment.webp", "assets/ui/nav_pets.webp", "assets/ui/nav_promote.webp", "assets/ui/nav_skills.webp", "assets/ui/nav_upgrade.webp", "assets/ui/news_bg.webp", "assets/ui/pet_bg.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/pg_comp.webp", "assets/ui/pg_event.webp", "assets/ui/pg_guard.webp", "assets/ui/pg_login.webp", "assets/ui/pg_mail.webp", "assets/ui/pg_pass.webp", "assets/ui/pg_quest.webp", "assets/ui/pg_shop.webp", "assets/ui/pg_vip.webp", "assets/ui/plate.webp", "assets/ui/portrait.webp", "assets/ui/portrait2.webp", "assets/ui/portrait3.webp", "assets/ui/profile_bg.webp", "assets/ui/ps_med.webp", "assets/ui/ps_title.webp", "assets/ui/psk_bg.webp", "assets/ui/rank_board.webp", "assets/ui/rank_icon.webp", "assets/ui/rb_fill.webp", "assets/ui/rb_frame.webp", "assets/ui/rbox.webp", "assets/ui/rc_es.webp", "assets/ui/rc_gold.webp", "assets/ui/rc_stone.webp", "assets/ui/rc_xp.webp", "assets/ui/rd_bg.webp", "assets/ui/rel_bg.webp", "assets/ui/salv_bg.webp", "assets/ui/sd_cal.webp", "assets/ui/sd_pass.webp", "assets/ui/sd_quest.webp", "assets/ui/sd_shop.webp", "assets/ui/sd_vip.webp", "assets/ui/sh_aegis.webp", "assets/ui/sh_brute.webp", "assets/ui/sh_dragon.webp", "assets/ui/sh_drake.webp", "assets/ui/sh_fox.webp", "assets/ui/sh_fxslash.webp", "assets/ui/sh_fxwave.webp", "assets/ui/sh_ghost.webp", "assets/ui/sh_imp.webp", "assets/ui/sh_knight.webp", "assets/ui/sh_oracle.webp", "assets/ui/sh_owl.webp", "assets/ui/sh_phoenix.webp", "assets/ui/sh_skel.webp", "assets/ui/sh_spider.webp", "assets/ui/sh_storm.webp", "assets/ui/sh_titan.webp", "assets/ui/sh_valk.webp", "assets/ui/sh_void.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_dragon.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_sword.webp", "assets/ui/sk_ult.webp", "assets/ui/slot_amulet.webp", "assets/ui/slot_armor.webp", "assets/ui/slot_boots.webp", "assets/ui/slot_cape.webp", "assets/ui/slot_gloves.webp", "assets/ui/slot_helm.webp", "assets/ui/slot_ring.webp", "assets/ui/slot_weapon.webp", "assets/ui/spire_bg.webp", "assets/ui/st_atk.webp", "assets/ui/st_crit.webp", "assets/ui/st_def.webp", "assets/ui/st_hp.webp", "assets/ui/st_spd.webp", "assets/ui/ult_art.webp", "assets/ui/ult_icon.webp", "assets/vscorp_sheet.webp", "assets/wolf_sheet.webp"];
+const EA_ASSETS=["assets/hero_f1.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/af_0_0.webp", "assets/af_0_1.webp", "assets/af_0_2.webp", "assets/af_0_3.webp", "assets/af_0_4.webp", "assets/af_0_5.webp", "assets/af_1_0.webp", "assets/af_1_1.webp", "assets/af_1_2.webp", "assets/af_1_3.webp", "assets/af_1_4.webp", "assets/af_1_5.webp", "assets/af_2_0.webp", "assets/af_2_1.webp", "assets/af_2_2.webp", "assets/af_2_3.webp", "assets/af_2_4.webp", "assets/af_2_5.webp", "assets/af_3_0.webp", "assets/af_3_1.webp", "assets/af_3_2.webp", "assets/af_3_3.webp", "assets/af_3_4.webp", "assets/af_3_5.webp", "assets/af_4_0.webp", "assets/af_4_1.webp", "assets/af_4_2.webp", "assets/af_4_3.webp", "assets/af_4_4.webp", "assets/af_4_5.webp", "assets/af_5_0.webp", "assets/af_5_1.webp", "assets/af_5_2.webp", "assets/af_5_3.webp", "assets/af_5_4.webp", "assets/af_5_5.webp", "assets/bogking_sheet.webp", "assets/boss_sheet.webp", "assets/cart_sheet.webp", "assets/cking_sheet.webp", "assets/clizard_sheet.webp", "assets/coral_sheet.webp", "assets/crawler_sheet.webp", "assets/demon_sheet.webp", "assets/drone1_sheet.webp", "assets/drone2_sheet.webp", "assets/drone3_sheet.webp", "assets/drone4_sheet.webp", "assets/dwarf_sheet.webp", "assets/f_resdg.jpg", "assets/f_rush.jpg", "assets/f_spire.jpg", "assets/fwolf_sheet.webp", "assets/geode_sheet.webp", "assets/goblin_sheet.webp", "assets/golem_sheet.webp", "assets/hero_berserk.webp", "assets/igolem_sheet.webp", "assets/levi_sheet.webp", "assets/lgolem_sheet.webp", "assets/lizard_sheet.webp", "assets/magma_sheet.webp", "assets/maw_sheet.webp", "assets/orc_sheet.webp", "assets/pet1_sheet.webp", "assets/pet2_sheet.webp", "assets/pet3_sheet.webp", "assets/pet4_sheet.webp", "assets/phoenix_sheet.webp", "assets/pirate_sheet.webp", "assets/prowler_sheet.webp", "assets/queen_sheet.webp", "assets/rl_0_0.webp", "assets/rl_0_1.webp", "assets/rl_0_2.webp", "assets/rl_0_3.webp", "assets/rl_0_4.webp", "assets/rl_0_5.webp", "assets/rl_1_0.webp", "assets/rl_1_1.webp", "assets/rl_1_2.webp", "assets/rl_1_3.webp", "assets/rl_1_4.webp", "assets/rl_1_5.webp", "assets/rl_2_0.webp", "assets/rl_2_1.webp", "assets/rl_2_2.webp", "assets/rl_2_3.webp", "assets/rl_2_4.webp", "assets/rl_2_5.webp", "assets/rl_3_0.webp", "assets/rl_3_1.webp", "assets/rl_3_2.webp", "assets/rl_3_3.webp", "assets/rl_3_4.webp", "assets/rl_3_5.webp", "assets/rl_4_0.webp", "assets/rl_4_1.webp", "assets/rl_4_2.webp", "assets/rl_4_3.webp", "assets/rl_4_4.webp", "assets/rl_4_5.webp", "assets/rl_5_0.webp", "assets/rl_5_1.webp", "assets/rl_5_2.webp", "assets/rl_5_3.webp", "assets/rl_5_4.webp", "assets/rl_5_5.webp", "assets/scorp_sheet.webp", "assets/shield.webp", "assets/side0.webp", "assets/side1.webp", "assets/side2.webp", "assets/sover_sheet.webp", "assets/stagebar2.webp", "assets/stalker_sheet.webp", "assets/title.jpg", "assets/topbar2.webp", "assets/troll_sheet.webp", "assets/ui/ann_banner.webp", "assets/ui/ann_card.webp", "assets/ui/ann_emblem.webp", "assets/ui/art_bg.webp", "assets/ui/awf0.webp", "assets/ui/awf1.webp", "assets/ui/awf2.webp", "assets/ui/awf3.webp", "assets/ui/awk2_bg.webp", "assets/ui/awk_bg.webp", "assets/ui/awsk0.webp", "assets/ui/awsk1.webp", "assets/ui/awsk2.webp", "assets/ui/awsk3.webp", "assets/ui/bag_bot.webp", "assets/ui/bag_mid.webp", "assets/ui/bag_sl.webp", "assets/ui/bag_sr.webp", "assets/ui/bag_top.webp", "assets/ui/bf_0.webp", "assets/ui/bf_1.webp", "assets/ui/bf_2.webp", "assets/ui/bf_3.webp", "assets/ui/bf_4.webp", "assets/ui/bf_5.webp", "assets/ui/bf_6.webp", "assets/ui/bf_7.webp", "assets/ui/bf_all.webp", "assets/ui/bsk_art.webp", "assets/ui/btn61.webp", "assets/ui/btn_arena.webp", "assets/ui/btn_char.webp", "assets/ui/btn_dung.webp", "assets/ui/btn_guild.webp", "assets/ui/cd_aegis.webp", "assets/ui/cd_storm.webp", "assets/ui/cd_void.webp", "assets/ui/chest_gold.webp", "assets/ui/chest_gold_s.webp", "assets/ui/chest_item.webp", "assets/ui/chest_item_s.webp", "assets/ui/cp_drake.webp", "assets/ui/cp_fox.webp", "assets/ui/cp_owl.webp", "assets/ui/crest.webp", "assets/ui/crest2.webp", "assets/ui/cs_header.webp", "assets/ui/cs_lvpanel.webp", "assets/ui/dg2_res.webp", "assets/ui/dg2_rush.webp", "assets/ui/dg2_spire.webp", "assets/ui/dg_bg.webp", "assets/ui/dg_rush_t.webp", "assets/ui/dg_spire_t.webp", "assets/ui/dg_tab.webp", "assets/ui/digits.webp", "assets/ui/drone_bg.webp", "assets/ui/drone_poster.webp", "assets/ui/dw_bow.webp", "assets/ui/dw_hammer.webp", "assets/ui/dw_scythe.webp", "assets/ui/dw_shield.webp", "assets/ui/dw_spear.webp", "assets/ui/dw_sword.webp", "assets/ui/eg_charm.webp", "assets/ui/eg_collar.webp", "assets/ui/eg_core.webp", "assets/ui/eg_module.webp", "assets/ui/eg_top.webp", "assets/ui/ev_roulette.webp", "assets/ui/exp_bg.webp", "assets/ui/exr_bg.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/gboss.webp", "assets/ui/ge_0.webp", "assets/ui/ge_1.webp", "assets/ui/ge_2.webp", "assets/ui/ge_3.webp", "assets/ui/ge_4.webp", "assets/ui/ge_5.webp", "assets/ui/gu_dragon.webp", "assets/ui/gu_knight.webp", "assets/ui/gu_oracle.webp", "assets/ui/gu_phoenix.webp", "assets/ui/gu_titan.webp", "assets/ui/gu_valk.webp", "assets/ui/hb_boss_frame.webp", "assets/ui/hb_boss_hp.webp", "assets/ui/hb_boss_sh.webp", "assets/ui/hb_hero_frame.webp", "assets/ui/hb_hero_hp.webp", "assets/ui/hb_hero_sh.webp", "assets/ui/hb_mob_frame.webp", "assets/ui/hb_mob_hp.webp", "assets/ui/i_atk.webp", "assets/ui/i_cdm.webp", "assets/ui/i_crt.webp", "assets/ui/i_def.webp", "assets/ui/i_hp.webp", "assets/ui/i_power.webp", "assets/ui/i_res.webp", "assets/ui/i_spd.webp", "assets/ui/ic_ac.webp", "assets/ui/ic_arc.webp", "assets/ui/ic_dve.webp", "assets/ui/ic_dwf.webp", "assets/ui/ic_es.webp", "assets/ui/ic_evt.webp", "assets/ui/ic_gc.webp", "assets/ui/ic_gear.webp", "assets/ui/ic_gem.webp", "assets/ui/ic_gift.webp", "assets/ui/ic_gold.webp", "assets/ui/ic_gsc.webp", "assets/ui/ic_gue.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_rt.webp", "assets/ui/ic_scr.webp", "assets/ui/ic_stone.webp", "assets/ui/ic_tkt.webp", "assets/ui/ic_xp.webp", "assets/ui/is_bg.webp", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_penta.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_triple.webp", "assets/ui/lg_0.webp", "assets/ui/lg_1.webp", "assets/ui/lg_2.webp", "assets/ui/lg_3.webp", "assets/ui/lg_4.webp", "assets/ui/lg_5.webp", "assets/ui/lg_6.webp", "assets/ui/loading_bg.webp", "assets/ui/loading_fill.webp", "assets/ui/lock.webp", "assets/ui/login_head.webp", "assets/ui/mn_artefacts.webp", "assets/ui/mn_awaken.webp", "assets/ui/mn_bag.webp", "assets/ui/mn_divine.webp", "assets/ui/mn_drones.webp", "assets/ui/mn_enhance.webp", "assets/ui/mn_pets.webp", "assets/ui/mn_relics.webp", "assets/ui/mn_skills.webp", "assets/ui/nav_awaken.webp", "assets/ui/nav_character.webp", "assets/ui/nav_costume.webp", "assets/ui/nav_enhance.webp", "assets/ui/nav_equipment.webp", "assets/ui/nav_pets.webp", "assets/ui/nav_promote.webp", "assets/ui/nav_skills.webp", "assets/ui/nav_upgrade.webp", "assets/ui/news_bg.webp", "assets/ui/pet_bg.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/pg_comp.webp", "assets/ui/pg_event.webp", "assets/ui/pg_guard.webp", "assets/ui/pg_login.webp", "assets/ui/pg_mail.webp", "assets/ui/pg_pass.webp", "assets/ui/pg_quest.webp", "assets/ui/pg_shop.webp", "assets/ui/pg_vip.webp", "assets/ui/plate.webp", "assets/ui/portrait.webp", "assets/ui/portrait2.webp", "assets/ui/portrait3.webp", "assets/ui/profile_bg.webp", "assets/ui/ps_med.webp", "assets/ui/ps_title.webp", "assets/ui/psk_bg.webp", "assets/ui/rank_board.webp", "assets/ui/rank_icon.webp", "assets/ui/rb_fill.webp", "assets/ui/rb_frame.webp", "assets/ui/rbox.webp", "assets/ui/rc_es.webp", "assets/ui/rc_gold.webp", "assets/ui/rc_stone.webp", "assets/ui/rc_xp.webp", "assets/ui/rd_bg.webp", "assets/ui/rel_bg.webp", "assets/ui/salv_bg.webp", "assets/ui/sd_cal.webp", "assets/ui/sd_pass.webp", "assets/ui/sd_quest.webp", "assets/ui/sd_shop.webp", "assets/ui/sd_vip.webp", "assets/ui/sh_aegis.webp", "assets/ui/sh_brute.webp", "assets/ui/sh_dragon.webp", "assets/ui/sh_drake.webp", "assets/ui/sh_fox.webp", "assets/ui/sh_fxslash.webp", "assets/ui/sh_fxwave.webp", "assets/ui/sh_ghost.webp", "assets/ui/sh_imp.webp", "assets/ui/sh_knight.webp", "assets/ui/sh_oracle.webp", "assets/ui/sh_owl.webp", "assets/ui/sh_phoenix.webp", "assets/ui/sh_skel.webp", "assets/ui/sh_spider.webp", "assets/ui/sh_storm.webp", "assets/ui/sh_titan.webp", "assets/ui/sh_valk.webp", "assets/ui/sh_void.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_dragon.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_sword.webp", "assets/ui/sk_ult.webp", "assets/ui/slot_amulet.webp", "assets/ui/slot_armor.webp", "assets/ui/slot_boots.webp", "assets/ui/slot_cape.webp", "assets/ui/slot_gloves.webp", "assets/ui/slot_helm.webp", "assets/ui/slot_ring.webp", "assets/ui/slot_weapon.webp", "assets/ui/spire_bg.webp", "assets/ui/st_atk.webp", "assets/ui/st_crit.webp", "assets/ui/st_def.webp", "assets/ui/st_hp.webp", "assets/ui/st_spd.webp", "assets/ui/ult_art.webp", "assets/ui/ult_icon.webp", "assets/vscorp_sheet.webp", "assets/wolf_sheet.webp"];
 (function(){
   const L=document.getElementById('loader'), fill=document.getElementById('ldBox'), pct=document.getElementById('ldPct');
   const sk=HERO_SKINS[FORM_SKIN[P_.awk||0]], list=(Array.isArray(EA_ASSETS)?EA_ASSETS:[]).concat(sk.sheet.startsWith('assets/')&&!EA_ASSETS.includes(sk.sheet)?[sk.sheet,sk.ult.sheet]:[]), t0=performance.now(), MIN=2600; let done=0, shown=0, ready=false, gone=false;

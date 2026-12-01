@@ -237,7 +237,7 @@ NO frame, NO square plate, NO background inside the icons, no text, no numbers, 
 
 ✅ #H4 primit (`art/hero_page/H4_gear_slots.png` → `art/hero_page/slots/*.png`). Pozele sunt colorate (nu siluete), așa că au înlocuit **`assets/ui/it_weapon|helm|armor|gloves|boots|ring|amulet|cape.webp`** (200×200) = iconițele itemelor peste tot (sloturi, BAG, fereastra itemului). **v0.121.0:** pe pagina eroului slotul gol arată iconița estompată (`.hp1 .slot3:not(.has) .s3art` opacitate .62, grayscale .3), slotul ocupat o arată plină. Vechile `slot_*.webp` nu mai sunt folosite.
 
-## #11 – HERO HIT + KO (8 cadre, fond verde) – PREGĂTIT 1 dec – referință `art/ref/11_hero_ko_ref.jpg`
+## #11 – HERO HIT + KO (8 cadre, fond verde) – trimis 1 dec – referință `art/ref/11_hero_ko_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, privește spre DREAPTA, picioarele pe linia y≈466 ca la idle. În joc: cadrele 1-2 = `hurt` (`heroFlinch()`, acum doar flash CSS), 3-8 = KO când HP ajunge la 0 (`heroEl.classList.add('dead')`, acum doar CSS) → rândul 7 în `hero_f1.webp` (`tools/build_hero_sheet.py`, `rows` + `ko`), tăiat cu `tools/cut_free.py` ca celelalte.
 ```
 #11 – HERO HIT + KO – Eternal Ascent. 2D mobile RPG character sprite sheet, glossy painted dark-fantasy style, exactly the same hero as in the reference: young heroic knight, chibi-heroic proportions (head about 1/4 of the body), silver-white spiky hair, glowing red eyes, scar on the left cheek, long red scarf, dark purple-black plate armor with gold trim and red diamond gems, gold shoulder guards, red cape with gold pattern, black gauntlets, armored boots with gold toes, big dark greatsword with gold guard and a glowing red cracked crystal core.
@@ -245,3 +245,6 @@ Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 fram
 Animation: 1 hit – flinches back, eyes shut, small red impact spark on the chest · 2 back in his fighting stance · 3 big hit – staggers backward, sword lowering · 4 knees buckle, leaning on the sword · 5 falls backward to the LEFT · 6 hits the ground, small dust puff · 7 lying on his back, sword dropped beside him · 8 lying still, knocked out (KO), cape spread on the ground.
 No text, no ground, no shadow, no other objects, crisp clean edges.
 ```
+
+✅ #11 primit (`art/11_hero_ko.png`; liniile grilei de pe referință au ieșit în poză → înlocuite cu verde, apoi `tools/cut_free.py … 2 auto 1 grid` → `art/hero/f1_ko/0-7.png`, scale 1,133). `tools/build_hero_sheet.py f1` → `hero_f1.webp` are acum **7 rânduri** (rândul 7 = `ko`). **v0.122.0:** `HERO_SKINS[0].hurt` = [48, 49] (`heroFlinch()`, 0,08 s/cadru, apoi idle), `HERO_SKINS[0].ko` = [50..55] (`heroKO()` la HP 0, `hold` = rămâne pe ultimul cadru, apoi se estompează ca înainte; `startBattle` îl ridică înapoi în idle).
+**Formele 2-4 ale eroului nu mai trebuie refăcute:** se schimbau doar prin Awakening, care e scos (eroul rămâne mereu pe `AWK[0]` = forma 1). **Eroul (forma 1) e GATA:** idle, run, 3 atacuri, ultimate + efect + BURN, Berserk (activare + aură), domul Shield, lovit + KO, toate iconițele de skill.

@@ -146,7 +146,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.158.0';
+window.EA_VER='0.159.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -172,6 +172,7 @@ window.EA_VER='0.158.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2872,6 +2873,9 @@ button.ex-slot{cursor:pointer}
 .bg4 .b4-grid .pick .ibox{width:100%;height:100%}
 .bg4 .b4-grid .pick .up{position:absolute;right:-6%;top:-6%;width:34%;height:34%;border-radius:20%;display:grid;place-items:center;font:900 3cqw/1 sans-serif;font-style:normal;color:#fff;background:linear-gradient(180deg,#56e46a,#139a2a)}
 .bg4 .b4-grid .empty{grid-column:1/-1;text-align:center;font:italic 500 4cqw var(--body);opacity:.75;margin-top:10%}
+.bg4 .b4-sell,.bg4 .b4-aeq{top:85.1%;height:2.9%;width:25%;font-weight:800;font-size:2.8cqw;letter-spacing:.04em;color:#ffe4a8;border-radius:1.6cqw;background:linear-gradient(180deg,#4a2c12,#1e1108);box-shadow:0 0 0 .4cqw #c9973f,0 .6cqw 1cqw rgba(0,0,0,.6)}
+.bg4 .b4-sell{left:9%}.bg4 .b4-sell.arm{color:#fff;background:#8a1d14;box-shadow:0 0 0 .4cqw #ffb36a}
+.bg4 .b4-aeq{left:37.5%}.bg4 .b4-aeq.on{color:#eaffea;background:linear-gradient(180deg,#2f8f3a,#16521d);box-shadow:0 0 0 .4cqw #8be07a}
 .bg4 .b4-odds{left:66%;top:85.1%;width:25%;height:2.9%;font-weight:800;font-size:2.8cqw;letter-spacing:.04em;color:#ffe4a8;background:none;box-shadow:none}
 .bg4 .b4-close{left:26%;top:92.3%;width:48%;height:4.9%;border-radius:3cqw;font-weight:900;font-size:5.6cqw;letter-spacing:.14em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6);background:none;box-shadow:none}
 
@@ -4188,9 +4192,17 @@ const BOX_K=2.22;     // average size of the old Resource Box (Small 50% ... Dra
 function addRes(r,E){ P_.xp+=r.xp||0; P_.gold+=r.gold||0; P_.stones=(P_.stones||0)+(r.stones||0); P_.es=(P_.es||0)+(r.es||0); P_.pe=(P_.pe||0)+(r.pe||0); P_.dg=(P_.dg||0)+(r.dg||0);
   if(E) for(const k of ['xp','gold','stones','es','pe','dg']) if(r[k]) E[k]=(E[k]||0)+r[k] }
 function rollRar(type){ const w=ODDS[type].w; return w[wpick(w.map(x=>x[1]))][0] }
-function giveChest(ch){ const r=resGift(2*BOX_K,ch); addRes(r); saveP(); renderTop(true); chapterClearPanel(ch,r) }
-function chapterClearPanel(ch,r){ setTimeout(()=>{ if(!wrapEl.hidden) return toast(`Chapter ${ch} cleared! Rewards added`);
-  openPanel(`<h2>CHAPTER ${ch} CLEARED</h2><p class="empty">Your chapter rewards:</p>${resRow(r)}<button class="lvbtn promo" id="ccOk">CONTINUE</button>`,'ccp');
+function giveChest(ch){ const r=resGift(2*BOX_K,ch); addRes(r);
+  /* v0.159: cufărul de capitol – 1 item Epic+ din capitolul URMĂTOR + vinde singur itemele vechi mai slabe */
+  const it=rollItem(pick(SLOTS),[2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,5][Math.floor(Math.random()*20)]+(Math.random()<.01?1:0),Math.min(ch+1,CH_MAX));
+  const sold=sellWeak(true); P_.bag.push(it); const up=deltaFor(it)>0; if(up&&P_.aeq!==false) equip(it.id);
+  saveP(); renderTop(true); chapterClearPanel(ch,r,{it,up,sold}) }
+function chapterClearPanel(ch,r,x){ setTimeout(()=>{ if(!wrapEl.hidden) return toast(`Chapter ${ch} cleared! Rewards added`);
+  const it=x&&x.it, ex=it?`<p class="empty">Chapter chest – a <b style="color:${RAR[it.r].c}">${RAR[it.r].n}</b> item from Chapter ${it.ch}${isEquipped(it)?' (equipped)':x.up?' ▲':''}:</p>
+    <div class="swaprow center"><button class="pick" data-sw="${it.id}" aria-label="${it.name}">${iconHtml(it)}${!isEquipped(it)&&x.up?'<em class="up">▲</em>':''}</button></div>`:'',
+    sd=x&&x.sold&&x.sold.n?`<p class="empty">${x.sold.n} old item${x.sold.n>1?'s':''} sold: +${fmt(x.sold.g)} gold</p>`:'';
+  openPanel(`<h2>CHAPTER ${ch} CLEARED</h2><p class="empty">Your chapter rewards:</p>${resRow(r)}${ex}${sd}<button class="lvbtn promo" id="ccOk">CONTINUE</button>`,'ccp');
+  document.querySelectorAll('#panel [data-sw]').forEach(b=>b.onclick=()=>{ sfxClick(); const f=allItems().find(y=>y.id===+b.dataset.sw); if(f) openItemSheet(f) });
   document.getElementById('ccOk').onclick=()=>{ sfxClick(); closePanel() } },700) }
 function tryChest(c){ if(c.tries<=0) return false; const p=ODDS[c.type].up[c.t]; c.tries--; if(p && Math.random()<p){ c.t++; return true } return false }
 function openChest(){
@@ -4554,13 +4566,28 @@ function dropItems(t,ch,mix){
   /* v0.156: fără artefacte (scoase) */
   const d=DROP[t.rank||'normal']; let n=Math.random()<d.p?1:0; if(t.rank==='boss'&&Math.random()<.5) n++;
   let w=d.w; if(mix&&t.rank==='boss') w=[0,10,38,33,13,4,2]; else if(mix&&t.rank==='mini') w=[5,33,38,16,5,2,1];
-  const x=t.x+t.el.offsetWidth/2;
-  for(let i=0;i<n;i++){ const it=rollItem(pick(SLOTS),wpick(w),ch);
-    setTimeout(()=>{ beam(x,it.r); const auto=false;
-      if(auto || (P_.bag||[]).length>=BAG_MAX){ const g=salvageValue(it); P_.es=(P_.es||0)+g.es; P_.gold+=g.gold; popup(`${RAR[it.r].n} → +${fmt(g.gold)} gold`,'stone',x,arena.clientHeight-t.el.offsetTop-30) }
-      else { P_.bag.push(it); popup(it.name,'drop r'+it.r,x,arena.clientHeight-t.el.offsetTop-30); if(it.r>=2) sfxShield(); if(it.r>=R_LEG) dropNote(it) }
-      saveP(); if(!cscreen.hidden) renderChar() },650+i*350) }
+  const x=t.x+t.el.offsetWidth/2, boss=!DG&&t.rank==='boss';
+  for(let i=0;i<n;i++){ let r=wpick(w);
+    if(boss&&i===0){ P_.pity=(P_.pity||0)+1; if(P_.pity>=PITY_N&&r<R_LEG) r=R_LEG }   // v0.159: PITY – al 10-lea boss fără Legendary dă sigur Legendary+
+    if(boss&&r>=R_LEG) P_.pity=0;
+    const it=rollItem(pick(SLOTS),r,ch);
+    setTimeout(()=>{ beam(x,it.r); gearIn(it,x,arena.clientHeight-t.el.offsetTop-30); saveP(); if(!cscreen.hidden) renderChar() },650+i*350) }
 }
+const PITY_N=10;
+/* v0.159: un item nou intră în BAG: ▲ dacă e mai bun, AUTO EQUIP (dacă e pornit), BAG plin → întâi vinde itemele slabe, apoi gold */
+function gearIn(it,x,y){
+  if((P_.bag||[]).length>=BAG_MAX) sellWeak(true);
+  if((P_.bag||[]).length>=BAG_MAX){ const g=salvageValue(it); P_.gold+=g.gold; if(x!=null) popup(`${RAR[it.r].n} → +${fmt(g.gold)} gold`,'stone',x,y); return false }
+  P_.bag.push(it); const up=deltaFor(it)>0;
+  if(up&&P_.aeq!==false){ equip(it.id); if(x!=null) popup('EQUIPPED ▲','drop r'+it.r,x,y) }
+  else if(x!=null) popup(it.name+(up?' ▲':''),'drop r'+it.r,x,y);
+  if(x!=null){ if(it.r>=2) sfxShield(); if(it.r>=R_LEG) dropNote(it) }
+  return true }
+/* v0.159: itemele din BAG mai slabe decât ce porți pe același slot (după puterea itemului) → gold */
+function weakItems(){ return (P_.bag||[]).filter(it=>{ const e=P_.eq&&P_.eq[it.s]; return e&&itemPow(it)<=itemPow(e) }) }
+function sellWeak(quiet){ const L=weakItems(); let g=0; L.forEach(it=>{ g+=salvageValue(it).gold }); if(!L.length) return {n:0,g:0};
+  const set=new Set(L); P_.bag=P_.bag.filter(x=>!set.has(x)); P_.gold+=g; saveP(); renderTop(true);
+  if(!quiet) toast(`Sold ${L.length} old item${L.length>1?'s':''}: +${fmt(g)} gold`); return {n:L.length,g} }
 const BAG_MAX=120;
 /* small banner under the stage bar when a Legendary or better item drops */
 const DN=[]; let dnBusy=false;
@@ -4568,7 +4595,7 @@ function dropNote(it){ DN.push(it); if(!dnBusy) dnNext() }
 function dnNext(){ const it=DN.shift(); if(!it){ dnBusy=false; return } dnBusy=true; const el=document.getElementById('dropNote');
   if(it.ar){ const A=arK(it.ar); el.style.setProperty('--rc',AR_R[it.r].c); el.innerHTML=`<img class="ar-ni" src="${arImg(it.ar,it.r,it.i)}" alt=""><div><b>NEW ${AR_R[it.r].n.toUpperCase()} ${A.what.toUpperCase()}!</b><span>${A.N[it.i][it.r]}</span></div>`;
     el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); sfxStart(); setTimeout(()=>{ el.classList.remove('on'); setTimeout(dnNext,350) },2600); return }
-  el.style.setProperty('--rc',RAR[it.r].c); el.innerHTML=`${iconHtml(it)}<div><b>${RAR[it.r].n.toUpperCase()} DROP!</b><span>${it.name}</span></div>`;
+  el.style.setProperty('--rc',RAR[it.r].c); el.innerHTML=`${iconHtml(it)}<div><b>${RAR[it.r].n.toUpperCase()} DROP!</b><span>${it.name}${isEquipped(it)?' · EQUIPPED':deltaFor(it)>0?' · ▲ BETTER':''}</span></div>`;
   el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); sfxStart();
   setTimeout(()=>{ el.classList.remove('on'); setTimeout(dnNext,350) },2600) }
 function beam(x,r){ const b=document.createElement('div'); b.className='beam'; b.style.left=x+'px'; b.style.setProperty('--rc',RAR[r].c); arena.appendChild(b); setTimeout(()=>b.remove(),1300) }
@@ -4888,7 +4915,7 @@ function ultStep(dt){ C.ultT-=dt;
 /* v0.142: ULTIMATE DRAGON'S INFERNO (bara vizibilă). Eroul nu se oprește; focul cade pe toți monștrii, apoi BURN. */
 /* v0.143 (#U10): dragonul mic al lui Marius (8 cadre: 0-2 zbor, 3 inspiră, 4-6 foc, 7 închide gura). Vine din stânga în spatele eroului
    (z-index 61 < .knight 62 – regula luptei clare), stă deasupra lui și suflă foc, apoi pleacă în sus-dreapta. */
-const DRAGON_FX={sheet:"assets/fx_dragon.webp",cols:4,rows:4,ar:310/384,w:1.25,fly:[0,1,2,3,4,5,6,7],flyD:.055,open:[8,9,10],hold:[11,12],close:[13,14,15],brD:.09,holdT:1.5,mx:313/384,my:148/310};   // v0.157: 0-7 zborul lin #U10b, 8-15 suflarea #U10c; gura stă deschisă (11-12 în buclă) cât timp curge jetul
+const DRAGON_FX={sheet:"assets/fx_dragon.webp",cols:4,rows:4,ar:310/384,w:1.25,fly:[0,1,2,3,4,5,6,7],flyD:.055,open:[8,9,10],hold:[11,12],close:[13,14,15],brD:.09,holdT:1.5,mx:313/384,my:148/310};   // v0.159: 0-7 zborul lin #U10b, 8-15 suflarea #U10c; gura stă deschisă (11-12 în buclă) cât timp curge jetul
 /* v0.157 (Marius: „tot nu scoate nimic… dacă dă din spate și trece peste erou, no problem”): dragonul stă ÎN SPATELE eroului, la înălțimea capului,
    și suflă un jet LUNG și GROS aproape orizontal, peste erou, până după ultimul monstru, ~1,5 s (înainte: jet aproape vertical, 0,4 s – nu se vedea). */
 function dragonFly(onFire){ const F=DRAGON_FX, el=document.createElement('div'); el.className='dragonfx';
@@ -4910,7 +4937,7 @@ function dragonFly(onFire){ const F=DRAGON_FX, el=document.createElement('div');
     el.style.transform=`translate3d(${x.toFixed(1)}px,${(yy-y).toFixed(1)}px,0)`; el.style.backgroundPosition=gridPos(f,F.cols,F.rows);
     requestAnimationFrame(tick) };
   requestAnimationFrame(tick) }
-/* v0.146 (#U10d): jetul de foc al lui Marius (8 cadre 768×256 pe negru). v0.157: cadrele 0-2 = pornește, 3-5 = jetul mare (în buclă cât suflă dragonul),
+/* v0.146 (#U10d): jetul de foc al lui Marius (8 cadre 768×256 pe negru). v0.159: cadrele 0-2 = pornește, 3-5 = jetul mare (în buclă cât suflă dragonul),
    6-7 = se stinge. Merge din gura dragonului până DUPĂ ultimul monstru (acoperă tot grupul), urmărește monștrii cât timp curge.
    În spatele eroului (z-index 61 – eroul se vede prin mijlocul jetului). */
 const DSTREAM={sheet:"assets/fx_dstream.webp",cols:2,rows:4,start:[0,1,2],loop:[3,4,5,4],end:[6,7],fd:.075,ox:10/768,h:.95};
@@ -4935,7 +4962,7 @@ function dragonFire(){ const h=C.hero, list=alive().slice(); if(!list.length||C.
   let delay=0; list.forEach(t=>{ if(!t.dead) delay=Math.max(delay,ultFxOn(t)) });
   for(let w=0;w<DRAGON.pulses;w++) setTimeout(()=>{ if(C.state!=='fight') return;
     list.forEach(t=>{ if(t.dead) return; const crit=Math.random()<h.crit; hitEnemy(t,Math.round(h.atk*DRAGON.mult/DRAGON.pulses*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true) });
-    sfxHit(true); if(w===DRAGON.pulses-1) list.forEach(t=>{ if(!t.dead) burnOn(t) }) },delay+w*420) }   // v0.157: loviturile întinse pe durata jetului
+    sfxHit(true); if(w===DRAGON.pulses-1) list.forEach(t=>{ if(!t.dead) burnOn(t) }) },delay+w*420) }   // v0.159: loviturile întinse pe durata jetului
 document.getElementById('ultBtn').onclick=()=>{ if(ultStacks()<1){ toast(`Charging · ${Math.round(P_.ult.c%100)}%`); return } castDragon() };
 document.getElementById('ultAuto').onclick=()=>{ P_.ult.auto=!P_.ult.auto; saveP(); renderUlt(); sfxClick(); toast(P_.ult.auto?'Auto ultimate ON · casts at ×3, or right away on boss stages':'Auto ultimate OFF') };
 renderUlt();
@@ -5074,21 +5101,24 @@ function afkGrant(sec){ sec=Math.max(0,Math.min(window.__v61?afkMax():AFK_MAX,se
   const cs=incOf(p.ch-1)*(CHD.mix?2:1), sf=Math.pow(BAL.G,(p.st-1)/p.len), kills=sec/60*AFK_KPM();
   const xp=Math.round(20*cs*sf*kills), gold=Math.round(12*cs*sf*kills*goldMul()), items=[], salv={es:0,gold:0};
   let n=Math.floor(sec/3600*AFK_IPH); if(Math.random()<(sec/3600*AFK_IPH)%1) n++;
+  if((P_.bag||[]).length+n>BAG_MAX) sellWeak(true);   // v0.159: întâi pleacă itemele vechi mai slabe
   for(let i=0;i<n;i++){ const it=rollItem(pick(SLOTS),rollRar('item'),p.ch);
     if((P_.bag||[]).length>=BAG_MAX){   /* v0.128: fără auto-salvage; doar când BAG e plin itemul nou devine gold */ const g=salvageValue(it); salv.es+=g.es; salv.gold+=g.gold } else { P_.bag.push(it); items.push(it) } }
   P_.xp+=xp; P_.gold+=gold+salv.gold; P_.es=(P_.es||0)+salv.es; return {sec,xp,gold,items,salv,p} }
+const afkIt=L=>L.map(it=>`<button class="pick" data-sw="${it.id}" aria-label="${it.name}">${iconHtml(it)}${isEquipped(it)?'<em class="up">E</em>':deltaFor(it)>0?'<em class="up">▲</em>':''}</button>`).join('');
 const afkTxt=sec=>{ const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60); return (h?h+'h ':'')+m+'m' };
 function afkCheck(){ if(gameEl.hidden) return; const now=Date.now(), last=+P_.afkT||0;
   if(!last){ P_.afkT=now; saveP(); return }
   const sec=(now-last)/1000; if(sec<AFK_MIN){ P_.afkT=now; saveP(); return }
   if(!wrapEl.hidden||switching||xOpen()){ setTimeout(afkCheck,2500); return }   // wait until no window is open
   P_.afkT=now; const r=afkGrant(sec); saveP(); renderTop(true); sfxStart();
-  r.items.sort((a,b)=>b.r-a.r);
+  r.items.sort((a,b)=>deltaFor(b)-deltaFor(a)||b.r-a.r);   // v0.159: cele mai bune primele
   openPanel(`<h2>AFK REWARDS</h2><p class="empty">You were away <b>${afkTxt(Math.min(sec,afkMax()))}</b>${sec>afkMax()?` (max ${afkMax()/3600}h counted)`:''}. Your hero kept fighting at stage <b>${r.p.ch}-${r.p.st}</b>.</p>
     <div class="gold-reveal small">${RES_ICON.gold}<b>+${fmt(r.gold+r.salv.gold)}</b><span>Gold</span></div>${resRow({xp:r.xp,es:r.salv.es})}
-    ${r.items.length?`<div class="swaprow center">${r.items.map(it=>`<button class="pick" data-sw="${it.id}" aria-label="${it.name}">${iconHtml(it)}</button>`).join('')}</div><p class="empty">${r.items.length} item${r.items.length>1?'s':''} went to your bag.</p>`:'<p class="empty">No equipment this time (2 items per hour away).</p>'}
+    ${r.items.length?`<div class="swaprow center" id="afkItems">${afkIt(r.items)}</div><p class="empty">${r.items.length} item${r.items.length>1?'s':''} went to your bag.</p>${r.items.some(it=>deltaFor(it)>0)?'<button class="lvbtn" id="afkEq">EQUIP BEST ▲</button>':''}`:'<p class="empty">No equipment this time (2 items per hour away).</p>'}
     <button class="lvbtn promo" id="afkOk">CLAIM</button>`,'afkp'); { const pc=document.getElementById('panelClose'); if(pc) pc.remove() }
-  document.querySelectorAll('#panel [data-sw]').forEach(b=>b.onclick=()=>{ sfxClick(); openItemSheet(P_.bag.find(x=>x.id===+b.dataset.sw)) });
+  const bind=()=>document.querySelectorAll('#panel [data-sw]').forEach(b=>b.onclick=()=>{ sfxClick(); const f=allItems().find(x=>x.id===+b.dataset.sw); if(f) openItemSheet(f) }); bind();
+  { const eb=document.getElementById('afkEq'); if(eb) eb.onclick=()=>{ autoEquip(); const box=document.getElementById('afkItems'); if(box){ box.innerHTML=afkIt(r.items); bind() } eb.remove() } }
   document.getElementById('afkOk').onclick=()=>{ sfxClick(); closePanel() } }
 setInterval(()=>{ if(!gameEl.hidden&&document.visibilityState==='visible'){ P_.afkT=Date.now(); saveP() } },20000);   // playing = not AFK
 document.addEventListener('visibilitychange',()=>{ if(gameEl.hidden) return;
@@ -5427,12 +5457,17 @@ function renderBag(){
     <button class="hit3 b4t b4-auto" id="bgAuto" aria-label="Auto equip">AUTO EQUIP</button>
     ${keys.map((k,i)=>`<button class="b4-f ${bagFilter===k?'on':''}" data-bf="${k}" aria-label="${i?SLOT_NAME[k]:'All'}" aria-pressed="${bagFilter===k}" style="left:${FX[i]}%">${i?`<i class="uimg u-it_${k}"></i>`:'<b>ALL</b>'}</button>`).join('')}
     <div class="b4-grid">${list.map(it=>`<button class="pick" data-bi="${it.id}" aria-label="${it.name}, ${RAR[it.r].n}">${iconHtml(it)}${deltaFor(it)>0?'<em class="up">▲</em>':''}</button>`).join('')||'<p class="empty">Nothing here yet. Monsters drop items in battle.</p>'}</div>
+    <button class="hit3 b4t b4-sell" id="bgSell">SELL OLD</button>
+    <button class="hit3 b4t b4-aeq ${P_.aeq!==false?'on':''}" id="bgAeq" aria-pressed="${P_.aeq!==false}">AUTO: ${P_.aeq!==false?'ON':'OFF'}</button>
     <button class="hit3 b4t b4-odds" id="bgOdds">DROP RATES %</button>
     <button class="hit3 b4t b4-close" id="bgClose" aria-label="Close">CLOSE</button>`;
   const q=id=>document.getElementById(id), close=()=>{ sfxClick(); xHide(bagscreen); if(!cscreen.hidden) renderChar() };
   q('bgAuto').onclick=()=>{ sfxClick(); autoEquip(); renderBag() };
   q('bgClose').onclick=close; q('bgX').onclick=close;
   q('bgOdds').onclick=()=>{ sfxClick(); openOdds() };
+  q('bgAeq').onclick=()=>{ sfxClick(); P_.aeq=P_.aeq===false; saveP(); if(P_.aeq) autoEquip(); renderBag() };
+  { let arm=false; q('bgSell').onclick=()=>{ sfxClick(); const n=weakItems().length; if(!n){ toast('No old items: everything in the bag is better than what you wear'); return }
+    if(!arm){ arm=true; q('bgSell').textContent=`SELL ${n}?`; q('bgSell').classList.add('arm'); return } sellWeak(); renderBag() } }
   bagBox.querySelectorAll('[data-bf]').forEach(b=>b.onclick=()=>{ bagFilter=b.dataset.bf; sfxClick(); renderBag() });
   bagBox.querySelectorAll('[data-bi]').forEach(b=>b.onclick=()=>{ sfxClick(); openItemSheet(P_.bag.find(x=>x.id===+b.dataset.bi)) });
 }
@@ -5440,8 +5475,8 @@ function renderBag(){
 function openOdds(){ const ch=posOf(Math.max(battle,1)).ch, CHD=chapterOf(ch), cs=Math.pow(1.5,ch-1)*(CHD.mix?2:1);
   const rr=w=>{ const t=w.reduce((a,b)=>a+b,0); return w.map((p,i)=>p?`<span style="--oc:${RAR[i].c}"><b>${RAR[i].n}</b><em>${pctTxt(Math.round(p/t*1000)/10)}</em></span>`:'').join('') };
   const row=(n,rank,extra)=>{ const d=DROP[rank], base={normal:[20,12],mini:[200,120],boss:[600,400]}[rank];
-    const w=CHD.mix&&rank==='boss'?[0,10,40,35,12,2.5,.5]:CHD.mix&&rank==='mini'?[5,35,40,16,4,0,0]:d.w;
-    return `<div class="odd-r"><h4>${n}</h4><p>Item drop: <b>${pctTxt(d.p*100)}</b>${extra||''} · Gold <b>${fmt(base[1]*cs)}–${fmt(base[1]*cs*1.72)}</b> · XP <b>${fmt(base[0]*cs)}–${fmt(base[0]*cs*1.72)}</b></p>${oddsTable({w:w.map((p,i)=>[i,p]).filter(x=>x[1]>0),kind:'item'})}</div>` };
+    const w=CHD.mix&&rank==='boss'?[0,10,38,33,13,4,2]:CHD.mix&&rank==='mini'?[5,33,38,16,5,2,1]:d.w;
+    return `<div class="odd-r"><h4>${n}</h4><p>Item drop: <b>${pctTxt(d.p*100)}</b>${extra||''}${rank==='boss'?` · Pity: Legendary+ at most every <b>${PITY_N}</b> bosses (${P_.pity||0}/${PITY_N})`:''} · Gold <b>${fmt(base[1]*cs)}–${fmt(base[1]*cs*1.72)}</b> · XP <b>${fmt(base[0]*cs)}–${fmt(base[0]*cs*1.72)}</b></p>${oddsTable({w:w.map((p,i)=>[i,p]).filter(x=>x[1]>0),kind:'item'})}</div>` };
   openPanel(`<h2>DROP RATES</h2><p class="empty">Chapter ${ch}${CHD.mix?' (Gauntlet: x2 gold, XP and stones)':''}. This chapter has ${chLen(ch)} stages. Gold and XP grow with every stage.</p>
     ${row('Monster','normal')}${row('Guardian (every 10th stage)','mini')}${row('Chapter Boss (last stage)','boss',' + 50% for a 2nd item')}
     <p class="empty">Promotion Stones: monsters 3% · guardian 1–2 · boss 3–5. Chapter end: XP, Promotion and Enhance Stones, Pet Essence and Drone Gears (given straight away).</p>`,'odds') }

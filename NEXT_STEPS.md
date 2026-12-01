@@ -80,6 +80,8 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 
 - ✅✅ v0.133.0: #R4 pagina BAG + #R5 fereastra itemului + #R6 pagina DUNGEONS (pe tot ecranul, detalii în `PROMPTS_HERO.md`).
 
+- ⏳ **MONȘTRII CAPITOLULUI 2** (1 dec): conceptele #26 crawler, #30 troll, #35 Bog King – prompturi + referințe gata în `PROMPTS_HERO.md` (3 chaturi în paralel).
+
 **Lipsesc (cu aspect provizoriu din cod):** pagina ETERNAL SPIRE (`openSpire`), monștrii capitolelor 2-8 (acum goblin/orc/boss), iconița aplicației.
 
 **Lista veche:** dronă: iconița meniului (vezi `PROMPTS_DRONE.md`), monștrii capitolului 2, iconița aplicației făcută de Marius (acum e provizorie).

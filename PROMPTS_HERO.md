@@ -330,3 +330,25 @@ IMPORTANT: ALL plates, tabs and buttons EMPTY – no text, no numbers, no letter
 - **BAG** (`assets/ui/bag_bg.webp` 746×1536, x 139–885): `renderBag()` rescris (`.bg4`, `.b4-*`): titlu, X, contor, AUTO EQUIP, 9 filtre (ALL + iconițele `it_*`), grila cu itemele, DROP RATES, CLOSE. Pe tot ecranul.
 - **Fereastra itemului** (`assets/ui/is_bg2.webp` 924×1449, verdele din jur = transparent): clasa `.is2`, titlul ITEM, un singur buton EQUIP/UNEQUIP + CLOSE (SWAP/SALVAGE scoase). `isBox` scos din `STRETCH`.
 - **DUNGEONS** (`assets/ui/dg_bg3.webp` 721×1536, vitrina transparentă): `renderDungeons()` rescris (`.dg3`, `.d3-*`): 3 file, vitrina = harta dungeon-ului (`map_spire/map_rush/map_resdg` în `::before`, pagina în `::after` deasupra), numele, descrierea, placa mică (best / intrări), ENTER (ENTER FLOOR n la Spire).
+
+# MONȘTRII CAPITOLULUI 2 – The Cursed Swamp (1 dec, Marius: „treci la monștrii capitolul 2”)
+Ca la capitolul 1 (rețeta de mai sus). Vechii (`crawler`, `troll`, `bogking`) sunt șterși; acum capitolul 2 are goblin/orc/boss (v0.129). Pielea NU verde aprins (fondul e #00FF00) → la tăiere `MON=1`.
+Numerotare: crawler #26 concept → #27 walk → #28 attack → #29 hit+death · troll #30 concept → #31 walk → #32 attack → #33 TOXIC SLAM → #34 hit+death · Bog King #35 concept → #36 walk → #37 attack → #38 BOG ERUPTION → #39 hit+death. Cele 3 concepte se fac în paralel (3 chaturi ChatGPT).
+
+## #26 – SWAMP CRAWLER CONCEPT (PREGĂTIT 1 dec) – referință `art/ref/26_crawler_concept_ref.jpg`
+```
+#26 – SWAMP CRAWLER CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 1 goblin in the reference. A swamp crawler monster for chapter 2 (The Cursed Swamp): a low, four-legged swamp lizard-toad beast, big head with sharp teeth and glowing red eyes, bony spikes along the back, warty murky teal-brown skin with mud and dripping swamp slime, clawed feet (idea from the old pixel crawler in the reference, but redrawn cute-scary in the new style). Its skin must NOT be bright green.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle, 2 crawling forward, 3 lunging bite with open jaws; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
+```
+
+## #30 – SWAMP TROLL CONCEPT (mini-boss, PREGĂTIT 1 dec) – referință `art/ref/30_troll_concept_ref.jpg`
+```
+#30 – SWAMP TROLL CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 1 orc in the reference. A big swamp troll mini-boss for chapter 2 (The Cursed Swamp): hulking, hunched, long arms, grey-blue and mud-brown warty skin with moss and dripping toxic slime, matted hair with swamp weeds, tusks, glowing yellow eyes, crude bone and wood armor with skulls, a huge spiked wooden club (idea from the old pixel troll in the reference, redrawn in the new style). Its skin must NOT be bright green.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle holding the club, 2 walking, 3 raising the club for a heavy slam; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
+```
+
+## #35 – THE ANCIENT BOG KING CONCEPT (boss, PREGĂTIT 1 dec) – referință `art/ref/35_bogking_concept_ref.jpg`
+```
+#35 – THE ANCIENT BOG KING CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 1 boss in the reference. The chapter 2 boss (The Cursed Swamp): a huge ancient swamp giant made of dark rotten wood, mud and roots, big antlers of twisted branches, long beard of hanging moss, glowing toxic yellow-green core in its chest (small glow only), skulls and bones tangled in the roots, massive clawed wooden hands, a crown of bones and mushrooms (idea from the old pixel Bog King in the reference, redrawn majestic and scary in the new style). Its body must NOT be bright green.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle, 2 walking heavily, 3 raising both arms to make the swamp erupt; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
+```

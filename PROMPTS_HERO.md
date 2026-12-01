@@ -316,7 +316,7 @@ Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone
 IMPORTANT: ALL plates, slots, boxes and buttons EMPTY – no text, no numbers, no letters, no icons, no items (the game adds them). Clean edges, high detail, no watermark.
 ```
 
-## #R6 – PAGINA DUNGEONS pe tot ecranul (PREGĂTIT 1 dec) – referință `art/ref/R6_dungeons_ref.jpg`
+## #R6 – PAGINA DUNGEONS pe tot ecranul (TRIMIS 1 dec, chatul ramelor #G1) – referință `art/ref/R6_dungeons_ref.jpg`
 1024x1536, ecran de telefon în mijloc, margini negre. Înlocuiește DUNGEONS provizoriu: titlu, X, 3 file (Eternal Spire / Boss Rush / Resource Dungeon), vitrina mare cu interiorul VERDE (codul pune acolo harta dungeon-ului ales: `map_spire` / `map_rush` / `map_resdg`), placa de info, placa mică (intrări / cel mai bun etaj), butonul ENTER.
 ```
 #R6 DUNGEONS PAGE – Eternal Ascent. Mobile game UI full-screen background, follow the attached layout sketch exactly (same plates, same positions). Image size 1024x1536, but the page itself is a TALL PHONE SCREEN about 708 px wide and the full 1536 px high, centered; the left and right sides outside it are plain pure black #000000 (they will be cut). The page fills its whole tall area from top to bottom.

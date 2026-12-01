@@ -204,7 +204,7 @@ No text, no letters, no small extra symbols, crisp clean edges, the icon centere
 ```
 ✅ #U5 primit (`art/U5_shield_icon.png` → `assets/ui/sk_shield.webp` 256×256). **v0.117.0:** iconița nouă pe pagina SKILLS / pagina eroului.
 
-## #U6 – SCUTUL INDOMITABLE SHIELD pe erou (8 cadre, fond NEGRU) – PREGĂTIT, netrimis încă (Marius s-a oprit 1 dec) – referință `art/ref/U6_shield_dome_ref.jpg`
+## #U6 – SCUTUL INDOMITABLE SHIELD pe erou (8 cadre, fond NEGRU) – trimis 1 dec – referință `art/ref/U6_shield_dome_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, doar domul (fără erou). În joc: înlocuiește scutul VECHI pixel-art care se rotește (`assets/shield.webp`, `orbitEl`) + cercul roz CSS; se joacă o dată când pasivul ridică scutul (`C.shieldCd`, `play('cast'…)` în bucla de luptă, ~linia „passive Aegis”), ca `petShFx()` (h ~1.42, gy după poză).
 ```
 #U6 – INDOMITABLE SHIELD DOME – Eternal Ascent. Visual effect sprite sheet for a 2D mobile RPG, glossy painted dark-fantasy style, the same golden dragon-scale barrier as in the reference icon (glowing golden hexagon dome, golden dragon head emblem, soft blue and gold light).
@@ -212,4 +212,13 @@ Size 1536x1024, pure black #000000 background, 4 columns × 2 rows = 8 frames, e
 Draw ONLY the shield effect, NO character: an empty space the size and shape of a small chibi knight standing in the middle-bottom of each cell (see the grey shape in the reference), and the barrier forming around that space.
 Animation: 1 golden sparks on the ground at the feet · 2 glowing golden hexagons rise from the ground · 3 the hexagons grow up and around into a half dome · 4 the dome closes over the head and a golden dragon head emblem lights up on its front (brightest flash) · 5 the full dome shines · 6 the full dome with soft blue sparkles · 7 the dome fades, hexagons dissolving · 8 only a faint golden glow at the feet. Same size and position in all 8 frames. No text, no ground, no other objects.
 ```
-Apoi: iconița ULT nouă (eroul nou, ca #U2/#U5) pentru Dragonfire Wrath (`ui/ult_icon.webp`, acum eroul vechi).
+✅ #U6 primit (`art/U6_shield_dome.png` → `assets/fx_shdome.webp` cu `tools/fx_black.py … 4 2 0.5`, pământul la y 420/512). **v0.119.0:** `SHDOME` / `shDomeEl` (în `heroEl`, ca aura Berserk): la pasivul Aegis (`shDomeStart()`) cadrele 1-5 se joacă o dată, apoi cadrele 5-6 alternează la opacitate .45 cât timp eroul are scut (orice scut, și cel de la pet), la final 7-8 și dispare. Scutul vechi care se rotea (`orbitEl`) + cercul CSS (`auraEl`) apar doar pe LOW FX.
+
+## #U7 – iconița ULT DRAGONFIRE WRATH (eroul nou) – PREGĂTIT 1 dec – referință `art/ref/U7_ult_icon_ref.jpg`
+1024x1024, fond verde, aceeași ramă ca #U2/#U5; în joc `assets/ui/ult_icon.webp` (acum eroul vechi) + `sk_ult` pe pagina SKILLS / butonul ULT.
+```
+#U7 – DRAGONFIRE WRATH ultimate skill icon – Eternal Ascent. Glossy painted dark-fantasy mobile RPG style, exactly the same square gold frame with rounded corners and small red gem on top as the shield icon in the reference, same hero: young heroic knight, chibi-heroic proportions, silver-white spiky hair, glowing red eyes, scar on the left cheek, long red scarf, dark purple-black plate armor with gold trim and red diamond gems, big dark greatsword with a glowing red cracked crystal core.
+Size 1024x1024, flat pure green #00FF00 background around the icon.
+Inside the frame: dark crimson and black background with glowing embers, the hero from the chest up, fierce battle cry, swinging his greatsword covered in fire, a huge roaring dragon made of orange-gold flames coiling behind him and over his shoulder (the same fire dragon as in his ultimate in the reference), its open jaws above the hero's head. Strongest and most epic of his icons.
+No text, no letters, no small extra symbols, crisp clean edges, the icon centered and about 900 px wide.
+```

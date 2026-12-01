@@ -95,7 +95,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.118.0';
+window.EA_VER='0.119.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -121,6 +121,7 @@ window.EA_VER='0.118.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -1130,6 +1131,7 @@ body.calm .ann-title,body.calm .ann-open{animation:none!important}
 .knight .bsktag{position:absolute;left:42.6%;top:-17%;transform:translateX(-50%);font:900 11px var(--display);letter-spacing:.18em;color:#ff3a1a;
   text-shadow:0 0 6px #ff0000,0 1px 0 #000;display:none;pointer-events:none;z-index:4;animation:pulse .8s ease-in-out infinite}
 .knight.berserk .bsktag{display:none}   /* v0.116: aura #U4 în loc de eticheta CSS */
+.knight .shdome{position:absolute;display:none;pointer-events:none;z-index:4;background-repeat:no-repeat}
 .knight .bskaura{position:absolute;display:none;pointer-events:none;z-index:0;background-repeat:no-repeat}
 .bskcut::before{background:radial-gradient(ellipse at 50% 45%,rgba(220,0,0,.4),rgba(0,0,0,.6) 70%)!important}
 .bskcut i{border-radius:14px;filter:drop-shadow(0 0 30px rgba(255,40,20,.9))!important}
@@ -3692,7 +3694,7 @@ function slotY(i){return SLOT_Y[i%SLOT_Y.length]*heroEl.offsetHeight/180}
 function updateBars(){const h=C.hero; if(!h) return;
   hpFill.style.setProperty('--p',(Math.max(h.hp,0)/h.maxHp).toFixed(4));
   shFill.style.setProperty('--p',Math.min(1,Math.max(0,h.shield)/(h.shieldMax||1)).toFixed(4)); document.getElementById('shBar').hidden=h.shield<=0;
-  const on=h.shield>0; orbitEl.style.opacity=on?1:0; auraEl.style.opacity=on?(.35+.65*h.shield/h.shieldMax):0;}
+  const on=h.shield>0&&lowFx(); orbitEl.style.opacity=on?1:0; auraEl.style.opacity=on?(.35+.65*h.shield/h.shieldMax):0;}   // v0.119: domul #U6 în loc (vechiul scut doar pe low FX)
 function popup(text,cls,x,y){ const tx=String(text).trim(), num=/^[+\-]?[\d,.]+!?$/.test(tx);
   if(num && tx[0]!=='+' && !/xp|gold|stone/.test(cls||'')) return fireNum(tx,cls,x,y);   // v52: damage dealt / taken = fire digits
   if(/\d/.test(tx)) return;                                                           // v52: no other numbers in battle (gold, XP, heals...)
@@ -3982,7 +3984,7 @@ function combatStep(dt){
   // passive "Aegis": every 5-6 s a small shield
   C.shieldCd-=dt;
   if(C.state==='fight' && C.shieldCd<=0 && !busy && !(C.silence>0)){
-    {const sk=skillShield(); C.shieldCd=rnd(sk.cdMin,sk.cdMax)} sfxShield();
+    {const sk=skillShield(); C.shieldCd=rnd(sk.cdMin,sk.cdMax)} sfxShield(); shDomeStart();
     play('cast',null,()=>{ if(C.state!=='fight')return; h.shield=h.shieldMax; shieldColor(); updateBars();
       popup('+'+h.shieldMax,'block',heroX(),arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.15); shieldExtras() }); }
   // goblins: walk in, wait in line, the front one swings its club
@@ -4830,6 +4832,22 @@ setInterval(()=>{ const on=heroEl.classList.contains('berserk')&&!lowFx(); if(!o
   const B=BSKAURA, hh=heroEl.offsetHeight, hw=heroEl.offsetWidth, fh=hh*B.h, fw=fh*.75;
   bskAuraEl.style.cssText+=`;display:block;width:${fw}px;height:${fh}px;left:${hw*HERO_CX-fw/2}px;top:${hh*.97-fh*B.gy}px`;
   bskAuraEl.style.backgroundPosition=gridPos(bskAuraI++%B.frames,B.cols,B.rows) },BSKAURA.fd*1000);
+
+/* v0.119 (#U6): domul INDOMITABLE SHIELD al lui Marius (8 cadre) – se ridică la pasiv, stă (cadrele 5-6, pe jumătate transparent) cât există scut, apoi dispare (7-8). În locul scutului vechi care se rotea + cercului CSS. */
+const SHDOME={sheet:"assets/fx_shdome.webp",cols:4,rows:2,h:1.42,gy:420/512};
+const shDomeEl=(()=>{ const e=document.createElement('div'); e.className='shdome'; e.style.backgroundImage=`url(${SHDOME.sheet})`; e.style.backgroundSize=`${SHDOME.cols*100}% ${SHDOME.rows*100}%`; heroEl.appendChild(e); return e })();
+const shDome={ph:null,i:0,t:0};
+function shDomeStart(){ if(lowFx()) return; shDome.ph='in'; shDome.i=0; shDome.t=0 }
+setInterval(()=>{ const D=shDome, h=C.hero, has=!!h&&h.shield>0&&C.state==='fight';
+  if(!D.ph){ if(has&&!lowFx()){ D.ph='hold'; D.i=4 } else { if(shDomeEl.style.display!=='none') shDomeEl.style.display='none'; return } }
+  if(lowFx()){ D.ph=null; shDomeEl.style.display='none'; return }
+  let f, op=1;
+  if(D.ph==='in'){ f=D.i++; if(D.i>4) D.ph='hold', D.i=4 }
+  else if(D.ph==='hold'){ D.t++; f=4+(Math.floor(D.t/3)%2); op=.45; if(!has){ D.ph='out'; D.i=6 } }
+  else { f=D.i++; op=.8; if(D.i>8){ D.ph=null; shDomeEl.style.display='none'; return } if(f>7) f=7 }
+  const S=SHDOME, hh=heroEl.offsetHeight, hw=heroEl.offsetWidth, fh=hh*S.h, fw=fh*.75;
+  shDomeEl.style.cssText+=`;display:block;opacity:${op};width:${fw}px;height:${fh}px;left:${hw*HERO_CX-fw/2}px;top:${hh*.97-fh*S.gy}px`;
+  shDomeEl.style.backgroundPosition=gridPos(f,S.cols,S.rows) },70);
 
 function petBarrier(){ const w=petShFx(); w?setTimeout(petBarrier0,w):petBarrier0() }
 function petBarrier0(){ const h=C.hero; if(!h||C.state!=='fight') return; const amt=Math.round(h.maxHp*petShieldPct());

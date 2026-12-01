@@ -593,3 +593,25 @@ Animation: a determined marching walk cycle in place, facing LEFT, short heavy d
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (crown and cape too), same size in all frames, feet on the same ground line near the bottom of each cell. Do NOT draw lines between the cells.
 Animation: a slow majestic heavy walk cycle in place, facing LEFT, big stomping steps, cape swaying, fists swinging, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
 ```
+✅ Walk cap. 3 primite (`art/41_golem_walk.png`, `45_dwarf_walk.png`, `50_cking_walk.png`) → `art/mon/golem_walk/`, `dwarf_walk/`, `cking_walk/` (scale 1,0). Intră în joc după attack.
+
+## #42 – CRYSTAL GOLEM ATTACK (PREGĂTIT 1 dec) – referință `art/ref/42_golem_attack_ref.jpg`
+```
+#42 – CRYSTAL GOLEM ATTACK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same crystal golem as in the reference and in its walk sheet (stocky dark grey stone body, glowing blue-purple crystal clusters, glowing blue eyes and jagged glowing mouth, blue glowing cracks, big stone fists). Use the RIGHT pose of the reference for the punch.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell, same size as the walk, feet on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 standing · 2 pulling the right fist back · 3 leaning forward · 4 punch starting · 5 IMPACT: huge stone fist punch far to the LEFT, blue crystal shards and sparks flying · 6 fist still forward · 7 pulling back · 8 back to standing (same as walk frame 1). No text, no ground, no shadow, no other objects.
+```
+
+## #46 – CRYSTAL WARDEN ATTACK (PREGĂTIT 1 dec) – referință `art/ref/46_dwarf_attack_ref.jpg`
+```
+#46 – CRYSTAL WARDEN ATTACK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same Crystal Warden as in the reference and in its walk sheet (stocky dwarf, horned steel helmet with a purple crystal, glowing blue eyes, braided grey beard, dark steel and bronze armor with purple crystals, blue crystal war hammer, round bronze shield with a purple crystal star). Use the LEFT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the hammer too), same size as the walk, feet on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 stance · 2 raising the hammer · 3 hammer high over the head · 4 swinging down · 5 IMPACT: the crystal hammer smashes down far to the LEFT, blue crystal shards bursting · 6 hammer on the ground · 7 lifting it back · 8 back to the stance (same as walk frame 1). No text, no ground, no shadow, no other objects.
+```
+
+## #51 – THE AMETHYST KING ATTACK (PREGĂTIT 1 dec) – referință `art/ref/51_cking_attack_ref.jpg`
+```
+#51 – THE AMETHYST KING ATTACK – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Amethyst King as in the reference and in its walk sheet (huge dark stone giant king, purple beard, glowing violet eyes, crown of gold and purple crystals, purple crystal clusters, glowing amethyst heart, gold armor and bracers, purple-and-gold royal cape, massive stone fists).
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (crown and cape too), same size as the walk, feet on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 standing · 2 the front fist glows purple · 3 pulling the fist back · 4 lunging forward · 5 IMPACT: a huge glowing amethyst punch far to the LEFT, purple crystal shards exploding · 6 follow-through · 7 pulling back · 8 back to standing (same as walk frame 1). No text, no ground, no shadow, no other objects.
+```

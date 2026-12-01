@@ -530,3 +530,12 @@ The fire stays inside each frame, not touching the top, bottom or right border. 
 ```
 
 ✅ #U10d primit (`art/U10d_fire_stream.png`). **v0.146.0:** `assets/fx_dstream.webp` (negrul scos cu `tools/fx_black.py`, 2×4 cadre), `DSTREAM` + `dragonStream()`: jetul pornește din gura dragonului (cadrul de foc) și se întinde/rotește până la monstrul din față, 8 cadre × .07 s, z-index 61 (în spatele eroului). Dragonul stă acum mai în stânga (`x1=hx-w*.95`) ca jetul să fie mai lung și mai puțin abrupt. **DRAGONUL GATA** (concept, zbor, suflare, jet).
+
+## #U11 – iconița ULTIMATE DRAGON'S INFERNO (PREGĂTIT 1 dec) – referință `art/ref/U11_dragon_icon_ref.jpg`
+1024x1024, fond verde, aceeași ramă ca #U2/#U5/#U7. În joc: butonul ULT + rândul ULTIMATE din SKILLS (`sk_ult` rămâne la DRAGONFIRE WRATH, skillul).
+```
+#U11 – DRAGON'S INFERNO ultimate skill icon – Eternal Ascent. Glossy painted dark-fantasy mobile RPG style, exactly the same square gold frame with rounded corners and small red gem on top as the icon in the reference.
+Size 1024x1024, flat pure green #00FF00 background around the icon.
+Inside the frame: dark crimson and black background with glowing embers, the small fire dragon from the reference (dark crimson scales with glowing orange cracks, small gold horns, gold armor plates with red gems, red gem crown on the forehead, orange bat wings, flame on the tail tip), flying toward the viewer at a 3/4 angle, wings spread, mouth wide open breathing a bright orange-gold stream of fire toward the bottom-right corner.
+No hero, no text, no letters, no small extra symbols, crisp clean edges, the icon centered and about 900 px wide.
+```

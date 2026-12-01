@@ -13,7 +13,8 @@ def key(path):
     green = g - np.maximum(r, b)
     a = np.clip(1 - (green - 30) / 160, 0, 1)
     gr = g - r                                   # galben-verzui (strălucire pictată peste verde) → mai transparent
-    a = np.where((gr > 0) & (g > b), a * np.clip(1 - gr / 90, 0, 1), a)
+    if not os.environ.get('MON'):   # MON=1: monștri cu piele verde-oliv – nu face „galben-verzuiul” transparent
+        a = np.where((gr > 0) & (g > b), a * np.clip(1 - gr / 90, 0, 1), a)
     ae = np.maximum(a, 0.05)[..., None]
     rgb = (im - (1 - ae) * np.array([0, 255, 0], np.float32)) / ae
     rgb[..., 1] = np.minimum(rgb[..., 1], np.maximum(rgb[..., 0], rgb[..., 2]))

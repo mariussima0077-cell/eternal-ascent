@@ -1,0 +1,11 @@
+# Eternal Ascent – pagina AFK REWARDS (prompturi)
+
+v0.161.0 (1 dec): pagina AFK refăcută din cod (`.afk2`, `ak-*` în `afkCheck()`). Marius: „promt” → fundal desenat de el.
+
+### #AFK1 – AFK REWARDS PAGE pe tot ecranul (trimis 1 dec) – referință `art/ref/AFK1_afk_page_ref.jpg` (`tools/make_ref_afk_page.py`)
+Mărime: 1024x1536 (maximul ChatGPT), pagina = 708x1536 la mijloc, marginile negre se taie (ca #P24). În joc: tăiat → `assets/ui/afk_bg.webp`, plăcile codului mutate pe poziții în % din poză.
+```
+#AFK1 AFK REWARDS PAGE – Eternal Ascent. Mobile game UI full-screen background, follow the attached layout sketch exactly (same plates, same positions, same sizes). Image size 1024x1536, but the page itself is a TALL PHONE SCREEN about 708 px wide and the full 1536 px high, centered; the left and right sides outside the page are plain pure black #000000 (they will be cut). The page fills its whole tall area from top to bottom, no empty space above or below.
+Style: dark fantasy RPG UI, polished glossy 2D game art, dark navy-blue and charcoal stone background with soft warm candle-light glow, ornate antique gold trim, small red and amber gems, matching a chibi knight hero with a red cape. Top: wide ornate gold title plate with a small hourglass and crossed swords emblem in its center-top. Below: a big wide scene window with a rich ornate gold frame and corner gems; INSIDE the window is plain flat dark navy (no landscape, no characters – the game puts the map and the hero there), with a small empty rounded tag plate in its top-left corner. Below: a long thin time bar plate with an empty dark bar slot and a tiny hourglass ornament on its left end. Below: 2 square reward panels side by side – left panel with gold trim and a warm golden glow, right panel with purple-violet trim and a soft violet glow, both empty dark inside. Below: a thin decorative header ribbon, then a wide dark inset tray panel with a silver-gold border (empty, items are added by code). At the very bottom: 2 large buttons side by side – left a glossy gold button, right a glossy glowing blue-cyan button.
+IMPORTANT: ALL plates, buttons and panels EMPTY – no text, no numbers, no letters, no icons, no coins, no items, no characters (the game adds them). Clean edges, high detail, no watermark.
+```

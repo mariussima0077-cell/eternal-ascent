@@ -27,4 +27,6 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 **Lipsesc:** poza #M5 Frozen Throne, hărțile #M6-#M7 + 3 dungeon-uri, poza #P6 efect gheare pet, pozele orcului (#16+), #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
 
+**⚠️ 2 chaturi lucrează în paralel (monștri/hărți + pet):** `git pull` chiar înainte de `tools/build.py`, versiunea = următoarea după cea de pe `main`.
+
 **Regula lui Marius (30 nov):** la sfârșitul fiecărui pas se salvează tot pe GitHub (`NEXT_STEPS.md`, `PROMPTS_HERO.md`, pozele în `art/`), ca un chat nou să știe exact unde am rămas. Un singur prompt odată.

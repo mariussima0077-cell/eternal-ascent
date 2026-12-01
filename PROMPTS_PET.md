@@ -41,3 +41,7 @@ Testat pe telefon 360 px: petul lângă erou (~65 % din înălțimea lui), merge
 De reparat la pagina nouă (#P9): textul de jos zice „Lv.30, Lv.60, Lv.100”, dar formele sunt la Lv.50/100/150.
 
 ## Urmează: #P6 efectul MOON CLAW pe monstru (fond negru)
+⚠️ v0.76.0 a ieșit cu un conflict (2 chaturi au urcat în același timp) → reparat în **v0.77.0** câteva minute mai târziu. Regula: `git pull` imediat înainte de `tools/build.py` și se ia versiunea următoare celei de pe `main`.
+
+## #P6 – PET FX „MOON CLAW” pe monstru (trimis 1 dec) – referință `art/ref/P6_pet_clawfx_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, fond NEGRU, doar lumină: scânteie → prima zgârietură → 3 zgârieturi → FLASH (cadrul 4 = damage) → se sparg în cioburi → dispar. Culoarea = ghearele din atac (albastru-alb). În joc: desenat PE MONSTRU la fiecare MOON CLAW (ca efectul ultimate-ului eroului), negru → transparent.

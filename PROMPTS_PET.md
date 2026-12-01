@@ -68,3 +68,9 @@ Pagina PET SKILLS de acum = o poză veche cu rânduri desenate (nume + „LV.30/
 
 ## #P10 – PET EVOLUTIONS concept, formele 2-4 (trimis 1 dec) – referință `art/ref/P10_pet_forms_ref.jpg`
 1536x1024, 3 lupi unul lângă altul spre DREAPTA, gata de luptă, pe verde: 2 LUNAR WOLF (Lv.50, lup tânăr), 3 MOON GUARDIAN (Lv.100, mare, aripi), 4 CELESTIAL MOON WOLF (Lv.150, final, aureolă). Același stil ca forma 1, fiecare mai mare și mai impresionant.
+✅ Poza #P10 primită (`art/pet/P10_pet_forms_concept.png`): stânga = forma 2 LUNAR WOLF (fără aripi, umeri aurii), mijloc = forma 3 MOON GUARDIAN (aripi de cristal, coroniță), dreapta = forma 4 CELESTIAL MOON WOLF (aureolă cu lună, aripi mari, coada ca o cometă).
+
+## Forma 2 LUNAR WOLF – aceeași ordine ca la forma 1: #P11 idle → #P12 run → #P13 atac → #P14 urlet (efectele #P6/#P7 și iconițele rămân aceleași)
+Descriere: „young silver-white wolf (taller and leaner than the pup), glowing light-blue eyes, glowing blue crescent-moon mark on the forehead, blue glowing swirl marks, big fluffy tail with glowing blue tips, gold shoulder armor with a big blue diamond crystal on the chest”.
+### #P11 – LUNAR WOLF IDLE (trimis 1 dec) – referință `art/ref/P11_wolf_idle_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, spre DREAPTA, buclă de respirație.

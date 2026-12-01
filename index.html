@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>html,body{margin:0;padding:0;background:#0b0708}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>html,body{margin:0;padding:0;background:#0b0708}/* v0.85 (1 dec, Marius: „șterge din joc VIP, PASS, ARENA, GUILD”): butoanele scoase. Codul rămâne oprit (salvările nu se pierd). */
+#sdPass,#sdVip,#tabArena,#tabGuild,#shVip,#evPs{display:none!important}
+</style></head><body>
 <!-- EA-UPDATER: banner UPDATE la pornire (pus în index.html de tools/build.py) -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b0708">
@@ -13,7 +15,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.84.0';
+window.EA_VER='0.85.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -39,6 +41,7 @@ window.EA_VER='0.84.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5832,7 +5835,7 @@ function resChip(ic,v,n){ return `<span class="sx-chip" aria-label="${n}: ${fmt(
 const AR_NAMES=[['Kael','Lyra','Varn','Seris','Thorne','Mira','Dusk','Orin','Ysolde','Bram','Nyx','Garrick','Eira','Corvin','Talia','Rhun','Sable','Aldric','Juno','Fenris','Vex','Isolde','Draven','Kira','Lucan','Morgana','Riven','Selene','Tor','Zara'],
   ['Ashveil','Blackwake','Emberfall','Stormhelm','Grimm','Ravencrest','Solari','Thane','Frostvale','Hale','Moonshard','Ironjaw','Wren','Vane','Dahl','Nightbloom','Drakmor','Vale','Dawnbreaker','Hollow','Skye','Blightborn','Starfall','Duskmantle']];
 const LEAGUES=['Bronze','Silver','Gold','Platinum','Diamond','Master','Legend'], LG_C=['#d48a4a','#d6dde6','#ffd04a','#7ff0e0','#6fc8ff','#c27bff','#ff5a4a'];
-function arOn(){ return expDoneCh()>=SYS_BAL.ar.unlockCh }
+function arOn(){ return false }   // v0.85: ARENA scoasă din joc (era: expDoneCh()>=SYS_BAL.ar.unlockCh)
 function arLeague(pts){ const L=SYS_BAL.ar.leagues; let i=0; while(i+1<L.length&&pts>=L[i+1]) i++; return i }
 function arChance(r){ const B=SYS_BAL.ar; return Math.max(.05,Math.min(.97,1/(1+Math.exp((r-B.chC)/B.chS)))) }
 function arDay(now=Date.now()){ const A=P_.ar, d=dayNum(now); if(A.d!==d){ A.d=d; A.used=0; A.bought=0; A.dailyGot=0; A.shop={} } return A }
@@ -5955,7 +5958,7 @@ renderRanking=function(){ if(rkMode!=='arena'&&rkMode!=='guild') return _rr();
 
 /* =============================== GUILD (offline, simulated members) =============================== */
 const GD_NAMES=['Order of the Dawn','Ashen Vanguard','Crimson Oath','Moonlit Wolves','Iron Covenant','Starfall Keep','Dragonbane','Eternal Flame','Silver Thorns','Night Sentinels'];
-function gdOn(){ return expDoneCh()>=SYS_BAL.gd.unlockCh }
+function gdOn(){ return false }   // v0.85: GUILD scoasă din joc (era: expDoneCh()>=SYS_BAL.gd.unlockCh)
 function gdIn(){ return !!(P_.gd&&P_.gd.n) }
 function gdLv(){ return gdIn()?P_.gd.lv:0 }
 function gdXpNeed(L){ return Math.round(SYS_BAL.gd.xp0*Math.pow(SYS_BAL.gd.xpR,L-1)) }
@@ -6133,7 +6136,6 @@ const META_BAL={
     {id:'ddrop',n:'Double Drop Week',c:'255,200,90',d:'Story battles give <em>×2 gold and XP</em>. Every kill counts.',pt:{kill:1,stage:4,boss:10},bonus:'×2 gold & XP from story kills'},
     {id:'bhunt',n:'Boss Hunt',c:'255,90,70',d:'Bosses and guardians give <em>double Promotion Stones</em> and 2 event tokens each.',pt:{boss:30,dung:20},bonus:'×2 Promotion Stones from bosses'},
     {id:'srush',n:'Spire Rush',c:'140,200,255',d:'Every <em>Eternal Spire</em> floor and dungeon run gives event points. Dungeon loot <em>+50%</em>.',pt:{floor:25,dung:30,boss:5},bonus:'+50% dungeon loot'},
-    {id:'afrenzy',n:'Arena Frenzy',c:'255,140,220',d:'<em>+2 free Arena tickets</em> a day and <em>+50% Arena Coins</em>. Wins count double.',pt:{arena:20,arwin:25,stage:1},bonus:'+2 Arena tickets a day'},
     {id:'sfest',n:'Summon Festival',c:'150,255,220',d:'Guardian summons cost <em>20% less</em>. Summons and roulette spins give event points.',pt:{summon:40,spin:20,stage:1},bonus:'Summons −20%'} ],
   evMile:[100,300,600,1000,1500,2200,3000],
   evMileRew:[{evt:20,gems:20},{evt:30,rt:2},{evt:40,gems:40},{evt:50,gsc:1},{evt:60,gems:60,res:1},{evt:80,gsc:2},{evt:120,gems:100,frag:3}],
@@ -6158,7 +6160,6 @@ const META_BAL={
     {id:'ea.gems.l',n:'Vault of Diamonds',eur:9.99,s:{gems:700},first:700,tag:'gems'},
     {id:'ea.starter',n:'Starter Pack',eur:.99,s:{gems:200,rt:10,gsc:2,res:2},once:1,tag:'pack',d:'Once per account'},
     {id:'ea.monthly',n:'Monthly Card',eur:4.99,s:{gems:300},tag:'card',d:'300 💎 now + 60 💎 every day for 30 days (by mail) + 1 more Fast AFK a day'},
-    {id:'ea.pass',n:'Premium Season Pass',eur:4.99,s:{},tag:'pass',d:'Unlocks the premium row of the current season'},
     {id:'ea.event',n:'Event Pack',eur:1.99,s:{evt:150,rt:5,gsc:1},week:1,tag:'pack',d:'Once per event week'},
     {id:'ea.time',n:'Time Pack',eur:1.99,s:{},day:1,tag:'pack',d:'4 hours of AFK rewards at once · once a day'},
     {id:'ea.style',n:'Crimson Dragon Style',eur:2.99,s:{gems:100},once:1,tag:'style',d:'Exclusive avatar frame + title "Dragonheart" (no stats)'} ],
@@ -6173,7 +6174,7 @@ const RW_KEYS=[['gems','ic_gem','Diamonds'],['gold','ic_gold','Gold'],['xp','ic_
   ['rt','ic_rt','Roulette Tickets'],['gsc','ic_gsc','Summon Scrolls'],['evt','ic_evt','Event Tokens'],['dve','ic_dve','Divine Essence'],['ac','ic_ac','Awakening Stone'],['arc','ic_arc','Arena Coins'],['gc','ic_gc','Guild Coins'],
   ['frag','ic_dwf','Weapon Fragments'],['vip','sd_vip','VIP XP'],['pxp','sd_pass','Pass XP'],['gue','ic_gue','Guardian Essence']];
 function rwMake(s){ if(!s) return {}; const x=Math.max(0,sysX()), o={};
-  for(const k in s){ const v=s[k]; if(!v) continue;
+  for(const k in s){ const v=s[k]; if(!v) continue; if(k==='vip'||k==='pxp'||k==='arc'||k==='gc') continue;   // v0.85: VIP / Pass / Arena / Guild scoase din joc
     if(k==='gold') o.gold=(o.gold||0)+Math.round(12*incOf(x)*v);
     else if(k==='xp') o.xp=(o.xp||0)+Math.round(20*incOf(x)*v);
     else if(k==='res'){ const r=resGift(v,Math.max(1,storyCh())); for(const j in r) if(r[j]) o[j]=(o[j]||0)+r[j] }
@@ -6261,7 +6262,7 @@ function renderQuests(keep){ const kind=qTab, Q=qDay(), got=kind==='daily'?Q.dgo
     return `<div class="dsk qrow ${g?'got':done?'ready':''}"><div class="ex-mi"><b>${q.t.replace('{n}',fmt(q.n))}</b><i class="ex-bar"><i style="width:${(c/q.n*100).toFixed(1)}%"></i></i><small>${fmt(c)} / ${fmt(q.n)}</small></div>
       <span class="qpts">+${q.p}<small>ACT</small></span><button class="lvbtn ${done&&!g?'promo':'dark'} qgo" data-q="${q.k}" ${done&&!g?'':'disabled'}>${g?'DONE':done?'CLAIM':'GO'}</button></div>` }).join('');
   sxFrame(qBox,'QUESTS',sxTabs(kind,[['daily','DAILY'],['weekly','WEEKLY']],'qt')+chests+`<button class="lvbtn promo qall" id="qAll">CLAIM ALL</button>`+rows+
-    `<p class="ex-note">Activity points also fill your <b>Season Pass</b> and give <b>VIP XP</b>. Chests: ${R.map((r,i)=>qNeed(kind,i)).join(' / ')} activity.</p>`,()=>xHide(qscreen),keep);
+    `<p class="ex-note">Chests: ${R.map((r,i)=>qNeed(kind,i)).join(' / ')} activity.</p>`,()=>xHide(qscreen),keep);
   qBox.querySelectorAll('[data-qt]').forEach(b=>b.onclick=()=>{ sfxClick(); qTab=b.dataset.qt; renderQuests() });
   qBox.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ if(qClaim(kind,b.dataset.q)){ sfxShield(); renderQuests(1) } });
   document.getElementById('qAll').onclick=()=>{ const n=qClaimAll(kind); if(n){ sfxStart(); toast(`+${n} activity`); } renderQuests(1) };
@@ -6512,7 +6513,7 @@ function faMax(){ return META_BAL.vip.fast(vipLv())+(P_.pay&&P_.pay.mc&&P_.pay.m
 function faLeft(){ const F=P_.fa; if(F.d!==dayNum()){ F.d=dayNum(); F.n=0 } return faMax()-F.n }
 function fastAfk(){ if(faLeft()<=0) return null; P_.fa.n++; const r=afkGrant(META_BAL.fast.h*3600); qAdd('fafk'); saveP(); renderTop(true); return r }
 function openFastAfk(){ const n=faLeft(); openPanel(`<h2>FAST AFK</h2><p class="empty">Get <b>${META_BAL.fast.h} hour</b> of AFK rewards right now (gold, XP, equipment), from stage <b>${afkStage().ch}-${afkStage().st}</b>.</p>
-  <p class="empty">Uses today: <b>${faMax()-n}/${faMax()}</b> · more with VIP 3, 7, 11 and the Monthly Card.</p><button class="lvbtn promo" id="faGo" ${n>0?'':'disabled'}>${n>0?'COLLECT NOW':'NO USES LEFT TODAY'}</button>`,'afkp');
+  <p class="empty">Uses today: <b>${faMax()-n}/${faMax()}</b> · more with the Monthly Card.</p><button class="lvbtn promo" id="faGo" ${n>0?'':'disabled'}>${n>0?'COLLECT NOW':'NO USES LEFT TODAY'}</button>`,'afkp');
   const b=document.getElementById('faGo'); if(n>0) b.onclick=()=>{ const r=fastAfk(); if(!r) return; sfxStart(); closePanel();
     setTimeout(()=>rwShow('FAST AFK',{gold:r.gold+r.salv.gold,xp:r.xp,es:r.salv.es}),120); metaDots() } }
 

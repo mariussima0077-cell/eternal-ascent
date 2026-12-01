@@ -30,6 +30,8 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 - 1 dec, v0.80.0: scoasă bara de ultimate cu pătrățele de sub erou (`ultMini`, Marius: „avem 2 bare de ultimate”) – rămâne bara subțire `ultBar` + pietrele de lângă butonul ULT.
 
+- 1 dec, v0.85.0: **VIP, PASS, ARENA, GUILD scoase din joc** (Marius: „șterge din joc”). Butoanele ascunse (CSS `#sdPass,#sdVip,#tabArena,#tabGuild,#shVip,#evPs`), `arOn()`/`gdOn()` = false (questurile de arena/guild nu mai apar), evenimentul „Arena Frenzy” și pachetul „Premium Season Pass” scoase, recompensele nu mai dau VIP XP / Pass XP / Arena Coins / Guild Coins. Codul lor a rămas (oprit) ca salvările să nu se strice. ⏳ De decis cu Marius: bonusurile VIP care încă merg în fundal (viteza ×2/×3 de la VIP 4, ore AFK în plus, Fast AFK în plus, auto-salvage Legendary de la VIP 4).
+
 **Lipsesc:** poza #D2 pagina DRONES nouă, poza #P9 pagina PET SKILLS, pozele boss-ului cap. 1 (#21+), #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
 
 **⚠️ 3 chaturi lucrează în paralel (monștri/hărți + pet + dronă):** `git pull` chiar înainte de `tools/build.py`, versiunea = următoarea după cea de pe `main`.

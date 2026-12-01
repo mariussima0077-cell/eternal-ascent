@@ -146,7 +146,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.142.0';
+window.EA_VER='0.143.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -172,6 +172,7 @@ window.EA_VER='0.142.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -4273,7 +4274,7 @@ function combatStep(dt){
   if(C.bsT>0){ bskStep(dt); return }
   if(C.bsPend && C.state==='fight'){ C.bsPend=false; startBerserk(); return }
   if(C.state==='fight' && alive().length){ C.skc=Math.min(100,(C.skc||0)+dt*SKILL.perSec);   // v0.142: skillul vine singur la câteva secunde, ultimate-ul (dragonul) când bara e plină
-    if(ultStacks()>=1 && !stunned) castDragon();
+    if(ultStacks()>=1 && !stunned && alive()[0].x<=slotX(0,alive()[0])+8) castDragon();   // dragonul vine doar când monstrul e în fața eroului
     else if(C.skc>=100 && !stunned && !(C.silence>0) && !(C.anim&&C.anim.name==='attack')) { castUlt(); if(C.ultT>0) return } }
   const busy=stunned || (C.anim && C.anim.name!=='idle');
   const live=alive(), front=live[0];
@@ -4799,9 +4800,28 @@ function ultStep(dt){ C.ultT-=dt;
   if(C.ultT<=0){ C.ultT=0; ultEl.style.display='none'; heroBody.style.visibility=''; heroEl.classList.remove('ulting'); document.getElementById('ultFire').classList.remove('on');
     C.hero.cd=Math.min(C.hero.cd,.2); play('idle') } }   // v0.142: fără RAGE după skill
 /* v0.142: ULTIMATE DRAGON'S INFERNO (bara vizibilă). Eroul nu se oprește; focul cade pe toți monștrii, apoi BURN. */
+/* v0.143 (#U10): dragonul mic al lui Marius (8 cadre: 0-2 zbor, 3 inspiră, 4-6 foc, 7 închide gura). Vine din stânga în spatele eroului
+   (z-index 61 < .knight 62 – regula luptei clare), stă deasupra lui și suflă foc, apoi pleacă în sus-dreapta. */
+const DRAGON_FX={sheet:"assets/fx_dragon.webp",cols:4,rows:2,ar:310/384,w:1.25,fly:[0,1,2,1],flyD:.085,breath:[3,3,4,5,5,6,6,7],brD:.1,fire:2};
+function dragonFly(onFire){ const F=DRAGON_FX, el=document.createElement('div'); el.className='dragonfx';
+  const w=cellW()*F.w, hh=w*F.ar, hx=heroX(), y=heroEl.offsetTop-hh*.62;
+  el.style.cssText=`position:absolute;z-index:61;pointer-events:none;width:${w}px;height:${hh}px;top:${y}px;left:0;background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat`;
+  arena.appendChild(el);
+  const x0=-w, x1=hx-w*.5, inT=.55, brT=F.breath.length*F.brD, outT=.6; let t=0, fired=false, last=performance.now();
+  const tick=now=>{ if(!el.isConnected) return; t+=Math.min(.05,(now-last)/1000); last=now; let x, yy=y, f;
+    if(t<inT){ const k=t/inT, e=1-(1-k)*(1-k); x=x0+(x1-x0)*e; f=F.fly[Math.floor(t/F.flyD)%F.fly.length] }
+    else if(t<inT+brT){ const i=Math.min(F.breath.length-1,Math.floor((t-inT)/F.brD)); x=x1; f=F.breath[i]; if(!fired && i>=F.fire){ fired=true; onFire() } }
+    else if(t<inT+brT+outT){ const k=(t-inT-brT)/outT; x=x1+k*k*vw()*.9; yy=y-k*k*hh*1.6; f=F.fly[Math.floor(t/F.flyD)%F.fly.length] }
+    else { el.remove(); return }
+    yy+=Math.sin(t*9)*hh*.03;
+    el.style.transform=`translate3d(${x.toFixed(1)}px,${(yy-y).toFixed(1)}px,0)`; el.style.backgroundPosition=gridPos(f,F.cols,F.rows);
+    requestAnimationFrame(tick) };
+  requestAnimationFrame(tick); if(!fired&&lowFx()) {} }
 function castDragon(){ if(ultStacks()<1||C.state!=='fight') return; P_.ult.c=0; saveP(); renderUlt();
-  const h=C.hero, list=alive().slice(); if(!list.length) return;
-  popup(DRAGON.name+'!','rage',heroX()+40,arena.clientHeight-heroEl.offsetTop+24); sfxRage(); bigShake();
+  const list0=alive().slice(); if(!list0.length) return;
+  popup(DRAGON.name+'!','rage',heroX()+40,arena.clientHeight-heroEl.offsetTop+24); sfxRage();
+  dragonFly(()=>dragonFire()) }
+function dragonFire(){ const h=C.hero, list=alive().slice(); if(!list.length||C.state!=='fight') return; bigShake();
   let delay=0; list.forEach(t=>{ if(!t.dead) delay=Math.max(delay,ultFxOn(t)) });
   for(let w=0;w<DRAGON.pulses;w++) setTimeout(()=>{ if(C.state!=='fight') return;
     list.forEach(t=>{ if(t.dead) return; const crit=Math.random()<h.crit; hitEnemy(t,Math.round(h.atk*DRAGON.mult/DRAGON.pulses*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true) });
@@ -7847,7 +7867,7 @@ for(const n of ['renderDivine','renderArena','renderGuild','renderExp','openExpR
 /* ===================== v52: LOADING SCREEN =====================
    Every picture of the game is downloaded and decoded while this page is up; the bar shows the real progress.
    At 100% the battle starts by itself. Music starts with the first tap (phones only allow sound after a touch). */
-const EA_ASSETS=["assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_dbl.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_tpl.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp"];
+const EA_ASSETS=["assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_dbl.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_tpl.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp"];
 (function(){
   const L=document.getElementById('loader'), fill=document.getElementById('ldBox'), pct=document.getElementById('ldPct');
   const sk=HERO_SKINS[FORM_SKIN[P_.awk||0]], list=(Array.isArray(EA_ASSETS)?EA_ASSETS:[]).concat(sk.sheet.startsWith('assets/')&&!EA_ASSETS.includes(sk.sheet)?[sk.sheet,sk.ult.sheet]:[]), t0=performance.now(), MIN=2600; let done=0, shown=0, ready=false, gone=false;

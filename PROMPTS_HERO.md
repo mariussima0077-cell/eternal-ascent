@@ -490,3 +490,16 @@ The dragon is ALWAYS FLYING in the air (never standing), FACING RIGHT, side view
 1) wings up, 2) wings down, 3) wings up, 4) head pulled back, chest glowing, inhaling, 5) head forward, mouth wide open, a short burst of fire coming out of the mouth to the right, 6) fire stream stronger, 7) fire stream fading, 8) mouth closing, wings down.
 The fire stays short (inside the frame, not touching the border). No text, no letters, no hero, crisp clean edges, nothing touching the frame borders.
 ```
+
+✅ #U10 primit (`art/U10_dragon_anim.png` → `art/dragon/u10/`). **v0.143.0: dragonul în joc** – `assets/fx_dragon.webp` (4×2, cadre 384×310), `DRAGON_FX` + `dragonFly()`: vine din stânga, stă deasupra-în spatele eroului (z-index 61), cadrele 3-7 suflă foc → focul #9 pe fiecare monstru + damage + BURN, apoi pleacă sus-dreapta. Vine doar când monstrul e în fața eroului. Verificat cadru cu cadru pe telefon simulat.
+Marius: „să facem mai multe cadre, să fie animat fain” → #U10b zborul lin (8 cadre), apoi #U10c suflarea (8 cadre) = 16 cadre.
+
+## #U10b – SMALL FIRE DRAGON SMOOTH FLY LOOP (PREGĂTIT 1 dec) – referință `art/ref/U10b_dragon_fly_ref.jpg` + `art/U10_dragon_anim.png`
+1536x1024, grilă 4×2, fond verde.
+```
+#U10b – SMALL FIRE DRAGON smooth fly loop – Eternal Ascent. Glossy painted dark-fantasy mobile RPG style, chibi proportions, exactly the same small fire dragon as in the reference sheet: dark crimson scales with glowing orange cracks, small gold horns, gold armor plates with red gems, red gem crown on the forehead, orange bat wings, flame on the tail tip, cute-fierce face.
+Size 1536x1024, sprite sheet of 8 frames in a 4x2 grid (4 columns, 2 rows), each frame 384x512, flat pure green #00FF00 background, no grid lines, no numbers.
+The dragon is FLYING, FACING RIGHT, side view, exactly the same size and the same body position in every frame as in the reference (body, head and tail stay in place, only the wings move, the body rises a tiny bit when the wings go down).
+One full smooth wing flap that loops: 1) wings fully up (frame 1 of the reference), 2) wings a bit lower, 3) wings lower, 4) wings straight out to the sides, 5) wings fully down (frame 2 of the reference), 6) wings rising, 7) wings rising more, 8) wings almost fully up. Small even steps between frames so it loops smoothly from frame 8 back to frame 1. Mouth closed, the tail flame flickers a little.
+No text, no letters, no hero, crisp clean edges, nothing touching the frame borders.
+```

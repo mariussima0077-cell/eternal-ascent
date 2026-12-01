@@ -44,7 +44,10 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 - 1 dec, v0.120.0: **animațiile eroului + ULTIMATE mai fluide** (Marius: „nu e fluid”). Cauze găsite în cod (pozele erau bine aliniate): totul mergea prea încet din cauza SLOWMO .72 → ultimate ~8 cadre/s, idle ~5 cadre/s. Acum: ultimate fd .085→.05 (~14 cadre/s, 1,7 s), idle .15→.1, run .08→.06, atacuri ~.045, BERSERK fd .12→.07 / activare .11→.075. Scoase: „pop”-ul de mărime (ultgrow) la ultimate/berserk, respirația adăugată din cod peste idle-ul desenat (`drawnIdle`), `image-rendering:pixelated` pe erou (tremura la micșorare; „Sharp” din Settings încă merge). ⏳ În desene rămân 2 salturi de poză la ultimate: cadrul 9→10 (din picioare → ghemuit în salt) și 17→18 (în aer → în genunchi), granițele dintre cele 3 planșe – se pot repara doar cu cadre noi de la Marius, dacă vrea.
 
+- 1 dec, v0.122.0: **eroul își păstrează culorile originale** (Marius: „glow verde”) – cauza: filtrul de „lumină a hărții” din artefactul vechi (`FIELD_LIGHT`, `--charf`: întunecare + contur colorat de 1 px, verde pe harta Swamp, albastru/mov pe altele). Acum `.arena .knight{--charf:none}` – eroul nu mai primește nicio nuanță. Monștrii încă o primesc (de întrebat Marius). + **zoom out ~15 %** în luptă (`--cellh` clamp(117px,20.4dvh,194px) → clamp(100px,17.3dvh,165px)): eroul, monștrii, petul, drona, efectele – tot se micșorează la fel.
+
 **Lipsesc:** poza #11 eroul lovit + KO (prompt gata), dronă: DRONE HANGAR + iconița meniului (vezi `PROMPTS_DRONE.md`), monștrii capitolului 2, iconița aplicației făcută de Marius (acum e provizorie).
+
 
 
 **⚠️ 3 chaturi lucrează în paralel (monștri/hărți + pet + dronă):** `git pull` chiar înainte de `tools/build.py`, versiunea = următoarea după cea de pe `main`.

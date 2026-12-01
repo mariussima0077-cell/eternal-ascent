@@ -45,7 +45,7 @@
 .hp1 .slot3.better .s3plus{animation:hpPlus 1.2s ease-in-out infinite}@keyframes hpPlus{50%{transform:scale(1.3);filter:brightness(1.4)}}
 .hp-stats{left:8.2%;top:62.5%;width:83.6%;height:6.3%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);column-gap:5cqw;align-items:center}
 .hp-st{display:flex;align-items:center;gap:1.6cqw;min-width:0;font:700 2.7cqw/1 var(--display);color:#d8c8a6}
-.hp-st i{width:3.6cqw;height:3.6cqw;flex:none}.hp-st i svg{width:100%;height:100%}
+.hp-st i{width:3.6cqw;height:3.6cqw;flex:none}.hp-st i.hs-ic{width:3.8cqw;height:3.8cqw;background:center/contain no-repeat}.hp-st i svg{width:100%;height:100%}
 .hp-st em{font-style:normal;font:900 2.4cqw/1 var(--display);width:4.2cqw;text-align:center;color:#ffd36a;text-shadow:0 0 .8cqw #ff8a2a}
 .hp-st b{margin-left:auto;font:900 3cqw/1 var(--display);color:#fff4da;text-shadow:0 .3cqw .3cqw #000}
 .hp-sk>button{position:absolute;width:10.4cqw;height:10.4cqw;transform:translate(-50%,-50%);top:0;border:0;border-radius:50%;padding:0;cursor:pointer;background-color:transparent;background-position:center;background-size:82%;background-repeat:no-repeat;filter:drop-shadow(0 0 .8cqw rgba(255,140,40,.5))}
@@ -95,7 +95,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.115.0';
+window.EA_VER='0.116.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -121,6 +121,7 @@ window.EA_VER='0.115.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -1122,11 +1123,12 @@ body.calm .ann-title,body.calm .ann-open{animation:none!important}
 /* passive: Bloodfire Berserk */
 .knight.bsking .bskfx{animation:ultgrow .5s cubic-bezier(.2,1.4,.4,1) forwards}
 .knight .ultfx.bskfx{-webkit-mask-image:none;mask-image:none}
-.arena .knight.berserk .body{filter:var(--charf) drop-shadow(0 0 4px rgba(255,30,0,.95)) drop-shadow(0 0 10px rgba(200,0,0,.7)) saturate(1.35) brightness(1.05);animation:bskpulse .5s ease-in-out infinite}
+.arena .knight.berserk .body{filter:var(--charf)}   /* v0.116: fără strălucirea roșie CSS – acum aura #U4 */
 @keyframes bskpulse{50%{filter:var(--charf) drop-shadow(0 0 7px rgba(255,60,0,1)) drop-shadow(0 0 16px rgba(220,0,0,.85)) saturate(1.5) brightness(1.15)}}
 .knight .bsktag{position:absolute;left:42.6%;top:-17%;transform:translateX(-50%);font:900 11px var(--display);letter-spacing:.18em;color:#ff3a1a;
   text-shadow:0 0 6px #ff0000,0 1px 0 #000;display:none;pointer-events:none;z-index:4;animation:pulse .8s ease-in-out infinite}
-.knight.berserk .bsktag{display:block}
+.knight.berserk .bsktag{display:none}   /* v0.116: aura #U4 în loc de eticheta CSS */
+.knight .bskaura{position:absolute;display:none;pointer-events:none;z-index:0;background-repeat:no-repeat}
 .bskcut::before{background:radial-gradient(ellipse at 50% 45%,rgba(220,0,0,.4),rgba(0,0,0,.6) 70%)!important}
 .bskcut i{border-radius:14px;filter:drop-shadow(0 0 30px rgba(255,40,20,.9))!important}
 .ultcut.bskcut b{top:calc(50% + min(35vw,165px) + 6px);background:none!important;color:#ffe2c8!important;-webkit-text-stroke:1px #6a0606;text-shadow:0 0 12px #ff2a00,0 3px 0 #3a0404;filter:none!important}
@@ -4714,10 +4716,11 @@ function renderChar(){
 }
 /* v0.103: pagina eroului nouă – statistici, skilluri, eroul animat pe piedestal */
 let hpLastPow=null, hpTimer=0, hpF=0;
+const HS_IC={hp:'hp',atk:'atk',def:'def',crit:'crit',x2:'dbl',x3:'tpl'};   // v0.116 (#H3): iconițele noi ale statisticilor
 function hpExtra(st){
   const pct=v=>(v*100).toFixed(v<.1?1:0)+'%';
   const rows=[['hp','HP',fmt(st.maxHp)],['atk','ATK',fmt(st.atk)],['def','DEF',fmt(st.def)],['crit','CRIT',pct(st.crit)],['x2','DOUBLE',pct(st.dbl)],['x3','TRIPLE',pct(st.tpl)]];
-  document.getElementById('csStats').innerHTML=[0,3,1,4,2,5].map(k=>{ const r=rows[k]; return `<div class="hp-st">${r[0]==='x2'?'<em>×2</em>':r[0]==='x3'?'<em>×3</em>':`<i>${STAT_ICON[r[0]]||''}</i>`}<span>${r[1]}</span><b>${r[2]}</b></div>` }).join('');
+  document.getElementById('csStats').innerHTML=[0,3,1,4,2,5].map(k=>{ const r=rows[k]; return `<div class="hp-st"><i class="hs-ic" style="background-image:url(assets/ui/hero/hs_${HS_IC[r[0]]}.webp)"></i><span>${r[1]}</span><b>${r[2]}</b></div>` }).join('');
   const sk=document.getElementById('csSk'); if(!sk.children.length){
     sk.innerHTML=[['sk_ult','Dragonfire Wrath','ult'],['sk_berserk','Bloodfire Berserk',''],['sk_shield','Indomitable Shield',''],['sk_sword','Basic Attack','']].map(([ic,n,c],i)=>`<button class="uimg u-${ic} ${c}" style="left:${[20.2,40.1,59.9,79.6][i]}%" aria-label="${n}"></button>`).join('');
     sk.querySelectorAll('button').forEach(b=>b.onclick=()=>{ sfxClick(); openPanel(skillsSheet()) }) }
@@ -4817,6 +4820,15 @@ function petShFx(){ const F=PETSH[P_.pet.f]; if(!F||lowFx()||!heroEl) return 0;
   arena.appendChild(el); let i=0; const step=()=>{ if(i>=F.frames){ el.remove(); return } el.style.backgroundPosition=gridPos(i,F.cols,F.rows); i++; setTimeout(step,F.fd*1000) }; step();
   return F.impact*F.fd*1000 }
 let PETSH_FOOT=.97;
+/* v0.116 (#U4): aura BERSERK a lui Marius (8 cadre în buclă, flăcări în jurul eroului) cât ține Berserk – în locul strălucirii roșii CSS */
+const BSKAURA={sheet:"assets/fx_bskaura.webp",cols:4,rows:2,frames:8,fd:.09,h:1.42,gy:425/512};
+const bskAuraEl=(()=>{ const e=document.createElement('div'); e.className='bskaura'; e.style.backgroundImage=`url(${BSKAURA.sheet})`; e.style.backgroundSize=`${BSKAURA.cols*100}% ${BSKAURA.rows*100}%`; heroEl.insertBefore(e,heroEl.firstChild); return e })();
+let bskAuraI=0;
+setInterval(()=>{ const on=heroEl.classList.contains('berserk')&&!lowFx(); if(!on){ if(bskAuraEl.style.display!=='none') bskAuraEl.style.display='none'; return }
+  const B=BSKAURA, hh=heroEl.offsetHeight, hw=heroEl.offsetWidth, fh=hh*B.h, fw=fh*.75;
+  bskAuraEl.style.cssText+=`;display:block;width:${fw}px;height:${fh}px;left:${hw*HERO_CX-fw/2}px;top:${hh*.97-fh*B.gy}px`;
+  bskAuraEl.style.backgroundPosition=gridPos(bskAuraI++%B.frames,B.cols,B.rows) },BSKAURA.fd*1000);
+
 function petBarrier(){ const w=petShFx(); w?setTimeout(petBarrier0,w):petBarrier0() }
 function petBarrier0(){ const h=C.hero; if(!h||C.state!=='fight') return; const amt=Math.round(h.maxHp*petShieldPct());
   h.shield=Math.min(h.shield+amt,Math.max(h.shieldMax,amt)*2); if(h.shield>h.shieldMax) h.shieldMax=h.shield;

@@ -189,3 +189,16 @@ Mărime: 1536x1024, 3×2 iconițe de 512×512 pe verde, fără ramă: 1 HP, 2 AT
 ```
 #H3 HERO STAT ICONS – Eternal Ascent. Game icon sheet, 1536x1024, 3 columns x 2 rows, each icon centered in its own 512x512 cell, follow the attached reference sketch (same order, same cells). Pure flat green #00FF00 background, no frames, no plates, no text, no numbers, no shadows on the background. Style: dark fantasy RPG, polished 2D game art, chibi-friendly, bold clean outlines, gold trim, glossy highlights, same style as the attached icon set (pet, drone, backpack, crystal tome, gold coins, crest). Icons: 1 HP – glossy red heart-shaped crystal with gold frame and a small glow. 2 ATK – single steel sword with gold hilt and a red gem, diagonal. 3 DEF – round steel-and-gold shield with blue center and dragon emblem. 4 CRIT – red-gold target burst with a sharp star spark in the middle. 5 DOUBLE – two crossed swords with two bright orange slash marks. 6 TRIPLE – three swords fanned out with three bright red-orange slash marks and fire sparks. Each icon fills about 80% of its cell, readable when very small (24 px).
 ```
+
+✅ #H3 primit în chatul eroului/pasivelor (`art/hero_page/H3_hero_stats.png` → `art/hero_page/stats/*.png` + `assets/ui/hero/hs_hp|atk|def|crit|dbl|tpl.webp` 128×128). **v0.116.0:** pe placa STATS a paginii eroului (`HS_IC`, `.hs-ic`), în locul SVG-urilor și al „×2 / ×3”. Rămâne la chatul paginii eroului: #H4 sloturile echipamentului.
+
+✅ #U4 primit (`art/U4_berserk_aura.png` → `assets/fx_bskaura.webp` cu `tools/fx_black.py … 4 2 0.5`). **v0.116.0:** `BSKAURA` – buclă de 8 cadre (fd .09) în `.knight` (`.bskaura`, în spatele eroului, h 1.42 × eroul, flăcările de jos la picioare) cât timp eroul are clasa `berserk`; strălucirea roșie CSS și eticheta „BERSERK” de deasupra scoase.
+
+## #U5 – iconița INDOMITABLE SHIELD (trimis 1 dec) – referință `art/ref/U5_shield_icon_ref.jpg`
+1024x1024, fond verde, aceeași ramă ca BERSERK (#U2); în joc `assets/ui/sk_shield.webp` (pagina SKILLS + pagina eroului).
+```
+#U5 – INDOMITABLE SHIELD skill icon – Eternal Ascent. Glossy painted dark-fantasy mobile RPG style, exactly the same square gold frame with rounded corners and small red gem on top as the Bloodfire Berserk icon in the reference, same hero: young heroic knight, chibi-heroic proportions, silver-white spiky hair, glowing red eyes, scar on the left cheek, long red scarf, dark purple-black plate armor with gold trim and red diamond gems, big dark greatsword with a glowing red cracked crystal core.
+Size 1024x1024, flat pure green #00FF00 background around the icon.
+Inside the frame: deep blue background, the hero from the chest up, calm and determined, holding his greatsword in front of him, protected by a glowing golden dome-shaped barrier made of dragon-scale hexagons with a golden dragon head emblem on its front, soft blue and gold light around it.
+No text, no letters, no small extra symbols, crisp clean edges, the icon centered and about 900 px wide.
+```

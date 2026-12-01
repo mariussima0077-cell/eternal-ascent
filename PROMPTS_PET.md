@@ -100,3 +100,5 @@ Ca #P5/#P14 + aripile larg deschise la URLET MAX și o strălucire albastru-verd
 
 ## Forma 4 CELESTIAL MOON WOLF – #P19 idle → #P20 run → #P21 atac → #P22 urlet
 Descriere: „majestic silver-white wolf, final form: large crystal-blue and purple feather wings, a floating golden halo ring with a glowing crescent moon behind its head, starlight sparkles in its fur, rich gold armor with blue gems on chest, shoulders and legs, glowing light-blue eyes, blue crescent-moon mark on the forehead, long glowing comet-like tail”. Cel mai lat → lupul și mai mic în celulă.
+✅ Poza #P19 primită (`art/pet/P19_celestial_idle.png`) → 1:1 → `art/pet/f4_idle/0-7.png`.
+### #P20 – CELESTIAL MOON WOLF RUN (trimis 1 dec) – referință `art/ref/P20_celestial_run_ref.jpg`

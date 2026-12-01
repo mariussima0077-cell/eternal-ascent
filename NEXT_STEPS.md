@@ -21,13 +21,13 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 2. ✅ v0.65.0: harta 1 nouă (vedere laterală) la toate capitolele + damage: normal 1×, double 2×, triple 6× (+ Normal ATK DMG / Double Combo DMG / Triple Combo DMG, de pus în echipament și pe pagina de statistici).
 3. ✅ v0.67.0: ultimate DRAGONFIRE WRATH în 24 cadre (3 părți). ✅ v0.68.0: efectul #9 pe fiecare monstru (8 cadre). ✅ v0.69.0: efectul pe monstru în 24 cadre. ✅ v0.70.0: BURN 4 s după ultimate (flăcările lui pe monstru, 25 % ATK/s). ✅ #10b iconița BURN. ✅ v0.71.0: eroul ~12 % mai mic + bara de ultimate.
 4. ⏳ MONȘTRII refăcuți (Marius: „nu au legătură” cu eroul): ✅ #12 GOBLIN concept. ✅ #13 GOBLIN WALK. ✅ #14 GOBLIN ATTACK. ✅ v0.72.0: goblinul nou în joc. ✅ #15 hit/death → ✅ v0.75.0 GOBLINUL GATA (lovit + moarte). ✅ #16 ORC concept. ✅ #17 ORC WALK. ⏳ #18 ORC ATTACK trimis → #19 rage, #20 hit/death; apoi orc, boss, ceilalți. #11 lovit/KO erou mai târziu. Celelalte hărți pe rând (fiecare capitol: `NEW_MAPS[id]`). Apoi formele 2-4 (`HERO_SKINS[1..3]`, `FORM_SKIN`), drone.
-5. ⏳ **PETUL refăcut de la zero** (1 dec, Marius: „ca la Torque: pagină, animații, atac, tot”, în paralel cu monștrii – alt chat) → planul și prompturile în `PROMPTS_PET.md`. ✅ #P1 concept (`art/pet/P1_pet_concept.png`). ✅ #P2 idle (`art/pet/f1_idle/`). ✅ #P3 run (`art/pet/f1_run/`). ✅ #P4 atac (`art/pet/f1_atk/`). ✅ #P5 skill. ✅✅ **v0.77.0: Moonlight Pup nou în joc** (idle, run, atac, urlet). ⏳ #P6 efect gheare pe monstru.
+5. ⏳ **PETUL refăcut de la zero** (1 dec, Marius: „ca la Torque: pagină, animații, atac, tot”, în paralel cu monștrii – alt chat) → planul și prompturile în `PROMPTS_PET.md`. ✅ #P1 concept (`art/pet/P1_pet_concept.png`). ✅ #P2 idle (`art/pet/f1_idle/`). ✅ #P3 run (`art/pet/f1_run/`). ✅ #P4 atac (`art/pet/f1_atk/`). ✅ #P5 skill. ✅✅ **v0.77.0: Moonlight Pup nou în joc** (idle, run, atac, urlet). ✅✅ **v0.80.0: efectul MOON CLAW pe monștri.** ⏳ #P7 efect scut pe erou.
 
 - 1 dec, v0.72.0: **hărțile vechi scoase** (22 de poze ale capitolelor, nu aveau legătură cu eroul nou) – toate capitolele pe harta 1 până vin cele noi. Plan: o hartă nouă pe capitol, #M2 MAP 2 Cursed Swamp ✅ (v0.73.0, capitolul 2) → #M3 Crystal Depths ✅ (v0.74.0, cap. 3), #M4 Burning Wastes ✅ (v0.76.0, cap. 4), #M5 Frozen Throne ✅ (v0.78.0, cap. 6), #M6 Crystal Mines ✅ (v0.79.0, cap. 7), #M7 Sunken Ruins ⏳ trimis, apoi dungeon-urile (Spire, Boss Rush, Resource) – detalii și prompturi în `PROMPTS_MAPS.md`.
 
 - ⚠ 1 dec: v0.76.0 avea un conflict git rămas în `index.html` → jocul nu pornea; reparat în v0.77.0. **Verificați înainte de fiecare push:** `grep -n "^<<<<<<<" index.html` = nimic.
 
-**Lipsesc:** poza #M7 Sunken Ruins + 3 dungeon-uri, poza #P6 efect gheare pet, pozele orcului (#16+), #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
+**Lipsesc:** poza #M7 Sunken Ruins + 3 dungeon-uri, poza #P7 efect scut pet, pozele orcului (#16+), #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
 
 **⚠️ 2 chaturi lucrează în paralel (monștri/hărți + pet):** `git pull` chiar înainte de `tools/build.py`, versiunea = următoarea după cea de pe `main`.
 

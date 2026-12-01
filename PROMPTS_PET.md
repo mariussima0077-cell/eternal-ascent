@@ -45,3 +45,8 @@ De reparat la pagina nouă (#P9): textul de jos zice „Lv.30, Lv.60, Lv.100”,
 
 ## #P6 – PET FX „MOON CLAW” pe monstru (trimis 1 dec) – referință `art/ref/P6_pet_clawfx_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, fond NEGRU, doar lumină: scânteie → prima zgârietură → 3 zgârieturi → FLASH (cadrul 4 = damage) → se sparg în cioburi → dispar. Culoarea = ghearele din atac (albastru-alb). În joc: desenat PE MONSTRU la fiecare MOON CLAW (ca efectul ultimate-ului eroului), negru → transparent.
+✅ Poza #P6 primită (`art/pet/P6_pet_clawfx.png`; rândul de jos coborât 40 px ca să stea pe același centru → `P6_pet_clawfx_aligned.png`) → `tools/fx_black.py` (negru → transparent, ×0,5) → `assets/fx_petclaw.webp` (4×2, 192×256).
+✅✅ **v0.80.0:** MOON CLAW desenat PE fiecare monstru lovit de pet (`PETFX`, `petFxOn`, centrul monstrului, înălțime 1,05× monstrul), damage-ul apare la flash (cadrul 4). Grafică LOW = fără efect. Formele 2-4 fără efect până le refacem.
+
+## #P7 – PET FX „LUNAR BARRIER” scutul pe EROU (trimis 1 dec) – referință `art/ref/P7_pet_barrierfx_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, fond NEGRU, doar lumină: luna apare → lumina cade → cerc de rune pe jos → DOMUL se formează → DOM MAX (cadrul 5 = scutul pornește) → strălucește → se stinge → scântei. Pe erou, la fiecare LUNAR BARRIER.

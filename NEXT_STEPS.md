@@ -75,7 +75,9 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - 1 dec: Marius lucrează cu **2 chaturi ChatGPT în paralel**: #U8 (iconița atacului de bază) + #R1 (PET ESSENCE, DRONE GEARS, butoanele CHARACTER / DUNGEONS) – ambele prompturi în `PROMPTS_HERO.md`. Apoi încă 2 chaturi: #R2 HUD-ul de luptă + #R3 ecranul de încărcare (prompturi gata).
 - **Ordinea pozelor (Marius: „cu ce e mai ușor, pe rând”):** #U8 iconița atacului de bază → PET ESSENCE `ic_pet` → butoanele CHARACTER / DUNGEONS → HUD-ul de luptă (bara de sus, ramele HP) → ecranul de încărcare → pagina BAG → DUNGEONS / SPIRE → monștrii capitolelor 2-8.
 
-**Lipsesc (după v0.129, toate cu aspect provizoriu din cod):** iconița #U8 atac de bază (prompt gata), PET ESSENCE, butoanele CHARACTER / DUNGEONS, bara de sus + barele HP, ecranul de încărcare, pagina BAG + fereastra itemului, DUNGEONS / SPIRE, monștrii capitolelor 2-8 (acum goblin/orc/boss), iconița aplicației.
+- ✅✅ v0.130.0: #U8 atac de bază + #R1 (PET ESSENCE, DRONE GEARS, CHARACTER / DUNGEONS). ✅✅ v0.131.0: #R2 HUD-ul de luptă + #R3 ecranul de încărcare (detalii în `PROMPTS_HERO.md`).
+
+**Lipsesc (cu aspect provizoriu din cod):** pagina BAG + fereastra itemului, DUNGEONS / SPIRE, monștrii capitolelor 2-8 (acum goblin/orc/boss), iconița aplicației.
 
 **Lista veche:** dronă: iconița meniului (vezi `PROMPTS_DRONE.md`), monștrii capitolului 2, iconița aplicației făcută de Marius (acum e provizorie).
 

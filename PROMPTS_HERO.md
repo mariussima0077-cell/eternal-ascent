@@ -95,3 +95,5 @@ Marius (1 dec): monștrii „nu au legătură” cu eroul când atacă → trebu
 ## #20 – ORC HIT + DEATH (trimis 1 dec) – referință `art/ref/20_orc_death_ref.jpg`
 ✅ #20 primit (`art/20_orc_death.png` → `art/mon/orc_die/`, ×1,14). **v0.84.0:** rândul 4 din `mon_orc.webp`: `hurt` [24,25], `die` [26-31]. ✅ ORCUL e gata.
 ## #21 – BOSS cap. 1 (`ENEMY.boss`: walk, idle, attack, `smash` = EARTHSPLITTER cu stun) CONCEPT – trimis 1 dec – referință `art/ref/21_boss_concept_ref.jpg`
+✅ #21 primit (`art/21_boss_concept.png`, Warchief Grak). Ordinea: #22 walk → #23 attack → #24 EARTHSPLITTER (smash, 8 cadre) → #25 hit/death.
+## #22 – BOSS WALK (trimis 1 dec) – referință `art/ref/22_boss_walk_ref.jpg` (poza din mijloc)

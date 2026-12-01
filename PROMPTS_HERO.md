@@ -85,3 +85,5 @@ Marius (1 dec): monștrii „nu au legătură” cu eroul când atacă → trebu
 ## #15 – GOBLIN HIT + DEATH (trimis 1 dec) – referință `art/ref/15_goblin_death_ref.jpg`: cadre 1-2 lovit, 3-8 moare (cade pe spate spre dreapta).
 
 ## #16 – ORC (mini-boss, `ENEMY.orc`, h .98, are și `rage` 4 cadre) CONCEPT – trimis 1 dec – referință `art/ref/16_orc_concept_ref.jpg`
+✅ #16 primit (`art/16_orc_concept.png`). Ordinea orcului: #17 walk → #18 attack → #19 RAGE (8 cadre, se înfurie) → #20 hit/death.
+## #17 – ORC WALK (trimis 1 dec) – referință `art/ref/17_orc_walk_ref.jpg` (poza din mijloc), spre STÂNGA, pași grei.

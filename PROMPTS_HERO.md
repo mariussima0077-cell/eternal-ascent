@@ -99,3 +99,5 @@ Marius (1 dec): monștrii „nu au legătură” cu eroul când atacă → trebu
 ## #22 – BOSS WALK (trimis 1 dec) – referință `art/ref/22_boss_walk_ref.jpg` (poza din mijloc)
 ✅ #22 primit (`art/22_boss_walk.png` → `art/mon/boss_walk/`, grid – cadrele se ating între ele, separarea după spații nu merge).
 ## #23 – BOSS ATTACK (trimis 1 dec) – referință `art/ref/23_boss_attack_ref.jpg`: lovitură orizontală, impact cadrul 5.
+✅ #23 primit (`art/23_boss_attack.png` → `art/mon/boss_attack/`, ×1,232, AX=440; walk retăiat tot cu AX=440).
+## #24 – BOSS EARTHSPLITTER (smash, trimis 1 dec) – referință `art/ref/24_boss_smash_ref.jpg`: ridică toporul (telegraf), izbește pământul la cadrul 6 cu undă de șoc + crăpături de lavă (în joc: stun 2,5 s).

@@ -55,3 +55,11 @@ Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side 
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the halberd too), same size in all frames, feet on the same ground line near the bottom of each cell.
 Animation: a smooth heavy marching walk cycle in place, facing LEFT, legs stepping, armor bobbing a little, the halberd swaying slightly, the floating rune crystals bobbing, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
 ```
+
+## #S5 – SPIRE SENTINEL ATTACK (PREGĂTIT 1 dec, în paralel cu #S4) – referință `art/ref/S5_sentinel_attack_ref.jpg` (poza din dreapta)
+1536x1024, 4×2 = 8 cadre (384×512), verde, spre STÂNGA, impact la cadrul 5.
+```
+#S5 – SPIRE SENTINEL ATTACK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same Spire Sentinel as in the reference (living suit of dark purple-black cracked stone armor with gold trim, empty helmet with two glowing purple eyes, glowing purple crystal core in the chest, purple gems on the armor, floating purple rune crystals behind the shoulder, gold-and-stone halberd). Use the RIGHT pose of the reference for the swing.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the halberd too), same size in all frames, feet on the same ground line near the bottom of each cell.
+Animation facing LEFT: 1 standing ready, halberd in front · 2 lifting the halberd · 3 halberd raised high over the head (like the RIGHT pose), chest crystal glowing brighter · 4 starting the swing down to the left · 5 IMPACT: heavy overhead chop far forward to the left, blade low in front, purple sparks at the blade · 6 holding the hit · 7 pulling the halberd back · 8 back to the standing pose (same as frame 1). No text, no ground, no shadow, no other objects.
+```

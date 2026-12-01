@@ -83,3 +83,8 @@ Ca #P4: ghemuit → înapoi → SALT → ZGÂRIETURA (cadrul 4) → … → 8 = 
 ✅ Poza #P13 primită (`art/pet/P13_wolf_attack.png`) → ×1,06, mutat 10 px spre stânga ca saltul și ghearele să încapă → `art/pet/f2_atk/0-7.png`. IMPACT = cadrul 4.
 ### #P14 – LUNAR WOLF SKILL „LUNAR BARRIER” (trimis 1 dec) – referință `art/ref/P14_wolf_skill_ref.jpg`
 Ca #P5: urlet, URLET MAX la cadrul 5, 8 = idle.
+✅ Poza #P14 primită (`art/pet/P14_wolf_skill.png`) → ×1,03 → `art/pet/f2_skill/0-7.png`.
+✅✅ **v0.95.0 (1 dec): LUNAR WOLF nou în joc (forma 2, Lv.50)** – `assets/pet2_f2.webp` (32 cadre, ca la forma 1), `PET_FORMS[1]`: `h:.74` (mai mare decât puiul .66), aceleași durate; efectele MOON CLAW + domul LUNAR BARRIER și pentru forma 2 (`PETFX[1]`, `PETSH[1]`). Testat cu Lv.60 forma 2: luptă + pagina PETS (Lunar Wolf animat, miniatura Lv.50 nouă) – 0 erori.
+
+## Forma 3 MOON GUARDIAN – #P15 idle → #P16 run → #P17 atac → #P18 urlet
+Descriere: „big proud silver-white wolf with two large glowing crystal-blue feather wings, gold chest armor with a large blue crystal, small gold crown-like crest on the head, glowing light-blue eyes, blue crescent-moon mark on the forehead, blue glowing swirl marks, long flowing tail with glowing blue tips”. Aripile sunt late → celule tot 384×512, dar lupul puțin mai mic în celulă ca aripile să încapă.

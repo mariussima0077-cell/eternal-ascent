@@ -35,6 +35,9 @@
 .afk3 .ak3-tray{left:5.8%;top:72.9%;width:88.4%;height:14.6%;overflow-y:auto;display:grid;align-items:center}
 .afk3 .ak-items{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.6cqw;padding:1.6cqw;background:none;border:0}
 .afk3 .ak-items .pick{min-width:0!important;max-width:none!important;width:100%!important;height:auto!important;aspect-ratio:1;margin:0!important;animation:akpop .4s both}
+.afk3 .ak-items .pick{position:relative;overflow:visible}
+.afk3 .ak-items .pick .up{position:absolute;right:-4%;top:-4%;width:34%;height:34%;min-width:0;padding:0;margin:0;border-radius:22%;display:grid;place-items:center;
+  font:900 3.2cqw/1 sans-serif;font-style:normal;letter-spacing:0;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.6);background:linear-gradient(180deg,#56e46a,#139a2a);border:.3cqw solid #0b5a18;box-shadow:0 .4cqw .8cqw rgba(0,0,0,.6);z-index:3}
 .afk3 .ak-none{background:none;border:0;padding:0;font:italic 500 3.8cqw var(--body);color:#a99a80;text-align:center}
 .afk3 .ak3-btn{top:91.75%;width:38.6%;height:4.3%;background:none!important;border:0!important;box-shadow:none!important;padding:0;cursor:pointer;
   font:900 4.2cqw var(--display);letter-spacing:.1em;color:#fff;text-shadow:0 .5cqw 0 rgba(0,0,0,.55),0 0 1cqw rgba(0,0,0,.5)}
@@ -223,7 +226,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.163.0';
+window.EA_VER='0.163.1';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -249,6 +252,7 @@ window.EA_VER='0.163.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 

@@ -11,3 +11,5 @@ IMPORTANT: ALL plates, buttons and panels EMPTY – no text, no numbers, no lett
 ```
 
 ✅ #AFK1 primit (`art/AFK1_afk_page.png`, pagina între x 154–870) → tăiat → `assets/ui/afk_bg.webp` 716×1536. **v0.163.0: pagina AFK cu fundalul nou** (clasa `.afk3`, `.ak3-*`, pozițiile în % din poză): titlul pe placa roșie, harta etapei + eroul animat în fereastră, STAGE pe plăcuța din colț, bara timpului în slotul cu clepsidră, GOLD / XP pe plăcile aurie / mov, LOOT pe panglică, itemele (6 pe rând, max 12) în tavă, EQUIP BEST ▲ (sau BEST EQUIPPED ✓) pe butonul auriu, CLAIM pe cel albastru.
+
+🐞 **v0.163.1** (Marius: „bug visual”): în tava AFK insigna verde ▲ (item mai bun) apărea ca o bulină verde goală, tăiată peste ramă → stil propriu `.afk3 .ak-items .pick .up` (pătrat verde cu ▲ alb, colțul dreapta-sus, ca în BAG).

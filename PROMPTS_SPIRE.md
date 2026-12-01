@@ -90,3 +90,22 @@ Urmează: #S8 boss-ul Spire-ului (la fiecare 10 etaje).
 #S8 – SPIRE WARDEN CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, materials and colors as the Spire Sentinel in the reference. The Spire Warden, the boss guarding every 10th floor of the Eternal Spire: a huge commander version of the Sentinel – massive living armor of dark purple-black cracked stone with thick ornate gold trim, a tall horned helmet with a crown of floating purple crystals, two glowing purple eyes in the dark helmet, a big glowing purple crystal heart in the chest with purple energy cracks spreading out, a torn royal purple cape, floating purple rune stones orbiting around it, holding a giant two-handed rune greatsword of stone and gold with a glowing purple edge. About as big as the chapter 1 boss in the reference, clearly a boss. Nothing bright green on it.
 Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle, greatsword planted in front; 2 walking forward; 3 raising the greatsword high above its head, crystals blazing; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
 ```
+
+✅ #S8 primit în 2 variante – Marius: „îi păstrăm pe amândoi, să putem combina mai departe”:
+- **SPIRE WARDEN** (mov, sabie-runică, coroană de cristale) – `art/spire/S8_warden_concept.png` → **boss la fiecare 10 etaje**.
+- **SPIRE ARCHON** (albastru-gheață, mag cu glugă și craniu, toiag cu cristal și inel, haină ruptă) – `art/spire/S8b_archon_concept.png` → **mega boss la fiecare 50 de etaje**.
+Plan: Warden #S9 walk → #S10 attack → #S11 skill → #S12 hit+death; Archon #S14 walk → #S15 attack → #S16 skill → #S17 hit+death.
+
+## #S9 – SPIRE WARDEN WALK (PREGĂTIT 1 dec) – referință `art/ref/S9_warden_walk_ref.jpg` (poza din mijloc)
+```
+#S9 – SPIRE WARDEN WALK – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Spire Warden as in the reference (huge living armor of dark purple-black cracked stone with thick gold trim, glowing purple energy cracks, horned helmet with a crown of purple crystals and two glowing purple eyes, glowing purple crystal heart in the chest, torn royal purple cape, floating purple rune stones, giant stone-and-gold rune greatsword with a glowing purple edge). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the greatsword and the floating runes too), same size in all frames, feet on the same ground line near the bottom of each cell.
+Animation: a slow, heavy, powerful walk cycle in place, facing LEFT, big stomping steps, the cape swaying, the greatsword held low in one hand, the floating rune stones bobbing, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
+```
+
+## #S14 – SPIRE ARCHON WALK (PREGĂTIT 1 dec, în paralel) – referință `art/ref/S14_archon_walk_ref.jpg` (poza din mijloc)
+```
+#S14 – SPIRE ARCHON WALK – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Spire Archon as in the reference (tall undead crystal sorcerer in dark stone armor with ornate gold trim, dark hood with a skull face and glowing ice-blue eyes, glowing ice-blue crystals on the chest and belt, long torn dark blue-purple robe with glowing blue runes, crown of gold spikes and ice-blue crystal shards, floating ice-blue crystal shards around it, gold staff topped with a spiked ring and a big glowing ice-blue crystal). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the staff and the floating crystals too), same size in all frames, feet on the same ground line near the bottom of each cell.
+Animation: a slow, menacing walk cycle in place, facing LEFT, steady steps, the robe and cape flowing, the staff held forward and tapping the ground, the floating crystals bobbing and glowing, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
+```

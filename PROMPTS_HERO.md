@@ -571,3 +571,25 @@ Spell the text exactly. Crisp clean edges, nothing touching the row borders.
 
 ✅ #A1 primit (`art/app_icon.png`). **v0.152.0:** iconița aplicației Android (`tools/android_icons.py art/app_icon.png art/splash_src.png` – splash = ecranul de încărcare nou `loading2`) + `icons/icon-192/512.png` (web). APK nou pe pagina Releases.
 ✅ #K1 primit (`art/K1_kill_banners.png`). **v0.152.0:** `assets/ui/kill_double|triple|quad|penta.webp` (600 px lățime, tăiate pe bucăți conectate – săbiile QUADRA intrau în rândul TRIPLE), `killBanner()` pornit iar.
+✅ Conceptele capitolului 3 primite: `art/40_golem_concept.png` (piatră gri + cristale albastru-violet), `art/44_dwarf_concept.png` (pitic cu ciocan de cristal + scut), `art/49_cking_concept.png` (rege de piatră, cristale ametist, coroană și mantie aurii-violet). Toți privesc spre STÂNGA, fără verde.
+
+## #41 – CRYSTAL GOLEM WALK (PREGĂTIT 1 dec) – referință `art/ref/41_golem_walk_ref.jpg`
+```
+#41 – CRYSTAL GOLEM WALK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same crystal golem as in the reference (stocky dark grey stone body, glowing blue-purple crystal clusters on the head, shoulders and back, glowing blue eyes and jagged glowing blue mouth, blue glowing cracks on the chest, big stone fists with crystal claws). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell, same size in all frames, feet on the same ground line near the bottom of each cell. Do NOT draw lines between the cells.
+Animation: a heavy stomping walk cycle in place, facing LEFT, big stone steps, arms swinging, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
+```
+
+## #45 – CRYSTAL WARDEN WALK (PREGĂTIT 1 dec) – referință `art/ref/45_dwarf_walk_ref.jpg`
+```
+#45 – CRYSTAL WARDEN WALK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same Crystal Warden as in the reference (stocky dwarf, horned dark steel helmet with a purple crystal, glowing blue eyes, long braided grey beard with crystal beads, dark steel and bronze armor covered in purple crystals, blue crystal war hammer in the front hand, round bronze shield with a purple crystal star in the other). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the hammer too), same size in all frames, feet on the same ground line near the bottom of each cell. Do NOT draw lines between the cells.
+Animation: a determined marching walk cycle in place, facing LEFT, short heavy dwarf steps, hammer held forward, shield on the other arm, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
+```
+
+## #50 – THE AMETHYST KING WALK (PREGĂTIT 1 dec) – referință `art/ref/50_cking_walk_ref.jpg`
+```
+#50 – THE AMETHYST KING WALK – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Amethyst King as in the reference (huge dark stone giant king, purple beard, glowing violet eyes, crown of gold and purple crystals, purple crystal clusters on the shoulders and back, glowing amethyst heart in the chest, gold armor plates and bracers, long purple-and-gold royal cape, massive stone fists). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (crown and cape too), same size in all frames, feet on the same ground line near the bottom of each cell. Do NOT draw lines between the cells.
+Animation: a slow majestic heavy walk cycle in place, facing LEFT, big stomping steps, cape swaying, fists swinging, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
+```

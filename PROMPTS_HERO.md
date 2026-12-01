@@ -164,6 +164,18 @@ The flames are crimson red with orange-yellow cores, like the reference icon. No
 ✅ Poza #H1 primită (`art/hero_page/H1_hero_page.png` → `assets/ui/hero_pg.webp`, 1024×1536).
 ✅✅ **v0.107.0 (1 dec): PAGINA EROULUI NOUĂ în joc** (`.hp1`, `renderChar` + `hpExtra`): numele / Lv / stelele, X, POWER (sare când se schimbă), XP / GOLD / PROMOTION, cele 8 sloturi pe ramele pozei, eroul chibi ANIMAT (idle din `hero_f1.webp`) pe piedestal, STATS (HP, ATK, DEF, CRIT, DOUBLE, TRIPLE), cele 4 skilluri în cercuri (apeși = SKILLS), butoanele PETS / DRONES / BAG, LEVEL UP + MAX (costul în stânga). Animații din cod (Marius: „cu puține animații”): piedestalul pulsează, torțele pâlpâie, scântei urcă în vitrină, LEVEL UP strălucește când se poate, „+” pe sloturile cu item mai bun pulsează, cercul ULT strălucește. Pe telefoane înalte: fundalul = aceeași poză, blurată.
 ⏳ Iconițele skillurilor = cele vechi (`sk_*`) până vin cele noi din #U… (alt chat).
+✅ #U3 primit (`art/U3_berserk_activation.png` → `art/hero/f1_bsk/0-7.png`, `cut_free.py … 2 auto 0 grid` = ×1,081 ca idle; bucățile de flacără din celulele vecine scoase). **v0.110.0:** rândul 6 din `assets/hero_f1.webp` (`tools/build_hero_sheet.py` are acum 6 rânduri, `HERO_SKINS[0].rows` 6, `bsk` = cadrele 40-47). La 30 % HP: întâi activarea (8 cadre × 0,11 s), apoi cele 5 lovituri / heal / scut ca înainte; titlul CSS „BLOODFIRE BERSERK” nu mai apare când există `bsk`.
+⚠ Pentru pagina eroului (alt chat): `hero_f1.webp` are acum **6 rânduri** (nu 5) – background-size 800% 600%.
+
+## #U4 – BERSERK AURA (buclă 8 cadre, fond NEGRU) – trimis 1 dec – referință `art/ref/U4_berserk_aura_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, doar flăcările (fără erou), în jurul eroului cât ține Berserk (8 s) – înlocuiește strălucirea roșie CSS (`.knight.berserk .body` drop-shadow).
+```
+#U4 – BERSERK AURA – Eternal Ascent. Visual effect sprite sheet for a 2D mobile RPG, glossy painted dark-fantasy style, the same crimson blood-fire as in the reference (crimson red flames with orange-yellow cores, small embers).
+Size 1536x1024, pure black #000000 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell.
+Draw ONLY the fire aura, NO character: an empty space the size and shape of a small chibi knight standing in the middle-bottom of each cell (see the grey shape in the reference), and crimson flames rising around that empty space from the ground at the feet, licking up the sides to about head height, a soft red glow, a few embers floating up.
+Seamless loop: the flames flicker and rise from frame 1 to frame 8, and frame 8 flows smoothly back into frame 1. Same size and position in all 8 frames. No text, no ground, no other objects.
+```
+
 
 ### #H2 – HERO PAGE ICONS (trimis 1 dec) – referință `art/ref/H2_hero_icons_ref.jpg` (`tools/make_ref_hero_icons.py`)
 Marius: „avem nevoie de icoane noi, remake”. Mărime: 1536x1024, 3×2 iconițe de 512×512 pe verde, FĂRĂ ramă (stau pe plăcile paginii): 1 PETS, 2 DRONES, 3 BAG, 4 XP, 5 GOLD, 6 PROMOTION. Înlocuiesc `mn_pets/mn_drones/mn_bag` (butoanele de jos) și `ic_xp/ic_gold/ic_stone` (plăcuțele de sus). Următoarele: #H3 iconițele statisticilor (HP, ATK, DEF, CRIT, DOUBLE, TRIPLE), #H4 sloturile goale ale echipamentului.

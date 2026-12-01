@@ -352,3 +352,25 @@ Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side 
 #35 – THE ANCIENT BOG KING CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 1 boss in the reference. The chapter 2 boss (The Cursed Swamp): a huge ancient swamp giant made of dark rotten wood, mud and roots, big antlers of twisted branches, long beard of hanging moss, glowing toxic yellow-green core in its chest (small glow only), skulls and bones tangled in the roots, massive clawed wooden hands, a crown of bones and mushrooms (idea from the old pixel Bog King in the reference, redrawn majestic and scary in the new style). Its body must NOT be bright green.
 Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle, 2 walking heavily, 3 raising both arms to make the swamp erupt; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
 ```
+✅ Conceptele primite: `art/26_crawler_concept.png` (pielea maro-turcoaz, ok), `art/30_troll_concept.png` (gri-albastru), `art/35_bogking_concept.png` (lemn maro + mușchi galben-verzui → la tăiere `MON=1`). Toți privesc spre STÂNGA.
+
+## #27 – SWAMP CRAWLER WALK (PREGĂTIT 1 dec) – referință `art/ref/27_crawler_walk_ref.jpg` (poza din mijloc)
+```
+#27 – SWAMP CRAWLER WALK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same swamp crawler as in the reference (low four-legged swamp lizard-toad, glowing red eyes, sharp teeth, orange bony spikes on the back, warty murky teal-brown skin with mud and dripping yellow slime, clawed feet). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell, same size in all frames, feet on the same ground line near the bottom of each cell.
+Animation: a smooth crawling walk cycle in place, facing LEFT, low to the ground, legs moving in alternating pairs, body and tail swaying a little, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
+```
+
+## #31 – SWAMP TROLL WALK (PREGĂTIT 1 dec) – referință `art/ref/31_troll_walk_ref.jpg` (poza din mijloc)
+```
+#31 – SWAMP TROLL WALK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same swamp troll as in the reference (hulking hunched troll, grey-blue warty skin, long matted hair with swamp weeds and yellow slime, tusks, glowing yellow eyes, wooden and bone armor with skulls, red loincloth, huge spiked wooden club held in both hands). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the club too), same size in all frames, feet on the same ground line near the bottom of each cell.
+Animation: a heavy slow walk cycle in place, facing LEFT, big heavy steps, body swaying, club held low in front, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
+```
+
+## #36 – BOG KING WALK (PREGĂTIT 1 dec) – referință `art/ref/36_bogking_walk_ref.jpg` (poza din mijloc)
+```
+#36 – THE ANCIENT BOG KING WALK – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Bog King as in the reference (huge swamp giant of dark rotten wood and roots, antlers of twisted branches, long moss beard, red mushrooms, skulls tangled in roots, small glowing yellow-green core in the chest, massive clawed wooden hands). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (antlers and claws too), same size in all frames, feet on the same ground line near the bottom of each cell.
+Animation: a slow, very heavy giant walk cycle in place, facing LEFT, big stomping steps, arms swinging, moss swaying, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
+```

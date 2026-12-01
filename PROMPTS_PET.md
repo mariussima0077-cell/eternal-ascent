@@ -25,3 +25,7 @@ Descrierea petului (la fel în toate prompturile): „small cute but brave chibi
 
 ## #P3 – PET RUN (trimis 1 dec) – referință `art/ref/P3_pet_run_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, spre DREAPTA, galop pe loc (buclă), aceeași mărime ca idle.
+✅ Poza #P3 primită (`art/pet/P3_pet_run.png`) → `tools/cut_sheet.py` 4×2 → ×1,06 (cât idle) → `art/pet/f1_run/0-7.png` (celule 384×512, picioarele la y=407, nasul la x≈346 ca la idle), previzualizare `art/pet/f1_run_preview.gif`. Idle: verdele scos cu `tools/key_green.py`, cadrele puse în celule 384×512.
+
+## #P4 – PET ATTACK „MOON CLAW” (trimis 1 dec) – referință `art/ref/P4_pet_attack_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, spre DREAPTA: ghemuit → trage înapoi → SALT → ZGÂRIETURA (IMPACT cadrul 4) → continuă → aterizează → pas înapoi → 8 = idle. Urmele albastre ale ghearelor doar lângă labă, în celula lui (efectul mare pe monstru = #P6, separat pe negru). În joc: `A.attack`, `hit` = cadrul 4.

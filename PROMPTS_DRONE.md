@@ -87,7 +87,7 @@ Apoi #D16: raza ARCANE OVERDRIVE (`droneBeam`, la 12 s pe toți monștrii, acum 
 Forme noi, pagina DRONES, posterul NEW DRONE, iconițele skillurilor, toate 4 formele animate (plutire + atac), proiectil, impact, CHAIN SPARK, raza OVERDRIVE.
 
 ## CE MAI AVEM DE FĂCUT LA DRONĂ (oprit aici la cererea lui Marius, 1 dec 05:40)
-1. **DRONE HANGAR** (colecția de drone, butonul roșu de jos pe pagina DRONES, `openCp('drone')` / `cpscreen`) – încă în stilul vechi (iconițele `cd_storm`, `cd_aegis`, `cd_void`) → de refăcut ca pagina nouă (fundal + iconițe noi).
+1. ~~**DRONE HANGAR**~~ ❌ SCOS (v0.124.0, Marius: „nu am nevoie”) (colecția de drone, butonul roșu de jos pe pagina DRONES, `openCp('drone')` / `cpscreen`) – încă în stilul vechi (iconițele `cd_storm`, `cd_aegis`, `cd_void`) → de refăcut ca pagina nouă (fundal + iconițe noi).
 2. **Iconița din meniu** `assets/ui/mn_drones.webp` (Character › Drones) + `assets/ui/hero/hi_drones.webp` – desenul vechi al dronei → iconiță nouă cu forma 1 nouă.
 3. **EXPEDITION GEAR** sub pagina DRONES (`egRender('drone')`, `.egw`) – secțiunea veche, nepotrivită cu fundalul nou → de verificat / refăcut.
 4. **FOCUS LENS** (forma 3, crit) – nu are niciun efect vizual (e pasiv) → opțional: o mică sclipire pe lovituri critice ale dronei.

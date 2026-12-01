@@ -48,7 +48,10 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 - 1 dec, v0.123.0: **și monștrii (petul, drona, tot ce e în luptă) fără nuanța hărții** (Marius: „da”) – `.arena{--charf:none!important}`, `FIELD_LIGHT.f` nu mai are efect (rămân doar umbra/ceața de jos a hărții).
 
-**Lipsesc:** dronă: DRONE HANGAR + iconița meniului (vezi `PROMPTS_DRONE.md`), monștrii capitolului 2, iconița aplicației făcută de Marius (acum e provizorie).
+- 1 dec, v0.124.0: **DRONE HANGAR scos cu tot sistemul** (Marius: „nu am nevoie”) – colecția de drone (Storm/Aegis/Void): butonul de pe pagina DRONES, tab-ul DRONES din PET COLLECTION, teaserul din Expedition Gear, bonusul de colecție ATK/HP, drona de colecție din luptă (`cpActive('drone')` = null, `openCp('drone')` nu mai face nimic). Drona principală (Arcane Sphere, 4 forme) rămâne. PET COLLECTION rămâne. Salvările nu se strică (datele vechi rămân în `P_.cps`).
+- ⏳ 1 dec: **pagina eroului (CHARACTER) pe tot ecranul** (Marius) – poza `hero_pg.webp` e 2:3 (1024×1536, maximul ChatGPT), telefonul e ~9:19,5 → sus și jos rămân ~120 px de fundal estompat. Pets / Bag / Drones sunt deja pe tot ecranul. De decis cu Marius: pagină nouă mai înaltă din 2 poze (sus + jos, lipite).
+
+**Lipsesc:** dronă: iconița meniului (vezi `PROMPTS_DRONE.md`), monștrii capitolului 2, iconița aplicației făcută de Marius (acum e provizorie).
 
 
 

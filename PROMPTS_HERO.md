@@ -67,3 +67,5 @@ Plan Eternal Ascent: #9 efectul DRAGONFIRE pe fiecare monstru (8 cadre, apoi 3 p
 
 ## #10 – BURN (status după ultimate, ca la Torque) – trimis 1 dec – referință `art/ref/10_burn_ref.jpg`
 Flăcări mici în buclă PE monstru (8 cadre, fond negru), cât timp arde (4 s, damage în timp). Apoi iconița de status (#10b).
+✅ #10 primit ca GIF (`art/10_burn.gif`, 8 cadre) → `assets/fx_burn.webp` (4×2 celule 192×256, negru → transparent). **v0.70.0:** `BURN` + `burnOn(t)` în index.html: după valul de damage al ultimate-ului, fiecare monstru rămas arde 4 s (flăcările în buclă lipite de monstru, `.burnfx`) și ia 25 % ATK pe secundă.
+## #10b – iconița BURN (deasupra barei de viață a monstrului) – trimis 1 dec. 1024x1024, fond verde; în joc ~18 px.

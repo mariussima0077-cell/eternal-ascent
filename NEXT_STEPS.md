@@ -4,6 +4,7 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 - Joc live: https://mariussima0077-cell.github.io/eternal-ascent/ (GitHub Pages, ramura `main`)
 - Artefactul original (v61): https://claude.ai/artifact/AzqSZHpNL8XtfEGWZ6gNFy + testul de animații https://claude.ai/artifact/44qVa7BKhJmRN3KzPo7Rz3
 - Aplicația Android: `android-app/` → pagina **Releases** (`EternalAscent-test-N.apk`).
+- **Discord (1 dec)**: secțiunea **⚔️ ETERNAL ASCENT** pe serverul Torque Empire (rol ⚔️ Eternal Ascent, canale 📢┃ea-announcements + 🧪┃ea-play-test fixate, 💬┃ea-chat, 🐞┃ea-bug-reports). Scriptul și textele sunt în repo-ul `mariussima0077-cell.github.io`: `discord/eternal.mjs`, `discord/eternal/` (Actions → Discord → `eternal`). Linkul APK din play-test = `android-2`; la un APK nou (`android-N`) se schimbă în `discord/eternal/test/text.md` și se editează mesajul.
 - Construire: `python3 tools/build.py X.Y.Z` → bannerul UPDATE + `version.json`.
 
 ## Notița curentă (30 nov 2026, v0.62.0)

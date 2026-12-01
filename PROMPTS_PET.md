@@ -88,3 +88,5 @@ Ca #P5: urlet, URLET MAX la cadrul 5, 8 = idle.
 
 ## Forma 3 MOON GUARDIAN – #P15 idle → #P16 run → #P17 atac → #P18 urlet
 Descriere: „big proud silver-white wolf with two large glowing crystal-blue feather wings, gold chest armor with a large blue crystal, small gold crown-like crest on the head, glowing light-blue eyes, blue crescent-moon mark on the forehead, blue glowing swirl marks, long flowing tail with glowing blue tips”. Aripile sunt late → celule tot 384×512, dar lupul puțin mai mic în celulă ca aripile să încapă.
+✅ Poza #P15 primită (`art/pet/P15_guardian_idle.png`) → 1:1 → `art/pet/f3_idle/0-7.png` (corpul ~283 px cu aripi, mai mic în celulă – în joc îl mărim cu `h`).
+### #P16 – MOON GUARDIAN RUN (trimis 1 dec) – referință `art/ref/P16_guardian_run_ref.jpg`

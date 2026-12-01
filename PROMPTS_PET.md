@@ -1,0 +1,17 @@
+# Petul Eternal Ascent – refăcut de la zero (1 dec 2026)
+
+Cerut de Marius (1 dec): „trebuie refăcut petul – ca la Torque Empire: pagină, animații, atac, tot”.
+Metoda de la Torque / eroul nostru (`PROMPTS_HERO.md`): întâi CONCEPT, apoi planșele pe rând, un prompt odată, poza de referință numerotată în `art/ref/`, pozele lui în `art/pet/`.
+
+## Acum în joc (vechi, pixel-art mic)
+- 4 forme (`PET_FORMS` în index.html): Moonlight Pup (Lv.1) → Lunar Wolf (Lv.50) → Moon Guardian (Lv.100) → Celestial Moon Wolf (Lv.150), max Lv.300.
+- Planșe `assets/pet1..4_sheet.webp` = 16 cadre pe un rând (idle 2-4, walk 2-4, attack 4, skill 4-7).
+- Skilluri: MOON CLAW (zgârie monstrul din față, % din ATK), LUNAR BARRIER (urlă la lună → scut % din HP), BOND (+ATK/HP erou), + pasive la forma 2/3/4 (lovește și al 2-lea monstru, vindecare, 20 % lovitură ×3).
+- Pagina PETS (`renderPets`, poza `u-pet…`), pagina PET SKILLS (`openPetSkills`), fereastra NEW PET (`pet_poster`).
+
+## Planul (forma 1 întâi, apoi formele 2-4 la fel)
+#P1 concept → #P2 idle → #P3 run → #P4 atac MOON CLAW → #P5 skill LUNAR BARRIER (urletul) → #P6 efectul gheare pe monstru (negru) → #P7 efectul scutului pe erou (negru) → #P8 iconițe skilluri → #P9 pagina PETS nouă → #P10 pagina PET SKILLS → #P11 poster NEW PET → apoi forma 2, 3, 4.
+Mecanica (damage, scut, niveluri) rămâne; se schimbă desenul, animațiile, efectele și paginile.
+
+## #P1 – PET CONCEPT Moonlight Pup (trimis 1 dec) – referință `art/ref/P1_pet_concept_ref.jpg`
+Mărime: 1536x1024 (3 poze). În joc petul are ~60 % din înălțimea eroului.

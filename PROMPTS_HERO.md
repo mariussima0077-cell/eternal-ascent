@@ -103,3 +103,9 @@ Marius (1 dec): monștrii „nu au legătură” cu eroul când atacă → trebu
 ## #24 – BOSS EARTHSPLITTER (smash, trimis 1 dec) – referință `art/ref/24_boss_smash_ref.jpg`: ridică toporul (telegraf), izbește pământul la cadrul 6 cu undă de șoc + crăpături de lavă (în joc: stun 2,5 s).
 ✅ #24 primit (`art/24_boss_smash.png` → `art/mon/boss_smash/`, ×1,287). **v0.91.0:** boss-ul NOU în joc – `assets/mon_boss1.webp` (8×3: walk / attack hit 4 / smash hit 6 = cadrul cu lava), `ENEMY.boss` h .98 (≈1,6 × eroul), noflip, fără foot.
 ## #25 – BOSS HIT + DEATH (trimis 1 dec) – referință `art/ref/25_boss_death_ref.jpg`
+✅ #25 primit (`art/25_boss_death.png` → `art/mon/boss_die/`, ×1,179). **v0.94.0:** rândul 4 din `mon_boss1.webp`: `hurt` [24,25], `die` [26-31]. ✅ BOSS-UL e gata → **CAPITOLUL 1 COMPLET** (goblin, orc, boss noi).
+
+## Cum continuăm cu monștrii (rețeta, pentru chatul nou)
+Pentru fiecare monstru: concept (3 poze + față, privește spre STÂNGA, fond verde, piele de altă nuanță decât #00FF00) → walk 8 → attack 8 (impact cadrul 5) → skill/rage dacă are în `ENEMY` → hit 2 + death 6.
+Tăiere: `AX=420 MON=1 python3 tools/cut_free.py <planșa> art/mon/<nume>_<anim> 2 <scale> 0 grid` (scale = înălțimea din walk / înălțimea din planșă; AX=440 pentru monștri cu armă mare). Planșa jocului: 8 coloane × N rânduri, celule 480×400 → `assets/mon_<nume>.webp`; în `ENEMY.<nume>`: `frames:1,noflip:true,grid:{cols:8,rows:N,box:{w:1.89,h:1.69,x:-0.5336,y:-0.5891}}`, `hurt` + `die` funcționează singure (v0.75). Testat pe 360 px cu `spawnEnemy({type:'<nume>',...})`.
+Următorii: monștrii capitolului 2 (vezi `CHAPTERS` / `ENEMY` în index.html), pe rând.

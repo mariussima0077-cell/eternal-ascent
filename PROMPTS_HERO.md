@@ -81,12 +81,13 @@ Marius (1 dec): monștrii „nu au legătură” cu eroul când atacă → trebu
 ## HĂRȚI NOI (1 dec 2026, Marius: „mai adăugăm fundale de battle și scoatem cele vechi care nu au legătură”)
 **v0.72.0:** șterse cele 22 de hărți vechi ale capitolelor (`f_village/mine/arena/autumn`, `f_swamp1-3`, `f_cave1-3`, `f_lava1-3`, `f_ice1-3`, `f_gem1-3`, `f_sea1-3`, ~11 MB mai puțin la descărcare). Toate capitolele folosesc `map1.jpg` până vin cele noi. Rămân (încă vechi) doar dungeon-urile: `f_spire`, `f_rush`, `f_resdg`.
 Plan: O hartă nouă pe capitol (aceeași așezare ca harta 1: vedere laterală, pământ plat jos 30 %, picioarele la 85 %), câte un prompt (numerotate #M…, separat de monștri):
-- #M2 MAP 2 – Cursed Swamp (cap. 2) ⏳ trimis 1 dec – ref `art/ref/M2_map2_swamp_ref.jpg`
+- #M2 MAP 2 – Cursed Swamp (cap. 2) ✅ primit 1 dec (`art/M2_map2_swamp.png` → `assets/map2.jpg`, v0.73.0: `swamp1..3`; scândurile la 61-81 % din poză → `bgs:"100% 112%"` aliniat sus, ca picioarele să stea pe scânduri) – ref `art/ref/M2_map2_swamp_ref.jpg`
 - #M3 MAP 3 – Crystal Depths (cap. 3) · #M4 MAP 4 – Burning Wastes (cap. 4) · #M5 MAP 5 – Frozen Throne (cap. 6) · #M6 MAP 6 – Crystal Mines (cap. 7) · #M7 MAP 7 – Sunken Ruins (cap. 8)
 - apoi dungeon-urile: Eternal Spire, Boss Rush, Resource Dungeon (înlocuiesc `f_spire/f_rush/f_resdg`). Capitolele 5, 10… (Gauntlet) amestecă hărțile capitolelor de dinainte.
 În cod: poza → `assets/mapN.jpg` + `NEW_MAPS` (`swamp1..3`, `cave1..3` etc. → aceeași hartă) în index.html.
 
-### #M2 – BATTLE MAP 2 „CURSED SWAMP” – 1024x1536 (portret)
+### #M2 – BATTLE MAP 2 „CURSED SWAMP” – 1024x1536 (portret) ✅
+Lecție pentru următoarele hărți: în prompt cerem clar „the flat walkable ground must cover 70-90 % of the height (feet line at 85 %)”, ca să nu mai trebuiască întinsă poza.
 ```
 #M2 BATTLE MAP 2 – CURSED SWAMP. Game battle background for a mobile fantasy RPG, portrait 1024x1536. Style: exactly like the attached MAP 1 – bright, glossy, hand-painted chibi-fantasy mobile game art, rich colors, soft lighting, clean shapes, high detail. SIDE VIEW (like a 2D side-scroller), NOT perspective: the ground is a FLAT horizontal strip across the WHOLE width in the bottom 30% of the image (heroes and monsters will walk left-right on it, feet at 85% from the top). Theme: a cursed swamp at dusk – an old wooden boardwalk as the flat ground, murky green glowing water behind it, twisted dead trees with hanging moss, small glowing lanterns on poles, fireflies, mist, a ruined shrine and a purple-green sky in the distance. Keep the top 12% (sky) and the left/right edges calm and simple (menu icons go there). No characters, no monsters, no text, no UI.
 ```

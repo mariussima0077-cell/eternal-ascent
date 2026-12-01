@@ -19,7 +19,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.100.0';
+window.EA_VER='0.101.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -45,6 +45,7 @@ window.EA_VER='0.100.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2049,6 +2050,8 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .hb2.hbh{aspect-ratio:2169/716;background-image:url(assets/ui/hb_hero_frame.webp)}
 .hb2.hbh .hp{background-image:url(assets/ui/hb_hero_hp.webp);--x0:28.95;--x1:92.67}
 .hb2.hbh .sh{background-image:url(assets/ui/hb_hero_sh.webp);--x0:30.2;--x1:92.67;--p:0}
+.hb2.hbu{aspect-ratio:1442/251;width:96%;margin:0 auto;background-image:url(assets/ui/hb_ult_frame.webp)}   /* v0.101 (#U1): bara ULT nouă (poza lui Marius) */
+.hb2.hbu .ul{background-image:url(assets/ui/hb_ult_fill.webp);--x0:27.6;--x1:93.9;--p:0}
 .hb2.hbm{aspect-ratio:1443/290;background-image:url(assets/ui/hb_mob_frame.webp)}
 .hb2.hbm .hp{background-image:url(assets/ui/hb_mob_hp.webp);--x0:19.4;--x1:95.63}
 .hb2.hbb{aspect-ratio:2161/643;background-image:url(assets/ui/hb_boss_frame.webp)}
@@ -2056,7 +2059,7 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .hb2.hbb .sh{background-image:url(assets/ui/hb_boss_sh.webp);--x0:32.95;--x1:94.72;--p:0}
 /* v57: the old ".gob .gbar i" rule (background shorthand + transform) hid the monster / boss fill: put the picture back at full size */
 .gob .gbar .hbf{inset:0;background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:0 0!important;background-color:transparent!important;transform:none!important}
-.knight .hbars{width:66%!important;top:-9%!important;gap:1px}
+.knight .hbars{width:66%!important;top:-15%!important;gap:1px}
 .knight .hbars .hbar{display:none}
 .gob .gbar{width:calc(var(--cellh) * .46)!important;height:auto!important;background:none!important;border:0!important;overflow:visible!important;border-radius:0!important;
   transform:translate(-50%,-100%)!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
@@ -2592,7 +2595,7 @@ button.ex-slot{cursor:pointer}
       <div class="awkaura" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="body" id="heroBody"></div>
       <div class="ultfx" id="heroUlt"></div><div class="ultfx bskfx" id="heroBsk"></div><b class="bsktag">BERSERK</b>
       <div class="rageaura"><i></i><i></i><i></i></div>
-      <div class="hbars"><div class="hb2 hbh" role="img" aria-label="Hero health and shield"><i class="hbf hp" id="hpFill"></i><i class="hbf sh" id="shFill"></i></div><div class="ragebar" id="rageBar"><i id="rageFill"></i><b>RAGE</b></div><div class="ultbar" id="ultBar" aria-hidden="true"><i></i></div><div class="hbar" id="shBar" hidden><b id="hpTxt"></b></div></div>
+      <div class="hbars"><div class="hb2 hbh" role="img" aria-label="Hero health and shield"><i class="hbf hp" id="hpFill"></i><i class="hbf sh" id="shFill"></i></div><div class="ragebar" id="rageBar"><i id="rageFill"></i><b>RAGE</b></div><div class="hb2 hbu" id="ultBar" aria-hidden="true"><i class="hbf ul"></i></div><div class="hbar" id="shBar" hidden><b id="hpTxt"></b></div></div>
     </div>
     <div class="petw" id="petW" aria-hidden="true"><div class="pshadow"></div><div class="pimg" id="petImg"></div></div>
     <div class="dronew" id="droneW" aria-hidden="true"><div class="dimg" id="droneImg"></div></div>
@@ -4336,7 +4339,7 @@ function chargeUlt(v){ if(C.state!=='fight'||C.ultT>0) return; const before=ultS
   renderUlt() }
 function renderUlt(){ const n=ultStacks(), part=n>=ULT.max?100:P_.ult.c%100;
   document.getElementById('ultFill').style.strokeDasharray=`${part} 100`;
-  const ub=document.getElementById('ultBar'); if(ub){ ub.firstChild.style.transform=`scaleX(${part/100})`; ub.classList.toggle('full',n>0) }   /* v0.71: bara de ultimate sub viața eroului */
+  const ub=document.getElementById('ultBar'); if(ub){ ub.firstChild.style.setProperty('--p',(part/100).toFixed(3)); ub.classList.toggle('full',n>0) }   /* v0.71: bara de ultimate sub viața eroului */
   document.getElementById('ultX').textContent=n?'×'+n:'';
   document.querySelectorAll('#ultPips i').forEach((e,i)=>e.classList.toggle('on',(i%ULT.max)<n));
   const b=document.getElementById('ultBtn'); b.classList.toggle('charged',n>0); b.classList.toggle('max',n>=ULT.max);

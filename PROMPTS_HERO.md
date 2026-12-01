@@ -128,6 +128,17 @@ Row 1 (top) = EMPTY bar: ornate gold frame, round emblem on the left with a red-
 Row 2 (bottom) = FULL bar: exactly the same frame, emblem and label, the track filled with glowing fire energy, deep orange on the left to bright gold on the right, small flame swirls inside.
 The bar is a bit thinner than the HP bar (about 70 % of its height) and about 1300 px wide. No other text, no other objects, crisp clean edges, nothing touching the picture edges.
 ```
+✅ #U1 primit (`art/U1_ult_bar.png`): rândul 1 = rama (`assets/ui/hb_ult_frame.webp`), rândul 2 = focul tăiat doar pe interiorul barei (`hb_ult_fill.webp`, 720×125). **v0.101.0:** `#ultBar` = `.hb2.hbu` + `.hbf.ul` (`--x0 27.6`, `--x1 93.9`, `--p` = încărcarea), sub HP/SHD; `.knight .hbars` urcat la top −15 % ca bara să nu stea pe părul eroului.
+
+## #U2 – iconița BLOODFIRE BERSERK (trimis 1 dec) – referință `art/ref/U2_berserk_icon_ref.jpg`
+1024x1024, fond verde; în joc ~44 px pe pagina SKILLS (`u-sk_berserk`).
+```
+#U2 – BLOODFIRE BERSERK skill icon – Eternal Ascent. Glossy painted dark-fantasy mobile RPG style, same style as the hero in the reference (chibi-heroic young knight: silver-white spiky hair, glowing red eyes, scar on the left cheek, long red scarf, dark purple-black plate armor with gold trim and red diamond gems, gold shoulder guards, big dark greatsword with a glowing red cracked crystal core).
+Size 1024x1024, flat pure green #00FF00 background around the icon.
+One square skill icon with rounded corners and an ornate gold frame with a small red gem at the top. Inside: dark red background, the hero shown from the chest up, roaring in fury, eyes blazing red, wrapped in swirling crimson blood-fire flames, the greatsword raised over his shoulder with its crystal core glowing.
+No text, no letters, no small extra symbols, crisp clean edges, the icon centered and about 900 px wide.
+```
+
 
 
 ## PAGINA EROULUI – remake total (1 dec 2026, Marius)

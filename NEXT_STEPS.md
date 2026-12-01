@@ -37,12 +37,12 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 - 1 dec, v0.89.0: **EVENTS, NEWS, MAIL scoase din joc**. Butoanele ascunse (CSS `#sideAnn,#sideEvent,#sideMail,#btnAnn,#ldAnn`); `evIs()` = false (fără bonusuri de eveniment), `evAdd()` / `mailAdd()` nu mai fac nimic, `evAlert()` = false. Codul vechi oprit (`*_old`). Pe ecran au rămas doar: bara de sus, lupta, butonul ULT, CHARACTER și DUNGEONS jos.
 
-7. ⏳ **EROUL: bara de ultimate nouă + pasivele** (1 dec, Marius) → planul în `PROMPTS_HERO.md` („BARA DE ULTIMATE NOUĂ + PASIVELE”, prompturi `#U…`). ⏳ #U1 bara ULT trimis (`art/ref/U1_ult_bar_ref.jpg`) → #U2 iconița BERSERK → #U3 activare → #U4 aura → #U5 iconița SHIELD → #U6 scutul pe erou → iconița ULT nouă.
+7. ⏳ **EROUL: bara de ultimate nouă + pasivele** (1 dec, Marius) → planul în `PROMPTS_HERO.md` („BARA DE ULTIMATE NOUĂ + PASIVELE”, prompturi `#U…`). ✅✅ **v0.101.0: bara ULT nouă în joc** (#U1, `assets/ui/hb_ult_frame.webp` + `hb_ult_fill.webp`, sub HP/SHD, barele urcate puțin) → ⏳ #U2 iconița BERSERK trimis (`art/ref/U2_berserk_icon_ref.jpg`) → #U3 activare → #U4 aura → #U5 iconița SHIELD → #U6 scutul pe erou → iconița ULT nouă.
 
 - 1 dec, v0.100.0: **DIVINE, RELICS, ARTEFACTS, ENHANCE, AWAKENING scoase** (Marius: „păstrăm doar Bag, Pets și Drones”). `arBonus()`/`compBonus()`/`dwBonus()` = fără bonus, `arGain()` = nu mai cad artefacte/relicve, `dwOn()` = false, `slotE()` = 0 (fără +Enhance pe sloturi, fără butonul ENHANCE în fereastra itemului), `canAwaken()` = false și eroul folosește `AWK[0]`. Bara eroului: Pets, Drones, Bag. Cutia „Enhance” scoasă de pe pagină. Codul vechi oprit (`*_old`). ⏳ De decis: Enhance Stones ✦ încă vin din salvage (nu mai folosesc la nimic) și cristalele de Awakening din dungeon.
 - ⏳ **PAGINA EROULUI – remake total** (1 dec): planul și promptul #H1 în `PROMPTS_HERO.md` („PAGINA EROULUI”), referința `art/ref/H1_hero_page_ref.jpg`. Aștept poza #H1 de la Marius.
 
-**Lipsesc:** poza #H1 pagina eroului, poza #U1 bara ULT, iconițele + efectele pasivelor (Bloodfire Berserk, Indomitable Shield – acum vechi / CSS), poza #D10 idle forma 2 dronă, poza #P18 urlet Moon Guardian, monștrii capitolului 2, #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
+**Lipsesc:** poza #H1 pagina eroului, poza #U2 iconița BERSERK, iconițele + efectele pasivelor (Bloodfire Berserk, Indomitable Shield – acum vechi / CSS), poza #D10 idle forma 2 dronă, poza #P18 urlet Moon Guardian, monștrii capitolului 2, #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
 
 **⚠️ 3 chaturi lucrează în paralel (monștri/hărți + pet + dronă):** `git pull` chiar înainte de `tools/build.py`, versiunea = următoarea după cea de pe `main`.
 

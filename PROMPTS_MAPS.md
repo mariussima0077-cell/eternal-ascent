@@ -52,9 +52,14 @@ Diferit de #M3 (peștera albastru-mov): aici minele abandonate, cristale verzi-a
 
 ## DUNGEON-URILE (înlocuiesc `f_spire.jpg`, `f_rush.jpg`, `f_resdg.jpg` – câmpurile `spire` / `rush` / `resdg` cu `dg:1` din `FIELDS`)
 Atenție: `f_spire.jpg` e folosit și în panoul Spire (`spBox`) – acolo îl lăsăm, schimbăm doar fundalul de luptă.
-- #M8 Eternal Spire ⏳ trimis 1 dec · #M9 Boss Rush · #M10 Resource Dungeon
+- #M8 Eternal Spire ✅ primit 1 dec (`art/M8_spire.png` → `assets/map_spire.jpg`, v0.82.0; cercul magic = `ring`, flăcările = `glow`; dungeon-urile din `NEW_MAPS` nu mai sunt sărite) · #M9 Boss Rush ⏳ trimis 1 dec · #M10 Resource Dungeon
 
-### #M8 – DUNGEON „THE ETERNAL SPIRE” (`spire`) – 1024x1536 (portret) – trimis 1 dec – ref `art/ref/M8_spire_ref.jpg`
+### #M8 – DUNGEON „THE ETERNAL SPIRE” (`spire`) – 1024x1536 (portret) – ✅ primit 1 dec – ref `art/ref/M8_spire_ref.jpg`
 ```
 #M8 DUNGEON MAP – THE ETERNAL SPIRE. Game battle background for a mobile fantasy RPG, portrait 1024x1536. Style: exactly like the attached MAP 1, MAP 5 and MAP 7 – bright, glossy, hand-painted chibi-fantasy mobile game art, rich colors, soft glowing light, clean shapes, high detail. SIDE VIEW (like a 2D side-scroller), NOT perspective: the walkable ground is a FLAT horizontal strip across the WHOLE width from 70% to 90% of the image height (heroes and monsters walk left-right on it, feet at 85% from the top); below 90% only a little foreground (stone edge, small purple crystals). Theme: a floor inside an infinite magic tower high above the clouds – a wide purple-and-gold stone hall open to the night sky, huge arched windows showing floating islands and a glowing spiral of stars, purple magic flames in golden braziers, floating runes and glowing violet crystals, a big glowing magic circle drawn on the flat stone floor (seen from the side, thin), the endless tower continuing up into the sky. Keep the top 12% and the left/right edges calm and simple (menu icons go there). No characters, no monsters, no text, no UI.
+```
+
+### #M9 – DUNGEON „BOSS RUSH” (`rush`) – 1024x1536 (portret) – trimis 1 dec – ref `art/ref/M9_rush_ref.jpg`
+```
+#M9 DUNGEON MAP – BOSS RUSH, ARENA OF CHAMPIONS. Game battle background for a mobile fantasy RPG, portrait 1024x1536. Style: exactly like the attached MAP 1, MAP 4 and the SPIRE map – bright, glossy, hand-painted chibi-fantasy mobile game art, rich colors, soft glowing light, clean shapes, high detail. SIDE VIEW (like a 2D side-scroller), NOT perspective: the walkable ground is a FLAT horizontal strip across the WHOLE width from 70% to 90% of the image height (heroes and monsters walk left-right on it, feet at 85% from the top); below 90% only a little foreground (stone edge, small embers). Theme: an epic demon champions' arena – a huge dark red and gold colosseum with a giant horned demon statue and a glowing red portal gate in the middle of the back wall, crowds of tiny shadow spectators on the stands, red war banners with gold trims, fire braziers, a blood-red moon in a dark crimson sky, glowing red rune lines on the dark stone arena floor as the flat ground. Keep the top 12% and the left/right edges calm and simple (menu icons go there). No characters, no monsters, no text, no UI.
 ```

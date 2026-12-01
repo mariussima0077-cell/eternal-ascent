@@ -35,7 +35,7 @@ Descrierea petului (la fel în toate prompturile): „small cute but brave chibi
 1536x1024, 4×2 cadre de 384×512, spre DREAPTA: gata → se lasă pe spate → capul sus → urlet → URLET MAX (cadrul 5 = scutul pe erou) → lumina scade → capul jos → 8 = idle. Lumina albastră a lunii doar lângă pui (scutul mare pe erou = #P7 separat pe negru). În joc: `A.skill`, `sk` = cadrul 5.
 ✅ Poza #P5 primită (`art/pet/P5_pet_skill.png`) → 4×2, ×1,04 → `art/pet/f1_skill/0-7.png`.
 
-## ✅✅ v0.76.0 (1 dec): Moonlight Pup NOU în joc
+## ✅✅ v0.77.0 (1 dec): Moonlight Pup NOU în joc
 `assets/pet1_f1.webp` = 32 cadre pe un rând (celule 230×262 = celula 384×436 ×0,6): idle 0-7, run 8-15, atac 16-23 (hit = cadrul 4), skill 24-31 (scutul la cadrul 5). `PET_FORMS[0]`: `nf:32`, `foot:.094`, `D` = durate proprii (idle .14, walk .07, attack .07, skill .11), `pv` = cadrele arătate pe pagina PETS (idle + urlet). Codul citește acum numărul de cadre al fiecărei forme (`petNF`, `petDur`) – formele 2-4 merg cu planșele vechi (16 cadre) până le refacem.
 Testat pe telefon 360 px: petul lângă erou (~65 % din înălțimea lui), merge, atacă, urlă; pagina PETS îl arată animat. 0 erori.
 De reparat la pagina nouă (#P9): textul de jos zice „Lv.30, Lv.60, Lv.100”, dar formele sunt la Lv.50/100/150.

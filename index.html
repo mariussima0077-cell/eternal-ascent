@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>html,body{margin:0;padding:0;background:#0b0708}/* v0.85 (1 dec, Marius: „șterge din joc VIP, PASS, ARENA, GUILD”): butoanele scoase. Codul rămâne oprit (salvările nu se pierd). */
 #sdPass,#sdVip,#tabArena,#tabGuild,#shVip,#evPs{display:none!important}
+/* v0.88 (1 dec, Marius: „șterge LOGIN, QUESTS, SHOP, FAST AFK, GUARDIANS și sistemele lor”) */
+#sdLogin,#sdQuest,#sdShop,#sdFast,#sdGuard,#tbPlusGems,#tbPlusGold,#evLg{display:none!important}
 </style></head><body>
 <!-- EA-UPDATER: banner UPDATE la pornire (pus în index.html de tools/build.py) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,7 +17,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.87.0';
+window.EA_VER='0.88.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -41,6 +43,7 @@ window.EA_VER='0.87.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -6151,8 +6154,7 @@ const META_BAL={
   ev:[ // weekly events, one at a time, in this order (week number mod 5)
     {id:'ddrop',n:'Double Drop Week',c:'255,200,90',d:'Story battles give <em>×2 gold and XP</em>. Every kill counts.',pt:{kill:1,stage:4,boss:10},bonus:'×2 gold & XP from story kills'},
     {id:'bhunt',n:'Boss Hunt',c:'255,90,70',d:'Bosses and guardians give <em>double Promotion Stones</em> and 2 event tokens each.',pt:{boss:30,dung:20},bonus:'×2 Promotion Stones from bosses'},
-    {id:'srush',n:'Spire Rush',c:'140,200,255',d:'Every <em>Eternal Spire</em> floor and dungeon run gives event points. Dungeon loot <em>+50%</em>.',pt:{floor:25,dung:30,boss:5},bonus:'+50% dungeon loot'},
-    {id:'sfest',n:'Summon Festival',c:'150,255,220',d:'Guardian summons cost <em>20% less</em>. Summons and roulette spins give event points.',pt:{summon:40,spin:20,stage:1},bonus:'Summons −20%'} ],
+    {id:'srush',n:'Spire Rush',c:'140,200,255',d:'Every <em>Eternal Spire</em> floor and dungeon run gives event points. Dungeon loot <em>+50%</em>.',pt:{floor:25,dung:30,boss:5},bonus:'+50% dungeon loot'} ],
   evMile:[100,300,600,1000,1500,2200,3000],
   evMileRew:[{evt:20,gems:20},{evt:30,rt:2},{evt:40,gems:40},{evt:50,gsc:1},{evt:60,gems:60,res:1},{evt:80,gsc:2},{evt:120,gems:100,frag:3}],
   evRank:[[1,{gems:500,gsc:3}],[3,{gems:300,gsc:2}],[10,{gems:150,gsc:1}],[20,{gems:80}],[999,{gems:30}]],
@@ -6190,7 +6192,7 @@ const RW_KEYS=[['gems','ic_gem','Diamonds'],['gold','ic_gold','Gold'],['xp','ic_
   ['rt','ic_rt','Roulette Tickets'],['gsc','ic_gsc','Summon Scrolls'],['evt','ic_evt','Event Tokens'],['dve','ic_dve','Divine Essence'],['ac','ic_ac','Awakening Stone'],['arc','ic_arc','Arena Coins'],['gc','ic_gc','Guild Coins'],
   ['frag','ic_dwf','Weapon Fragments'],['vip','sd_vip','VIP XP'],['pxp','sd_pass','Pass XP'],['gue','ic_gue','Guardian Essence']];
 function rwMake(s){ if(!s) return {}; const x=Math.max(0,sysX()), o={};
-  for(const k in s){ const v=s[k]; if(!v) continue; if(k==='vip'||k==='pxp'||k==='arc'||k==='gc') continue;   // v0.85: VIP / Pass / Arena / Guild scoase din joc
+  for(const k in s){ const v=s[k]; if(!v) continue; if(k==='vip'||k==='pxp'||k==='arc'||k==='gc'||k==='gsc'||k==='gue') continue;   // v0.85: VIP / Pass / Arena / Guild scoase din joc
     if(k==='gold') o.gold=(o.gold||0)+Math.round(12*incOf(x)*v);
     else if(k==='xp') o.xp=(o.xp||0)+Math.round(20*incOf(x)*v);
     else if(k==='res'){ const r=resGift(v,Math.max(1,storyCh())); for(const j in r) if(r[j]) o[j]=(o[j]||0)+r[j] }
@@ -6234,7 +6236,7 @@ function dateTxt(day){ const d=new Date((day+.5)*864e5); return d.toLocaleDateSt
 /* =============================== 30-DAY LOGIN CALENDAR =============================== */
 function lgReward(i){ const L=META_BAL.login, day=i+1; if(L.special[day]) return L.special[day];
   const b=L.base[i%7]||{gems:10}, k=1+L.k*Math.floor(i/7), o={}; for(const j in b) o[j]=j==='gems'||j==='rt'?Math.round(b[j]*k):b[j]*k; return o }
-function lgCan(){ return P_.lg.d!==dayNum() }
+function lgCan(){ return false }   // v0.88: LOGIN scos din joc (era: P_.lg.d!==dayNum())
 function lgClaim(){ if(!lgCan()) return null; const G=P_.lg; if(G.n>=30){ G.n=0; G.c++ }
   const o=rwGive(rwMake(lgReward(G.n)),'login'); G.n++; G.d=dayNum(); if(G.n>=30){ G.n=0; G.c++ } saveP(); metaDots(); return o }
 const [lgscreen,lgBox]=sxPage('lg','Login calendar');
@@ -6266,7 +6268,8 @@ function qClaim(kind,k){ const Q=qDay(), q=qList(kind).find(x=>x.k===k), got=kin
 function qClaimAll(kind){ let n=0; for(const q of qList(kind)) n+=qClaim(kind,q.k); return n }
 function qChest(kind,i){ const Q=qDay(), ch=kind==='daily'?Q.dch:Q.wch; if(ch[i]||qAct(kind)<qNeed(kind,i)) return null; ch[i]=1;
   const o=rwGive(rwMake((kind==='daily'?META_BAL.dRew:META_BAL.wRew)[i]),'quest'); if(kind==='weekly') psAdd(META_BAL.pass.wxp); saveP(); metaDots(); return o }
-function qAlert(){ const Q=qDay(); for(const kind of ['daily','weekly']){ const got=kind==='daily'?Q.dgot:Q.wgot, ch=kind==='daily'?Q.dch:Q.wch;
+function qAlert(){ return false }   // v0.88: QUESTS scoase din joc
+function qAlert_old(){ const Q=qDay(); for(const kind of ['daily','weekly']){ const got=kind==='daily'?Q.dgot:Q.wgot, ch=kind==='daily'?Q.dch:Q.wch;
     if(qList(kind).some(q=>!got[q.k]&&qCnt(kind,q)>=q.n)) return true; for(let i=0;i<5;i++) if(!ch[i]&&qAct(kind)>=qNeed(kind,i)) return true } return false }
 const [qscreen,qBox]=sxPage('q','Quests'); let qTab='daily';
 function openQuests(t){ if(t) qTab=t; xShow(qscreen); renderQuests() }
@@ -6468,7 +6471,7 @@ function renderShop(keep){ const F=fsDay(); let body='';
   if(q('fsSup')) q('fsSup').onclick=()=>{ if(fsSupLeft()!==0) return; const F=fsDay(); F.sup++; F.supT=Date.now(); const o=rwGive(rwMake(META_BAL.shop.supply.s),'shop'); sfxStart(); renderShop(1); rwShow('SUPPLY DROP',o); metaDots() };
   shopBox.querySelectorAll('[data-gb]').forEach(b=>b.onclick=()=>{ const j=+b.dataset.gb, it=META_BAL.shop.gem[j], F=fsDay(), used=F.gem[j]||0;
     if(used>=it.lim||P_.gems<it.p) return; P_.gems-=it.p; F.gem[j]=used+1; rwGive(rwMake(it.s),'shop'); sfxStart(); toast('Bought!'); renderShop(1) }) }
-function fsAlert(){ const F=fsDay(); return !F.gift||fsSupLeft()===0 }
+function fsAlert(){ return false }   // v0.88: SHOP scos din joc (era: !F.gift||fsSupLeft()===0)
 
 /* =============================== MAIL (letters with rewards) =============================== */
 let _mid=0;
@@ -6525,7 +6528,8 @@ function rlAnim(r){ rlBusy=true; const cells=[...rouBox.querySelectorAll('[data-
   tick() }
 
 /* =============================== FAST AFK =============================== */
-function faMax(){ return META_BAL.vip.fast(vipLv())+(P_.pay&&P_.pay.mc&&P_.pay.mc.until>dayNum()?1:0) }
+function faMax(){ return 0 }   // v0.88: FAST AFK scos din joc
+function faMax_old(){ return META_BAL.vip.fast(vipLv())+(P_.pay&&P_.pay.mc&&P_.pay.mc.until>dayNum()?1:0) }
 function faLeft(){ const F=P_.fa; if(F.d!==dayNum()){ F.d=dayNum(); F.n=0 } return faMax()-F.n }
 function fastAfk(){ if(faLeft()<=0) return null; P_.fa.n++; const r=afkGrant(META_BAL.fast.h*3600); qAdd('fafk'); saveP(); renderTop(true); return r }
 function openFastAfk(){ const n=faLeft(); openPanel(`<h2>FAST AFK</h2><p class="empty">Get <b>${META_BAL.fast.h} hour</b> of AFK rewards right now (gold, XP, equipment), from stage <b>${afkStage().ch}-${afkStage().st}</b>.</p>
@@ -7118,12 +7122,13 @@ const GU=[
   {id:'dragon',n:'Azhrak',t:'the Void Dragon',r:4,c:'190,90,255',sk:'Oblivion Breath',dm:6,d:'Void fire on the whole field: <em>{d}</em> ATK to all enemies, they take <em>+25% damage</em> for 6s.'},
   {id:'knight',n:'Solaris',t:'the Celestial Knight',r:4,c:'200,230,255',sk:"Heaven's Verdict",dm:5.5,d:'A blade of starlight: <em>{d}</em> ATK to all; normal enemies under <em>30% HP</em> are executed.'}];
 const guOf=id=>GU.find(g=>g.id===id);
-function guOn(){ return expDoneCh()>=ALLY_BAL.gu.unlockCh }
+function guOn(){ return false }   // v0.88: GUARDIANS scoși din joc (era: expDoneCh()>=ALLY_BAL.gu.unlockCh)
 function guOwn(id){ return P_.gu.own[id]||null }
 function guCap(o){ return ALLY_BAL.gu.capPerStar*o.st }
 function guShNeed(g){ const o=guOwn(g.id); return !o||o.st>=5?0:ALLY_BAL.gu.star[o.st-1] }
 function guPass(g,o){ o=o||guOwn(g.id); if(!o) return 0; const B=ALLY_BAL.gu; return B.pass[tierOf(g.r)]*(1+B.passLv*(o.lv-1))*(1+B.passSt*(o.st-1)) }
-function guBonus(){ const o={}; if(!P_.gu||!P_.gu.own) return o; for(const g of GU){ const p=guPass(g); if(p){ o.atkPct=(o.atkPct||0)+p; o.hpPct=(o.hpPct||0)+p } } return o }
+function guBonus(){ return {} }   // v0.88: fără bonus de la guardians
+function guBonus_old(){ const o={}; if(!P_.gu||!P_.gu.own) return o; for(const g of GU){ const p=guPass(g); if(p){ o.atkPct=(o.atkPct||0)+p; o.hpPct=(o.hpPct||0)+p } } return o }
 function guMult(g){ const o=guOwn(g.id), B=ALLY_BAL.gu; return o?(1+B.skLv*(o.lv-1))*(1+B.skSt*(o.st-1)):1 }
 function guText(g){ return g.d.replace('{d}',Math.round(g.dm*guMult(g)*100)+'%') }
 function guCost(n){ return n===10?(evIs('sfest')?8:10):1 }

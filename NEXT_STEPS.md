@@ -32,6 +32,9 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 - 1 dec, v0.85.0: **VIP, PASS, ARENA, GUILD scoase din joc** (Marius: „șterge din joc”). Butoanele ascunse (CSS `#sdPass,#sdVip,#tabArena,#tabGuild,#shVip,#evPs`), `arOn()`/`gdOn()` = false (questurile de arena/guild nu mai apar), evenimentul „Arena Frenzy” și pachetul „Premium Season Pass” scoase, recompensele nu mai dau VIP XP / Pass XP / Arena Coins / Guild Coins. Codul lor a rămas (oprit) ca salvările să nu se strice. ⏳ De decis cu Marius: bonusurile VIP care încă merg în fundal (viteza ×2/×3 de la VIP 4, ore AFK în plus, Fast AFK în plus, auto-salvage Legendary de la VIP 4).
 
+- 1 dec, v0.88.0: **LOGIN, QUESTS, SHOP, FAST AFK, GUARDIANS scoase din joc** (Marius: „și sistemele lor”). Butoanele ascunse (CSS `#sdLogin,#sdQuest,#sdShop,#sdFast,#sdGuard,#tbPlusGems,#tbPlusGold,#evLg`); `lgCan()`/`qAlert()`/`fsAlert()` = false, `faMax()` = 0, `guOn()` = false (guardianul nu mai coboară în luptă), `guBonus()` = {} (fără ATK/HP% de la guardians); evenimentul „Summon Festival” scos (rămân Double Drop, Boss Hunt, Spire Rush); recompensele nu mai dau Summon Scrolls / Guardian Essence. Codul vechi rămâne oprit (`*_old`), salvările nu se strică.
+  Rămase în stânga: NEWS, EVENTS, MAIL. Jos: CHARACTER, DUNGEONS.
+
 **Lipsesc:** poza #D3 poster NEW DRONE, poza #P10 concept formele 2-4 pet, pozele boss-ului cap. 1 (#21+), #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
 
 **⚠️ 3 chaturi lucrează în paralel (monștri/hărți + pet + dronă):** `git pull` chiar înainte de `tools/build.py`, versiunea = următoarea după cea de pe `main`.

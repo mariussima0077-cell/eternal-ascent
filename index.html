@@ -95,7 +95,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.107.0';
+window.EA_VER='0.108.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -121,6 +121,7 @@ window.EA_VER='0.107.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -3765,7 +3766,7 @@ const tierList=o=>o.kind==='gold'?GOLD_TIERS:o.kind==='res'?RES_TIERS:RAR;
 function tierInfo(c){ const o=ODDS[c.type]; if(o.kind==='gold') return {n:GOLD_TIERS[c.t].n,c:GOLD_TIERS[c.t].c,label:fmt(GOLD_TIERS[c.t].g)+' Gold'};
   const x=tierList(o)[c.t]; return {n:x.n,c:x.c,label:o.kind==='res'?x.n+' Box':x.n} }
 function rollW(c){ const o=ODDS[c.type]; if(c.rolled) return; c.t=o.w[wpick(o.w.map(x=>x[1]))][0]; c.rolled=true; c.tries=0 }
-function resGift(k,ch){ return {xp:Math.round(150*k*incOf(ch-1)),stones:Math.max(1,Math.round(1.5*k*Math.pow(1.3,ch-1))),es:Math.round(5*k*(1+.15*(ch-1))),pe:Math.round(40*k*(1+.3*(ch-1))),dg:Math.round(30*k*(1+.3*(ch-1)))} }
+function resGift(k,ch){ return {xp:Math.round(150*k*incOf(ch-1)),stones:Math.max(1,Math.round(1.5*k*Math.pow(1.3,ch-1))),es:0,pe:Math.round(40*k*(1+.3*(ch-1))),dg:Math.round(30*k*(1+.3*(ch-1)))} }
 const pctTxt=v=>(v<1?v.toFixed(1):String(v)).replace(/\.0$/,'')+'%';
 function oddsTable(o){ const L=tierList(o); return `<div class="oddtab">${o.w.map(([t,p])=>`<span style="--oc:${L[t].c}"><b>${o.kind==='res'?L[t].n:L[t].n}</b><em>${pctTxt(p)}</em></span>`).join('')}</div>` }
 function nextTiers(c){ const o=ODDS[c.type]; return Object.keys(o.up).map(Number).sort((a,b)=>a-b) }
@@ -3880,7 +3881,7 @@ function claimChest(){ const c=(P_.chests||[]).shift(); if(!c) return; const r=g
   }
   const n=document.getElementById('crNext'); if(n){ document.getElementById('panelClose').remove(); n.onclick=openChest } else C.lock=false;
 }
-function resRow(r){ return `<div class="resgot">${[['xp','XP',r.xp],['stone','Promotion',r.stones],['es','Enhance',r.es],['pet','Pet Essence',r.pe],['gear','Drone Gears',r.dg]].filter(x=>x[2]).map(([k,n,v])=>`<div class="rg"><i class="uimg u-ic_${k}"></i><b>+${fmt(v)}</b><span>${n}</span></div>`).join('')}</div>` }
+function resRow(r){ return `<div class="resgot">${[['xp','XP',r.xp],['stone','Promotion',r.stones],['pet','Pet Essence',r.pe],['gear','Drone Gears',r.dg]].filter(x=>x[2]).map(([k,n,v])=>`<div class="rg"><i class="uimg u-ic_${k}"></i><b>+${fmt(v)}</b><span>${n}</span></div>`).join('')}</div>` }
 function showLoot(items,gold,res,title){ items.sort((a,b)=>b.r-a.r);
   openPanel(`<h2>${title||'REWARDS'}</h2>${gold?`<div class="gold-reveal small">${RES_ICON.gold}<b>+${fmt(gold)}</b><span>Gold</span></div>`:''}${res&&(res.xp||res.es||res.stones||res.pe||res.dg)?resRow(res):''}
     ${items.length?`<div class="swaprow center">${items.map(it=>`<button class="pick" data-sw="${it.id}" aria-label="${it.name}">${iconHtml(it)}</button>`).join('')}</div><p class="empty">Tap an item to see it. All items went to your bag.</p>`:''}`);
@@ -4151,7 +4152,7 @@ function dropItems(t,ch,mix){
   const x=t.x+t.el.offsetWidth/2;
   for(let i=0;i<n;i++){ const it=rollItem(pick(SLOTS),wpick(w),ch);
     setTimeout(()=>{ beam(x,it.r); const auto=(P_.autoSalv||0)>it.r;
-      if(auto || (P_.bag||[]).length>=BAG_MAX){ const g=salvageValue(it); P_.es=(P_.es||0)+g.es; P_.gold+=g.gold; popup(`${RAR[it.r].n} → +${g.es} ✦`,'stone',x,arena.clientHeight-t.el.offsetTop-30) }
+      if(auto || (P_.bag||[]).length>=BAG_MAX){ const g=salvageValue(it); P_.es=(P_.es||0)+g.es; P_.gold+=g.gold; popup(`${RAR[it.r].n} → +${fmt(g.gold)} gold`,'stone',x,arena.clientHeight-t.el.offsetTop-30) }
       else { P_.bag.push(it); popup(it.name,'drop r'+it.r,x,arena.clientHeight-t.el.offsetTop-30); if(it.r>=2) sfxShield(); if(it.r>=R_LEG) dropNote(it) }
       saveP(); if(!cscreen.hidden) renderChar() },650+i*350) }
 }
@@ -4168,7 +4169,7 @@ function dnNext(){ const it=DN.shift(); if(!it){ dnBusy=false; return } dnBusy=t
 function beam(x,r){ const b=document.createElement('div'); b.className='beam'; b.style.left=x+'px'; b.style.setProperty('--rc',RAR[r].c); arena.appendChild(b); setTimeout(()=>b.remove(),1300) }
 
 /* salvage + enhance */
-function salvageValue(it){ const k=1+.15*(it.ch-1); return {es:Math.round([1,3,8,20,45,90,180,90][it.r]*k),gold:Math.round([5,20,60,150,400,900,2000,800][it.r]*incOf(it.ch-1))} }
+function salvageValue(it){ return {es:0,gold:Math.round([5,20,60,150,400,900,2000,800][it.r]*incOf(it.ch-1))} }
 function enhCost(it){ const e=slotE(it.s); return {gold:rnd2(400*BAL.ec*Math.pow(1.35,e)*incOf(it.ch-1)), es:Math.round(5*(e+1)*({4:1.5,5:2,6:2.5,7:1.5}[it.r]||1))} }
 function enhChance(it){ const e=slotE(it.s); return e<10?1:Math.max(.25,1-(e-9)*.13) }
 function allItems(){ return [...Object.values(P_.eq||{}).filter(Boolean),...(P_.bag||[])] }
@@ -4222,7 +4223,7 @@ function renderSalvage(){
       <div class="sv-c ${arm?'arm':''}" style="left:${cl}%;top:${ct}%;height:3%">${arm?'TAP AGAIN TO CONFIRM':`${n} item${n===1?'':'s'} → +${fmt(val(r))}<em>✦</em>`}</div>` }).join('')+
     `<label class="sv-sel"><span>${SV_AUTO[P_.autoSalv||0]}</span><select id="svAuto" aria-label="Auto-salvage new drops">${SV_AUTO.map((n,i)=>`<option value="${i}" ${(P_.autoSalv||0)===i?'selected':''}>${n}</option>`).join('')}</select></label>
     <button class="hit3" id="svX" style="left:27.5%;top:67.2%;width:45%;height:8%;border-radius:99px" aria-label="Close"></button>
-    ${L?`<div class="sv-r" style="left:37.6%;top:78.2%;height:3.3%">SALVAGED ${L.n} : +${fmt(L.es)}<em>✦</em></div><div class="sv-r" style="left:48.6%;top:81.6%;height:3%">+${fmt(L.gold)} GOLD</div>`
+    ${L?`<div class="sv-r" style="left:37.6%;top:78.2%;height:3.3%">SALVAGED ${L.n}</div><div class="sv-r" style="left:48.6%;top:81.6%;height:3%">+${fmt(L.gold)} GOLD</div>`
        :`<div class="sv-r none" style="left:37.6%;top:78.2%;height:3.3%">Nothing salvaged yet</div><div class="sv-r none" style="left:48.6%;top:81.6%;height:3%">+0 GOLD</div>`}`;
   svBox.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.sv; sfxClick();
     if(salvArm!==i){ salvArm=i; renderSalvage(); setTimeout(()=>{ if(salvArm===i){ salvArm=null; if(!svscreen.hidden) renderSalvage() } },3500); return }
@@ -4254,7 +4255,7 @@ function renderPowerChip(){ const e=document.getElementById('tbPow'); if(e){ con
 /* ---------- Upgrades page: resources, enhance (Legendary+), salvage ---------- */
 function salvage(list){ if(!list.length) return; let es=0,gold=0;
   list.forEach(it=>{ const v=salvageValue(it); es+=v.es; gold+=v.gold }); const ids=new Set(list.map(x=>x.id));
-  P_.bag=P_.bag.filter(x=>!ids.has(x.id)); P_.es=(P_.es||0)+es; P_.gold+=gold; salvLast={n:list.length,es,gold}; saveP(); renderTop(true); toast(`Salvaged ${list.length} · +${fmt(es)} ✦ · +${fmt(gold)} gold`); if(!cscreen.hidden) renderChar() }
+  P_.bag=P_.bag.filter(x=>!ids.has(x.id)); P_.es=(P_.es||0)+es; P_.gold+=gold; salvLast={n:list.length,es,gold}; saveP(); renderTop(true); toast(`Salvaged ${list.length} · +${fmt(gold)} gold`); if(!cscreen.hidden) renderChar() }
 function enhance(it){ if(!it||!isEquipped(it)||it.r<R_LEG) return; const c=enhCost(it), e=slotE(it.s); if(P_.gold<c.gold||(P_.es||0)<c.es||e>=ENH_MAX) return;
   P_.gold-=c.gold; P_.es-=c.es; P_.se=P_.se||{};
   if(Math.random()<enhChance(it)){ P_.se[it.s]=e+1; sfxStart(); toast(`${SLOT_NAME[it.s]} slot is now +${e+1}!`) } else { sfxBlock(); toast('Enhancement failed. Nothing is lost but the cost') }
@@ -5144,11 +5145,11 @@ function dgLoot(t){ const d=DG, ch=storyCh(), rank=t.rank||'normal'; if(d.sp) re
   let stones=rank==='boss'?3+Math.floor(Math.random()*3):rank==='mini'?1+Math.floor(Math.random()*2):(rank==='normal'&&Math.random()<.03?1:0), es=0, pe=0;
   if(d.kind==='rush'&&rank==='boss') stones+=Math.floor(Math.min(d.n,60)*.3);
   if(stones) stones=Math.max(1,Math.round(stones*Math.pow(1.3,(d.kind==='spire'?(1+Math.floor((d.floor-1)/10)):ch)-1)));
-  if(d.kind==='res'&&rank!=='minion'){ es=Math.round(rnd(3,7)*(1+.15*(ch-1))); pe=Math.round(rnd(10,22)*(1+.3*(ch-1))) }
+  if(d.kind==='res'&&rank!=='minion'){ es=0; pe=Math.round(rnd(10,22)*(1+.3*(ch-1))) }
   let dg=0, ac=0;   // v51: Drone Gears in the Resource Dungeon, Awakening Crystals from Boss Rush and Spire bosses
   if(d.kind==='res'&&rank!=='minion') dg=Math.round(rnd(8,16)*(1+.3*(ch-1)));
-  if(d.kind==='rush'&&rank==='boss'&&(d.n+1)%25===0&&d.n+1>(P_.rush||0)) ac=1;                  // v59: Expeditions are the main source now
-  if(d.kind==='spire'&&rank==='boss'&&d.floor%50===0&&d.floor>(P_.spire||0)) ac=2;
+  if(d.kind==='rush'&&rank==='boss'&&(d.n+1)%25===0&&d.n+1>(P_.rush||0)) ac=0;   // v0.108: fără Awakening Stones                  // v59: Expeditions are the main source now
+  if(d.kind==='spire'&&rank==='boss'&&d.floor%50===0&&d.floor>(P_.spire||0)) ac=0;
   {const sp=d.kind==='spire'&&(rank==='mini'||rank==='boss'), ru=d.kind==='rush'&&rank==='boss';   // v54: dungeon bosses drop relics
    if((sp&&Math.random()<(d.floor%50===0?1:.4))||(ru&&Math.random()<.1)){ const r=arRoll(sp?d.floor/SPIRE_MAX:d.n/RUSH_MAX), i=Math.floor(Math.random()*6); arFound('r',r,i,arGain('r',r,i)) }}
   if(window.__v60&&dwOn()){ const sp=d.kind==='spire'&&(rank==='mini'||rank==='boss'), ru=d.kind==='rush'&&rank==='boss';   // v60: a few Divine Weapon fragments
@@ -5166,7 +5167,7 @@ function dgEnd(ok,left){ const d=DG; if(!d) return; if(d.sp) return sysEnd(d,ok,
   const E=d.earn, title={spire:'THE ETERNAL SPIRE',rush:'BOSS RUSH',res:'RESOURCE DUNGEON'}[d.kind];
   const head=d.kind==='spire'?`Highest floor: <b>${P_.spire||0}</b>`:d.kind==='rush'?`Bosses defeated: <b>${d.n}</b> · Best: <b>${P_.rush||0}</b>`:`Golem level reached: <b>${d.rl||1}</b> · Best: <b>${P_.resBest||1}</b>`;
   if(d.kind==='res'){ openResResult(d,left); switching=false; nextBattle(false,true); return }   // v56: the user's result page
-  const res=[['xp','XP',E.xp],['gold','Gold',E.gold],['stone','Promotion',E.stones],['es','Enhance',E.es],['pet','Pet Essence',E.pe],['gear','Drone Gears',E.dg],['ac','Awakening Stones',E.ac]].filter(x=>x[2]);
+  const res=[['xp','XP',E.xp],['gold','Gold',E.gold],['stone','Promotion',E.stones],['pet','Pet Essence',E.pe],['gear','Drone Gears',E.dg]].filter(x=>x[2]);
   openPanel(`<h2>${title}</h2><p class="dg-head">${left?'You left the dungeon.':d.kind==='res'?'The golem won this time.':ok?'Cleared!':'Defeated.'} ${head}</p>
     ${res.length?`<div class="resgot">${res.map(([k,n,v])=>`<div class="rg"><i class="uimg u-ic_${k}"></i><b>+${fmt(v)}</b><span>${n}</span></div>`).join('')}</div>`:'<p class="empty">No rewards this time.</p>'}
     ${E.gems?`<p class="empty">+${E.gems} gems for new floors</p>`:''}${d.items?`<p class="empty">+${d.items} item${d.items>1?'s':''} added to your bag</p>`:''}
@@ -5482,7 +5483,7 @@ function expClaim(slot,now=Date.now()){ const E=expInit(), r=E.run[slot]; if(!r|
   expWho(r.who).forEach(w=>{ const c=w==='pet'?P_.pet:P_.drone; if(!c) return; const x=Math.round(compXpNeed(c.lv)*EXP_BAL.xp[h]*mult);
     res.g[w+'xp']=x; res.up[w]=compAddXp(w,x);
     const mt=Math.round(EXP_BAL.mat[h]*(1+.3*(ch-1))*mult*rnd(.9,1.1)); if(w==='pet'){ P_.pe=(P_.pe||0)+mt; res.g.pe=mt } else { P_.dg=(P_.dg||0)+mt; res.g.dg=mt } });
-  res.g.ac=rollN(EXP_BAL.st[h]*(1+.01*(ch-1))*mult); P_.ac=(P_.ac||0)+res.g.ac;
+  res.g.ac=0;   // v0.108: fără Awakening Stones
   res.g.gold=Math.round(12*incOf(ch-1)*EXP_BAL.gold[h]*mult); P_.gold+=res.g.gold;
   const ng=rollN(EXP_BAL.gear[h]*out*(duo?EXP_BAL.duo:1));
   for(let i=0;i<ng;i++){ const w=duo?(Math.random()<.5?'pet':'drone'):r.who, g=egRoll(w,h,duo);
@@ -5570,7 +5571,7 @@ function renderExp(){ const now=Date.now(), B=expBoard(now), E=P_.exp;
   expBox.querySelectorAll('[data-x3]').forEach(b=>b.onclick=()=>{ sfxClick(); toast('The 3rd slot can be bought with Gems in a later update') });
 }
 /* result page = the Resource Dungeon result frame (title + cards emptied, filled from code) */
-const EXR_CARDS=[['petxp','Pet XP','ic_xp'],['dronexp','Drone XP','ic_xp'],['ac','Awakening Stone','ic_ac'],['pe','Pet Essence','ic_pet'],['dg','Drone Gears','ic_gear'],['gold','Gold','ic_gold']];
+const EXR_CARDS=[['petxp','Pet XP','ic_xp'],['dronexp','Drone XP','ic_xp'],['pe','Pet Essence','ic_pet'],['dg','Drone Gears','ic_gear'],['gold','Gold','ic_gold']];
 function openExpResult(r){ const T={great:'GREAT SUCCESS!',ok:'SUCCESS!',fail:'FAILED'}[r.outcome];
   const who=r.who==='duo'?`${PET_FORMS[P_.pet.f].n} and ${DRONE_FORMS[P_.drone.f].n}`:compName(r.who);
   const ups=['pet','drone'].filter(w=>r.up[w]).map(w=>`${compName(w)} +${r.up[w]} Lv`).join(' · ');

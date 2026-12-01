@@ -95,7 +95,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.124.0';
+window.EA_VER='0.125.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -121,6 +121,7 @@ window.EA_VER='0.124.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -6841,7 +6842,7 @@ function cpOwn(id){ return P_.cps.own[id]||null }
 function cpCap(o){ return ALLY_BAL.cp.capPerStar*o.st }
 function cpNeed(c){ const o=cpOwn(c.id), t=tierOf(c.r); if(!o) return ALLY_BAL.cp.unlock[t]; if(o.st>=5) return 0; return ALLY_BAL.cp.star[t][o.st-1] }
 function cpPass(c,o){ o=o||cpOwn(c.id); if(!o) return 0; const B=ALLY_BAL.cp; return B.pass[tierOf(c.r)]*(1+B.passLv*(o.lv-1))*(1+B.passSt*(o.st-1)) }
-function cpBonus(){ const o={}; if(!P_.cps) return o; for(const c of CP){ if(c.k==='drone') continue; const p=cpPass(c); if(p){ o.atkPct=(o.atkPct||0)+p; o.hpPct=(o.hpPct||0)+p } } return o }
+function cpBonus(){ const o={}; if(!P_.cps) return o; for(const c of CP){ continue;   /* v0.125: fără bonus de colecție (pet + dronă scoase) */ const p=cpPass(c); if(p){ o.atkPct=(o.atkPct||0)+p; o.hpPct=(o.hpPct||0)+p } } return o }
 function cpMult(c){ const o=cpOwn(c.id), B=ALLY_BAL.cp; return o?(1+B.skLv*(o.lv-1))*(1+B.skSt*(o.st-1)):1 }
 function cpCd(c){ const o=cpOwn(c.id); return c.cd-(o&&o.st>=5?2:0) }
 function cpText(c){ return c.d.replace('{cd}',cpCd(c)).replace('{d}',Math.round((c.dm||0)*cpMult(c)*100)+'%').replace('{s}',Math.round((c.sh||0)*cpMult(c)*100)+'%') }
@@ -6850,12 +6851,12 @@ function cpStar(c){ if(!cpCanStar(c)) return false; P_.scr-=cpNeed(c); const o=c
 function cpLvCost(c,o){ return {m:ALLY_BAL.cp.cost(o.lv),gold:ALLY_BAL.cp.gold(o.lv),cur:c.k==='pet'?'pe':'dg'} }
 function cpCanLv(c){ const o=cpOwn(c.id); if(!o||o.lv>=cpCap(o)) return false; const k=cpLvCost(c,o); return (P_[k.cur]||0)>=k.m&&P_.gold>=k.gold }
 function cpLv(c,n=1){ let d=0; while(d<n&&cpCanLv(c)){ const o=cpOwn(c.id), k=cpLvCost(c,o); P_[k.cur]-=k.m; P_.gold-=k.gold; o.lv++; d++ } if(d){ _gt=null; saveP() } return d }
-function cpAlert(k){ if(k==='drone') return false; return !!P_.cps&&cpOn(k)&&CP.some(c=>c.k===k&&cpCanStar(c)) }
+function cpAlert(k){ return false;   /* v0.125: PET COLLECTION scos și el (Marius) */ return !!P_.cps&&cpOn(k)&&CP.some(c=>c.k===k&&cpCanStar(c)) }
 function cpEvo(o){ return !o?0:o.st>=5?2:o.st>=3?1:0 }   // look: 0 base, 1 evolved (★3), 2 ascended (★5)
 
 /* the assist pet + assist drone on the battlefield (pictures animated from code) */
 const cpW={}; for(const k of ['pet','drone']){ const e=document.createElement('div'); e.className='cpw cp-'+k; e.setAttribute('aria-hidden','true'); e.innerHTML='<i class="cp-aura"></i><i class="cp-img"></i>'; arena.appendChild(e); cpW[k]=e }
-function cpActive(k){ if(k==='drone') return null;   /* v0.124: DRONE HANGAR scos (Marius) – nicio dronă de colecție în luptă */
+function cpActive(k){ return null;   /* v0.125: nici petul de colecție */   /* v0.124: DRONE HANGAR scos (Marius) – nicio dronă de colecție în luptă */
   if(!P_.cps||!cpOn(k)) return null; const id=k==='pet'?P_.cps.ap:P_.cps.ad, c=id&&cpOf(id); return c&&cpOwn(c.id)?c:null }
 /* frame animation from the sheets made by tools/sheet61.py (idle / walk / attack / skill, like the user's pet and drone sheets) */
 const SH61={
@@ -7276,7 +7277,7 @@ function cpCast(c,e){ const h=C.hero; if(!h) return; const live=alive().filter(o
 
 /* collection page (one for pets, one for drones) */
 const [cpscreen,cpBox]=sxPage('cp','Companions'); let cpK='pet', cpSel=null;
-function openCp(k){ if(k==='drone') return;   /* v0.124: DRONE HANGAR scos */
+function openCp(k){ return;   /* v0.125: PET COLLECTION scos */   /* v0.124: DRONE HANGAR scos */
   if(!cpOn(k)){ toast(k==='pet'?'Unlock your first pet first':'Unlock the drone first (clear Chapter 1)'); return } cpK=k; cpGift();
   if(!cpSel||cpOf(cpSel).k!==k) cpSel=CP.find(c=>c.k===k&&cpOwn(c.id))?.id||CP.find(c=>c.k===k).id; xShow(cpscreen); renderCp() }
 function cpGift(){ if(P_.cps.gift) return; P_.cps.gift=1; P_.scr=(P_.scr||0)+ALLY_BAL.cp.gift; saveP(); setTimeout(()=>toast(`+${ALLY_BAL.cp.gift} Spirit Cores: unlock your first new companion!`),300) }
@@ -7306,7 +7307,7 @@ function renderCp(keep){ const c=cpOf(cpSel), o=cpOwn(c.id), R_=RAR[c.r], need=c
   q('cpStar').onclick=()=>{ const was=!!cpOwn(c.id); if(cpStar(c)){ sfxStart(); renderTop(true); toast(was?`${c.n} ★${cpOwn(c.id).st}!`:`${c.n} unlocked!`); renderCp(1) } };
   q('cpLv').onclick=()=>{ if(cpLv(c,1)){ sfxShield(); renderTop(true); renderCp(1) } };
   q('cpAs').onclick=()=>{ if(!cpOwn(c.id)) return; if(cpK==='pet') P_.cps.ap=c.id; else P_.cps.ad=c.id; saveP(); cpSync(); sfxStart(); renderCp(1) } }
-function cpTeaser(w){ if(w==='drone') return ''; const L=CP.filter(c=>c.k===w), n=L.filter(c=>cpOwn(c.id)).length;
+function cpTeaser(w){ return ''; const L=CP.filter(c=>c.k===w), n=L.filter(c=>cpOwn(c.id)).length;
   return `<button class="eg3-soon cp-teaser" data-cpo="${w}"><span class="cpt-row">${L.map(c=>`<i class="uimg u-${(w==='pet'?'cp_':'cd_')+c.id} ${cpOwn(c.id)?'':'off'}"></i>`).join('')}</span>
     <b>${w==='pet'?'PET COLLECTION':'DRONE HANGAR'} · ${n}/${L.length}</b><small>NEW ${w==='pet'?'PETS':'DRONES'} · ASSIST IN BATTLE · COLLECTION BONUS</small></button>` }
 
@@ -7463,7 +7464,7 @@ function comboEnd(){ comboEl.classList.remove('on'); if(C.combo) C.combo.n=0 }
 (()=>{ const L=document.getElementById('side2'); if(L){ L.insertAdjacentHTML('beforeend',`<button id="sdGuard" class="uimg u-ic_gsc" aria-label="Guardians"><span class="badge" id="sdGuardDot" hidden>!</span><b class="slab">GUARDIANS</b></button>`);
   document.getElementById('sdGuard').onclick=()=>{ sfxClick(); openGuardians() } } })();
 for(const [fn,k] of [['renderPets','pet'],['renderDrones','drone']]){ const f=window[fn]; window[fn]=function(){ const r=f.apply(this,arguments);
-    const box=document.getElementById(k==='pet'?'psBox':'dnBox'); if(k!=='drone'&&box&&!box.querySelector('.cpopen')){ box.insertAdjacentHTML('beforeend',`<button class="cpopen" aria-label="Companion collection"><i class="uimg u-${k==='pet'?'cp_fox':'cd_storm'}"></i><b>${k==='pet'?'PET COLLECTION':'DRONE HANGAR'}</b>${cpAlert(k)?'<em class="tdot">!</em>':''}</button>`);
+    const box=document.getElementById(k==='pet'?'psBox':'dnBox'); if(false&&box&&!box.querySelector('.cpopen'))   /* v0.125: butonul PET COLLECTION scos */{ box.insertAdjacentHTML('beforeend',`<button class="cpopen" aria-label="Companion collection"><i class="uimg u-${k==='pet'?'cp_fox':'cd_storm'}"></i><b>${k==='pet'?'PET COLLECTION':'DRONE HANGAR'}</b>${cpAlert(k)?'<em class="tdot">!</em>':''}</button>`);
       box.querySelector('.cpopen').onclick=()=>{ sfxClick(); openCp(k) } } return r } }
 { const _er=egRender; egRender=function(w){ const r=_er.apply(this,arguments); const host=document.getElementById(w==='pet'?'psGear':'dnGear'), b=host&&host.querySelector('[data-cpo]'); if(b) b.onclick=()=>{ sfxClick(); openCp(w) }; return r } }
 { const _md=metaDots; metaDots=function(){ _md(); const e=document.getElementById('sdGuardDot'); if(e) e.hidden=!guAlert(); const g=document.getElementById('sdGuard'); if(g) g.classList.toggle('lockd',!guOn()) } }

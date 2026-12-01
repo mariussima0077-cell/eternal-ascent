@@ -40,3 +40,7 @@ Ordinea: #D5 idle (plutire 8 cadre) → #D6 atac ARCANE BOLT (8 cadre, trage din
 
 ## #D5 – DRONE IDLE (trimis 1 dec) – referință `art/ref/D5_drone_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, fond verde, spre DREAPTA, `form1.png` în cadrul 1; plutire ușoară, aripioarele de cristal vibrează, inelul se rotește, ochiul pulsează; 8 → 1 buclă.
+✅ Poza #D5 primită (`art/drone/D5_drone_idle.png`) → `tools/cut_drone_idle.py` (grilă 4×2, plutirea păstrată, rândul 2 aliniat pe rândul 1) → `art/drone/f1_idle/0-7.png` + `assets/drone_f1_idle.webp` (8 cadre pe un rând, 308×244). ✅✅ **v0.93.0:** forma 1 plutește animat în luptă (`droneStep`, .11 s/cadru) și pe pagina DRONES (`droneSprite` cu `data-nf`). `DRONE_FORMS[0]`: `nf:8`, s .563, ph 268. Formele 2-4 = încă o poză fixă. `drone_f1.webp` șters.
+
+## #D6 – DRONE ATTACK „ARCANE BOLT” (trimis 1 dec) – referință `art/ref/D6_drone_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, verde, spre DREAPTA: 1-3 ochiul se încarcă → 4 TRAGE (flash la ochi, mic recul înapoi) → 5-7 revine → 8 = ca 1. Doar flash-ul la ochi, proiectilul = #D7 separat. În joc: la fiecare bolt (`droneBolt`, clasa `fire`), cadrul 4 = pleacă proiectilul.

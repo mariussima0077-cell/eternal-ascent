@@ -188,7 +188,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.161.0';
+window.EA_VER='0.162.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -214,6 +214,8 @@ window.EA_VER='0.161.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
+
 
 
 
@@ -3942,7 +3944,7 @@ const ENEMY={
     skill:{every:8,name:'BLIZZARD',tele:true,hit:g=>{ goblinHit(g,1.6); freezeHero(2); if(P_.ult){ P_.ult.c=Math.floor(P_.ult.c*.5); renderUlt(); setTimeout(()=>popup('ULTIMATE DRAINED','block',heroX()+20,arena.clientHeight-heroEl.offsetTop+40),500) } shakeField() }}},
   // chapter 4
   /* v0.156 (#54-#56): Lava Scorpion NOU */
-  scorp:{sheet:"assets/mon_scorp.webp",h:.6,frames:1,noflip:true,grid:{cols:8,rows:2,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
+  scorp:{sheet:"assets/mon_scorp.webp",h:.6,frames:1,noflip:true,grid:{cols:8,rows:3,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
     anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.07,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.08,hit:4}}},
   // mini boss: MELTDOWN — every ~7 s slams the ground: heavy hit and the hero's armour melts (DEF -50% for 6 s)
   /* v0.156 (#58-#60): Magma Colossus NOU (+ MELTDOWN #61, moarte #62) */

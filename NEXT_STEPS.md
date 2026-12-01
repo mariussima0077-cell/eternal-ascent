@@ -79,7 +79,7 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
   - **Resursele și itemele vechi:** o singură dată (`P_.rw129`) BAG + echipamentul golite, gems / es / scr / gsc / arc / dve / rt / gue / ac / gc = 0; gems nu se mai câștigă. Rămân: gold, XP, pietrele de PROMOTION, PET ESSENCE, DRONE GEARS.
   - ⚠ `EA_ASSETS` (lista de preîncărcare din `index.html`) **nu** e scrisă de `tools/build.py` – trebuie ținută la zi de mână (acum = doar pozele care există).
 - 1 dec: Marius lucrează cu **2 chaturi ChatGPT în paralel**: #U8 (iconița atacului de bază) + #R1 (PET ESSENCE, DRONE GEARS, butoanele CHARACTER / DUNGEONS) – ambele prompturi în `PROMPTS_HERO.md`. Apoi încă 2 chaturi: #R2 HUD-ul de luptă + #R3 ecranul de încărcare (prompturi gata).
-- **Ordinea pozelor (Marius: „cu ce e mai ușor, pe rând”):** #U8 iconița atacului de bază → PET ESSENCE `ic_pet` → butoanele CHARACTER / DUNGEONS → HUD-ul de luptă (bara de sus, ramele HP) → ecranul de încărcare → pagina BAG → DUNGEONS / SPIRE → monștrii capitolelor 4-8.
+- **Ordinea pozelor (Marius: „cu ce e mai ușor, pe rând”):** #U8 iconița atacului de bază → PET ESSENCE `ic_pet` → butoanele CHARACTER / DUNGEONS → HUD-ul de luptă (bara de sus, ramele HP) → ecranul de încărcare → pagina BAG → DUNGEONS / SPIRE → monștrii capitolelor 5-8.
 
 - ✅✅ v0.130.0: #U8 atac de bază + #R1 (PET ESSENCE, DRONE GEARS, CHARACTER / DUNGEONS). ✅✅ v0.131.0: #R2 HUD-ul de luptă + #R3 ecranul de încărcare (detalii în `PROMPTS_HERO.md`).
 - 1 dec: **RAMELE DE GRAD ALE ECHIPAMENTULUI** (Marius) → #G1 trimis (`PROMPTS_GEAR.md`, referința `art/ref/G1_rarity_frames_ref.jpg`): 7 rame Normal→Transcendent + slotul gol, interiorul verde. ✅✅ **v0.132.0: ramele de grad noi în joc** (BAG, pagina eroului, fereastra itemului, drop-uri; `fr_e` slotul gol păstrat pentru pagina BAG nouă).
@@ -88,7 +88,7 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 
 - ⏳ **MONȘTRII CAPITOLULUI 2** (1 dec): ✅ conceptele #26 crawler, #30 troll, #35 Bog King → ✅ walk #27 / #31 / #36 → ✅ attack → ✅✅ **v0.139.0: crawler, troll și Bog King NOI în joc** → ✅✅ v0.140.0: crawler GATA (+ moarte), TOXIC SLAM + BOG ERUPTION noi → ✅✅ v0.141.0: troll + Bog King hit+death → **CAPITOLUL 2 COMPLET**.
 - ✅✅ **MONȘTRII CAPITOLULUI 3 COMPLEȚI** (v0.154–0.155: Crystal Golem, Crystal Warden, The Amethyst King). 
-- ⏳ **MONȘTRII CAPITOLULUI 4**: ✅✅ v0.158–0.159 scorpion, Magma Colossus (complet), Ignis (complet, cu REBIRTH din cenușă) → ⏳ **lipsește doar #57 scorpion hit+death** (prompt în `PROMPTS_HERO.md`). Unealtă: `tools/regrid.py`.
+- ✅✅ **MONȘTRII CAPITOLULUI 4 COMPLEȚI** (v0.158–0.162: Lava Scorpion, Magma Colossus, Ignis Phoenix cu REBIRTH). Următorul: **capitolul 5** – concepte (vezi `{n:5,...}` în `CHAPTERS`). Rețeta: concept → walk → attack → skill → hit+death; `tools/regrid.py` dacă loviturile ies din celulă.
 - 1 dec, **v0.135.0: SPIRE** (Marius: „treci la spire”) – bara cu etajul + butonul LEAVE DUNGEON se văd iar în Spire / Boss Rush (erau ascunse, nu puteai ieși). ✅✅ v0.136.0 #S1 fereastra de rezultat nouă, ✅✅ v0.137.0 #S2 butonul LEAVE + bannerul FLOOR CLEARED – planul în `PROMPTS_SPIRE.md` (#S1 rezultat → #S2 LEAVE + FLOOR CLEARED → monștrii Spire-ului).
 
 - 1 dec, **v0.142.0: SKILLURILE EROULUI REFĂCUTE** (Marius): fără double/triple, BERSERK = viteză + crit + lifesteal, SHIELD o dată sub 10 % HP, DRAGONFIRE WRATH = skill automat la ~7-8 s (fără bară, doar damage), ULTIMATE nou DRAGON'S INFERNO (bara vizibilă, foc + BURN) – provizoriu cu focul #9 până vine dragonul. Bannerul DOUBLE/TRIPLE KILL oprit (pozele vechi șterse). Detalii + promptul #U9 în `PROMPTS_HERO.md` („REWORK SKILLURI EROU”). ✅ #U9 dragon MIC concept (`art/U9_dragon_concept.png`) → ✅✅ **v0.143.0 dragonul în joc** (#U10, 8 cadre) → ✅✅ v0.144.0 #U10b zbor lin → ✅✅ v0.145.0 #U10c suflarea lină (dragonul are 16 cadre) → ✅✅ v0.146.0 #U10d jetul lung de foc – **DRAGONUL GATA** → ✅✅ v0.147.0 iconița #U11 – **ULTIMATE-UL NOU GATA**. **Mai târziu: Awakening nou** cu skilluri mai mari (dragon mare etc.).
@@ -112,7 +112,7 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 
 - 1 dec, **v0.161.0: pagina AFK REWARDS refăcută** (Marius: „remake pagină asta”) – titlul cu ornamente, eroul animat (idle) pe harta etapei AFK + „STAGE x-y”, bara timpului (din max 6h), plăcile GOLD și XP cu iconițele noi (`hi_gold`/`hi_xp`) și numere care urcă, LOOT în grilă de 4, EQUIP BEST ▲ + CLAIM unul lângă altul (CSS `.afk2`, `ak-*`). Fără poză nouă → ⏳ promptul #AFK1 (fundal pe tot ecranul) trimis, în `PROMPTS_AFK.md`. + **drona în luptă ~15 % mai mică** (`DRONE_FORMS[].s` .563/.586/.606/.616 → .48/.5/.515/.525).
 
-**Lipsesc (cu aspect provizoriu din cod):** monștrii Eternal Spire (acum goblin/orc/boss), monștrii capitolelor 4-8 (alt chat).
+**Lipsesc (cu aspect provizoriu din cod):** monștrii Eternal Spire (acum goblin/orc/boss), monștrii capitolelor 5-8 (alt chat).
 
 - 1 dec: **BOSS RUSH – monștrii noi** (Marius: „facem boss rush”) → planul în `PROMPTS_RUSH.md`: 3 boss-i (Molten Titan, Malzarek, Dreadtide) + 3 minioni, rețeta de la cap. 1. ✅ #B1 concept Molten Titan. ✅ #B2 walk. ✅ #B3 attack. ✅ #B4 MAGMA ERUPTION. ⏳ #B5 hit + death trimis.
 

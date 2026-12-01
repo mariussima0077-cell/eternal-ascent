@@ -89,3 +89,5 @@ Marius (1 dec): monștrii „nu au legătură” cu eroul când atacă → trebu
 ## #17 – ORC WALK (trimis 1 dec) – referință `art/ref/17_orc_walk_ref.jpg` (poza din mijloc), spre STÂNGA, pași grei.
 ✅ #17 primit (`art/17_orc_walk.png` → `art/mon/orc_walk/`, AX=420, MON=1).
 ## #18 – ORC ATTACK (trimis 1 dec) – referință `art/ref/18_orc_attack_ref.jpg`, 8 cadre, lovitură grea de sus în jos cu toporul, impact la cadrul 5.
+✅ #18 primit (`art/18_orc_attack.png` → `art/mon/orc_attack/`, ×1,144 ca walk, grid).
+## #19 – ORC RAGE (trimis 1 dec) – referință `art/ref/19_orc_rage_ref.jpg`, 8 cadre: din stance → răcnet cu venele roșii (cadrele 5-7) → înapoi în stance, ținând toporul.

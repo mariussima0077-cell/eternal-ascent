@@ -541,3 +541,9 @@ No hero, no text, no letters, no small extra symbols, crisp clean edges, the ico
 ```
 
 ✅ #U11 primit (`art/U11_dragon_icon.png`). **v0.147.0:** `assets/ui/sk_dinf.webp` 256×256 (cu rama, verdele scos) pe pagina eroului (primul slot SKILLS = ULTIMATE) și în fereastra SKILLS; `assets/ui/ult_icon.webp` = interiorul (butonul ULT rotund). Sloturile SKILLS: Dragon's Inferno, Dragonfire Wrath, Berserk, Shield (Basic Attack rămâne doar în fereastra SKILLS). **ULTIMATE-UL NOU GATA.**
+
+## #H6 – iconițele CRIT DMG + SPEED (PREGĂTIT 1 dec) – referință `art/ref/H6_stat_icons_ref.jpg`
+DOUBLE / TRIPLE scoase (v0.142) → pe placa STATS acum CRIT DMG și SPEED (provizoriu cu `hs_crit` / `hs_atk`). 1536x1024, 2 iconițe (stânga / dreapta), verde. În joc → `assets/ui/hero/hs_cdmg.webp`, `hs_spd.webp` 128×128 (`HS_IC.x2/x3`).
+```
+#H6 HERO STAT ICONS: CRIT DMG + SPEED – Eternal Ascent. Game icon sheet, 1536x1024, 2 icons side by side: icon 1 centered in the LEFT half, icon 2 centered in the RIGHT half, follow the attached reference sketch. Pure flat green #00FF00 background, no frames, no plates, no text, no numbers, no shadows on the background. Style: dark fantasy RPG, polished 2D game art, chibi-friendly, bold clean outlines, gold trim, glossy highlights, exactly the same style as the attached stat icons (red heart crystal, sword, shield, crit target). Icons: 1 CRIT DMG – red-gold target burst like the crit icon, but with a big cracked impact star exploding out of it and sharp broken shards flying, more violent and powerful. 2 SPEED – a golden winged boot with a red gem, with bright orange wind speed lines streaking behind it. Each icon about 600 px wide, readable when very small (24 px).
+```

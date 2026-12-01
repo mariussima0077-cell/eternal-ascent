@@ -146,7 +146,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.147.0';
+window.EA_VER='0.148.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -172,6 +172,7 @@ window.EA_VER='0.147.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2377,6 +2378,9 @@ button.ex-slot{cursor:pointer}
 .spdchip{position:absolute;right:max(8px,env(safe-area-inset-right,0px));bottom:calc(var(--barh,96px) + 12px);z-index:5;min-width:40px;padding:5px 8px;border-radius:99px;cursor:pointer;
   font:900 13px var(--display);color:#fff3d0;background:linear-gradient(180deg,#a3161b,#57080c);border:2px solid #f0c66a;box-shadow:0 0 10px rgba(255,120,40,.5)}
 .spdchip.lock{filter:grayscale(.7) brightness(.75)}
+.rstchip{position:absolute;right:max(8px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 74px);z-index:5;padding:4px 8px;border-radius:99px;cursor:pointer;
+  font:900 10px var(--display);letter-spacing:.04em;color:#fff3d0;background:linear-gradient(180deg,#3a2a52,#1a1028);border:2px solid #b89cff;box-shadow:0 0 8px rgba(150,110,255,.45)}
+.rstchip.armed{background:linear-gradient(180deg,#d22,#700);border-color:#fff}
 .game.indg .side2,.game.insys .side2{display:none}
 .rwrow{display:flex;flex-wrap:wrap;gap:1cqw;margin:.8cqw 0 0}.rwrow.sm{gap:.7cqw}
 .rwc{display:inline-flex;align-items:center;gap:.5cqw;padding:.4cqw 1.4cqw .4cqw .5cqw;border-radius:99px;background:rgba(0,0,0,.5);border:1px solid rgba(255,210,120,.35)}
@@ -3090,7 +3094,7 @@ document.getElementById('backdrop').style.backgroundImage=`url(${ART})`;
 
 /* ---------- settings (per device) ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('ea_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
-             set(k,v){try{localStorage.setItem('ea_'+k,JSON.stringify(v))}catch(e){}}};
+             set(k,v){if(window.__noSave) return; try{localStorage.setItem('ea_'+k,JSON.stringify(v))}catch(e){}}};
 const S={music:store.get('music',true),vol:store.get('vol',0.7),sfx:store.get('sfx',true),motion:store.get('motion',true),
   fps:store.get('fps',60),q:store.get('q','high'),sharp:store.get('sharp',false),shake:store.get('shake',true),dmg:store.get('dmg',true),fpsShow:store.get('fpsShow',false)};
 document.body.classList.toggle('calm',!S.motion);
@@ -6936,8 +6940,8 @@ function vipPerks(upTo){ const V=META_BAL.vip, out=[];
     if(L===5) P.push('+1 free roulette spin a day');
     P.push('Daily VIP gift'); out.push(...P.map(t=>({n:L,t}))) }
   return upTo?out.filter(p=>p.n<=upTo):out }
-function vipSpeeds(){ return META_BAL.vip.speed(vipLv()) }
-function vipSpeedNow(){ const s=(P_.vip&&P_.vip.spd)||1; return vipSpeeds().includes(s)?s:1 }
+function vipSpeeds(){ return [1,2] }   // v0.148 (Marius): viteza ×2 pentru toți (VIP scos)
+function vipSpeedNow(){ if(!P_.vip) P_.vip={x:0}; const s=P_.vip.spd||1; return vipSpeeds().includes(s)?s:1 }
 function vipGiftCan(){ return vipLv()>0&&P_.vip.gd!==dayNum() }
 function vipGift(){ if(!vipGiftCan()) return null; P_.vip.gd=dayNum(); return rwGive(rwMake(META_BAL.vip.gift(vipLv())),'vipgift') }
 const [vipscreen,vipBox]=sxPage('vip','VIP');
@@ -6957,7 +6961,12 @@ function vipFrame(){ const f=Math.max(META_BAL.vip.frame(vipLv()),P_.cos&&P_.cos
 function vipApplyLooks(){ const a=document.getElementById('tbAvatar'); if(a) a.dataset.vf=vipFrame(); }
 function speedChip(){ let c=document.getElementById('spdChip'); if(!c){ c=document.createElement('button'); c.id='spdChip'; c.className='spdchip'; gameEl.appendChild(c);
     c.onclick=()=>{ const L=vipSpeeds(); if(L.length<2){ toast('Battle speed ×2 at VIP 4'); return } const i=L.indexOf(vipSpeedNow()); P_.vip.spd=L[(i+1)%L.length]; saveP(); sfxClick(); speedChip() } }
-  c.textContent='×'+vipSpeedNow(); c.classList.toggle('lock',vipSpeeds().length<2) }
+  c.textContent='×'+vipSpeedNow(); c.classList.toggle('lock',vipSpeeds().length<2); testReset() }
+/* v0.148 (Marius: „buton să o iau de la capăt pentru teste”): RESTART – două atingeri; șterge salvarea jocului (cheile ea_*, nu eaup_* ale updater-ului) și repornește de la 1-1 */
+function testReset(){ if(document.getElementById('rstChip')) return; const c=document.createElement('button'); c.id='rstChip'; c.className='rstchip'; c.textContent='↺ RESTART'; gameEl.appendChild(c);
+  let armed=false, t; c.onclick=()=>{ sfxClick();
+    if(!armed){ armed=true; c.classList.add('armed'); c.textContent='TAP AGAIN'; toast('Tap again to start over from Stage 1-1 (everything is erased)'); t=setTimeout(()=>{ armed=false; c.classList.remove('armed'); c.textContent='↺ RESTART' },3000); return }
+    clearTimeout(t); try{ Object.keys(localStorage).filter(k=>k.startsWith('ea_')).forEach(k=>localStorage.removeItem(k)) }catch(e){} window.__noSave=true; location.reload() } }
 
 /* =============================== SHOP (€ packs in TEST mode + free shop) ===============================
    ONE purchase function for everything: payBuy(productId).

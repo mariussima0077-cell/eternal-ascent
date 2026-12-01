@@ -29,3 +29,7 @@ Descrierea petului (la fel în toate prompturile): „small cute but brave chibi
 
 ## #P4 – PET ATTACK „MOON CLAW” (trimis 1 dec) – referință `art/ref/P4_pet_attack_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, spre DREAPTA: ghemuit → trage înapoi → SALT → ZGÂRIETURA (IMPACT cadrul 4) → continuă → aterizează → pas înapoi → 8 = idle. Urmele albastre ale ghearelor doar lângă labă, în celula lui (efectul mare pe monstru = #P6, separat pe negru). În joc: `A.attack`, `hit` = cadrul 4.
+✅ Poza #P4 primită (`art/pet/P4_pet_attack.png`) → 4×2, ×1,04 (cadrul 8 = cât idle) → `art/pet/f1_atk/0-7.png`, previzualizare `art/pet/f1_atk_preview.gif`. IMPACT = cadrul 4 (index 3, ghearele albastre lângă labă).
+
+## #P5 – PET SKILL „LUNAR BARRIER” (urletul) (trimis 1 dec) – referință `art/ref/P5_pet_skill_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, spre DREAPTA: gata → se lasă pe spate → capul sus → urlet → URLET MAX (cadrul 5 = scutul pe erou) → lumina scade → capul jos → 8 = idle. Lumina albastră a lunii doar lângă pui (scutul mare pe erou = #P7 separat pe negru). În joc: `A.skill`, `sk` = cadrul 5.

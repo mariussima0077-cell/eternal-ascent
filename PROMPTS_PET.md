@@ -113,3 +113,6 @@ Ca #P17 + o stea aurie mică la impact (forma 4 are STAR CLAW / CELESTIAL JUDGME
 ## Urmează: #P23 posterul NEW PET (fereastra la deblocarea petului, `u-pet_poster`) – ultimul pas al petului.
 ### #P23 – NEW PET poster (trimis 1 dec) – referință `art/ref/P23_pet_poster_ref.jpg`
 1536x1024. Același aranjament ca posterul vechi (`assets/ui/pet_poster.webp`, 1152×768: puiul mare + „Moonlight Pup / First Pet” + rândul Evolution), dar cu lupii noi și nivelurile corecte Lv.1 / Lv.50 / Lv.100 / Lv.150 (posterul vechi zice greșit Lv.30/60/100).
+✅ Poza #P23 primită (`art/pet/P23_pet_poster.png`, texte corecte Lv.1/50/100/150) → `assets/ui/pet_poster.webp` (1152×768, originalul vechi în `art/ui_orig/pet_poster_orig.webp`).
+✅✅ **v0.114.0 (1 dec): posterul NEW PET nou. PETUL E GATA COMPLET** – 4 forme (idle/run/atac/urlet, câte 8 cadre), efectul MOON CLAW pe monștri, domul LUNAR BARRIER pe erou, iconițele skillurilor, pagina PET SKILLS nouă, textul corect pe pagina PETS, posterul NEW PET.
+Ce mai rămâne vechi pe pagina PETS: fundalul paginii (`pet_bg2`, poza veche dar corectă) – de refăcut doar dacă Marius vrea.

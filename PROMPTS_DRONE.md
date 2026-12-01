@@ -81,3 +81,15 @@ Apoi #D16: raza ARCANE OVERDRIVE (`droneBeam`, la 12 s pe toți monștrii, acum 
 
 ## #D16 – ARCANE OVERDRIVE raza (trimis 1 dec) – referință `art/ref/D16_drone_ref.jpg` (`tools/make_ref_drone_beam.py`)
 1536x1024, **2 coloane × 4 rânduri, celule 768×256**, fond NEGRU: rază orizontală de la marginea STÂNGĂ (sursa, ochiul) la marginea DREAPTĂ; 1-2 pornește subțire, 3-5 plină cu inele de rune și scântei, 6-8 se subțiază și dispare. În joc înlocuiește `.dbeam` (`droneBeam`), întinsă de la ochi până la marginea ecranului.
+✅ Poza #D16 primită (`art/drone/D16_drone_beam.png`) → `tools/fx_beam.py` (2×4, negru → transparent, doar sus/jos estompat, ×0,5) → `assets/fx_dbeam.webp` (8 cadre 384×128). ✅✅ **v0.118.0:** raza ARCANE OVERDRIVE = poza lui Marius (`.dbeam`, din ochiul dronei, ROTITĂ spre primul monstru și lungită până la marginea ecranului, 8 cadre în .64 s, lumină `screen`).
+
+# ✅✅ DRONA REFĂCUTĂ COMPLET (1 dec 2026, v0.86 → v0.118.0)
+Forme noi, pagina DRONES, posterul NEW DRONE, iconițele skillurilor, toate 4 formele animate (plutire + atac), proiectil, impact, CHAIN SPARK, raza OVERDRIVE.
+
+## CE MAI AVEM DE FĂCUT LA DRONĂ (oprit aici la cererea lui Marius, 1 dec 05:40)
+1. **DRONE HANGAR** (colecția de drone, butonul roșu de jos pe pagina DRONES, `openCp('drone')` / `cpscreen`) – încă în stilul vechi (iconițele `cd_storm`, `cd_aegis`, `cd_void`) → de refăcut ca pagina nouă (fundal + iconițe noi).
+2. **Iconița din meniu** `assets/ui/mn_drones.webp` (Character › Drones) + `assets/ui/hero/hi_drones.webp` – desenul vechi al dronei → iconiță nouă cu forma 1 nouă.
+3. **EXPEDITION GEAR** sub pagina DRONES (`egRender('drone')`, `.egw`) – secțiunea veche, nepotrivită cu fundalul nou → de verificat / refăcut.
+4. **FOCUS LENS** (forma 3, crit) – nu are niciun efect vizual (e pasiv) → opțional: o mică sclipire pe lovituri critice ale dronei.
+5. Mic: la forma 1 impactul apare puțin spre dreapta monstrului (punctul de lovire `t.x+w*.45`) → de reglat dacă deranjează.
+6. Curățenie: `tools/cut_drone_idle.py` vechi (înlocuit de `tools/cut_drone_sheet.py`), poza `art/ref/D1_drone_concept_ref.jpg` nu mai există.

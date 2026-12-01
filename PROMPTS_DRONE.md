@@ -48,3 +48,7 @@ Ordinea: #D5 idle (plutire 8 cadre) → #D6 atac ARCANE BOLT (8 cadre, trage din
 
 ## #D7 – ARCANE BOLT proiectilul (trimis 1 dec) – referință `art/ref/D7_drone_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, fond NEGRU, doar lumină: bolt spre DREAPTA (miez alb-albastru + coadă albastră), buclă de 8 cadre cât zboară. În joc: înlocuiește `.dbolt` (CSS), rotit spre monstru, negru → transparent.
+✅ Poza #D7 primită (`art/drone/D7_drone_bolt.png`) → `tools/fx_bolt.py` (negru → transparent, miezul alb aliniat în același punct, ×0,5) → `assets/fx_dbolt.webp` (8 cadre 220×110, miezul la 175,55). ✅✅ **v0.97.0:** `.dbolt` = proiectilul lui Marius (lățime .8 × `--cellh`, rotit spre monstru, miezul în punctul de zbor, 8 cadre în buclă la .24 s), nu mai e linia CSS. La toate formele.
+
+## #D8 – ARCANE BOLT impact pe monstru (trimis 1 dec) – referință `art/ref/D8_drone_ref.jpg` (`tools/make_ref_fx_black.py`)
+1536x1024, 4×2 cadre de 384×512, fond NEGRU: 1 atinge → 2 flash → 3-4 explozie rotundă albastră + inel de rune + scântei → 5-7 se stinge → 8 aproape gol. În joc: pe monstru când ajunge boltul (ca MOON CLAW, `petFxOn`).

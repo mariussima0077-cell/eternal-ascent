@@ -22,7 +22,7 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 3. ✅ v0.67.0: ultimate DRAGONFIRE WRATH în 24 cadre (3 părți). ✅ v0.68.0: efectul #9 pe fiecare monstru (8 cadre). ✅ v0.69.0: efectul pe monstru în 24 cadre. ✅ v0.70.0: BURN 4 s după ultimate (flăcările lui pe monstru, 25 % ATK/s). ✅ #10b iconița BURN. ✅ v0.71.0: eroul ~12 % mai mic + bara de ultimate.
 4. ⏳ MONȘTRII refăcuți (Marius: „nu au legătură” cu eroul): ✅ #12 GOBLIN concept. ✅ #13 GOBLIN WALK. ✅ #14 GOBLIN ATTACK. ✅ v0.72.0: goblinul nou în joc. ✅ #15 hit/death → ✅ v0.75.0 GOBLINUL GATA (lovit + moarte). ✅ #16 ORC concept. ✅ #17 ORC WALK. ✅ #18 ORC ATTACK. ✅ #19 RAGE. ✅ v0.83.0 orcul nou în joc. ⏳ #20 hit/death trimis; #19 rage, #20 hit/death; apoi orc, boss, ceilalți. #11 lovit/KO erou mai târziu. Celelalte hărți pe rând (fiecare capitol: `NEW_MAPS[id]`). Apoi formele 2-4 (`HERO_SKINS[1..3]`, `FORM_SKIN`), drone.
 5. ⏳ **PETUL refăcut de la zero** (1 dec, Marius: „ca la Torque: pagină, animații, atac, tot”, în paralel cu monștrii – alt chat) → planul și prompturile în `PROMPTS_PET.md`. ✅ #P1 concept (`art/pet/P1_pet_concept.png`). ✅ #P2 idle (`art/pet/f1_idle/`). ✅ #P3 run (`art/pet/f1_run/`). ✅ #P4 atac (`art/pet/f1_atk/`). ✅ #P5 skill. ✅✅ **v0.77.0: Moonlight Pup nou în joc** (idle, run, atac, urlet). ✅✅ **v0.80.0: efectul MOON CLAW pe monștri.** ✅✅ **v0.81.0: domul LUNAR BARRIER pe erou.** ✅ #P8 iconițele (`assets/ui/pet/psk_*.webp`). ⏳ #P9 fundal pagina PET SKILLS.
-6. ⏳ **DRONA refăcută de la zero** (1 dec, Marius: „remake la dronă”, al 3-lea chat în paralel) → planul și prompturile în `PROMPTS_DRONE.md`. Ordinea (Marius): întâi cele 4 FORME + PAGINA DRONES nouă (remake total), apoi animațiile. ⏳ #D1 cele 4 forme trimis (`art/ref/D1_drone_forms_ref.jpg`).
+6. ⏳ **DRONA refăcută de la zero** (1 dec, Marius: „remake la dronă”, al 3-lea chat în paralel) → planul și prompturile în `PROMPTS_DRONE.md`. Ordinea (Marius): întâi cele 4 FORME + PAGINA DRONES nouă (remake total), apoi animațiile. ✅ #D1 cele 4 forme (`art/drone/form1..4.png`). ⏳ #D2 pagina DRONES nouă trimis (`art/ref/D2_drone_page_ref.jpg`).
 
 - 1 dec, v0.72.0: **hărțile vechi scoase** (22 de poze ale capitolelor, nu aveau legătură cu eroul nou) – toate capitolele pe harta 1 până vin cele noi. Plan: o hartă nouă pe capitol, #M2 MAP 2 Cursed Swamp ✅ (v0.73.0, capitolul 2) → #M3 Crystal Depths ✅ (v0.74.0, cap. 3), #M4 Burning Wastes ✅ (v0.76.0, cap. 4), #M5 Frozen Throne ✅ (v0.78.0, cap. 6), #M6 Crystal Mines ✅ (v0.79.0, cap. 7), #M7 Sunken Ruins ✅ (v0.80.0, cap. 8) – toate capitolele au hărți noi, apoi dungeon-urile: #M8 Eternal Spire ✅ (v0.82.0), #M9 Boss Rush ✅ (v0.83.0), #M10 Resource ⏳ trimis – detalii și prompturi în `PROMPTS_MAPS.md`.
 
@@ -30,7 +30,7 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 - 1 dec, v0.80.0: scoasă bara de ultimate cu pătrățele de sub erou (`ultMini`, Marius: „avem 2 bare de ultimate”) – rămâne bara subțire `ultBar` + pietrele de lângă butonul ULT.
 
-**Lipsesc:** poza #D1 cele 4 forme ale dronei, poza #M10 Resource Dungeon, poza #P9 pagina PET SKILLS, poza #20 orc hit/death, #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
+**Lipsesc:** poza #D2 pagina DRONES nouă, poza #M10 Resource Dungeon, poza #P9 pagina PET SKILLS, poza #20 orc hit/death, #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
 
 **⚠️ 3 chaturi lucrează în paralel (monștri/hărți + pet + dronă):** `git pull` chiar înainte de `tools/build.py`, versiunea = următoarea după cea de pe `main`.
 

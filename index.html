@@ -146,7 +146,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.143.0';
+window.EA_VER='0.144.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -172,6 +172,7 @@ window.EA_VER='0.143.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -4802,7 +4803,7 @@ function ultStep(dt){ C.ultT-=dt;
 /* v0.142: ULTIMATE DRAGON'S INFERNO (bara vizibilă). Eroul nu se oprește; focul cade pe toți monștrii, apoi BURN. */
 /* v0.143 (#U10): dragonul mic al lui Marius (8 cadre: 0-2 zbor, 3 inspiră, 4-6 foc, 7 închide gura). Vine din stânga în spatele eroului
    (z-index 61 < .knight 62 – regula luptei clare), stă deasupra lui și suflă foc, apoi pleacă în sus-dreapta. */
-const DRAGON_FX={sheet:"assets/fx_dragon.webp",cols:4,rows:2,ar:310/384,w:1.25,fly:[0,1,2,1],flyD:.085,breath:[3,3,4,5,5,6,6,7],brD:.1,fire:2};
+const DRAGON_FX={sheet:"assets/fx_dragon.webp",cols:4,rows:4,ar:310/384,w:1.25,fly:[0,1,2,3,4,5,6,7],flyD:.055,breath:[8,9,10,11,12,13,14,15],brD:.1,fire:2};   // v0.144: 0-7 zborul lin #U10b, 8-15 suflarea (#U10 până vine #U10c)
 function dragonFly(onFire){ const F=DRAGON_FX, el=document.createElement('div'); el.className='dragonfx';
   const w=cellW()*F.w, hh=w*F.ar, hx=heroX(), y=heroEl.offsetTop-hh*.62;
   el.style.cssText=`position:absolute;z-index:61;pointer-events:none;width:${w}px;height:${hh}px;top:${y}px;left:0;background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat`;

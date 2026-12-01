@@ -514,3 +514,5 @@ The dragon is FLYING in the air, FACING RIGHT, side view, exactly the same size 
 Small even steps between frames. The fire stays inside the frame (about 150 px long at the strongest), not touching the border.
 No text, no letters, no hero, crisp clean edges, nothing touching the frame borders.
 ```
+
+✅ #U10b primit (`art/U10b_dragon_fly.png` → `art/dragon/u10b/`). **v0.144.0:** `fx_dragon.webp` are acum 4×4 cadre (384×310): 0-7 zborul lin (#U10b, .055 s/cadru, în buclă), 8-15 suflarea (din #U10 până vine #U10c).

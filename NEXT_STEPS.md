@@ -37,7 +37,9 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 - 1 dec, v0.89.0: **EVENTS, NEWS, MAIL scoase din joc**. Butoanele ascunse (CSS `#sideAnn,#sideEvent,#sideMail,#btnAnn,#ldAnn`); `evIs()` = false (fără bonusuri de eveniment), `evAdd()` / `mailAdd()` nu mai fac nimic, `evAlert()` = false. Codul vechi oprit (`*_old`). Pe ecran au rămas doar: bara de sus, lupta, butonul ULT, CHARACTER și DUNGEONS jos.
 
-**Lipsesc:** poza #D9 chain spark dronă, poza #P18 urlet Moon Guardian, monștrii capitolului 2, #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
+7. ⏳ **EROUL: bara de ultimate nouă + pasivele** (1 dec, Marius) → planul în `PROMPTS_HERO.md` („BARA DE ULTIMATE NOUĂ + PASIVELE”, prompturi `#U…`). ⏳ #U1 bara ULT trimis (`art/ref/U1_ult_bar_ref.jpg`) → #U2 iconița BERSERK → #U3 activare → #U4 aura → #U5 iconița SHIELD → #U6 scutul pe erou → iconița ULT nouă.
+
+**Lipsesc:** poza #U1 bara ULT, iconițele + efectele pasivelor (Bloodfire Berserk, Indomitable Shield – acum vechi / CSS), poza #D9 chain spark dronă, poza #P18 urlet Moon Guardian, monștrii capitolului 2, #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
 
 **⚠️ 3 chaturi lucrează în paralel (monștri/hărți + pet + dronă):** `git pull` chiar înainte de `tools/build.py`, versiunea = următoarea după cea de pe `main`.
 

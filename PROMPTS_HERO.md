@@ -109,3 +109,22 @@ Marius (1 dec): monștrii „nu au legătură” cu eroul când atacă → trebu
 Pentru fiecare monstru: concept (3 poze + față, privește spre STÂNGA, fond verde, piele de altă nuanță decât #00FF00) → walk 8 → attack 8 (impact cadrul 5) → skill/rage dacă are în `ENEMY` → hit 2 + death 6.
 Tăiere: `AX=420 MON=1 python3 tools/cut_free.py <planșa> art/mon/<nume>_<anim> 2 <scale> 0 grid` (scale = înălțimea din walk / înălțimea din planșă; AX=440 pentru monștri cu armă mare). Planșa jocului: 8 coloane × N rânduri, celule 480×400 → `assets/mon_<nume>.webp`; în `ENEMY.<nume>`: `frames:1,noflip:true,grid:{cols:8,rows:N,box:{w:1.89,h:1.69,x:-0.5336,y:-0.5891}}`, `hurt` + `die` funcționează singure (v0.75). Testat pe 360 px cu `spawnEnemy({type:'<nume>',...})`.
 Următorii: monștrii capitolului 2 (vezi `CHAPTERS` / `ENEMY` în index.html), pe rând.
+
+# EROUL – BARA DE ULTIMATE NOUĂ + PASIVELE (1 dec, Marius: „o bară de ultimate nouă” și „nu am terminat cu eroul, are și passive skills”)
+Numerotare separată `#U…` (ca să nu se bată cu monștrii #26… din celălalt chat).
+Ce e acum în joc (verificat pe 360 px, 1 dec):
+- Bara de ultimate = o linie de 4 px sub SHD (`#ultBar`, CSS), abia se vede.
+- **Bloodfire Berserk** (pasiv, la 30 % HP o dată pe luptă: 5 lovituri, heal, scut, apoi Berserk): titlu CSS „BLOODFIRE BERSERK”, eroul doar colorat roșu cu CSS, iconița veche `ui/sk_berserk.webp` (eroul vechi), planșa veche `hero_berserk.webp` nefolosită.
+- **Indomitable Shield** (pasiv, la 5-6 s un scut): scutul VECHI pixel-art `assets/shield.webp` care se rotește + cerc roz CSS, iconița veche `ui/sk_shield.webp`.
+Planul (un prompt odată): #U1 bara ULT → #U2 iconița BERSERK → #U3 BERSERK activare (eroul, 8 cadre) → #U4 aura BERSERK pe erou (buclă 8 cadre, negru) → #U5 iconița SHIELD → #U6 scutul pe erou (8 cadre, negru) → iconița ULT nouă (eroul nou) pe pagina SKILLS.
+
+## #U1 – HERO ULTIMATE BAR (trimis 1 dec) – referință `art/ref/U1_ult_bar_ref.jpg`
+1536x1024, fond verde, 2 rânduri: bara GOALĂ + bara PLINĂ (aceeași ramă) → în joc rama + umplutura tăiată după procent (ca HP: `.hb2`, `--x0/--x1`).
+```
+#U1 – HERO ULTIMATE BAR – Eternal Ascent. Game UI asset in glossy painted dark-fantasy mobile RPG style, exactly the same style as the HP / SHD bars in the reference picture (ornate gold frame with bat-wing tips, small gem at the bottom middle, round emblem on the left).
+Size 1536x1024, flat pure green #00FF00 background, no shadow on the background.
+Draw the SAME horizontal bar twice, centered, same size and same position in both rows:
+Row 1 (top) = EMPTY bar: ornate gold frame, round emblem on the left with a red-orange dragon head wreathed in fire, small label "ULT" in gold letters next to the emblem, the inner track dark and empty.
+Row 2 (bottom) = FULL bar: exactly the same frame, emblem and label, the track filled with glowing fire energy, deep orange on the left to bright gold on the right, small flame swirls inside.
+The bar is a bit thinner than the HP bar (about 70 % of its height) and about 1300 px wide. No other text, no other objects, crisp clean edges, nothing touching the picture edges.
+```

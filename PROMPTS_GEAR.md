@@ -22,3 +22,6 @@ Each frame is more ornate and more precious than the one before:
 8 EMPTY SLOT – very simple dark bronze frame, slightly faded, no glow, no gems (marks an empty bag slot).
 No text, no letters, no numbers, no item inside the frames, no shadow on the background, crisp clean edges, high detail, no watermark.
 ```
+
+✅ Poza #G1 primită (`art/gear/G1_rarity_frames.png`) → `tools/cut_rarity_frames.py` → `assets/ui/fr_0..6.webp` (Normal..Transcendent, 256×256) + `fr_e.webp` (slotul gol, încă nefolosit – pentru pagina BAG nouă). Gaura fiecărei rame e pusă la 22 %–78 % din poză, deci toate ramele se aliniază la fel.
+✅✅ **v0.132.0: ramele noi în joc** – peste iconița itemului peste tot (`.ibox .ifr`, inset −26 %, blocul CSS „v0.132”): BAG (cutiile micșorate la 82 % ca ornamentele să încapă), fereastra itemului, drop-urile, sloturile paginii eroului (`.s3fr`, inset −12 %). `frameOf(r)` = r (Limited → Transcendent).

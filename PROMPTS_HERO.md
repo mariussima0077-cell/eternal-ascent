@@ -478,3 +478,15 @@ Size 1536x1024 landscape, flat pure green #00FF00 background, no shadows on the 
 Show 3 poses side by side, all FACING RIGHT: 1) flying, wings spread, side view; 2) breathing a short stream of fire toward the bottom-right, mouth open; 3) front 3/4 view.
 No text, no letters, no hero in the picture, crisp clean edges, nothing touching the borders.
 ```
+
+✅ #U9 primit (`art/U9_dragon_concept.png`) – dragon mic, roșu-auriu, 3 poze (zbor, suflă foc, 3/4).
+
+## #U10 – SMALL FIRE DRAGON FLY + BREATH (PREGĂTIT 1 dec) – referință `art/ref/U10_dragon_anim_ref.jpg`
+1536x1024, grilă 4×2 (8 cadre, 384×512 fiecare), fond verde. Plan în joc: dragonul apare în spatele eroului (z-index sub `.knight`, regula luptei clare), zboară puțin înainte, suflă foc spre monștri (cadrele 5-7 = damage + efectul de foc #9 pe fiecare monstru + BURN), apoi pleacă (codul îl mișcă).
+```
+#U10 – SMALL FIRE DRAGON fly + fire breath animation – Eternal Ascent. Glossy painted dark-fantasy mobile RPG style, chibi proportions, exactly the same small fire dragon as in the reference concept: dark crimson scales with glowing orange cracks, small gold horns, gold armor plates with red gems, red gem crown on the forehead, orange bat wings, flame on the tail tip, cute-fierce face.
+Size 1536x1024, sprite sheet of 8 frames in a 4x2 grid (4 columns, 2 rows), each frame 384x512, flat pure green #00FF00 background, no grid lines, no numbers.
+The dragon is ALWAYS FLYING in the air (never standing), FACING RIGHT, side view, exactly the same size and the same position in every frame (same head height, same body center), only the wings, head and mouth move:
+1) wings up, 2) wings down, 3) wings up, 4) head pulled back, chest glowing, inhaling, 5) head forward, mouth wide open, a short burst of fire coming out of the mouth to the right, 6) fire stream stronger, 7) fire stream fading, 8) mouth closing, wings down.
+The fire stays short (inside the frame, not touching the border). No text, no letters, no hero, crisp clean edges, nothing touching the frame borders.
+```

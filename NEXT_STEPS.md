@@ -94,7 +94,7 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 
 - 1 dec, **v0.148.0: viteza ×2 pentru toți** (butonul ×1/×2 din dreapta-jos, înainte cerea VIP 4 – `vipSpeeds()` = [1,2]) + **butonul ↺ RESTART pentru teste** (dreapta-sus, sub bara de gold; două atingeri → șterge cheile `ea_*`, nu `eaup_*`, și repornește de la 1-1; `window.__noSave` oprește salvarea până la reîncărcare). ⚠ De scos înainte de lansare (Marius: „pentru teste”).
 
-**Lipsesc (cu aspect provizoriu din cod):** dragonul ultimate-ului (#U9…), iconița DRAGON'S INFERNO, iconițele CRIT DMG / SPEED pe pagina eroului, bannerele KILL, pagina ETERNAL SPIRE (`openSpire`), monștrii capitolelor 3-8 (acum goblin/orc/boss), iconița aplicației.
+**Lipsesc (cu aspect provizoriu din cod):** bannerele KILL, pagina ETERNAL SPIRE (`openSpire`), monștrii capitolelor 3-8 (acum goblin/orc/boss), iconița aplicației.
 
 - 1 dec: **BOSS RUSH – monștrii noi** (Marius: „facem boss rush”) → planul în `PROMPTS_RUSH.md`: 3 boss-i (Molten Titan, Malzarek, Dreadtide) + 3 minioni, rețeta de la cap. 1. ✅ #B1 concept Molten Titan. ✅ #B2 walk. ✅ #B3 attack. ✅ #B4 MAGMA ERUPTION. ⏳ #B5 hit + death trimis.
 

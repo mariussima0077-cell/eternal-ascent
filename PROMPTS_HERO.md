@@ -547,3 +547,5 @@ DOUBLE / TRIPLE scoase (v0.142) → pe placa STATS acum CRIT DMG și SPEED (prov
 ```
 #H6 HERO STAT ICONS: CRIT DMG + SPEED – Eternal Ascent. Game icon sheet, 1536x1024, 2 icons side by side: icon 1 centered in the LEFT half, icon 2 centered in the RIGHT half, follow the attached reference sketch. Pure flat green #00FF00 background, no frames, no plates, no text, no numbers, no shadows on the background. Style: dark fantasy RPG, polished 2D game art, chibi-friendly, bold clean outlines, gold trim, glossy highlights, exactly the same style as the attached stat icons (red heart crystal, sword, shield, crit target). Icons: 1 CRIT DMG – red-gold target burst like the crit icon, but with a big cracked impact star exploding out of it and sharp broken shards flying, more violent and powerful. 2 SPEED – a golden winged boot with a red gem, with bright orange wind speed lines streaking behind it. Each icon about 600 px wide, readable when very small (24 px).
 ```
+
+✅ #H6 primit (`art/hero_page/H6_stat_icons.png`). **v0.149.0:** `assets/ui/hero/hs_cdmg.webp` + `hs_spd.webp` 128×128 pe placa STATS (CRIT DMG, SPEED); `hs_dbl` / `hs_tpl` șterse.

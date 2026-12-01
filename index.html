@@ -146,7 +146,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.154.0';
+window.EA_VER='0.160.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -172,6 +172,7 @@ window.EA_VER='0.154.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -3901,15 +3902,15 @@ const ENEMY={
   scorp:{sheet:"assets/mon_scorp.webp",h:.6,frames:1,noflip:true,grid:{cols:8,rows:2,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
     anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.07,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.08,hit:4}}},
   // mini boss: MELTDOWN — every ~7 s slams the ground: heavy hit and the hero's armour melts (DEF -50% for 6 s)
-  /* v0.156 (#58-#60): Magma Colossus NOU (MELTDOWN folosește deocamdată atacul, până vine #61) */
-  magma:{sheet:"assets/mon_magma.webp",h:.98,frames:1,noflip:true,grid:{cols:8,rows:2,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
-    anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.12,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.1,hit:4},skill:{f:[8,9,10,10,11,12,13,14,15],d:.13,hit:5}},
+  /* v0.156 (#58-#60): Magma Colossus NOU (+ MELTDOWN #61, moarte #62) */
+  magma:{sheet:"assets/mon_magma.webp",h:.98,frames:1,noflip:true,grid:{cols:8,rows:4,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
+    anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.12,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.1,hit:4},skill:{f:[16,17,18,19,19,20,21,22,23],d:.13,hit:6},hurt:{f:[24,25],d:.1},die:{f:[26,27,28,29,30,31],d:.12}},
     skill:{every:7,name:'MELTDOWN',tele:true,hit:g=>{ goblinHit(g,1.5); meltHero(6); shakeField() }}},
   // mega boss: SOLAR FLARE every ~7 s (heavy hit, the hero attacks 40% slower for 5 s) and passive REBIRTH:
   // the first time it falls it rises again from its ashes with 50% HP.
-  /* v0.156 (#63-#65): Ignis Phoenix NOU (SOLAR FLARE folosește deocamdată atacul, până vine #66) */
-  phoenix:{sheet:"assets/mon_phoenix.webp",h:1.12,foot:-.14,rebirth:true,frames:1,noflip:true,grid:{cols:8,rows:2,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
-    anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.1,loop:true},idle:{f:[0,1,2,3,4,5,6,7],d:.11,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.1,hit:4},skill:{f:[8,9,10,10,11,12,13,14,15],d:.13,hit:5}},
+  /* v0.156 (#63-#65): Ignis Phoenix NOU (+ SOLAR FLARE #66, moarte + REBIRTH #67) */
+  phoenix:{sheet:"assets/mon_phoenix.webp",h:1.12,foot:-.14,rebirth:true,frames:1,noflip:true,grid:{cols:8,rows:4,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
+    anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.1,loop:true},idle:{f:[0,1,2,3,4,5,6,7],d:.11,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.1,hit:4},skill:{f:[16,17,18,19,20,21,22,23],d:.12,hit:5},hurt:{f:[24],d:.12},die:{f:[24,25,26,27,28],d:.13},rebirth:{f:[24,25,26,27,28,29,30,31],d:.14}},
     skill:{every:7,name:'SOLAR FLARE',hit:g=>{ goblinHit(g,1.6); scorchHero(5); shakeField() }}},
   /* v0.155 (#40-#43): Crystal Golem NOU – complet */
   golem:{sheet:"assets/mon_golem.webp",h:.72,frames:1,noflip:true,grid:{cols:8,rows:3,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
@@ -4108,7 +4109,7 @@ function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
   t.el.classList.add('hit');setTimeout(()=>t.el.classList.remove('hit'),90); if(t.T.anim.hurt&&t.hp>0&&t.anim&&t.anim.n==='idle') t.anim={n:'hurt',i:0,t:0}; t.knock=crit?14:9; t.hitT=.14; if(crit&&src!=='pet'&&src!=='drone') microShake();
   sfxHit(crit) }
   if(t.hp<=0 && t.T.rebirth && !t.reborn){ t.reborn=true; t.hp=Math.round(t.max*.5); t.bar.style.transform=`scaleX(.5)`;
-    t.anim={n:'skill',i:0,t:0}; t.skillT=0; t.el.classList.add('reborn'); setTimeout(()=>t.el.classList.remove('reborn'),1600);
+    t.anim={n:t.T.anim.rebirth?'rebirth':'skill',i:0,t:0}; t.skillT=0; t.el.classList.add('reborn');   /* v0.159: cenușă → renaște (#67) */ setTimeout(()=>t.el.classList.remove('reborn'),1600);
     popup('REBIRTH!','heal',t.x+t.el.offsetWidth/2,topOf(t.el)+6); sfxStart(); shakeField(); return }
   if(t.hp<=0){ t.dead=true; const DA=t.T.anim.die;
     if(DA&&t.img){ let i=0; t.el.querySelector('.gbar')&&(t.el.querySelector('.gbar').style.opacity=0);
@@ -4378,12 +4379,12 @@ function combatStep(dt){
   live.forEach((g,i)=>{
     if(enemyFx(g,dt)||g.dead) return;   // v51: burn / bleed / DEF down / stunned by the ultimate
     const target=slotX(i,g), moving=g.x>target+1;
-    if(moving){ g.x=Math.max(target,g.x-vw()*.2*dt); if(g.anim.n!=='attack') gAnim(g,'walk') }
+    if(moving){ g.x=Math.max(target,g.x-vw()*.2*dt); if(g.anim.n!=='attack'&&g.anim.n!=='rebirth') gAnim(g,'walk') }
     else if(g.anim.n==='walk') gAnim(g,'idle');
     if(g.knock>0) g.knock=Math.max(0,g.knock-dt*70);
     // generic monster skill (chapter 2+)
     if(g.T.skill && C.state==='fight' && !moving && g.anim.n!=='skill') g.skillT+=dt;   // skill timer runs during attacks too
-    if(g.T.skill && C.state==='fight' && !moving && g.anim.n!=='skill' && g.anim.n!=='attack'){
+    if(g.T.skill && C.state==='fight' && !moving && g.anim.n!=='skill' && g.anim.n!=='attack' && g.anim.n!=='rebirth'){
       if(g.skillT>=g.T.skill.every*g.slow){ g.skillT=0; gAnim(g,'skill'); sfxRage();
         popup(g.T.skill.name,'enemy',g.x+g.el.offsetWidth/2,topOf(g.el)+18);
         if(g.T.skill.tele) document.getElementById('tele').classList.add('on') } }
@@ -4404,7 +4405,7 @@ function combatStep(dt){
       if(g.raging>0){ g.raging-=dt; if(g.raging<=0){ g.raging=0; g.rageT=0; g.el.classList.remove('rage'); const rt=g.el.querySelector('.ragetag'); rt&&rt.remove() } }
       else if(g.anim.n!=='rage'){ g.rageT+=dt; if(g.rageT>=4*g.slow && g.anim.n!=='attack'){ gAnim(g,'rage'); sfxRage() } }
     }
-    if(C.state==='fight' && !moving && g.anim.n!=='attack' && g.anim.n!=='rage' && g.anim.n!=='smash' && g.anim.n!=='skill'){ g.cd-=dt*(g.raging>0?1.4:1); if(g.cd<=0) gAnim(g,'attack') }
+    if(C.state==='fight' && !moving && g.anim.n!=='attack' && g.anim.n!=='rage' && g.anim.n!=='smash' && g.anim.n!=='skill' && g.anim.n!=='rebirth'){ g.cd-=dt*(g.raging>0?1.4:1); if(g.cd<=0) gAnim(g,'attack') }
     const A=g.T.anim[g.anim.n], spd=(g.raging>0?1.4:1)*(g.anim.n==='attack'?1.45:g.anim.n==='walk'?1.25:(g.anim.n==='skill'||g.anim.n==='smash')?.8:1); g.anim.t+=dt*spd;
     while(g.anim.t>=A.d){ g.anim.t-=A.d; g.anim.i++;
       if(g.anim.n==='attack' && g.anim.i===A.hit) goblinHit(g);

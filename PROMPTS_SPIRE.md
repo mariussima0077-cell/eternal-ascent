@@ -15,3 +15,8 @@ Ce se vede în Spire: harta `map_spire` (nouă), monștrii (încă goblin/orc/bo
 Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone and dark metal frame with gold trim, small red gems and glowing purple runes, matching a chibi knight hero in black-gold armor with a red cape and the Eternal Spire (a magic tower floating among purple clouds). At the top center, sticking out above the window: an ornate gold crest with a small dark tower and a purple glowing crystal. Inside the window: a big ornate title plate; under it a thin plate; then a row of 5 equal small vertical reward card frames (dark inside, gold rim); then a wide dark plate; at the bottom a big shiny gold button.
 IMPORTANT: ALL plates, cards and buttons EMPTY – no text, no numbers, no letters, no icons (the game adds them). Clean edges, high detail, no watermark.
 ```
+
+✅ Poza #S1 primită (`art/res/S1_dg_result.png`, 1254×1254) → `assets/ui/dg_res.webp` (crop 59,6 → 1136×1232, verdele scos, 852×924).
+✅✅ **v0.136.0: fereastra de REZULTAT nouă** (Spire + Boss Rush): `openDgResult()` în `#dgrscreen` (în loc de panoul vechi `dgres`). Sus titlul (ETERNAL SPIRE / BOSS RUSH), placa mare: CLEARED! / DEFEATED / YOU LEFT THE DUNGEON, rândul „Highest floor X / 500” (sau Bosses defeated), 5 cartonașe XP · GOLD · PROMOTION · ESSENCE · GEARS (cele fără câștig estompate), placa lată: itemele primite, butonul CONTINUE. Pozițiile = pixelii pozei originale (funcția `P(x0,y0,x1,y1)`).
+
+## Urmează: #S2 butonul LEAVE + bannerul FLOOR CLEARED, apoi monștrii Spire-ului.

@@ -640,3 +640,17 @@ Animation facing LEFT: 1 stance · 2 raising the hammer, the crystals on his arm
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (crown, cape and crystals too), same size as the walk, on the same ground line. Do NOT draw lines between the cells.
 Animation facing LEFT: 1 standing · 2 the amethyst heart glows brighter · 3 raising one fist high, purple energy around it · 4 fist high, roaring, purple light swirling · 5 slamming the fist down · 6 IMPACT: big purple amethyst crystals erupt from the ground all around him, purple light burst · 7 the crystals glowing and fading, purple sparks · 8 back to standing. Purple and gold, NOT green. No text, no ground, no shadow, no other objects.
 ```
+
+## #48 – CRYSTAL WARDEN HIT + DEATH (PREGĂTIT 1 dec, în avans) – referință `art/ref/48_dwarf_death_ref.jpg`
+```
+#48 – CRYSTAL WARDEN HIT + DEATH – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same Crystal Warden as in the reference and in its walk sheet (stocky dwarf, horned steel helmet with a purple crystal, glowing blue eyes, braided grey beard, dark steel and bronze armor with purple crystals, blue crystal war hammer, round bronze shield with a purple crystal star). Use the LEFT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (hammer and shield too), same size as the walk, on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 hit – flinches behind the shield, small crystal sparks · 2 back in the stance · 3 big hit – the shield is knocked aside, staggering back · 4 dropping the hammer, falling to his knees · 5 falling backward to the RIGHT · 6 hits the ground on his back, crystal shards scattering · 7 lying on his back, hammer and shield beside him, eyes fading · 8 lying still, dead, the crystals on his armor dark. No text, no ground, no shadow, no other objects.
+```
+
+## #53 – THE AMETHYST KING HIT + DEATH (PREGĂTIT 1 dec, în avans) – referință `art/ref/53_cking_death_ref.jpg`
+```
+#53 – THE AMETHYST KING HIT + DEATH – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Amethyst King as in the reference and in its walk sheet (huge dark stone giant king, purple beard, glowing violet eyes, crown of gold and purple crystals, purple crystal clusters, glowing amethyst heart, gold armor and bracers, purple-and-gold royal cape, massive stone fists). Use the LEFT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (crown and cape too), same size as the walk, on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 hit – recoils, purple crystal chips flying · 2 back to standing · 3 big hit – the amethyst heart cracks and flickers · 4 staggering, roaring, crystals breaking off his shoulders · 5 collapsing to his knees, the crown tilting · 6 falling backward to the RIGHT, crystals shattering · 7 lying on the ground under his cape, the heart fading · 8 a still heap of dark stone, cape and dull broken crystals, the crown fallen beside him, no glow. No text, no ground, no shadow, no other objects.
+```

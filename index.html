@@ -4665,7 +4665,8 @@ const PET_FORMS=[
    A:{idle:[0,1,2,3,4,5,6,7],walk:[8,9,10,11,12,13,14,15],attack:[16,17,18,19,20,21,22,23],hit:3,skill:[24,25,26,27,28,29,30,31],sk:4},D:{idle:.14,walk:.07,attack:.07,skill:.11},pv:[0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7,24,25,26,27,28,29,30,31]},
   {n:'Lunar Wolf',lv:50,cap:100,stars:3,sheet:"assets/pet2_f2.webp",fw:230,fh:262,nf:32,h:.74,foot:.094,   // v0.9x: Lunar Wolf nou (Marius #P11-#P14)
    A:{idle:[0,1,2,3,4,5,6,7],walk:[8,9,10,11,12,13,14,15],attack:[16,17,18,19,20,21,22,23],hit:3,skill:[24,25,26,27,28,29,30,31],sk:4},D:{idle:.14,walk:.07,attack:.07,skill:.11},pv:[0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7,24,25,26,27,28,29,30,31]},
-  {n:'Moon Guardian',lv:100,cap:150,stars:5,sheet:"assets/pet3_sheet.webp",fw:378,fh:250,h:.8,foot:.156,A:{idle:[0,1,2,3],walk:[4,5,6,7],attack:[8,9,10,11],hit:2,skill:[12,13,14,15],sk:3}},
+  {n:'Moon Guardian',lv:100,cap:150,stars:5,sheet:"assets/pet3_f3.webp",fw:230,fh:262,nf:32,h:.95,foot:.094,   // Moon Guardian nou (Marius #P15-#P18)
+   A:{idle:[0,1,2,3,4,5,6,7],walk:[8,9,10,11,12,13,14,15],attack:[16,17,18,19,20,21,22,23],hit:3,skill:[24,25,26,27,28,29,30,31],sk:4},D:{idle:.14,walk:.07,attack:.07,skill:.11},pv:[0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7,24,25,26,27,28,29,30,31]},
   {n:'Celestial Moon Wolf',lv:150,cap:300,stars:6,sheet:"assets/pet4_sheet.webp",fw:438,fh:215,h:.75,foot:.042,A:{idle:[0,1,2,3],walk:[4,5,6,7],attack:[8,9,10,11],hit:2,skill:[12,13,14,15],sk:2}}];
 const PET_MAX=300, PET_STARTER=150;   // v53: Lv.300, evolves at Lv.50 / 100 / 150
 const PET_EVO=[{pe:1500,gold:rnd2(goldCost(60)*15)},{pe:6000,gold:rnd2(goldCost(130)*15)},{pe:15000,gold:rnd2(goldCost(200)*15)}];   // cost to evolve from form i to i+1
@@ -4697,7 +4698,7 @@ function petBattleReset(){ if(!petOn()||away('pet')) return; if(!C.pt) petSync()
 /* a monster counts as "in the fight" only once it is fully on screen and has reached its place in the line */
 function onStage(t){ return !!t && !t.dead && t.x+t.el.offsetWidth*.92<=vw() && t.x<=slotX(Math.max(0,alive().indexOf(t)),t)+vw()*.06 }
 /* v0.78 MOON CLAW: efectul lui Marius (#P6, 8 cadre) desenat PE monstru, damage-ul la flash (cadrul 4) */
-const PETFX=[{sheet:"assets/fx_petclaw.webp",cols:4,rows:2,frames:8,fd:.055,impact:3,h:1.05}]; PETFX[1]=PETFX[0];
+const PETFX=[{sheet:"assets/fx_petclaw.webp",cols:4,rows:2,frames:8,fd:.055,impact:3,h:1.05}]; PETFX[1]=PETFX[2]=PETFX[0];
 function petFxOn(t){ const F=PETFX[P_.pet.f]; if(!F||!t.el||lowFx()) return 0;
   const mh=t.el.offsetHeight, fh=mh*F.h, fw=fh*.75, el=document.createElement('div'); el.className='ultfx petfx';
   el.style.cssText=`width:${fw}px;height:${fh}px;left:${t.x+(t.knock||0)+t.el.offsetWidth/2-fw/2}px;top:${t.el.offsetTop+(t.y||0)+mh*.5-fh*.5}px;background-image:url(${F.sheet});background-size:${F.cols*100}% ${F.rows*100}%`;
@@ -4707,7 +4708,7 @@ function petClaw(){ const live=alive().filter(onStage); if(!live.length||!C.hero
   live.slice(0,f>=1?2:1).forEach((t,j)=>{ const star=f>=3&&Math.random()<.2, d=Math.max(1,Math.round(pa*(star?3:1)*(j?.6:1)*rnd(.9,1.1))), w=petFxOn(t);
     const go=()=>{ if(!t.dead&&C.state==='fight') hitEnemy(t,d,star,false,'pet') }; w?setTimeout(go,w):go() }) }
 /* v0.81 LUNAR BARRIER: domul de lumină al lui Marius (#P7, 8 cadre) pe erou, scutul pornește la cadrul 5 */
-const PETSH=[{sheet:"assets/fx_petbarrier.webp",cols:4,rows:2,frames:8,fd:.08,impact:4,h:1.42,gy:450/512}]; PETSH[1]=PETSH[0];
+const PETSH=[{sheet:"assets/fx_petbarrier.webp",cols:4,rows:2,frames:8,fd:.08,impact:4,h:1.42,gy:450/512}]; PETSH[1]=PETSH[2]=PETSH[0];
 function petShFx(){ const F=PETSH[P_.pet.f]; if(!F||lowFx()||!heroEl) return 0;
   const hh=heroEl.offsetHeight, fh=hh*F.h, fw=fh*.75, el=document.createElement('div'); el.className='ultfx petfx';
   el.style.cssText=`width:${fw}px;height:${fh}px;left:${heroX()-fw/2}px;top:${heroEl.offsetTop+hh*PETSH_FOOT-fh*F.gy}px;background-image:url(${F.sheet});background-size:${F.cols*100}% ${F.rows*100}%`;

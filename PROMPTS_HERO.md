@@ -503,3 +503,14 @@ The dragon is FLYING, FACING RIGHT, side view, exactly the same size and the sam
 One full smooth wing flap that loops: 1) wings fully up (frame 1 of the reference), 2) wings a bit lower, 3) wings lower, 4) wings straight out to the sides, 5) wings fully down (frame 2 of the reference), 6) wings rising, 7) wings rising more, 8) wings almost fully up. Small even steps between frames so it loops smoothly from frame 8 back to frame 1. Mouth closed, the tail flame flickers a little.
 No text, no letters, no hero, crisp clean edges, nothing touching the frame borders.
 ```
+
+## #U10c – SMALL FIRE DRAGON SMOOTH FIRE BREATH (PREGĂTIT 1 dec, în paralel cu #U10b) – referință `art/ref/U10c_dragon_breath_ref.jpg` + `art/U10_dragon_anim.png`
+1536x1024, grilă 4×2, fond verde. Aripile stau la mijloc (nu bat), doar capul, gura și focul se mișcă.
+```
+#U10c – SMALL FIRE DRAGON smooth fire breath – Eternal Ascent. Glossy painted dark-fantasy mobile RPG style, chibi proportions, exactly the same small fire dragon as in the reference sheet: dark crimson scales with glowing orange cracks, small gold horns, gold armor plates with red gems, red gem crown on the forehead, orange bat wings, flame on the tail tip, cute-fierce face.
+Size 1536x1024, sprite sheet of 8 frames in a 4x2 grid (4 columns, 2 rows), each frame 384x512, flat pure green #00FF00 background, no grid lines, no numbers.
+The dragon is FLYING in the air, FACING RIGHT, side view, exactly the same size and the same body position in every frame as in the reference, wings spread up and holding still, only the head, mouth, chest glow and fire change:
+1) head pulled back, chest glowing orange, inhaling, 2) chest glowing brighter, 3) head moves forward, mouth opening, small sparks, 4) mouth wide open, fire starts coming out to the right, 5) strongest fire stream to the right, 6) fire stream still strong, 7) fire fading into sparks and smoke, 8) mouth closed, calm.
+Small even steps between frames. The fire stays inside the frame (about 150 px long at the strongest), not touching the border.
+No text, no letters, no hero, crisp clean edges, nothing touching the frame borders.
+```

@@ -29,3 +29,7 @@ Testat pe telefon 360 px (forma 1, forma 3 la EVOLVE, luptă cu toate 4 formele)
 
 ## #D3 – NEW DRONE POSTER (trimis 1 dec) – referință `art/ref/D3_drone_poster_ref.jpg` (`tools/make_ref_drone_poster.py`)
 Mărime: 1536x1024 (ca posterul vechi 960×640, 3:2). Aceeași așezare ca posterul vechi, dar cu dronele noi și nivelurile corecte (vechiul scria Lv.30/60/100 – greșit; corect Lv.1/50/100/150). În joc: fereastra NEW DRONE! (`droneUnlock`, `u-drone_poster`) → fișier nou `assets/ui/drone_poster2.webp`.
+✅ Poza #D3 primită (`art/drone/D3_drone_poster.png` → `assets/ui/drone_poster2.webp`, 1152×768; textele corecte Lv.1/50/100/150). ✅✅ **v0.90.0:** posterul nou în fereastra NEW DRONE!, cel vechi șters.
+
+## #D4 – DRONE SKILL ICONS (trimis 1 dec) – referință `art/ref/D4_drone_icons_ref.jpg` (`tools/make_ref_drone_icons.py`)
+1024x1024, 2×2 iconițe de 512×512 pe verde, ramă rotundă aurie (ca iconițele petului #P8): 1 ARCANE BOLT, 2 CHAIN SPARK, 3 FOCUS LENS, 4 ARCANE OVERDRIVE. Înlocuiesc SVG-urile din cod (`DSK_ICON`) pe pagina DRONES și în DRONE SKILLS → `assets/ui/drone/dsk_bolt|chain|lens|beam.webp`.

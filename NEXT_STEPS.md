@@ -53,6 +53,18 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 - 1 dec: **verificată pagina PETS** – petul nou e complet (4 forme, PET SKILLS, poster). Marius: „scoate amândouă + reface pagina mai fain”. ✅✅ **v0.125.0: PET COLLECTION scos** cu tot sistemul. ✅✅ **v0.127.0: pagina PETS nouă pe tot ecranul (#P24)** – fără file și fără MY PETS (detalii în `PROMPTS_PET.md`).
 
+## 🔍 VERIFICAREA REWORK-ULUI (1 dec, Marius: „vezi dacă am omis ceva”)
+Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBILE care n-au fost schimbate deloc de la mutarea din artefact (commit `90e79e7`). Ce e încă VECHI:
+- **Monștrii capitolelor 2-8 + dungeon-uri (~27 tipuri):** lizard, stalker, maw, geode, wolf, igolem, queen, scorp, magma, phoenix, golem, dwarf, cking, crawler, troll, bogking, clizard, vscorp, fwolf, lgolem, demon, pirate, prowler, coral, levi, sover, cart (`*_sheet.webp`). Doar capitolul 1 e nou.
+- **Ecranul de încărcare:** `loading_bg` (eroul vechi realist) + bara `loading_fill`; are încă butonul ANNOUNCEMENT (News e scos).
+- **Ecranul de luptă (HUD):** bara de sus `topbar2` (portretul vechi), ramele barelor HP/SHD ale eroului și ale monștrilor (`hb_*`), butoanele de jos CHARACTER / DUNGEONS (`btn_char`, `btn_dung` – eroul vechi), cifrele de damage `digits`.
+- **BAG:** fundalul (`bag_top/mid/bot/sl/sr`) + filtrele (`bf_*`). Fereastra itemului `is_bg`.
+- **DUNGEONS:** pagina `dg_bg`, filele `dg_tab`, `dg2_spire`, pagina ETERNAL SPIRE (`spire_bg` + `f_spire.jpg`), clasamentul `rank_board` (cu nume inventate).
+- **SALVAGE:** `salv_bg` + textul greșit („Melt items into Enhance Stones” – pietrele sunt scoase).
+- **Iconițe mici:** PET ESSENCE `ic_pet`, atacul de bază `sk_sword` (singura iconiță de skill veche), `ic_gear`, `lock`.
+- **Expedițiile** (după capitolul 1: `exp_bg`, `exr_bg`, Expedition Gear pe paginile PETS/DRONES) – sistem vechi încă pornit, de decis.
+- **Iconița aplicației** (provizorie, eroul vechi).
+
 **Lipsesc:** dronă: iconița meniului (vezi `PROMPTS_DRONE.md`), monștrii capitolului 2, iconița aplicației făcută de Marius (acum e provizorie).
 
 

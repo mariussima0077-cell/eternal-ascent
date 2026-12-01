@@ -97,6 +97,8 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - 1 dec, **v0.150.0: trecerea de la o etapă la alta FĂRĂ ECRAN NEGRU** (Marius) – după victorie eroul (cu petul și drona) iese alergând pe dreapta (`runOut`), apoi intră alergând din stânga la locul lui (`runIn`), harta nouă cu fade (`fieldFade`). Doar la înfrângere / retry / dungeon rămâne vălul negru. + **jetul de foc al dragonului mai mare și vizibil** (Marius: „nu am văzut flacăra”): dragonul stă acum deasupra capului eroului (`y=top-hh*.95`, `x1=hx-w*.55`), jetul cade pe monstru fără să treacă prin erou, mai gros (`DSTREAM.h .62`) și mai lung (`fd .09`).
 - 1 dec: prompturi #A1 iconița aplicației + #K1 bannerele KILL trimise (`PROMPTS_HERO.md`).
 
+- 1 dec, **v0.151.0: petul ÎN FAȚA eroului** (Marius: „pet să fie în față, eroul puțin în spate sau mai sus”) – petul jos, puțin înainte (`PET_DX` .26, `.arena .petw` z 64, bottom −3 % cellh), eroul mai sus în planul din spate (`.arena .knight` bottom +13 % cellh). Regula din `CLAUDE.md` actualizată.
+
 **Lipsesc (cu aspect provizoriu din cod):** bannerele KILL, pagina ETERNAL SPIRE (`openSpire`), monștrii capitolelor 3-8 (acum goblin/orc/boss), iconița aplicației.
 
 - 1 dec: **BOSS RUSH – monștrii noi** (Marius: „facem boss rush”) → planul în `PROMPTS_RUSH.md`: 3 boss-i (Molten Titan, Malzarek, Dreadtide) + 3 minioni, rețeta de la cap. 1. ✅ #B1 concept Molten Titan. ✅ #B2 walk. ✅ #B3 attack. ✅ #B4 MAGMA ERUPTION. ⏳ #B5 hit + death trimis.

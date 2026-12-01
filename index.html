@@ -146,7 +146,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.150.0';
+window.EA_VER='0.151.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -172,6 +172,7 @@ window.EA_VER='0.150.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -674,7 +675,10 @@ body.ingame .wrap,body.ingame .backdrop,body.ingame #btnSound{display:none}
 
 /* blend characters into each battlefield: per-field light set on .arena */
 .arena{--charf:none}
-.arena,.arena .knight{--charf:none!important}   /* v0.123: eroul ȘI monștrii (și tot ce e în luptă) își păstrează culorile originale – fără nuanța / conturul colorat al hărții (Marius: „glow verde”) */
+.arena,.arena .knight{--charf:none!important}
+/* v0.151 (Marius: „pet să fie în față, eroul puțin în spate / mai sus”): eroul un pic mai sus (în planul din spate), petul jos în față, peste erou */
+.arena .knight{bottom:calc(var(--ground) + var(--cellh)*.13)}
+.arena .petw{z-index:64;bottom:calc(var(--ground) - var(--cellh)*.03)}   /* v0.123: eroul ȘI monștrii (și tot ce e în luptă) își păstrează culorile originale – fără nuanța / conturul colorat al hărții (Marius: „glow verde”) */
 .arena .knight .body,.arena .gob .gimg{filter:var(--charf)}
 .arena .knight .shadow,.arena .gob .shadow{background:radial-gradient(ellipse,rgba(var(--shade,0,0,0),.6),rgba(var(--shade,0,0,0),.25) 45%,rgba(0,0,0,0) 72%)}
 .arena::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--ground) - 4dvh);height:16dvh;pointer-events:none;z-index:80;
@@ -3705,7 +3709,8 @@ function nextBattle(won,retry){
    după victorie eroul (cu petul și drona) iese alergând pe dreapta, apoi intră alergând din stânga la locul lui; harta nouă vine cu fade, fără negru. */
 const RUN={out:.75,in:.8};
 function runOut(done){ C.run={ph:'out',t:0,x0:C.hx,x1:vw()+cellW()*.7,done}; play('idle') }
-function runIn(){ C.run={ph:'in',t:0,x0:-cellW()*.6,x1:C.hx}; C.hx=C.run.x0; if(C.pt) C.pt.x=C.hx-cellW()*.66; if(C.dr_) C.dr_.x=C.hx-cellW()*.92 }
+const PET_DX=.26;
+function runIn(){ C.run={ph:'in',t:0,x0:-cellW()*.6,x1:C.hx}; C.hx=C.run.x0; if(C.pt) C.pt.x=C.hx+cellW()*PET_DX; if(C.dr_) C.dr_.x=C.hx-cellW()*.92 }
 function runStep(dt){ const R_=C.run; R_.t+=dt; const T=RUN[R_.ph], k=Math.min(1,R_.t/T), e=R_.ph==='out'?k*k:1-(1-k)*(1-k);
   C.hx=R_.x0+(R_.x1-R_.x0)*e; C.walkT=(C.walkT||0)+dt; setFrame(WALK[Math.floor(C.walkT/SKIN.walkD)%WALK.length]); heroBody.style.transform='';
   px(heroEl,heroX()-cellW()*HERO_CX); petStep(dt); droneStep(dt);
@@ -5247,7 +5252,7 @@ function petStep(dt){ if(!petOn()||away('pet')||!C.hero||!C.pt) return; const P=
       else if(P.cd<=0 && onStage(front)){ P.cd=petClawCd(); petPlay('attack') }
       else petPlay(C.walkT>0?'walk':'idle') } }
   else if(!busy) petPlay(C.run?'walk':'idle');
-  const w=petEl.offsetWidth, half=w*.25, tx=C.run?heroX()-cellW()*.66:Math.max(half+2,heroX()-cellW()*.66);
+  const w=petEl.offsetWidth, half=w*.25, tx=heroX()+cellW()*PET_DX;   // v0.151: petul în fața eroului
   P.x=P.x==null?tx:P.x+(tx-P.x)*Math.min(1,dt*5);
   P.br=(P.br||0)+dt; let lg=0;
   if(P.a==='attack'){ const pr=Math.min(1,(P.i+P.t/petDur(F,'attack'))/A.attack.length); lg=Math.sin(pr*Math.PI)*w*.12 }

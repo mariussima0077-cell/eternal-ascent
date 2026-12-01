@@ -4,6 +4,7 @@
 #sdLogin,#sdQuest,#sdShop,#sdFast,#sdGuard,#tbPlusGems,#tbPlusGold,#evLg{display:none!important}
 /* v0.89 (1 dec, Marius: „scoți EVENTS, NEWS și EMAIL”) */
 #sideAnn,#sideEvent,#sideMail,#btnAnn,#ldAnn{display:none!important}
+
 </style><style>/* ===== v0.103: HERO PAGE nouă (#H1). Toate pozițiile în % din poza 1024×1536 ===== */
 .cscreen{align-items:center}
 .cscreen::before{content:"";position:fixed;inset:-20px;z-index:-1;background:url(assets/ui/hero_pg2.webp) center/cover;filter:blur(14px) brightness(.4) saturate(1.2)}
@@ -115,7 +116,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.126.0';
+window.EA_VER='0.127.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -141,6 +142,9 @@ window.EA_VER='0.126.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
+
+
 
 
 
@@ -1810,7 +1814,7 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .panel-wrap::after,.xscreen::after,.petscreen::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   box-shadow:inset 0 0 0 2px rgba(232,194,122,.45),inset 0 0 0 6px rgba(10,5,12,.9),inset 0 0 0 7px rgba(232,194,122,.25),inset 0 0 90px rgba(0,0,0,.85)}
 .dgscreen{--pbg:url(assets/ui/dg_bg.webp)}.spirescreen{--pbg:url(assets/ui/spire_bg.webp)}.newsscreen{--pbg:url(assets/ui/news_bg.webp)}.itemscreen{--pbg:url(assets/ui/is_bg.webp)}
-.pskscreen{--pbg:url(assets/ui/pet/psk_page.webp)}.bagscreen{--pbg:url(assets/ui/bag_mid.webp)}.petscreen{--pbg:url(assets/ui/pet_bg2.webp)}
+.pskscreen{--pbg:url(assets/ui/pet/psk_page.webp)}.bagscreen{--pbg:url(assets/ui/bag_mid.webp)}.petscreen{--pbg:url(assets/ui/pet_bg3.webp)}
 .xscreen{overflow-y:auto;overscroll-behavior:contain;padding:var(--sat) 0 var(--sab)}
 .itemscreen,.pskscreen{background:var(--pagebg)!important}
 /* art pages: as big as the screen allows, never stretched, never cut */
@@ -2618,6 +2622,53 @@ button.ex-slot{cursor:pointer}
 .dsk.gd-m{align-items:center;gap:2cqw;padding:1.6cqw 2cqw;margin-bottom:1cqw}.dsk.gd-m.me{border-color:#8ff09a}
 .gd-st{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.4cqw;font:700 2.2cqw var(--display);color:#8a8098}.gd-st .ok{color:#8ff09a}.gd-st small{color:#9fdcff!important}
 .lvbtn#gbRank{display:block;margin:2cqw auto 0;font-size:2.6cqw;padding:1.4cqw 3cqw}
+
+/* v0.127 (#P24): pagina PETS nouă pe tot ecranul – assets/ui/pet_bg3.webp (728x1536), pozițiile în % din poză */
+.ps.ps3{background-image:url(assets/ui/pet_bg3.webp)!important;aspect-ratio:728/1536!important;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .474))!important}
+.petscreen:has(.ps3){--pbg:url(assets/ui/pet_bg3.webp)}
+.ps3 .p3t{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;text-shadow:0 2px 2px #000;color:#fff;font-family:var(--display)}
+.ps3 .p3-title{left:16%;top:5.2%;width:68%;height:4%;font-weight:900;font-size:7.4cqw;letter-spacing:.12em;color:#fff3cf;text-shadow:0 0 2cqw rgba(140,170,255,.9),0 .4cqw 0 #1a1440,0 .6cqw .6cqw #000}
+.ps3 .p3-x{left:89.4%;top:5.4%;width:9.2%;height:4.4%;border-radius:50%}
+.ps3 .p3-name{left:29%;top:14.3%;width:42%;height:2.9%;font-weight:900;font-size:4.6cqw;letter-spacing:.06em;color:#fff3cf;text-shadow:0 0 1.6cqw rgba(160,140,255,.8),0 .4cqw .4cqw #000}
+.ps3 .p3-stars{left:30%;top:17.6%;width:40%;height:2.4%;font-size:5cqw;color:#ffd24a;letter-spacing:.12em;text-shadow:0 0 1.4cqw rgba(255,200,60,.9),0 .3cqw .3cqw #000}
+.ps3 .p3-big{position:absolute;left:50%;translate:-50% 0;pointer-events:none;filter:drop-shadow(0 0 2.4cqw rgba(140,200,255,.6))}
+.ps3 .p3-big .petsprite{display:block;width:100%;height:100%}
+.ps3 .p3-big.locked .petsprite{filter:brightness(.12) saturate(0) drop-shadow(0 0 1px #9fd0ff)}
+.ps3 .p3-lock{position:absolute;left:50%;top:32%;translate:-50% -50%;font:900 4.6cqw/1.25 var(--display);color:#cfe3ff;text-align:center;text-shadow:0 .4cqw .6cqw #000;pointer-events:none}
+.ps3 .p3-arr{top:30.5%;width:11%;height:5.2%;border-radius:50%}.ps3 .p3-arr.l{left:3%}.ps3 .p3-arr.r{left:86%}
+.ps3 .p3-evo{position:absolute;top:53.8%;width:15.6%;height:7.4%;translate:-50% 0;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+.ps3 .p3-ec{position:absolute;inset:7%;border-radius:50%;overflow:hidden;display:block}
+.ps3 .p3-ec .petsprite{position:absolute;left:50%;bottom:4%;height:92%;width:auto;translate:-50% 0}
+.ps3 .p3-evo.on{box-shadow:0 0 0 .6cqw #ffd36a,0 0 3cqw rgba(255,200,90,.9)}
+.ps3 .p3-evo.lock .petsprite{filter:brightness(.2) saturate(0)}
+.ps3 .p3-evo span{position:absolute;left:50%;bottom:9%;translate:-50% 0;padding:.5cqw 1.6cqw;border-radius:99px;background:rgba(6,8,28,.78);box-shadow:0 0 0 .3cqw rgba(255,214,130,.5);white-space:nowrap;font:900 2.9cqw/1 var(--display);color:#fff;text-shadow:0 .3cqw .4cqw #000}
+.ps3 .p3-evo.lock span{color:#b6b9d6}
+.ps3 .p3-bar{left:6%;top:63.6%;width:88%;height:3.4%;justify-content:space-between;gap:2cqw;font-weight:900;font-size:4.4cqw}
+.ps3 .p3-bar b small{font-size:3.2cqw;color:#b9c4ff}
+.ps3 .p3-bar span{display:flex;align-items:center;gap:1.2cqw;color:#9ff0ff}.ps3 .p3-bar span small{font-size:3cqw;color:#cfd6ff}
+.ps3 .p3-bar i,.ps3 .p3-sk i{width:6cqw;height:6cqw;background-size:contain;background-repeat:no-repeat;flex:none}
+.ps3 .p3-h{top:71.2%;height:3%;width:40%;font-weight:900;font-size:5cqw;letter-spacing:.1em;color:#ffe9a8;text-shadow:0 0 1.4cqw rgba(255,200,90,.6),0 .4cqw .4cqw #000}.ps3 .p3-h.l{left:6%}.ps3 .p3-h.r{left:54%}
+.ps3 .p3-lv{left:6%;top:75.4%;width:40%;height:3%;gap:2cqw;font-weight:900;font-size:5.4cqw}
+.ps3 .p3-lv u{text-decoration:none;color:#ffcf4a}.ps3 .p3-lv em{font-style:normal;color:#7cf08a}
+.ps3 .p3-cost{left:6%;top:78.8%;width:40%;height:3%;gap:1.4cqw;font-weight:800;font-size:3.8cqw;color:#e8dcff}
+.ps3 .p3-cost i{width:5.4cqw;height:5.4cqw;background-size:contain;background-repeat:no-repeat}
+.ps3 .p3-cost b{font-size:5cqw;color:#fff}.ps3 .short{color:#ff7a6a!important}
+.ps3 .p3-cost.msg{font-size:3.4cqw;color:#ffd9a0;white-space:normal;text-align:center;line-height:1.15}
+.ps3 .p3-up{left:7%;top:82.7%;width:38%;height:3.7%;border-radius:1.4cqw;font-weight:900;font-size:5cqw;letter-spacing:.08em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)}
+.ps3 .p3-max{left:14%;top:87.1%;width:24%;height:2.7%;border-radius:1.2cqw;font-weight:900;font-size:3.8cqw;letter-spacing:.1em;color:#1c2240;text-shadow:0 .2cqw 0 rgba(255,255,255,.5)}
+.ps3 .off{filter:grayscale(.85) brightness(.65)}
+.ps3 .p3-ev{position:absolute;left:56%;top:74.6%;width:38%;height:10.6%;display:flex;flex-direction:column;justify-content:space-around}
+.ps3 .p3-ev div{display:flex;align-items:center;gap:1.8cqw;font:900 4.2cqw/1 var(--display);color:#e9e6ff;white-space:nowrap;text-shadow:0 .3cqw .4cqw #000}
+.ps3 .p3-ev div i{width:4.6cqw;height:4.6cqw;border-radius:50%;flex:none;border:.4cqw solid #7c86a8;display:grid;place-items:center;font:900 2.8cqw/1 sans-serif;font-style:normal;color:#fff}
+.ps3 .p3-ev div.done i{background:radial-gradient(circle at 40% 35%,#8cff8c,#17a52c);border-color:#d8ffd0}
+.ps3 .p3-ev div.cur i{background:radial-gradient(circle at 40% 35%,#fff6b0,#f4b51c);border-color:#fff1b0;box-shadow:0 0 1.6cqw rgba(255,200,60,.9)}
+.ps3 .p3-ev div small{font:700 2.5cqw/1 var(--display);color:#b9b4e0;letter-spacing:.04em}
+.ps3 .p3-evb{left:55.7%;top:85.9%;width:36.3%;height:3.6%;border-radius:1.4cqw;flex-direction:column;gap:.3cqw;font-weight:900;font-size:3.9cqw;letter-spacing:.02em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6);line-height:1}
+.ps3 .p3-evb small{font-size:2.6cqw;letter-spacing:0}
+.ps3 .p3-evb.go{animation:p3go 1.3s ease-in-out infinite}@keyframes p3go{50%{filter:brightness(1.25) drop-shadow(0 0 2cqw rgba(255,200,80,.9))}}
+.ps3 .p3-sk{left:5.5%;top:93.4%;width:51.5%;height:4.4%;border-radius:2cqw;gap:2cqw;font-weight:900;font-size:5.2cqw;letter-spacing:.1em;color:#eaf6ff;text-shadow:0 0 1.6cqw rgba(120,200,255,.9),0 .4cqw .4cqw #000}
+.ps3 .p3-pe{left:61%;top:93.4%;width:35%;height:4.4%;gap:2cqw;font-weight:900;font-size:5.4cqw}
+.ps3 .p3-pe i{width:7cqw;height:7cqw;background-size:contain;background-repeat:no-repeat}
 </style>
 
 <div class="loader" id="loader" role="progressbar" aria-label="Loading game files" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -5035,40 +5086,36 @@ document.getElementById('nwX').onclick=()=>{ sfxClick(); xHide(newsscreen) };
 
 /* ---------- PETS (drawn on the mockup; every number is live) ---------- */
 let petPage='info';
+/* v0.127 (#P24): pagina PETS nouă PE TOT ECRANUL (fundalul lui Marius assets/ui/pet_bg3.webp, 728x1536) – fără file, fără MY PETS */
 function renderPets(){ const pt=P_.pet, f=pt.f, F=PET_FORMS[f], cap=petCap(), view=petView??f, V=PET_FORMS[view];
   const pe=P_.pe||0, cost=petLvCost(pt.lv), atMax=pt.lv>=PET_MAX&&f>=3, atCap=pt.lv>=cap, evo=f<3?PET_EVO[f]:null, canUp=canPetUp();
-  const AR=1870/841, bh=22*V.h/.66*1.5/AR*.95, bw=bh*AR*V.fw/V.fh;
-  const tags=['Base Form','Evolved','Evolved','Final Form'];
-  const EVX=[[218,304],[326,416],[440,530],[555,647]];
-  const tabs=[['info',4.5,24.5],['up',30,23],['evo',54,21.5],['sk',76.5,21.5]];
+  const tags=['Base Form','Evolved','Evolved','Final Form'], EX=[16.2,38.8,61.4,83.8];
+  const bh=27*V.h/1.08, bw=bh*(1536/728)*(V.fw/V.fh);
+  psBox.classList.add('ps3');
   psBox.innerHTML=`
-    <div class="pz-tip" style="left:21.5%;top:76.95%;width:70%;height:3.4%"><span>Pets grow stronger by upgrading their level and evolving at <em>Lv.${PET_FORMS[1].lv}</em>, <em>Lv.${PET_FORMS[2].lv}</em> and <em>Lv.${PET_FORMS[3].lv}</em>.</span></div>
-    <b class="pz-t pz-pill">${fmt(pe)}</b><button class="hit3" id="psX" style="left:88.4%;top:9.2%;width:9.4%;height:4.2%;border-radius:50%" aria-label="Close"></button>
-    ${tabs.map(([k,l,w])=>`<button class="hit3 pz-tab ${petPage===k?'on':''}" data-pg="${k}" style="left:${l}%;width:${w}%" aria-label="${{info:'Pet info',up:'Upgrade',evo:'Evolve',sk:'Skills'}[k]}"></button>`).join('')}
-    <button class="pz-card" id="psCard" aria-label="${F.n}, level ${pt.lv}">${petSprite(f,false)}<b>Lv.${pt.lv}</b><span class="st">${'★'.repeat(F.stars)}</span><em>E</em></button>
-    <b class="pz-t pz-name">${V.n.toUpperCase()}</b><b class="pz-t pz-stars">${'★'.repeat(V.stars)}</b>
-    <div class="pz-big ${view>f?'locked':''}" style="height:${bh.toFixed(2)}%;width:${bw.toFixed(2)}%;top:${(42.4-bh*(1-V.foot)).toFixed(2)}%">${petSprite(view,true)}</div>
-    ${view>f?`<div class="pz-lock">🔒<br>EVOLVES AT LV.${V.lv}</div>`:''}
-    <button class="hit3 pz-arr" id="psL" style="left:23.8%" aria-label="Previous form"></button><button class="hit3 pz-arr" id="psR" style="left:69.2%" aria-label="Next form"></button>
-    ${PET_FORMS.map((x,i)=>`<button class="pz-evo ${i===view?'on':''} ${i>f?'lock':''}" data-ev="${i}" style="left:${(EVX[i][0]/8.41).toFixed(2)}%;width:${((EVX[i][1]-EVX[i][0])/8.41).toFixed(2)}%" aria-label="${x.n}, Lv.${x.lv}">${petSprite(i,false)}<span>Lv.${x.lv}</span></button>`).join('')}
-    <b class="pz-t pz-med">${fmt(pe)}</b>
-    <div class="pz-port">${petSprite(f,false)}</div>
-    <div class="pz-t pz-lv">Lv.${pt.lv} <u>»</u> <em>${atMax?'MAX':'Lv.'+(atCap?pt.lv:pt.lv+1)}</em></div>
-    ${atMax?`<div class="pz-t pz-cost msg">Max level reached</div>`:atCap?`<div class="pz-t pz-cost msg">Evolve to level past Lv.${cap}</div>`
-      :`<div class="pz-t pz-cost">COST: <i class="uimg u-ic_pet"></i><b class="${pe>=cost?'':'short'}">${fmt(cost)}</b></div>`}
-    <button class="hit3 pz-up" id="ppUp" ${canUp?'':'disabled'} aria-label="Upgrade"></button><button class="hit3 pz-max" id="ppMax" ${canUp?'':'disabled'} aria-label="Upgrade as many times as possible"></button>
-    ${canUp?'':'<i class="pz-off" style="left:7%;top:66.5%;width:41.6%;height:2.9%"></i>'}
-    <div class="pz-ev">${PET_FORMS.map((x,i)=>`<div class="${i<=f?'done':i===f+1?'cur':''}"><i>${i<=f?'✓':''}</i>Lv.${x.lv} <small>(${i===f?'CURRENT FORM':tags[i].toUpperCase()})</small></div>`).join('')}</div>
-    ${evo?`<button class="hit3 pz-evb ${canEvolve()?'go':''}" id="ppEvo" ${canEvolve()?'':'disabled'}>${atCap?`${canEvolve()?'':'🔒 '}EVOLVE <small><span class="${pe>=evo.pe?'':'short'}">${fmt(evo.pe)}</span> ✦ · <span class="${P_.gold>=evo.gold?'':'short'}">${fmt(evo.gold)}</span> gold</small>`:`🔒 REACH Lv.${cap}`}</button>`
-      :`<b class="pz-t pz-evb">FINAL FORM</b>`}
-    ${petPage==='up'?'<i class="pz-hl" style="left:3.6%;top:53.1%;width:47.4%;height:19.2%"></i>':petPage==='evo'?'<i class="pz-hl" style="left:51.6%;top:53.1%;width:45.2%;height:19.2%"></i>':''}`;
-  fitText(psBox.querySelector('.pz-name'),3.4);
+    <b class="p3t p3-title">PETS</b><button class="hit3 p3-x" id="psX" aria-label="Close"></button>
+    <b class="p3t p3-name">${V.n.toUpperCase()}</b><b class="p3t p3-stars">${'★'.repeat(V.stars)}</b>
+    <div class="p3-big ${view>f?'locked':''}" style="height:${bh.toFixed(2)}%;width:${bw.toFixed(2)}%;top:${(42.6-bh*(1-V.foot)).toFixed(2)}%">${petSprite(view,true)}</div>
+    ${view>f?`<div class="p3-lock">🔒<br>EVOLVES AT LV.${V.lv}</div>`:''}
+    <button class="hit3 p3-arr l" id="psL" aria-label="Previous form"></button><button class="hit3 p3-arr r" id="psR" aria-label="Next form"></button>
+    ${PET_FORMS.map((x,i)=>`<button class="p3-evo ${i===view?'on':''} ${i>f?'lock':''}" data-ev="${i}" style="left:${EX[i]}%" aria-label="${x.n}, Lv.${x.lv}"><i class="p3-ec">${petSprite(i,false)}</i><span>Lv.${x.lv}</span></button>`).join('')}
+    <div class="p3t p3-bar"><b class="p3-lvl">Lv.${pt.lv}<small>/${cap}</small></b><span><i class="uimg u-psk_claw"></i>${pctS(petAtkPct())} <small>ATK</small></span><span><i class="uimg u-psk_barrier"></i>${pctS(petShieldPct())} <small>SHIELD</small></span></div>
+    <b class="p3t p3-h l">UPGRADE</b><b class="p3t p3-h r">EVOLVE</b>
+    <div class="p3t p3-lv">${atCap?`Lv.${pt.lv} <em>${atMax?'MAX':'CAP'}</em>`:`Lv.${pt.lv} <u>»</u> <em>Lv.${pt.lv+1}</em>`}</div>
+    ${atMax?`<div class="p3t p3-cost msg">Max level reached</div>`:atCap?`<div class="p3t p3-cost msg">Evolve to level<br>past Lv.${cap}</div>`
+      :`<div class="p3t p3-cost">COST <i class="uimg u-ic_pet"></i><b class="${pe>=cost?'':'short'}">${fmt(cost)}</b></div>`}
+    <button class="hit3 p3t p3-up ${canUp?'':'off'}" id="ppUp" ${canUp?'':'disabled'} aria-label="Upgrade">UPGRADE</button><button class="hit3 p3t p3-max ${canUp?'':'off'}" id="ppMax" ${canUp?'':'disabled'} aria-label="Upgrade as many times as possible">MAX</button>
+    <div class="p3-ev">${PET_FORMS.map((x,i)=>`<div class="${i<=f?'done':i===f+1?'cur':''}"><i>${i<=f?'✓':''}</i>Lv.${x.lv} <small>${i===f?'CURRENT':tags[i].toUpperCase()}</small></div>`).join('')}</div>
+    ${evo?`<button class="hit3 p3t p3-evb ${canEvolve()?'go':'off'}" id="ppEvo" ${canEvolve()?'':'disabled'}>${atCap?`EVOLVE <small><span class="${pe>=evo.pe?'':'short'}">${fmt(evo.pe)}</span> · <span class="${P_.gold>=evo.gold?'':'short'}">${fmt(evo.gold)}</span> gold</small>`:`🔒 REACH Lv.${cap}`}</button>`
+      :`<b class="p3t p3-evb off">FINAL FORM</b>`}
+    <button class="hit3 p3t p3-sk" id="psSk" aria-label="Pet skills"><i class="uimg u-psk_claw"></i>PET SKILLS</button>
+    <div class="p3t p3-pe"><i class="uimg u-ic_pet"></i><b>${fmt(pe)}</b></div>`;
+  fitText(psBox.querySelector('.p3-name'),4.6);
   const q=id=>document.getElementById(id);
   q('psX').onclick=closePets;
   q('psL').onclick=()=>{ sfxClick(); petView=(view+3)%4; renderPets() }; q('psR').onclick=()=>{ sfxClick(); petView=(view+1)%4; renderPets() };
-  q('psCard').onclick=()=>{ sfxClick(); petView=null; renderPets() };
+  q('psSk').onclick=()=>{ sfxClick(); openPetSkills() };
   psBox.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{ sfxClick(); petView=+b.dataset.ev; renderPets() });
-  psBox.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{ sfxClick(); const p=b.dataset.pg; if(p==='sk'){ openPetSkills(); return } petPage=p; renderPets() });
   const up=n=>{ let k=0; while(canPetUp()&&(n===0||k<n)){ P_.pe-=petLvCost(P_.pet.lv); P_.pet.lv++; k++ }
     if(k){ saveP(); sfxShield(); renderPowerChip(); toast(k>1?`Pet +${k} levels · Lv.${P_.pet.lv}`:`Pet Lv.${P_.pet.lv}`); if(C.hero) refreshHeroStats() } renderPets() };
   q('ppUp').onclick=()=>up(1); q('ppMax').onclick=()=>up(0);
@@ -7511,7 +7558,7 @@ const STRETCH={
   nwBox:{art:'news_bg',ar:900/1009,rows:[[37.46,1],[52.53,1],[66.8,1]]},
   isBox:{art:'is_bg',ar:900/951,rows:[[15.98,.5],[34.91,1],[65.4,1],[83.28,.6]]},
   pfBox:{art:'profile_bg',ar:1229/1280,rows:[[21.25,.5],[39.14,1],[47.78,1],[61.82,1],[76.35,1],[91.24,.5]]},
-  psBox:{art:'pet_bg2',ar:841/1870,rows:[[74.6,1],[85.5,1]]},
+  /* psBox: v0.127 pagina PETS nouă pe tot ecranul – nu se mai întinde */
   arBox:{art:'art_bg',ar:941/1671,rows:[[28.49,1],[38.36,1],[47.94,1],[57.75,1],[67.5,1],[77.56,1],[86.0,1]]},
   rdBox:{art:'rd_bg',ar:1064/1478,rows:[[40.55,1],[56.9,.5],[72.9,1]]},
   exrBox:{art:'exr_bg',ar:1064/1478,rows:[[40.55,1],[56.9,.5],[72.9,1]]},

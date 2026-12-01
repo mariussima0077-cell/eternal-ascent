@@ -677,3 +677,26 @@ Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side 
 #63 – IGNIS, THE UNDYING PHOENIX CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 3 boss in the reference. The chapter 4 boss (The Burning Wastes): a huge majestic phoenix made of living fire, big wide wings of red, orange and gold flames, long flaming tail feathers, a proud head with a golden crest and glowing white-gold eyes, golden talons, a bright burning core in its chest (idea from the old pixel phoenix in the reference, redrawn majestic and scary in the new style). No green on it.
 Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 hovering idle with wings open, 2 flying forward, 3 wings spread wide releasing a burst of solar fire; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image (wings too), all at the same height. No text, no ground, no shadow, no other objects.
 ```
+✅ Conceptele capitolului 4 primite: `art/54_scorp_concept.png`, `art/58_magma_concept.png`, `art/63_phoenix_concept.png` (phoenixul: poza 1 și 3 sunt din față → în prompturi cerem mereu profil spre STÂNGA ca poza din mijloc).
+
+## #55 – LAVA SCORPION WALK (PREGĂTIT 1 dec) – referință `art/ref/55_scorp_walk_ref.jpg`
+```
+#55 – LAVA SCORPION WALK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same lava scorpion as in the reference (black volcanic rock shell, glowing orange lava cracks, orange crystal spikes on the back, two big pincers, curled segmented tail with a glowing molten stinger, glowing yellow eyes). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the tail too), same size in all frames, legs on the same ground line near the bottom of each cell. Do NOT draw lines between the cells.
+Animation: a fast scuttling walk cycle in place, facing LEFT, the legs moving in alternating waves, pincers bobbing, tail swaying a little, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
+```
+
+## #59 – MAGMA COLOSSUS WALK (PREGĂTIT 1 dec) – referință `art/ref/59_magma_walk_ref.jpg`
+```
+#59 – MAGMA COLOSSUS WALK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same Magma Colossus as in the reference (hulking giant of dark volcanic rock, glowing orange magma cracks, bright molten core in the chest, obsidian horns, glowing eyes and mouth, bronze bands on the huge rock fists, orange crystals, smoke and fire on the shoulders). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (smoke too), same size in all frames, feet on the same ground line near the bottom of each cell. Do NOT draw lines between the cells.
+Animation: a slow, very heavy stomping walk cycle in place, facing LEFT, big rock steps, fists swinging, smoke rising, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
+```
+
+## #64 – IGNIS PHOENIX FLY (PREGĂTIT 1 dec) – referință `art/ref/64_phoenix_walk_ref.jpg`
+În joc: phoenixul zboară (nu merge) – acesta e „walk”-ul lui.
+```
+#64 – IGNIS, THE UNDYING PHOENIX FLY – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same fire phoenix as in the reference (body of living fire, wings of red, orange and gold flame feathers, golden spiked halo above its head, golden armor on the chest and wings, golden talons, long flaming tail). Use the MIDDLE pose of the reference: side view, facing LEFT.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (wings, halo and tail too), same size in all frames, the bird at the same height in every frame.
+Animation: a smooth flying loop in place, facing LEFT, side view in every frame, the wings flapping down and up, tail flames waving, frame 8 leads back to frame 1. Fire red, orange and gold, NOT green. Do NOT draw lines between the cells. No text, no ground, no shadow, no other objects.
+```

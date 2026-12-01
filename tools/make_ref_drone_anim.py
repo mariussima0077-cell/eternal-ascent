@@ -9,7 +9,7 @@ TOP=100+40*len(notes)
 d.rectangle([0,0,W,TOP],fill=(30,28,34))
 d.text((24,22),f'#{num}  {title}',font=ImageFont.truetype(F,44),fill=(255,214,130))
 f=ImageFont.truetype(F,24)
-t=Image.open('art/drone/form1.png')
+import os; t=Image.open(os.environ.get('FORM','art/drone/form1.png'))
 for i in range(8):
     x0=(i%4)*384; y0=TOP+(i//4)*512
     d.rectangle([x0+2,y0+2,x0+381,y0+509],outline=(0,120,0),width=3)

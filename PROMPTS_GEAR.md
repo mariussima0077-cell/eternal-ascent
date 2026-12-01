@@ -25,3 +25,6 @@ No text, no letters, no numbers, no item inside the frames, no shadow on the bac
 
 ✅ Poza #G1 primită (`art/gear/G1_rarity_frames.png`) → `tools/cut_rarity_frames.py` → `assets/ui/fr_0..6.webp` (Normal..Transcendent, 256×256) + `fr_e.webp` (slotul gol, încă nefolosit – pentru pagina BAG nouă). Gaura fiecărei rame e pusă la 22 %–78 % din poză, deci toate ramele se aliniază la fel.
 ✅✅ **v0.132.0: ramele noi în joc** – peste iconița itemului peste tot (`.ibox .ifr`, inset −26 %, blocul CSS „v0.132”): BAG (cutiile micșorate la 82 % ca ornamentele să încapă), fereastra itemului, drop-urile, sloturile paginii eroului (`.s3fr`, inset −12 %). `frameOf(r)` = r (Limited → Transcendent).
+
+## v0.156.0 – echipamentul pe CAPITOLE (nu pe nivele)
+Regula lui Marius: toate gradele pot cădea din capitolul 1, dar cel mai slab grad din capitolul 2 e mai tare decât cel mai bun din capitolul 1 (și tot așa). Formula în `rollItem` (comentariul „v0.156”).

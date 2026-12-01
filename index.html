@@ -146,7 +146,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.155.0';
+window.EA_VER='0.156.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -172,6 +172,8 @@ window.EA_VER='0.155.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
+
 
 
 
@@ -4479,7 +4481,38 @@ const NAMES={weapon:['Blade','Longsword','Greatsword','Fang'],helm:['Helm','Viso
   amulet:['Pendant','Amulet','Talisman','Heart'],cape:['Cape','Mantle','Cloak','Shroud']};
 const PREF=['Worn','Knight\'s','Runed','Dragon','Eternal','Ascended','Transcendent'];
 function statScale(stat,ch){ return STAT[stat][1] ? (1+.12*Math.min(ch-1,24)) : (stat==='spd'?1+.06*(ch-1):incOf(ch-1)) }   // v53: % stats stop growing after chapter 25
+/* v0.156: ECHIPAMENT PE CAPITOLE (Marius) – nu pe nivele. Fiecare item are o „putere” (buget) = GB × 1,5^(cap-1) × grad × noroc.
+   Gradul merge de la ×1 (Normal) la ×1,27 (Transcendent), norocul ±3 %, capitolul ×1,5 → cel mai slab item din capitolul 2
+   (1,5×0,97 = 1,455) e mereu mai tare decât cel mai bun din capitolul 1 (1,27×1,03 = 1,31). Toate gradele pot cădea din capitolul 1.
+   Statisticile % (crit, CRT DMG, RES, SPD, Shield) au valori mici fixe pe grad și se scad din buget; restul bugetului = ATK / HP / DEF. */
+const GB=90, G_RSTEP=.045, G_ROLL=.03;
+const G_W={atk:8,hp:.5,def:6,spd:5,crit:1000,critDmg:300,res:800,atkPct:112,hpPct:110,defPct:24,shield:300};   // puterea unei unități (erou nivel 1, fără nimic)
+const G_FLAT={atk:1,hp:1,def:1};
+const MAIN2={weapon:[['atk',1]],helm:[['hp',1]],armor:[['def',.6],['hp',.4]],gloves:[['atk',1],['crit',.02]],boots:[['hp',1],['spd',4]],
+  ring:[['atk',1],['critDmg',.07]],amulet:[['hp',.5],['atk',.5]],cape:[['def',1],['res',.02]]};
+const SUBV={atk:1,hp:1,def:1,spd:1.5,crit:.005,critDmg:.02,res:.006,shield:.004}   // fără ATK % / HP % / DEF % (înmulțeau tot echipamentul → stricau ordinea pe capitole)
+, PCT_R=[1,1,1.1,1.2,1.3,1.4,1.5];
+const gearMul=(ch,r)=>incOf(ch-1)*(1+G_RSTEP*Math.min(r,6));
 function rollItem(slot,r,ch){
+  const rr=r===LTD?6:Math.min(r,6), sc=r===LTD?LIMITED_CH:ch, pr=PCT_R[rr];
+  const total=GB*gearMul(sc,rr)*(1-G_ROLL+Math.random()*2*G_ROLL), jit=()=>.9+Math.random()*.2;
+  const pool=Object.keys(SUBV).filter(k=>!MAIN2[slot].some(x=>x[0]===k));
+  const subK=pickN(pool,SUBN[rr]);
+  /* 1) părțile fixe (% și SPD): mici, cresc doar cu gradul (și încet cu capitolul) */
+  const fix=[]; MAIN2[slot].forEach(([k,b])=>{ if(!G_FLAT[k]) fix.push(['m',k,b*pr*(k==='spd'?statScale(k,sc):1)]) });
+  subK.forEach(k=>{ if(!G_FLAT[k]) fix.push(['s',k,SUBV[k]*pr*(k==='spd'?statScale(k,sc):1)*jit()]) });
+  let left=total-fix.reduce((a,[,k,v])=>a+v*G_W[k],0);
+  /* 2) restul bugetului: ATK / HP / DEF (subs plate ~15 % fiecare, restul pe principal) */
+  const flatSubs=subK.filter(k=>G_FLAT[k]), mainFlat=MAIN2[slot].filter(([k])=>G_FLAT[k]);
+  const subShare=Math.min(.45,flatSubs.length*.15), m=[], sub=[];
+  flatSubs.forEach(k=>sub.push([k,left*subShare/flatSubs.length/G_W[k]]));
+  mainFlat.forEach(([k,f])=>m.push([k,left*(1-subShare)*f/G_W[k]]));
+  fix.forEach(([w,k,v])=>(w==='m'?m:sub).push([k,v]));
+  P_.nid=(P_.nid||0)+1;
+  return {id:P_.nid,s:slot,r,ch:r===LTD?1:ch,m,sub,e:0,g:155,name:r===LTD?LIMITED[slot]:`${PREF[rr]} ${pick(NAMES[slot])}`} }
+/* puterea „pe hârtie” a unui item (aceeași pentru toți – se vede ordinea pe capitole) */
+function itemPow(it){ let p=0; const o=itemStats(it); for(const k in o) p+=o[k]*(G_W[k]||0); return Math.round(p) }
+function rollItem_old(slot,r,ch){
   const sc=r===LTD?LIMITED_CH:ch, roll=()=>r===LTD?1.05+Math.random()*.1:.9+Math.random()*.2;
   const m=MAIN[slot].map(([k,b])=>[k,b*RMULT[r]*statScale(k,sc)*roll()]);
   const pool=Object.keys(SUBBASE).filter(k=>!MAIN[slot].some(x=>x[0]===k));
@@ -4503,18 +4536,17 @@ function statLine(k,v){ return `${STAT[k][0]} +${fmtStat(k,v)}` }
 function iconHtml(it,extra=''){ return `<span class="ibox r${it.r} ${extra}" style="--rc:${RAR[it.r].c}"><i class="ic uimg u-it_${it.s}"></i><i class="ifr uimg u-fr_${frameOf(it.r)}"></i>${isEquipped(it)&&enhLv(it)?`<b class="enh">+${enhLv(it)}</b>`:''}<i class="ich">${it.r===LTD?'LTD':'Ch.'+it.ch}</i></span>` }
 function itemCard(it){ const s=itemStats(it);
   return `<div class="icard" style="--rc:${RAR[it.r].c}">${iconHtml(it)}<div class="iinfo"><div class="iname">${it.name}${isEquipped(it)&&enhLv(it)?` +${enhLv(it)}`:''}</div>
-    <div class="irar">${RAR[it.r].n} ${SLOT_NAME[it.s]} · Ch.${it.ch}</div>
+    <div class="irar">${RAR[it.r].n} ${SLOT_NAME[it.s]} · Ch.${it.ch} · Power ${fmt(itemPow(it))}</div>
     <div class="imain">${it.m.map(([k])=>statLine(k,s[k])).join(' · ')}</div>
     ${it.sub.length?`<div class="isub">${it.sub.map(([k])=>statLine(k,it.sub.filter(x=>x[0]===k).reduce((a,x)=>a+x[1],0)*(1+.04*enhLv(it)))).join('<br>')}</div>`:''}</div></div>` }
 
 /* drops */
-const DROP={normal:{p:.10,w:[88,10,1.8,.2,0,0,0]},minion:{p:.03,w:[95,4.5,.5,0,0,0,0]},mini:{p:1,w:[15,45,30,9,1,0,0]},boss:{p:1,w:[0,25,45,24,5,1,0]}};
+const DROP={normal:{p:.10,w:[80,14,4,1.5,.4,.08,.02]},minion:{p:.03,w:[95,4.5,.5,0,0,0,0]},mini:{p:1,w:[15,42,28,10,3.5,1,.5]},boss:{p:1,w:[0,22,40,25,9,3,1]}};   // v0.156: toate gradele pot cădea din capitolul 1 (Marius)
 function wpick(w){ let t=w.reduce((a,b)=>a+b,0)*Math.random(); for(let i=0;i<w.length;i++){ if((t-=w[i])<0) return i } return 0 }
 function dropItems(t,ch,mix){
-  if(!DG&&(t.rank==='mini'||t.rank==='boss')&&Math.random()<(t.rank==='boss'?1:.12)){   // v54: story bosses drop artifacts
-    const r=arRoll((ch-1)/(CH_MAX-1)+(t.rank==='boss'?.1:0)), i=Math.floor(Math.random()*ART_K.length); arFound('a',r,i,arGain('a',r,i)) }
+  /* v0.156: fără artefacte (scoase) */
   const d=DROP[t.rank||'normal']; let n=Math.random()<d.p?1:0; if(t.rank==='boss'&&Math.random()<.5) n++;
-  let w=d.w; if(mix&&t.rank==='boss') w=[0,10,40,35,12,2.5,.5]; else if(mix&&t.rank==='mini') w=[5,35,40,16,4,0,0];
+  let w=d.w; if(mix&&t.rank==='boss') w=[0,10,38,33,13,4,2]; else if(mix&&t.rank==='mini') w=[5,33,38,16,5,2,1];
   const x=t.x+t.el.offsetWidth/2;
   for(let i=0;i<n;i++){ const it=rollItem(pick(SLOTS),wpick(w),ch);
     setTimeout(()=>{ beam(x,it.r); const auto=false;
@@ -4765,6 +4797,7 @@ const P_=Object.assign({name:'Knight',level:1,xp:0,gems:100,gold:0,battle:1,ston
 if(!P_.bag)P_.bag=[]; if(!P_.eq)P_.eq={};
 /* v0.129 (1 dec, Marius: „păstrăm doar ce am creat”): o singură dată – echipamentul vechi și resursele vechi șterse. Rămân: gold, XP, pietrele de PROMOTION, PET ESSENCE, DRONE GEARS. */
 if(!P_.rw129){ P_.bag=[]; P_.eq={}; for(const k of ['gems','es','scr','gsc','arc','dve','rt','gue','ac','gc']) P_[k]=0; P_.rw129=1; try{ store.set('player',P_) }catch(e){} }
+if(!P_.rw155){ const re=it=>{ if(!it||it.g===155) return it; const n=rollItem(it.s,it.r,it.ch); n.id=it.id; return n }; P_.bag=(P_.bag||[]).map(re); for(const k in (P_.eq||{})) P_.eq[k]=re(P_.eq[k]); P_.rw155=1; try{ store.set('player',P_) }catch(e){} }   // v0.156: itemele vechi refăcute pe formula nouă (capitol + grad)
 
 /* ===== ULTIMATE: DRAGONFIRE WRATH =====
    Charges from your hits (+{perHit}%) and from hits you take (+{perHurt}%). A full bar is one charge;

@@ -102,3 +102,6 @@ Ca #P5/#P14 + aripile larg deschise la URLET MAX și o strălucire albastru-verd
 Descriere: „majestic silver-white wolf, final form: large crystal-blue and purple feather wings, a floating golden halo ring with a glowing crescent moon behind its head, starlight sparkles in its fur, rich gold armor with blue gems on chest, shoulders and legs, glowing light-blue eyes, blue crescent-moon mark on the forehead, long glowing comet-like tail”. Cel mai lat → lupul și mai mic în celulă.
 ✅ Poza #P19 primită (`art/pet/P19_celestial_idle.png`) → 1:1 → `art/pet/f4_idle/0-7.png`.
 ### #P20 – CELESTIAL MOON WOLF RUN (trimis 1 dec) – referință `art/ref/P20_celestial_run_ref.jpg`
+✅ Poza #P20 primită (`art/pet/P20_celestial_run.png`) → ×0,96 → `art/pet/f4_run/0-7.png`.
+### #P21 – CELESTIAL ATTACK (trimis 1 dec) – referință `art/ref/P21_celestial_attack_ref.jpg`
+Ca #P17 + o stea aurie mică la impact (forma 4 are STAR CLAW / CELESTIAL JUDGMENT: 20 % lovitură ×3).

@@ -15,3 +15,9 @@ Mecanica (damage, scut, niveluri) rămâne; se schimbă desenul, animațiile, ef
 
 ## #P1 – PET CONCEPT Moonlight Pup (trimis 1 dec) – referință `art/ref/P1_pet_concept_ref.jpg`
 Mărime: 1536x1024 (3 poze). În joc petul are ~60 % din înălțimea eroului.
+✅ Poza #P1 primită (`art/pet/P1_pet_concept.png`): poza 1 = stă gata de luptă spre dreapta (**referința pentru toate animațiile formei 1**), 2 = așezat, 3 = urlă la lună (bun pentru skill).
+
+Descrierea petului (la fel în toate prompturile): „small cute but brave chibi wolf pup, silver-white and pale lavender-grey fur, big glowing light-blue eyes, glowing blue crescent-moon mark on the forehead, blue glowing swirl marks on the body, big fluffy tail with glowing blue tips, ears with blue glowing inside, gold ornate collar with a big blue diamond crystal”.
+
+## #P2 – PET IDLE (trimis 1 dec) – referință `art/ref/P2_pet_idle_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, fond verde, spre DREAPTA, poza 1 din concept, buclă de respirație (8 = ca 1), picioarele pe aceeași linie.

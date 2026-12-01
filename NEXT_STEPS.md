@@ -91,7 +91,7 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 
 **Lipsesc (cu aspect provizoriu din cod):** pagina ETERNAL SPIRE (`openSpire`), monștrii capitolelor 2-8 (acum goblin/orc/boss), iconița aplicației.
 
-- 1 dec: **BOSS RUSH – monștrii noi** (Marius: „facem boss rush”) → planul în `PROMPTS_RUSH.md`: 3 boss-i (Molten Titan, Malzarek, Dreadtide) + 3 minioni, rețeta de la cap. 1. ✅ #B1 concept Molten Titan. ✅ #B2 walk. ⏳ #B3 attack trimis.
+- 1 dec: **BOSS RUSH – monștrii noi** (Marius: „facem boss rush”) → planul în `PROMPTS_RUSH.md`: 3 boss-i (Molten Titan, Malzarek, Dreadtide) + 3 minioni, rețeta de la cap. 1. ✅ #B1 concept Molten Titan. ✅ #B2 walk. ✅ #B3 attack. ⏳ #B4 MAGMA ERUPTION trimis.
 
 **Lista veche:** dronă: iconița meniului (vezi `PROMPTS_DRONE.md`), monștrii capitolului 2, iconița aplicației făcută de Marius (acum e provizorie).
 

@@ -21,3 +21,8 @@ Stilul de bază (în toate prompturile): „small cute chibi magic-tech drone, p
 
 ## #D2 – DRONE PAGE nouă (remake total, trimis 1 dec) – referință `art/ref/D2_drone_page_ref.jpg` (`tools/make_ref_drone_page.py`)
 Mărime: 1024x1536 (portret). Pagina veche `assets/ui/drone_bg.webp` e 841×1870 (cu „MY DRONES 1/5” – greșit, avem o dronă cu 4 forme) → pagina nouă: titlu, X, vitrina mare cu piedestal (drona pusă din cod, săgeți < > pentru forme), rândul EVOLUȚIEI (4 sloturi rotunde unite), bara de nivel + statistici, panoul UPGRADE (cost + buton mare + MAX), panoul SKILLS (4 sloturi), contorul DRONE GEARS. Toate plăcile GOALE – textul, drona, iconițele le pune codul. Pe telefon: lățimea 100 %, ce rămâne sus/jos se completează din marginile pozei.
+✅ Poza #D2 primită (`art/drone/D2_drone_page.png` → `assets/ui/drone_bg2.webp`, 1024×1535).
+✅✅ **v0.86.0 (1 dec): drona nouă în joc** – cele 4 forme (`assets/drone_f1..4.webp`, o poză fiecare, plutirea din cod; în luptă `s` = .42/.58/.62/.74 × `--cellh`) + **pagina DRONES nouă** (`renderDrones`): titlul + stelele, vitrina cu drona pe piedestal (săgeți < >), rândul EVOLUȚIEI (cele 4 forme, apeși = le vezi, cele blocate negre cu Lv.), bara de nivel + ATK / BOLT, UPGRADE (Lv → Lv, cost în gears, butoanele UPGRADE/EVOLVE + MAX), SKILLS (4 rânduri, apeși = detaliile), DRONE GEARS, butonul DRONE HANGAR mutat jos. Planșele vechi `drone1..4_sheet.webp` și `drone_bg.webp` șterse.
+Testat pe telefon 360 px (forma 1, forma 3 la EVOLVE, luptă cu toate 4 formele), 0 erori.
+
+## Urmează: #D3 poster NEW DRONE (fereastra când se deblochează drona, acum `drone_poster.webp` vechi) → #D4 iconițele celor 4 skilluri (acum SVG din cod) → animațiile formei 1 (idle plutire, atac ARCANE BOLT, proiectil, impact).

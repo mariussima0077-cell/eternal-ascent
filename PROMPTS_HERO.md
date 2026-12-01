@@ -700,3 +700,25 @@ Animation: a slow, very heavy stomping walk cycle in place, facing LEFT, big roc
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (wings, halo and tail too), same size in all frames, the bird at the same height in every frame.
 Animation: a smooth flying loop in place, facing LEFT, side view in every frame, the wings flapping down and up, tail flames waving, frame 8 leads back to frame 1. Fire red, orange and gold, NOT green. Do NOT draw lines between the cells. No text, no ground, no shadow, no other objects.
 ```
+✅ Walk cap. 4 primite (`art/55_scorp_walk.png`, `59_magma_walk.png`, `64_phoenix_walk.png`) → `art/mon/scorp_walk/`, `magma_walk/`, `phoenix_walk/`.
+
+## #56 – LAVA SCORPION ATTACK (PREGĂTIT 1 dec) – referință `art/ref/56_scorp_attack_ref.jpg`
+```
+#56 – LAVA SCORPION ATTACK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same lava scorpion as in the reference and in its walk sheet (black volcanic rock shell, glowing orange lava cracks, orange crystal spikes, two big pincers, curled tail with a glowing molten stinger, glowing yellow eyes). Use the RIGHT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the tail too), same size as the walk, legs on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 standing · 2 pincers raised, tail pulling back · 3 the stinger glowing brighter · 4 tail swinging forward · 5 IMPACT: the molten stinger strikes far to the LEFT over its head, orange fire sparks and a lava splash · 6 stinger still forward · 7 tail pulling back · 8 back to standing (same as walk frame 1). No text, no ground, no shadow, no other objects.
+```
+
+## #60 – MAGMA COLOSSUS ATTACK (PREGĂTIT 1 dec) – referință `art/ref/60_magma_attack_ref.jpg`
+```
+#60 – MAGMA COLOSSUS ATTACK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same Magma Colossus as in the reference and in its walk sheet (hulking giant of dark volcanic rock, glowing orange magma cracks, bright molten core, obsidian horns, glowing eyes and mouth, bronze bands on the huge rock fists, smoke and fire on the shoulders). Use the LEFT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (smoke too), same size as the walk, feet on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 standing · 2 the front fist starts glowing with magma · 3 pulling the fist back · 4 leaning forward · 5 IMPACT: a huge burning rock punch far to the LEFT, lava splash and fire sparks · 6 fist still forward · 7 pulling back · 8 back to standing (same as walk frame 1). No text, no ground, no shadow, no other objects.
+```
+
+## #65 – IGNIS PHOENIX ATTACK (PREGĂTIT 1 dec) – referință `art/ref/65_phoenix_attack_ref.jpg`
+```
+#65 – IGNIS, THE UNDYING PHOENIX ATTACK – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same fire phoenix as in the reference and in its fly sheet (body of living fire, wings of red, orange and gold flame feathers, golden spiked halo, golden armor, golden talons, long flaming tail). Side view, facing LEFT in every frame, like the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (wings, halo and tail too), same size as the fly sheet, the bird at the same height.
+Animation: 1 flying · 2 wings pulling up high, head back · 3 beak opening, fire gathering in the throat · 4 wings beating down · 5 IMPACT: it spits a big fireball / blast of flame far to the LEFT · 6 the flame fading · 7 wings rising again · 8 back to flying (same as fly frame 1). Fire red, orange and gold, NOT green. Do NOT draw lines between the cells. No text, no ground, no shadow, no other objects.
+```

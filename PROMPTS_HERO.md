@@ -323,6 +323,8 @@ IMPORTANT: ALL plates, slots, boxes and buttons EMPTY – no text, no numbers, n
 Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone and dark metal frames with gold trim, small red gems and glowing purple runes, matching a chibi knight hero in black-gold armor with a red cape. Top: wide ornate title plate with a dark tower emblem, small round X close button on its right. Under it: 3 ornate tab card frames side by side. Then a BIG ornate showcase window frame whose inside is PURE FLAT GREEN #00FF00 (the dungeon picture is added by code). Under it: a wide empty info plate, then a thinner empty plate, and at the bottom a big gold button.
 IMPORTANT: ALL plates, tabs and buttons EMPTY – no text, no numbers, no letters, no icons (the game adds them); the inside of the showcase window is pure green. Clean edges, high detail, no watermark.
 ```
+⚠ 1 dec: Marius a trimis #R6 în 2 chaturi. Chatul BAG a pus prima variantă în v0.133.0 (`art/res/R6_dungeons.png` → `dg_bg3.webp`). A doua variantă (cu torțe, panglici roșii) e păstrată în `art/res/R6_dungeons_v2.png`, nefolosită – de schimbat doar dacă o vrea Marius (pozițiile din cod trebuie mutate).
+
 
 ✅ #R4 / #R5 / #R6 primite (`art/res/R4_bag.png`, `R5_item.png`, `R6_dungeons.png`). **v0.133.0:**
 - **BAG** (`assets/ui/bag_bg.webp` 746×1536, x 139–885): `renderBag()` rescris (`.bg4`, `.b4-*`): titlu, X, contor, AUTO EQUIP, 9 filtre (ALL + iconițele `it_*`), grila cu itemele, DROP RATES, CLOSE. Pe tot ecranul.

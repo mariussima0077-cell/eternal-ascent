@@ -29,7 +29,16 @@ Lecție pentru următoarele hărți: în prompt cerem clar „the flat walkable 
 
 v0.76.0: efectele vechi `rays` / `ring` / `lava` (puse pe pozele vechi) se șterg acum și ele la hărțile noi – apăreau încă peste harta 1 (ex. inelul de la Blood Moon Arena).
 
-### #M5 – BATTLE MAP 5 „FROZEN THRONE” (cap. 6: `ice1..3`) – 1024x1536 (portret) – trimis 1 dec – ref `art/ref/M5_map5_ice_ref.jpg`
+### #M5 – BATTLE MAP 5 „FROZEN THRONE” (cap. 6: `ice1..3`) – 1024x1536 (portret) – ✅ primit 1 dec – ref `art/ref/M5_map5_ice_ref.jpg`
 ```
 #M5 BATTLE MAP 5 – FROZEN THRONE. Game battle background for a mobile fantasy RPG, portrait 1024x1536. Style: exactly like the attached MAP 1, MAP 3 and MAP 4 – bright, glossy, hand-painted chibi-fantasy mobile game art, rich colors, soft glowing light, clean shapes, high detail. SIDE VIEW (like a 2D side-scroller), NOT perspective: the walkable ground is a FLAT horizontal strip across the WHOLE width from 70% to 90% of the image height (heroes and monsters walk left-right on it, feet at 85% from the top); below 90% only a little foreground (snowy rocks, small ice crystals). Theme: the frozen kingdom of the Frost Queen – a night sky with a green-blue aurora, a tall ice castle with a glowing throne tower in the distance, frozen waterfalls, snowy pine trees, big blue ice crystals, gentle falling snow, packed snow and smooth blue ice floor as the flat ground. Keep the top 12% and the left/right edges calm and simple (menu icons go there). No characters, no monsters, no text, no UI.
+```
+
+v0.78.0: `ownAir` = harta nouă păstrează aerul capitolului (zăpadă la gheață, scântei la lavă etc.); celelalte iau aerul satului.
+⚠ în v0.76.0 (commit-ul cu petul) `index.html` avea rămas un conflict git (`<<<<<<< Updated upstream` la `EA_ASSETS`) → jocul nu pornea. Reparat. Înainte de push: `grep -n "^<<<<<<<" index.html` trebuie să nu dea nimic.
+
+### #M6 – BATTLE MAP 6 „CRYSTAL MINES” (cap. 7: `gem1..3`) – 1024x1536 (portret) – trimis 1 dec – ref `art/ref/M6_map6_mines_ref.jpg`
+Diferit de #M3 (peștera albastru-mov): aici minele abandonate, cristale verzi-aurii și roz, șine, vagonete, schele.
+```
+#M6 BATTLE MAP 6 – CRYSTAL MINES. Game battle background for a mobile fantasy RPG, portrait 1024x1536. Style: exactly like the attached MAP 1, MAP 4 and MAP 5 – bright, glossy, hand-painted chibi-fantasy mobile game art, rich colors, soft glowing light, clean shapes, high detail. SIDE VIEW (like a 2D side-scroller), NOT perspective: the walkable ground is a FLAT horizontal strip across the WHOLE width from 70% to 90% of the image height (heroes and monsters walk left-right on it, feet at 85% from the top); below 90% only a little foreground (rocks, small gems). Theme: an abandoned dwarven gem mine – a huge warm-lit cavern with tall wooden scaffolds and ladders, mine rails and old minecarts full of gems on upper ledges, big glowing emerald-green, golden and pink crystals, hanging oil lamps, gold dust in the air, a giant geode glowing in the far background, flat wooden planks over packed earth as the flat ground. Keep the top 12% and the left/right edges calm and simple (menu icons go there). No characters, no monsters, no text, no UI.
 ```

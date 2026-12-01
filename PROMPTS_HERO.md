@@ -789,3 +789,84 @@ Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side 
 #77 – ISOLDE, THE FROST QUEEN CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 4 boss in the reference. The chapter 6 boss (The Frozen Throne): a beautiful but cold and menacing ice queen, long silver-white hair, pale blue skin, glowing icy blue eyes, a tall crown of ice crystals, a long flowing royal gown of deep blue and white with white fur trim and ice crystal shards, large wings of sharp ice crystals on her back, holding a tall silver staff topped with a big glowing snowflake crystal, snowflakes floating around her (idea from the old pixel frost queen in the reference, redrawn majestic and scary in the new style). No green on her.
 Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all in side view facing LEFT: 1 standing idle holding the staff, 2 gliding forward, 3 raising the staff to summon a blizzard; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image (wings and staff too), feet on the same ground line. No text, no ground, no shadow, no other objects.
 ```
+
+✅ Conceptele cap. 6 primite (1 dec): `art/68_wolf_concept.png`, `art/72_igolem_concept.png`, `art/77_queen_concept.png` (Isolde privea spre DREAPTA → oglindită pentru referințe; originalul `77_queen_concept_orig.png`). Marius a cerut toate prompturile deodată (walk, attack, skill, hit+death) → referințele cu `tools/make_ref_pose.py`.
+
+## #69 – FROST WOLF WALK – referință `art/ref/69_wolf_walk_ref.jpg`
+```
+#69 – FROST WOLF WALK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same frost wolf as in the reference (thick white and pale-blue fur, sharp blue ice crystals along its back and tail, glowing blue rune diamond on the shoulder, dark claws, icy fangs, glowing cold blue eyes). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the tail and ice spikes too), same size in all frames, paws on the same ground line near the bottom of each cell. Do NOT draw lines between the cells.
+Animation: a fast aggressive running cycle in place, facing LEFT, legs stretching and gathering like a real wolf gallop, head low and snarling, tail flowing, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
+```
+
+## #70 – FROST WOLF ATTACK – referință `art/ref/70_wolf_attack_ref.jpg`
+```
+#70 – FROST WOLF ATTACK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same frost wolf as in the reference and in its walk sheet (thick white and pale-blue fur, sharp blue ice crystals along its back and tail, glowing blue rune diamond on the shoulder, dark claws, icy fangs, glowing cold blue eyes). Use the RIGHT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell, same size as the walk, paws on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 standing, growling · 2 crouching low, ready to jump · 3 jumping forward · 4 in the air, jaws wide open, claws out · 5 IMPACT: a savage bite far to the LEFT, a burst of white-blue frost shards from the jaws · 6 landing, jaws closing · 7 stepping back · 8 back to standing (same as walk frame 1). Ice white and blue, NOT green. No text, no ground, no shadow, no other objects.
+```
+
+## #71 – FROST WOLF HIT + DEATH – referință `art/ref/71_wolf_death_ref.jpg`
+```
+#71 – FROST WOLF HIT + DEATH – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same frost wolf as in the reference and in its walk sheet (thick white and pale-blue fur, sharp blue ice crystals along its back and tail, glowing blue rune diamond on the shoulder, dark claws, glowing cold blue eyes). Use the LEFT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell, same size as the walk, on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 hit – flinches back, yelping, small ice chips · 2 back to standing · 3 big hit – knocked back, head thrown up · 4 staggering, legs buckling · 5 falling on its side · 6 lying on its side, the ice crystals cracking · 7 the ice crystals shattering into small pieces, the eyes fading · 8 lying still, dead, no glow in the eyes, a little frost mist. No text, no ground, no shadow, no other objects.
+```
+
+## #73 – GLACIAL SENTINEL WALK – referință `art/ref/73_igolem_walk_ref.jpg`
+```
+#73 – GLACIAL SENTINEL WALK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same ice golem as in the reference (body of dark blue stone with glowing blue ice cracks, heavy silver-steel armor plates with rivets, glowing blue rune diamond on the chest and belt, one huge fist encased in a giant clear-blue ice crystal, jagged ice spikes on the shoulders and head, glowing white-blue eyes). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (ice spikes too), same size in all frames, feet on the same ground line near the bottom of each cell. Do NOT draw lines between the cells.
+Animation: a slow, very heavy stomping walk cycle in place, facing LEFT, big steps, the ice fist swinging, cold white-blue mist rising, frame 8 leads back to frame 1. Mist white and blue, NOT green. No text, no ground, no shadow, no other objects.
+```
+
+## #74 – GLACIAL SENTINEL ATTACK – referință `art/ref/74_igolem_attack_ref.jpg`
+```
+#74 – GLACIAL SENTINEL ATTACK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same ice golem as in the reference and in its walk sheet (dark blue stone body with glowing blue ice cracks, heavy silver-steel armor plates with rivets, glowing blue rune diamond on the chest, one huge fist encased in a giant clear-blue ice crystal, ice spikes on the shoulders and head, glowing white-blue eyes). Start from the LEFT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell, same size as the walk, feet on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 standing · 2 the ice fist starts glowing brighter · 3 pulling the ice fist back · 4 leaning forward · 5 IMPACT: a huge ice-fist punch far to the LEFT, a burst of white-blue ice shards and frost · 6 fist still forward · 7 pulling back · 8 back to standing (same as walk frame 1). Ice white and blue, NOT green. No text, no ground, no shadow, no other objects.
+```
+
+## #75 – GLACIAL SENTINEL – GLACIAL ARMOR – referință `art/ref/75_igolem_skill_ref.jpg`
+În joc: la ~7 s lovește pământul (lovitură grea), apoi se acoperă cu gheață și primește 60 % mai puțin damage 5 s; impactul la cadrul 5.
+```
+#75 – GLACIAL SENTINEL – GLACIAL ARMOR – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same ice golem as in the reference and in its walk sheet (dark blue stone body with glowing blue ice cracks, heavy silver-steel armor plates with rivets, glowing blue rune diamond on the chest, one huge fist encased in a giant clear-blue ice crystal, ice spikes on the shoulders and head, glowing white-blue eyes). Use the RIGHT pose of the reference (ice fist raised).
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (ice too), same size as the walk, on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 standing · 2 the chest rune glows bright blue · 3 raising the ice fist high · 4 fist high over the head, roaring · 5 IMPACT: slamming the ice fist into the ground in front of him to the LEFT – sharp ice spikes burst up and a ring of frost · 6 thick clear-blue ice armor starts growing over his body · 7 his whole body covered in shining ice armor plates, frost sparkles · 8 standing tall in the full ice armor. Ice white and blue, NOT green. No text, no ground, no shadow, no other objects.
+```
+
+## #76 – GLACIAL SENTINEL HIT + DEATH – referință `art/ref/76_igolem_death_ref.jpg`
+```
+#76 – GLACIAL SENTINEL HIT + DEATH – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same ice golem as in the reference and in its walk sheet (dark blue stone body with glowing blue ice cracks, heavy silver-steel armor plates with rivets, glowing blue rune diamond on the chest, one huge fist encased in a giant clear-blue ice crystal, ice spikes on the shoulders and head). Use the LEFT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell, same size as the walk, on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 hit – recoils, stone chips and ice sparks · 2 back to standing · 3 big hit – the chest rune cracks and flickers · 4 staggering, the ice fist cracking · 5 falling to its knees · 6 collapsing backward to the RIGHT, the body breaking apart · 7 a pile of dark stones, armor plates and broken ice · 8 a still pile of stones and ice shards, no glow, a little frost mist. No text, no ground, no shadow, no other objects.
+```
+
+## #78 – ISOLDE WALK (glide) – referință `art/ref/78_queen_walk_ref.jpg`
+```
+#78 – ISOLDE, THE FROST QUEEN WALK – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same frost queen as in the reference (long silver-white hair, pale skin, glowing icy blue eyes, tall crown of blue ice crystals, long royal gown of deep blue and white with white fur trim and snowflake patterns, large wings of sharp blue ice crystals, tall silver staff topped with a big glowing snowflake crystal). Use the MIDDLE pose of the reference: side view, facing LEFT.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (wings, staff and gown too), same size in all frames, the bottom of the gown on the same ground line near the bottom of each cell. Do NOT draw lines between the cells.
+Animation: a slow elegant gliding walk cycle in place, facing LEFT, the gown and fur flowing, hair waving, the staff moving a little with each step, small snowflakes, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
+```
+
+## #79 – ISOLDE ATTACK – referință `art/ref/79_queen_attack_ref.jpg`
+```
+#79 – ISOLDE, THE FROST QUEEN ATTACK – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same frost queen as in the reference and in her walk sheet (long silver-white hair, pale skin, glowing icy blue eyes, tall crown of blue ice crystals, long royal gown of deep blue and white with white fur trim, large wings of sharp blue ice crystals, tall silver staff topped with a big glowing snowflake crystal). Start from the RIGHT pose of the reference. Side view, facing LEFT.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (wings and staff too), same size as the walk, on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 standing · 2 the snowflake on the staff glows brighter · 3 pulling the staff back · 4 swinging the staff forward · 5 IMPACT: the staff points to the LEFT and shoots a sharp burst of ice shards and frost · 6 the staff still forward, frost sparkles · 7 pulling the staff back · 8 back to standing (same as walk frame 1). Ice white and blue, NOT green. No text, no ground, no shadow, no other objects.
+```
+
+## #80 – ISOLDE – BLIZZARD – referință `art/ref/80_queen_skill_ref.jpg`
+În joc: la ~8 s lovitură grea, eroul ÎNGHEȚAT 2 s și ultimate-ul pierde 50 % din încărcare; impactul la cadrul 6.
+```
+#80 – ISOLDE, THE FROST QUEEN – BLIZZARD – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same frost queen as in the reference and in her walk sheet (long silver-white hair, pale skin, glowing icy blue eyes, tall crown of blue ice crystals, long royal gown of deep blue and white with white fur trim, large wings of sharp blue ice crystals, tall silver staff topped with a big glowing snowflake crystal). Use the LEFT pose of the reference (staff raised). Side view, facing LEFT.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (wings, staff and the storm too), same size as the walk, on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 standing · 2 the ice wings spread wide, the crown glows · 3 raising the staff high, snowflakes gathering · 4 the staff over her head, a swirling ring of snow and ice around her · 5 the storm grows bigger, her hair and gown blown by the wind · 6 IMPACT: she thrusts the staff to the LEFT and a huge blizzard wave of snow and ice shards blasts forward · 7 the snow settling, sparkles · 8 back to standing. Snow white and ice blue, NOT green. No text, no ground, no shadow, no other objects.
+```
+
+## #81 – ISOLDE HIT + DEATH – referință `art/ref/81_queen_death_ref.jpg`
+```
+#81 – ISOLDE, THE FROST QUEEN HIT + DEATH – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same frost queen as in the reference and in her walk sheet (long silver-white hair, pale skin, glowing icy blue eyes, tall crown of blue ice crystals, long royal gown of deep blue and white with white fur trim, large wings of sharp blue ice crystals, tall silver staff topped with a big glowing snowflake crystal). Start from the RIGHT pose of the reference. Side view, facing LEFT.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell, same size as the walk, on the same ground line. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 hit – recoils, ice sparks · 2 back to standing · 3 big hit – the crown cracks, she clutches her chest · 4 staggering, the ice wings cracking, the staff falling · 5 falling to her knees · 6 her body turning into ice, cracks spreading · 7 shattering into a burst of ice shards and snowflakes · 8 only a small pile of ice shards, the crown and the snowflake staff on the ground, a little frost mist. No text, no ground, no shadow, no other objects.
+```

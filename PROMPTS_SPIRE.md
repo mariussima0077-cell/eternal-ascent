@@ -109,3 +109,19 @@ Animation: a slow, heavy, powerful walk cycle in place, facing LEFT, big stompin
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the staff and the floating crystals too), same size in all frames, feet on the same ground line near the bottom of each cell.
 Animation: a slow, menacing walk cycle in place, facing LEFT, steady steps, the robe and cape flowing, the staff held forward and tapping the ground, the floating crystals bobbing and glowing, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
 ```
+
+✅ #S9 Warden walk (`art/spire/S9_warden_walk.png`) + #S14 Archon walk (`art/spire/S14_archon_walk.png`) primite.
+
+## #S10 – SPIRE WARDEN ATTACK (PREGĂTIT 1 dec) – referință `art/ref/S10_warden_attack_ref.jpg` (poza din dreapta), impact cadrul 5
+```
+#S10 – SPIRE WARDEN ATTACK – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Spire Warden as in the reference and in its walk sheet (huge living armor of dark purple-black cracked stone with thick gold trim, glowing purple energy cracks, horned helmet with a crown of purple crystals and two glowing purple eyes, glowing purple crystal heart in the chest, torn royal purple cape, floating purple rune stones, giant stone-and-gold rune greatsword with a glowing purple edge). Use the RIGHT pose of the reference for the raised sword.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the greatsword too), same size as the walk, feet on the same ground line near the bottom of each cell.
+Animation facing LEFT: 1 standing ready, greatsword low in front · 2 lifting the greatsword with both hands · 3 greatsword raised high above the head, crystals blazing · 4 starting the huge swing down to the left · 5 IMPACT: massive overhead slash far forward to the left, blade low in front, purple energy arc and sparks · 6 holding the hit, purple shockwave at the blade · 7 pulling the greatsword back · 8 back to the standing pose (same as frame 1). No text, no ground, no shadow, no other objects.
+```
+
+## #S15 – SPIRE ARCHON ATTACK (PREGĂTIT 1 dec, în paralel) – referință `art/ref/S15_archon_attack_ref.jpg` (poza din dreapta), impact cadrul 5
+```
+#S15 – SPIRE ARCHON ATTACK – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Spire Archon as in the reference and in its walk sheet (tall undead crystal sorcerer in dark stone armor with ornate gold trim, dark hood with a skull face and glowing ice-blue eyes, glowing ice-blue crystals on the chest and belt, long torn dark blue-purple robe with glowing blue runes, crown of gold spikes and ice-blue crystal shards, floating ice-blue crystal shards, gold staff topped with a spiked ring and a big glowing ice-blue crystal). Use the RIGHT pose of the reference for the raised staff.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the staff too), same size as the walk, feet on the same ground line near the bottom of each cell.
+Animation facing LEFT: 1 standing ready, staff in front · 2 raising the staff · 3 staff high above the head, ice-blue energy swirling around the crystal · 4 swinging the staff forward and down to the left · 5 IMPACT: the staff crystal strikes far forward to the left, a burst of ice-blue shards and frost at the tip · 6 holding, frost mist fading · 7 pulling the staff back · 8 back to the standing pose (same as frame 1). No text, no ground, no shadow, no other objects.
+```

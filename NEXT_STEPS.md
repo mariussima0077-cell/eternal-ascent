@@ -46,6 +46,8 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 - 1 dec, v0.122.0: **eroul își păstrează culorile originale** (Marius: „glow verde”) – cauza: filtrul de „lumină a hărții” din artefactul vechi (`FIELD_LIGHT`, `--charf`: întunecare + contur colorat de 1 px, verde pe harta Swamp, albastru/mov pe altele). Acum `.arena .knight{--charf:none}` – eroul nu mai primește nicio nuanță. Monștrii încă o primesc (de întrebat Marius). + **zoom out ~15 %** în luptă (`--cellh` clamp(117px,20.4dvh,194px) → clamp(100px,17.3dvh,165px)): eroul, monștrii, petul, drona, efectele – tot se micșorează la fel.
 
+- 1 dec, v0.123.0: **și monștrii (petul, drona, tot ce e în luptă) fără nuanța hărții** (Marius: „da”) – `.arena{--charf:none!important}`, `FIELD_LIGHT.f` nu mai are efect (rămân doar umbra/ceața de jos a hărții).
+
 **Lipsesc:** poza #11 eroul lovit + KO (prompt gata), dronă: DRONE HANGAR + iconița meniului (vezi `PROMPTS_DRONE.md`), monștrii capitolului 2, iconița aplicației făcută de Marius (acum e provizorie).
 
 

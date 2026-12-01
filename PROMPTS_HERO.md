@@ -528,3 +528,5 @@ A long horizontal stream of dragon fire breath going from LEFT to RIGHT, always 
 1) small burst at the left, 2) stream grows to one third, 3) stream reaches the middle, 4) full long stream reaching the right side, getting wider at the end, 5) full stream flickering, 6) full stream flickering differently, 7) stream thinning and breaking into sparks, 8) last sparks and a little smoke.
 The fire stays inside each frame, not touching the top, bottom or right border. No text, no letters, crisp clean edges.
 ```
+
+✅ #U10d primit (`art/U10d_fire_stream.png`). **v0.146.0:** `assets/fx_dstream.webp` (negrul scos cu `tools/fx_black.py`, 2×4 cadre), `DSTREAM` + `dragonStream()`: jetul pornește din gura dragonului (cadrul de foc) și se întinde/rotește până la monstrul din față, 8 cadre × .07 s, z-index 61 (în spatele eroului). Dragonul stă acum mai în stânga (`x1=hx-w*.95`) ca jetul să fie mai lung și mai puțin abrupt. **DRAGONUL GATA** (concept, zbor, suflare, jet).

@@ -146,7 +146,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.149.0';
+window.EA_VER='0.150.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -172,6 +172,7 @@ window.EA_VER='0.149.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -3684,20 +3685,33 @@ const FARM={need:5,
     return ready?f.at:Math.max(1,f.at-1) }};
 function nextBattle(won,retry){
   if(DG) return dgNext(won);
-  if(switching) return; switching=true; veil.classList.add('on'); C.state='switch';
+  if(switching) return; switching=true; const run=won&&!retry&&!lowFx(); if(!run) veil.classList.add('on'); C.state='switch';
   if(won&&window.__v60) arMeasure();
   if(won){ const p=posOf(battle), first=battle>=(P_.best||1); reward(p.st,p.ch,first); if(p.st===p.len&&first) giveChest(p.ch) }
   if(won){ const p=posOf(battle); FARM.win(p) } else if(retry==='lost') FARM.lost();
-  setTimeout(()=>{ if(!retry) battle++;
+  const go=()=>{ if(!retry) battle++;
     battle=FARM.pick(battle,retry); if(battle>totalStages()){ battle=totalStages(); if(!P_.allDone){ P_.allDone=1; toast('ALL 50 CHAPTERS CONQUERED!') } }
     const {ch:chapter,st:stage,len}=posOf(battle), CHD=chapterOf(chapter);
-    const f=FIELDS.find(x=>x.id===stageFieldOf(chapter,stage))||FIELDS[0]; buildField(f);
+    const f=FIELDS.find(x=>x.id===stageFieldOf(chapter,stage))||FIELDS[0]; if(run&&current&&current.img!==f.img) fieldFade(); buildField(f);
     if(!P_.ult) P_.ult={c:0,auto:false,ch:0};
     if(stage===1 && !retry && P_.ult.ch!==chapter){ P_.ult.c=0 } P_.ult.ch=chapter;
     renderStage(chapter,stage); P_.battle=battle; saveP();
     veil.classList.remove('on');
-    showName(f, stage===1 ? (CHD.title?`CHAPTER ${chapter} · ${CHD.title.toUpperCase()}`:`CHAPTER ${chapter}`) : stage===len ? 'BOSS BATTLE' : stage%10===0 ? 'GUARDIAN BATTLE' : retry ? 'TRY AGAIN' : null); startBattle(chapter,stage); switching=false; },600);
+    showName(f, stage===1 ? (CHD.title?`CHAPTER ${chapter} · ${CHD.title.toUpperCase()}`:`CHAPTER ${chapter}`) : stage===len ? 'BOSS BATTLE' : stage%10===0 ? 'GUARDIAN BATTLE' : retry ? 'TRY AGAIN' : null); startBattle(chapter,stage); switching=false;
+    if(run) runIn() };
+  if(run) runOut(go); else setTimeout(go,600);
 }
+/* v0.150 (Marius: „animații când trec de la o etapă la alta, să nu se mai facă ecranul negru”):
+   după victorie eroul (cu petul și drona) iese alergând pe dreapta, apoi intră alergând din stânga la locul lui; harta nouă vine cu fade, fără negru. */
+const RUN={out:.75,in:.8};
+function runOut(done){ C.run={ph:'out',t:0,x0:C.hx,x1:vw()+cellW()*.7,done}; play('idle') }
+function runIn(){ C.run={ph:'in',t:0,x0:-cellW()*.6,x1:C.hx}; C.hx=C.run.x0; if(C.pt) C.pt.x=C.hx-cellW()*.66; if(C.dr_) C.dr_.x=C.hx-cellW()*.92 }
+function runStep(dt){ const R_=C.run; R_.t+=dt; const T=RUN[R_.ph], k=Math.min(1,R_.t/T), e=R_.ph==='out'?k*k:1-(1-k)*(1-k);
+  C.hx=R_.x0+(R_.x1-R_.x0)*e; C.walkT=(C.walkT||0)+dt; setFrame(WALK[Math.floor(C.walkT/SKIN.walkD)%WALK.length]); heroBody.style.transform='';
+  px(heroEl,heroX()-cellW()*HERO_CX); petStep(dt); droneStep(dt);
+  if(k>=1){ const d=R_.done; C.run=null; C.walkT=0; play('idle'); if(d) d() } }
+function fieldFade(){ const o=fieldBg.cloneNode(false); o.removeAttribute('id'); o.style.transition='opacity .7s ease'; o.style.zIndex=(parseInt(getComputedStyle(fieldBg).zIndex)||0)+1;
+  fieldBg.parentNode.insertBefore(o,fieldBg.nextSibling); requestAnimationFrame(()=>requestAnimationFrame(()=>o.style.opacity='0')); setTimeout(()=>o.remove(),800) }
 /* =====================================================================
    COMBAT
    Hero: auto basic attack on the nearest goblin.
@@ -4259,6 +4273,7 @@ function goblinHit(g,heavy){ const h=C.hero; if(!h||C.state!=='fight') return; c
 function gAnim(g,n){ if(g.anim.n!==n) g.anim={n,i:0,t:0} }
 function combatStep(dt){
   const h=C.hero; if(!h) return;
+  if(C.run){ runStep(dt); return }
   if(DG&&DG.kind==='res') resStep(dt);
   if(window.__v60){ if(DG&&DG.sp) sysStep(dt); dwStep(dt); if(!DG&&C.state==='fight'&&alive().some(onStage)) C.ft=(C.ft||0)+dt }
   // hero animation player
@@ -4813,10 +4828,10 @@ function ultStep(dt){ C.ultT-=dt;
    (z-index 61 < .knight 62 – regula luptei clare), stă deasupra lui și suflă foc, apoi pleacă în sus-dreapta. */
 const DRAGON_FX={sheet:"assets/fx_dragon.webp",cols:4,rows:4,ar:310/384,w:1.25,fly:[0,1,2,3,4,5,6,7],flyD:.055,breath:[8,9,10,11,12,13,14,15],brD:.1,fire:3,mx:313/384,my:148/310};   // v0.145: 0-7 zborul lin #U10b, 8-15 suflarea lină #U10c (focul pornește la al 4-lea cadru)
 function dragonFly(onFire){ const F=DRAGON_FX, el=document.createElement('div'); el.className='dragonfx';
-  const w=cellW()*F.w, hh=w*F.ar, hx=heroX(), y=heroEl.offsetTop-hh*.62;
+  const w=cellW()*F.w, hh=w*F.ar, hx=heroX(), y=heroEl.offsetTop-hh*.95;
   el.style.cssText=`position:absolute;z-index:61;pointer-events:none;width:${w}px;height:${hh}px;top:${y}px;left:0;background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat`;
   arena.appendChild(el);
-  const x0=-w, x1=hx-w*.95, inT=.55, brT=F.breath.length*F.brD, outT=.6; let t=0, fired=false, last=performance.now();
+  const x0=-w, x1=hx-w*.55, inT=.55, brT=F.breath.length*F.brD, outT=.6; let t=0, fired=false, last=performance.now();
   const tick=now=>{ if(!el.isConnected) return; t+=Math.min(.05,(now-last)/1000); last=now; let x, yy=y, f;
     if(t<inT){ const k=t/inT, e=1-(1-k)*(1-k); x=x0+(x1-x0)*e; f=F.fly[Math.floor(t/F.flyD)%F.fly.length] }
     else if(t<inT+brT){ const i=Math.min(F.breath.length-1,Math.floor((t-inT)/F.brD)); x=x1; f=F.breath[i]; if(!fired && i>=F.fire){ fired=true; dragonStream(x+w*F.mx,y+Math.sin(t*9)*hh*.03+hh*F.my); onFire() } }
@@ -4828,7 +4843,7 @@ function dragonFly(onFire){ const F=DRAGON_FX, el=document.createElement('div');
   requestAnimationFrame(tick); if(!fired&&lowFx()) {} }
 /* v0.146 (#U10d): jetul lung de foc al lui Marius (8 cadre 768×256 pe negru → „screen”), întins din gura dragonului până la monstrul din față.
    În spatele eroului (z-index 61 – regula luptei clare). */
-const DSTREAM={sheet:"assets/fx_dstream.webp",cols:2,rows:4,frames:8,fd:.07,ox:10/768,h:.4};
+const DSTREAM={sheet:"assets/fx_dstream.webp",cols:2,rows:4,frames:8,fd:.09,ox:10/768,h:.62};
 function dragonStream(mx,my){ if(lowFx()) return; const t=alive()[0]; if(!t||!t.el) return;
   const tx=t.x+(t.knock||0)+t.el.offsetWidth*.45, ty=t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45;
   const dx=tx-mx, dy=ty-my, len=Math.hypot(dx,dy)/(1-DSTREAM.ox*1.1), ang=Math.atan2(dy,dx), hh=cellW()*DSTREAM.h;
@@ -5231,8 +5246,8 @@ function petStep(dt){ if(!petOn()||away('pet')||!C.hero||!C.pt) return; const P=
       if(P.sk<=0){ P.sk=petShieldCd(); petPlay('skill') }
       else if(P.cd<=0 && onStage(front)){ P.cd=petClawCd(); petPlay('attack') }
       else petPlay(C.walkT>0?'walk':'idle') } }
-  else if(!busy) petPlay('idle');
-  const w=petEl.offsetWidth, half=w*.25, tx=Math.max(half+2,heroX()-cellW()*.66);
+  else if(!busy) petPlay(C.run?'walk':'idle');
+  const w=petEl.offsetWidth, half=w*.25, tx=C.run?heroX()-cellW()*.66:Math.max(half+2,heroX()-cellW()*.66);
   P.x=P.x==null?tx:P.x+(tx-P.x)*Math.min(1,dt*5);
   P.br=(P.br||0)+dt; let lg=0;
   if(P.a==='attack'){ const pr=Math.min(1,(P.i+P.t/petDur(F,'attack'))/A.attack.length); lg=Math.sin(pr*Math.PI)*w*.12 }
@@ -5774,7 +5789,7 @@ function droneStep(dt){ if(!droneOn()||away('drone')||!C.hero||!C.dr_) return; c
     if(C.state==='fight'){ D.cd-=dt; if(P_.drone.f>=3) D.ov-=dt; const front=alive()[0];
     if(D.cd<=0 && onStage(front)){ D.cd=droneCd(); if(F.atk){ D.ai=0; D.at=0; D.shot=false; droneImg.style.backgroundPosition=`${F.atk.a*100/(F.nf-1)}% 0` } else { droneBolt(); droneEl.classList.remove('fire'); void droneEl.offsetWidth; droneEl.classList.add('fire') } }
     if(P_.drone.f>=3 && D.ov<=0 && onStage(front)){ D.ov=12; droneBeam() } }
-  const w=droneEl.offsetWidth, tx=Math.max(w*.5+2,heroX()-cellW()*.92); D.x=D.x==null?tx:D.x+(tx-D.x)*Math.min(1,dt*4); D.b=(D.b||0)+dt;
+  const w=droneEl.offsetWidth, tx=C.run?heroX()-cellW()*.92:Math.max(w*.5+2,heroX()-cellW()*.92); D.x=D.x==null?tx:D.x+(tx-D.x)*Math.min(1,dt*4); D.b=(D.b||0)+dt;
   droneEl.style.transform=`translate3d(${(D.x-w*.5).toFixed(1)}px,${(Math.sin(D.b*2.2)*5).toFixed(1)}px,0)` }
 function tryDroneUnlock(){ if(droneOn()||gameEl.hidden||posOf(Math.max(P_.best||1,1)).ch<2) return;
   if(!wrapEl.hidden||C.lock||!cscreen.hidden||switching||!petOn()){ setTimeout(tryDroneUnlock,1700); return } droneUnlock() }

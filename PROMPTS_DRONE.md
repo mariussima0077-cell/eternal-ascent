@@ -56,3 +56,8 @@ Ordinea: #D5 idle (plutire 8 cadre) → #D6 atac ARCANE BOLT (8 cadre, trage din
 
 ## #D9 – CHAIN SPARK fulgerul (trimis 1 dec) – referință `art/ref/D9_drone_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, fond NEGRU: fulger ORIZONTAL albastru-alb de la marginea STÂNGĂ la cea DREAPTĂ a celulei, la mijloc; 1-2 apare, 3-5 maxim, 6-8 se stinge. În joc: întins și rotit de la primul monstru la următorii 2 (forma 2+, fiecare al 3-lea bolt).
+✅ Poza #D9 primită (`art/drone/D9_drone_chain.png`) → `tools/fx_chain.py` (bandă orizontală, capetele la margini, doar sus/jos estompat, ×0,5) → `assets/fx_dchain.webp` (8 cadre 192×150). ✅✅ **v0.99.0:** CHAIN SPARK = fulgerul lui Marius întins și rotit de la primul monstru la următorii 2 (`droneChainFx`, `.dchain`, .045 s/cadru, lumină `screen`), damage 60 % + impactul #D8 pe fiecare. Boltul zboară acum doar spre primul monstru.
+**FORMA 1 GATA** (plutire, atac, proiectil, impact, chain).
+
+## Formele 2-4 animate (aceeași metodă: idle + atac pe forma respectivă, cutie comună, `tools/cut_drone_sheet.py`)
+## #D10 – ARCANE DRONE (forma 2) IDLE (trimis 1 dec) – referință `art/ref/D10_drone_ref.jpg` (`FORM=art/drone/form2.png tools/make_ref_drone_anim.py`)

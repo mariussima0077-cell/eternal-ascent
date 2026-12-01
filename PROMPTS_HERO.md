@@ -97,3 +97,5 @@ Marius (1 dec): monștrii „nu au legătură” cu eroul când atacă → trebu
 ## #21 – BOSS cap. 1 (`ENEMY.boss`: walk, idle, attack, `smash` = EARTHSPLITTER cu stun) CONCEPT – trimis 1 dec – referință `art/ref/21_boss_concept_ref.jpg`
 ✅ #21 primit (`art/21_boss_concept.png`, Warchief Grak). Ordinea: #22 walk → #23 attack → #24 EARTHSPLITTER (smash, 8 cadre) → #25 hit/death.
 ## #22 – BOSS WALK (trimis 1 dec) – referință `art/ref/22_boss_walk_ref.jpg` (poza din mijloc)
+✅ #22 primit (`art/22_boss_walk.png` → `art/mon/boss_walk/`, grid – cadrele se ating între ele, separarea după spații nu merge).
+## #23 – BOSS ATTACK (trimis 1 dec) – referință `art/ref/23_boss_attack_ref.jpg`: lovitură orizontală, impact cadrul 5.

@@ -87,3 +87,5 @@ Marius (1 dec): monștrii „nu au legătură” cu eroul când atacă → trebu
 ## #16 – ORC (mini-boss, `ENEMY.orc`, h .98, are și `rage` 4 cadre) CONCEPT – trimis 1 dec – referință `art/ref/16_orc_concept_ref.jpg`
 ✅ #16 primit (`art/16_orc_concept.png`). Ordinea orcului: #17 walk → #18 attack → #19 RAGE (8 cadre, se înfurie) → #20 hit/death.
 ## #17 – ORC WALK (trimis 1 dec) – referință `art/ref/17_orc_walk_ref.jpg` (poza din mijloc), spre STÂNGA, pași grei.
+✅ #17 primit (`art/17_orc_walk.png` → `art/mon/orc_walk/`, AX=420, MON=1).
+## #18 – ORC ATTACK (trimis 1 dec) – referință `art/ref/18_orc_attack_ref.jpg`, 8 cadre, lovitură grea de sus în jos cu toporul, impact la cadrul 5.

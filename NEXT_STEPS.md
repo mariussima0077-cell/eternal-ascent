@@ -35,6 +35,8 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 - 1 dec, v0.88.0: **LOGIN, QUESTS, SHOP, FAST AFK, GUARDIANS scoase din joc** (Marius: „și sistemele lor”). Butoanele ascunse (CSS `#sdLogin,#sdQuest,#sdShop,#sdFast,#sdGuard,#tbPlusGems,#tbPlusGold,#evLg`); `lgCan()`/`qAlert()`/`fsAlert()` = false, `faMax()` = 0, `guOn()` = false (guardianul nu mai coboară în luptă), `guBonus()` = {} (fără ATK/HP% de la guardians); evenimentul „Summon Festival” scos (rămân Double Drop, Boss Hunt, Spire Rush); recompensele nu mai dau Summon Scrolls / Guardian Essence. Codul vechi rămâne oprit (`*_old`), salvările nu se strică.
   Rămase în stânga: NEWS, EVENTS, MAIL. Jos: CHARACTER, DUNGEONS.
 
+- 1 dec, v0.89.0: **EVENTS, NEWS, MAIL scoase din joc**. Butoanele ascunse (CSS `#sideAnn,#sideEvent,#sideMail,#btnAnn,#ldAnn`); `evIs()` = false (fără bonusuri de eveniment), `evAdd()` / `mailAdd()` nu mai fac nimic, `evAlert()` = false. Codul vechi oprit (`*_old`). Pe ecran au rămas doar: bara de sus, lupta, butonul ULT, CHARACTER și DUNGEONS jos.
+
 **Lipsesc:** poza #D3 poster NEW DRONE, poza #P10 concept formele 2-4 pet, pozele boss-ului cap. 1 (#21+), #11 KO erou, iconița aplicației făcută de Marius (acum e provizorie).
 
 **⚠️ 3 chaturi lucrează în paralel (monștri/hărți + pet + dronă):** `git pull` chiar înainte de `tools/build.py`, versiunea = următoarea după cea de pe `main`.

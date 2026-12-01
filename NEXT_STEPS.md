@@ -53,6 +53,8 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 - 1 dec: **verificată pagina PETS** – petul nou e complet (4 forme, PET SKILLS, poster). Marius: „scoate amândouă + reface pagina mai fain”. ✅✅ **v0.125.0: PET COLLECTION scos** cu tot sistemul. ✅✅ **v0.127.0: pagina PETS nouă pe tot ecranul (#P24)** – fără file și fără MY PETS (detalii în `PROMPTS_PET.md`).
 
+- 1 dec, v0.134.0: **animațiile de atac ale eroului reparate** (Marius: „câteodată nu înțelegi nimic cum atacă, cred că berserk”). Cauze: (1) în timpul BERSERK, idle-ul eroului rula în paralel cu animația berserk și cele două își suprascriau cadrele → amestec de poze; acum `C.anim` stă pe loc cât `C.bsT>0`. (2) Cele 5 lovituri BERSERK veneau toate în 0,35 s pe primele cadre ale atacului simplu; acum după activare joacă DOUBLE + TRIPLE la rând (rândurile 4 și 5) = 5 tăieturi, fiecare lovitură pe tăietura ei (heal la cadrul 7, scut la 15). (3) Loviturile 2 și 3 de la double/triple veneau cu `setTimeout` (mai repede decât desenul, din cauza SLOWMO) → acum pe cadrele exacte (`hits` în HERO_SKINS: double [2,5], triple [1,3,6]).
+
 ## 🔍 VERIFICAREA REWORK-ULUI (1 dec, Marius: „vezi dacă am omis ceva”)
 Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBILE care n-au fost schimbate deloc de la mutarea din artefact (commit `90e79e7`). Ce e încă VECHI:
 - **Monștrii capitolelor 2-8 + dungeon-uri (~27 tipuri):** lizard, stalker, maw, geode, wolf, igolem, queen, scorp, magma, phoenix, golem, dwarf, cking, crawler, troll, bogking, clizard, vscorp, fwolf, lgolem, demon, pirate, prowler, coral, levi, sover, cart (`*_sheet.webp`). Doar capitolul 1 e nou.

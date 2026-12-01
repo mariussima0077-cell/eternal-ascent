@@ -75,3 +75,5 @@ Marius (1 dec): monștrii „nu au legătură” cu eroul când atacă → trebu
 
 # MONȘTRII (aceeași metodă: concept → walk 8 → attack 8 → hit/death)
 ## #12 – GOBLIN CONCEPT – trimis 1 dec – referință `art/ref/12_goblin_concept_ref.jpg` (goblinul vechi + eroul nou ca stil). Privește spre STÂNGA (vine spre erou).
+✅ #12 primit (`art/12_goblin_concept.png`) – piele verde-oliv (ATENȚIE la tăiere: regula „galben-verzui → transparent” din `cut_free.py` trebuie oprită pentru goblin, altfel pielea devine transparentă). Poza 3 (atacul) privește spre dreapta – în planșe cerem STÂNGA.
+## #13 – GOBLIN WALK (trimis 1 dec) – referință `art/ref/13_goblin_walk_ref.jpg` (poza din mijloc), 8 cadre, spre STÂNGA.

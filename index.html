@@ -226,7 +226,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.163.1';
+window.EA_VER='0.164.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -252,6 +252,7 @@ window.EA_VER='0.163.1';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -3971,16 +3972,19 @@ const ENEMY={
   // chapter 2 (still images until their animations arrive: they hop when walking and lunge to attack)
   // chapter 3
   // chapter 6
-  wolf:{sheet:"assets/wolf_sheet.webp",frames:12,h:.62,ar:'344/247',foot:.008,
-    anim:{walk:{f:[0,1,2,3],d:.11,loop:true},idle:{f:[0,1,2,1],d:.22,loop:true},attack:{f:[4,5,6,7,8,9,10,11],d:.08,hit:5}}},
+  /* v0.164 (#68-#71): Frost Wolf NOU – complet */
+  wolf:{sheet:"assets/mon_wolf.webp",h:.66,frames:1,noflip:true,grid:{cols:8,rows:3,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
+    anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.07,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.08,hit:4},hurt:{f:[16,17],d:.1},die:{f:[18,19,20,21,22,23],d:.12}}},
   // mini boss: GLACIAL ARMOR — every ~7 s it slams the ground in an ice burst: heavy hit, then it hardens and takes 60% less damage for 5 s
-  igolem:{sheet:"assets/igolem_sheet.webp",frames:12,h:1.15,ar:'354/304',foot:.082,
-    anim:{walk:{f:[0,1,2,3],d:.15,loop:true},idle:{f:[0,4,0,4],d:.25,loop:true},attack:{f:[4,5,6,7,8],d:.12,hit:3},skill:{f:[8,9,10,10,10],d:.16,hit:2}},
+  /* v0.164 (#72-#76): Glacial Sentinel NOU – complet (GLACIAL ARMOR desenat) */
+  igolem:{sheet:"assets/mon_igolem.webp",h:1,frames:1,noflip:true,grid:{cols:8,rows:4,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
+    anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.12,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.1,hit:4},skill:{f:[16,17,18,19,19,20,21,22,23,23],d:.13,hit:5},hurt:{f:[24,25],d:.1},die:{f:[26,27,28,29,30,31],d:.12}},
     skill:{every:7,name:'GLACIAL ARMOR',tele:true,hit:g=>{ goblinHit(g,1.4); g.armor=5; g.el.classList.add('iced'); shakeField() }}},
   // mega boss: BLIZZARD every ~8 s — heavy hit, the hero is FROZEN for 2 s, and the ultimate loses 50% of its current charge.
   // Passive ICE BARRIER: she starts every fight with a barrier of 20% of her max HP.
-  queen:{sheet:"assets/queen_sheet.webp",frames:12,h:1.32,ar:'346/325',foot:.098,barrier:.2,
-    anim:{walk:{f:[1,2,3,2],d:.16,loop:true},idle:{f:[0,1,0,4],d:.25,loop:true},attack:{f:[4,5,6,7,7],d:.12,hit:3},skill:{f:[8,9,10,11,11,11],d:.16,hit:3}},
+  /* v0.164 (#77-#81): Isolde NOUĂ – completă (BLIZZARD desenat) */
+  queen:{sheet:"assets/mon_queen.webp",h:1.18,barrier:.2,frames:1,noflip:true,grid:{cols:8,rows:4,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
+    anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.12,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.1,hit:4},skill:{f:[16,17,18,19,19,20,21,22,23],d:.13,hit:6},hurt:{f:[24,25],d:.1},die:{f:[26,27,28,29,30,31],d:.12}},
     skill:{every:8,name:'BLIZZARD',tele:true,hit:g=>{ goblinHit(g,1.6); freezeHero(2); if(P_.ult){ P_.ult.c=Math.floor(P_.ult.c*.5); renderUlt(); setTimeout(()=>popup('ULTIMATE DRAINED','block',heroX()+20,arena.clientHeight-heroEl.offsetTop+40),500) } shakeField() }}},
   // chapter 4
   /* v0.156 (#54-#56): Lava Scorpion NOU */
@@ -4134,7 +4138,7 @@ function startBattle(ch,st,sp){
   C.state='fight'; play('idle'); petBattleReset(); droneReset(); if(window.__v60){ dwReset(); C.ft=0; C.dmgSum=0 } C.dr=0; C.ccImm=0; heroEl.classList.remove('dragonguard');
 }
 function spawnEnemy(d,i,x0,front){ const k=C.k;
-    if(!{goblin:1,orc:1,boss:1,crawler:1,troll:1,bogking:1,dwarf:1,cking:1,golem:1,scorp:1,magma:1,phoenix:1,sentinel:1,warden:1,archon:1}[d.type]){ const t=d.rank==='boss'?'boss':d.rank==='mini'?'orc':'goblin'; d={...d,type:t}; if(d.tag) d.tag=t==='boss'?'BLOODAXE WARLORD':t==='orc'?'ORC WARCHIEF':d.tag }   /* v0.129: monștrii vechi scoși – până vin cei noi, toate capitolele / dungeon-urile au goblin / orc / boss (capitolul 1) */
+    if(!{goblin:1,orc:1,boss:1,crawler:1,troll:1,bogking:1,dwarf:1,cking:1,golem:1,scorp:1,magma:1,phoenix:1,sentinel:1,warden:1,archon:1,wolf:1,igolem:1,queen:1}[d.type]){ const t=d.rank==='boss'?'boss':d.rank==='mini'?'orc':'goblin'; d={...d,type:t}; if(d.tag) d.tag=t==='boss'?'BLOODAXE WARLORD':t==='orc'?'ORC WARCHIEF':d.tag }   /* v0.129: monștrii vechi scoși – până vin cei noi, toate capitolele / dungeon-urile au goblin / orc / boss (capitolul 1) */
     const T=ENEMY[d.type], el=document.createElement('div'), bb=d.rank==='boss'||d.rank==='mini'; el.className='gob '+d.type+(bb?' bb':'');
     el.innerHTML=`<div class="shadow"></div><div class="gimg" style="background-image:url(${T.sheet});${T.grid?`inset:auto;left:${T.grid.box.x*100}%;top:${T.grid.box.y*100}%;width:${T.grid.box.w*100}%;height:${T.grid.box.h*100}%;background-size:${T.grid.cols*100}% ${T.grid.rows*100}%`:`background-size:${T.frames*100}% 100%`}"></div><div class="gbar"><div class="hb2 ${bb?'hbb':'hbm'}"><i class="hbf hp"></i>${bb?'<i class="hbf sh"></i>':''}</div><i hidden></i></div>${d.tag?`<div class="tag">${d.tag}</div>`:''}`;
     el.style.height=`calc(var(--cellh) * ${T.h*d.scale})`; el.style.zIndex=19-i; if(T.ar) el.style.aspectRatio=T.ar;
@@ -8034,7 +8038,7 @@ function hordeCount(ch){ const H=ALLY_BAL.horde; return Math.min(H.max,H.base+H.
 { const _sc=stageCount; stageCount=function(ch,st){ return C.horde?hordeCount(ch):_sc(ch,st) };
   const _sp=spawnEnemy; spawnEnemy=function(d,i,x0,front){ const Hd=C.horde;
     if(Hd&&!d.rank||Hd&&d.rank==='normal'){ const H=ALLY_BAL.horde; d={...d,hp:(d.hp||1)*Hd.hpK,atk:(d.atk||1)*H.atkK,scale:(d.scale||1)*H.scale};
-      if(i%2===1) d.type=MO_NEW[(i>>1)%MO_NEW.length]; if(Hd.elite&&i===Hd.n-1){ d.type='mbrute'; d.hp*=H.elite; d.atk*=2; d.scale=1; d.rank='normal'; d.elite=1 }
+      /* v0.164: hoarda păstrează monștrii capitolului (MO_NEW erau vechi → apăreau goblini printre ei) */ if(Hd.elite&&i===Hd.n-1){ d.type='mbrute'; d.hp*=H.elite; d.atk*=2; d.scale=1; d.rank='normal'; d.elite=1 }
       x0=vw()+30+i*(vw()*.09) }
     const g=_sp.call(this,d,i,x0,front); if(d.elite){ g.el.classList.add('elite'); g.elite=1 } if(Hd) g.el.classList.add('hordeg'); return g };
   const _st=startBattle; startBattle=function(ch,st,sp){ C.horde=null; C.combo={n:0,t:0,streak:0,best:0};
@@ -8128,7 +8132,7 @@ for(const n of ['renderDivine','renderArena','renderGuild','renderExp','openExpR
 /* ===================== v52: LOADING SCREEN =====================
    Every picture of the game is downloaded and decoded while this page is up; the bar shows the real progress.
    At 100% the battle starts by itself. Music starts with the first tap (phones only allow sound after a touch). */
-const EA_ASSETS=["assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp"];
+const EA_ASSETS=["assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp", "assets/mon_wolf.webp", "assets/mon_igolem.webp", "assets/mon_queen.webp"];
 (function(){
   const L=document.getElementById('loader'), fill=document.getElementById('ldBox'), pct=document.getElementById('ldPct');
   const sk=HERO_SKINS[FORM_SKIN[P_.awk||0]], list=(Array.isArray(EA_ASSETS)?EA_ASSETS:[]).concat(sk.sheet.startsWith('assets/')&&!EA_ASSETS.includes(sk.sheet)?[sk.sheet,sk.ult.sheet]:[]), t0=performance.now(), MIN=2600; let done=0, shown=0, ready=false, gone=false;

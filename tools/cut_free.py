@@ -28,6 +28,7 @@ def body(cell):
     low = a & (v < 150)
     low[: int(bot - (bot - top) * 0.28)] = False
     lx = np.where(low)[1]
+    if not len(lx): lx = xs   # nimic închis jos (ex. doar cioburi de gheață) → mijlocul a tot
     hair = a & (cell[..., :3].min(axis=2) > 150)   # părul alb-argintiu = vârful capului
     hy = np.where(hair)[0]
     return np.median(lx), bot, (hy.min() if len(hy) else top)

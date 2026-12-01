@@ -539,3 +539,5 @@ Size 1024x1024, flat pure green #00FF00 background around the icon.
 Inside the frame: dark crimson and black background with glowing embers, the small fire dragon from the reference (dark crimson scales with glowing orange cracks, small gold horns, gold armor plates with red gems, red gem crown on the forehead, orange bat wings, flame on the tail tip), flying toward the viewer at a 3/4 angle, wings spread, mouth wide open breathing a bright orange-gold stream of fire toward the bottom-right corner.
 No hero, no text, no letters, no small extra symbols, crisp clean edges, the icon centered and about 900 px wide.
 ```
+
+✅ #U11 primit (`art/U11_dragon_icon.png`). **v0.147.0:** `assets/ui/sk_dinf.webp` 256×256 (cu rama, verdele scos) pe pagina eroului (primul slot SKILLS = ULTIMATE) și în fereastra SKILLS; `assets/ui/ult_icon.webp` = interiorul (butonul ULT rotund). Sloturile SKILLS: Dragon's Inferno, Dragonfire Wrath, Berserk, Shield (Basic Attack rămâne doar în fereastra SKILLS). **ULTIMATE-UL NOU GATA.**

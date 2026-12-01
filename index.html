@@ -13,7 +13,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.82.0';
+window.EA_VER='0.83.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -39,6 +39,7 @@ window.EA_VER='0.82.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -404,7 +405,7 @@ body.ingame .wrap,body.ingame .backdrop,body.ingame #btnSound{display:none}
 .gob.rise{animation:emerge .5s ease-out}
 @keyframes emerge{from{opacity:0;clip-path:inset(100% 0 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
 .gob.boss{aspect-ratio:312/310}
-.gob.boss .gimg,.gob.goblin .gimg{image-rendering:auto}
+.gob.boss .gimg,.gob.goblin .gimg,.gob.orc .gimg{image-rendering:auto}
 .gob.boss .gbar{width:46%;left:51%;top:2%;height:7px}
 .gob.boss .tag{left:51%;top:calc(2% - 17px);font-size:10px;color:#ff9a5a}
 .gob .warn{position:absolute;left:0;bottom:-4px;width:0;height:0;pointer-events:none}
@@ -3449,8 +3450,9 @@ const ENEMY={
   // boss: skill EARTHSPLITTER — every ~6 s raises the axe overhead and smashes: heavy hit + 2.5 s stun
   boss:{sheet:"assets/boss_sheet.webp",frames:16,h:1.22,foot:.115,
     anim:{walk:{f:[1,2,3,2],d:.15,loop:true},idle:{f:[0,8,9,10,9,8],d:.18,loop:true},attack:{f:[4,5,6,7],d:.13,hit:2},smash:{f:[11,12,13,13,14,15,15],d:.16,hit:4}}},
-  orc:{sheet:"assets/orc_sheet.webp",frames:12,h:.98,
-    anim:{walk:{f:[1,2,3,2],d:.14,loop:true},idle:{f:[0],d:1,loop:true},attack:{f:[4,5,6,7],d:.13,hit:2},rage:{f:[8,9,10,11,11],d:.13}}}
+  /* v0.76 (1 dec): orcul NOU – pozele lui Marius (walk, attack, RAGE), privește spre stânga → noflip */
+  orc:{sheet:"assets/mon_orc.webp",frames:1,h:.9,noflip:true,grid:{cols:8,rows:3,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
+    anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.11,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.1,hit:4},rage:{f:[16,17,18,19,20,21,22,23],d:.12}}}
 };
 /* hero stats: one source for combat and the Character page */
 /* ===== progression: 15 classes x 20 levels = level 300 =====

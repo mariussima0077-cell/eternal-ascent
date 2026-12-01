@@ -91,3 +91,5 @@ Marius (1 dec): monștrii „nu au legătură” cu eroul când atacă → trebu
 ## #18 – ORC ATTACK (trimis 1 dec) – referință `art/ref/18_orc_attack_ref.jpg`, 8 cadre, lovitură grea de sus în jos cu toporul, impact la cadrul 5.
 ✅ #18 primit (`art/18_orc_attack.png` → `art/mon/orc_attack/`, ×1,144 ca walk, grid).
 ## #19 – ORC RAGE (trimis 1 dec) – referință `art/ref/19_orc_rage_ref.jpg`, 8 cadre: din stance → răcnet cu venele roșii (cadrele 5-7) → înapoi în stance, ținând toporul.
+✅ #19 primit (`art/19_orc_rage.png` → `art/mon/orc_rage/`, ×1,067). **v0.83.0:** orcul NOU în joc – `assets/mon_orc.webp` (8×3: walk / attack hit 4 / rage), `ENEMY.orc` h .9 (≈1,25 × eroul), grid + același box ca goblinul, `noflip`.
+## #20 – ORC HIT + DEATH (trimis 1 dec) – referință `art/ref/20_orc_death_ref.jpg`

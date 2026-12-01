@@ -101,7 +101,7 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 
 - 1 dec, **v0.152.0: iconița aplicației nouă (#A1)** – Android (APK nou în Releases, splash = ecranul de încărcare nou) + iconițele web; **bannerele DOUBLE / TRIPLE / QUADRA / PENTA KILL noi (#K1)**, pornite iar.
 
-- 1 dec: **ETERNAL SPIRE – monștrii** (Marius: „trimite prompt eternal spire”; pagina veche `openSpire` nu mai e folosită, ENTER pornește direct lupta) → ⏳ #S3 SPIRE SENTINEL concept (prompt în `PROMPTS_SPIRE.md`) → walk → attack → hit/death → boss la 10 etaje → mega boss la 50.
+- 1 dec: **ETERNAL SPIRE – monștrii** (Marius: „trimite prompt eternal spire”; pagina veche `openSpire` nu mai e folosită, ENTER pornește direct lupta) → ✅ #S3 SPIRE SENTINEL concept → ⏳ #S4 walk (prompt în `PROMPTS_SPIRE.md`) → walk → attack → hit/death → boss la 10 etaje → mega boss la 50.
 
 **Lipsesc (cu aspect provizoriu din cod):** monștrii Eternal Spire (acum goblin/orc/boss), monștrii capitolelor 3-8 (alt chat).
 

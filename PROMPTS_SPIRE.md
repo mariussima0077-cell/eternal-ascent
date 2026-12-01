@@ -45,3 +45,13 @@ Marius (1 dec): „trimite prompt eternal spire” → începem monștrii Spire-
 #S3 – SPIRE SENTINEL CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the chapter 1 goblin in the reference. A Spire Sentinel, the normal monster guarding the Eternal Spire (the magic tower floating among purple clouds in the reference): a living suit of ancient dark purple-black stone armor with gold trim, no body inside, only a glowing purple crystal core in the chest and two glowing purple eyes in the empty helmet, floating purple rune stones around the shoulders, holding a short gold-and-stone halberd. About the same height as the hero. Cute-scary, sturdy, readable when small. Nothing bright green on it.
 Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle, 2 walking forward, 3 swinging the halberd; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
 ```
+
+✅ #S3 primit (`art/S3_sentinel_concept.png`) – armură vie din piatră mov-neagră cu auriu, cristal mov în piept, halebardă, pietre-rune mov care plutesc.
+
+## #S4 – SPIRE SENTINEL WALK (PREGĂTIT 1 dec) – referință `art/ref/S4_sentinel_walk_ref.jpg` (poza din mijloc)
+1536x1024, 4×2 = 8 cadre (384×512), verde, spre STÂNGA.
+```
+#S4 – SPIRE SENTINEL WALK – Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same Spire Sentinel as in the reference (living suit of dark purple-black cracked stone armor with gold trim, empty helmet with two glowing purple eyes, glowing purple crystal core in the chest, purple gems on the armor, floating purple rune crystals behind the shoulder, gold-and-stone halberd held in front). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the halberd too), same size in all frames, feet on the same ground line near the bottom of each cell.
+Animation: a smooth heavy marching walk cycle in place, facing LEFT, legs stepping, armor bobbing a little, the halberd swaying slightly, the floating rune crystals bobbing, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
+```

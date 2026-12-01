@@ -146,7 +146,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.139.0';
+window.EA_VER='0.140.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -172,6 +172,8 @@ window.EA_VER='0.139.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
+
 
 
 
@@ -1477,7 +1479,7 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 #btnReset.armed .armtx{display:grid}
 .pf-note{position:absolute;left:4%;right:4%;top:101.5%;padding:6px 8px;border-radius:8px;background:rgba(40,4,6,.9);border:1px solid #c0503a;margin:0;text-align:center;font:italic 600 clamp(11px,3.2vw,13px) var(--body);color:#ffd2c0;text-shadow:0 1px 2px #000}
 /* ===== v44: pets ===== */
-.petw{position:absolute;left:0;bottom:var(--ground);z-index:63;pointer-events:none;will-change:transform;display:none}
+.petw{position:absolute;left:0;bottom:var(--ground);z-index:61;pointer-events:none;will-change:transform;display:none}
 .game.haspet .petw{display:block}
 .petw .pimg{position:absolute;inset:0;background-repeat:no-repeat;background-size:1600% 100%;background-position:0 0;image-rendering:auto;will-change:background-position}
 .petw .pshadow{position:absolute;left:var(--pcx,50%);bottom:calc(var(--pfoot,10%) - 2%);width:42%;height:8%;transform:translateX(-50%);border-radius:50%;
@@ -2024,13 +2026,13 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .dronew .dimg{position:absolute;inset:0;background-repeat:no-repeat;background-size:100% 100%;filter:drop-shadow(0 0 6px rgba(80,180,255,.6))}
 .dronew.fire .dimg{animation:dfire .25s ease-out}
 @keyframes dfire{40%{transform:translateX(-6%) scale(1.04)}}
-.dbolt{position:absolute;width:calc(var(--cellh) * .8);aspect-ratio:2/1;z-index:70;pointer-events:none;background:url(assets/fx_dbolt.webp) 0 0/800% 100% no-repeat;
+.dbolt{position:absolute;width:calc(var(--cellh) * .8);aspect-ratio:2/1;z-index:61;pointer-events:none;background:url(assets/fx_dbolt.webp) 0 0/800% 100% no-repeat;
   transform-origin:0 0;transform:rotate(var(--a)) translate(-79.5%,-50%);animation:dbolt .26s linear forwards,dboltf .24s steps(8) infinite}   /* proiectilul lui Marius (#D7), miezul în punctul de zbor */
 /* v0.99: fulgerul CHAIN SPARK (#D9) – întins și rotit între monștri, ca lumină */
 .dchain{position:absolute;height:calc(var(--cellh) * .55);z-index:70;pointer-events:none;transform-origin:3% 50%;mix-blend-mode:screen;background:url(assets/fx_dchain.webp) 0 0/800% 100% no-repeat}
 @keyframes dboltf{to{background-position-x:114.2857%}}
 @keyframes dbolt{to{translate:var(--dx) var(--dy)}}
-.dbeam{position:absolute;height:calc(var(--cellh) * .75);z-index:70;pointer-events:none;transform:translateY(-50%);transform-origin:0 50%;mix-blend-mode:screen;
+.dbeam{position:absolute;height:calc(var(--cellh) * .75);z-index:61;pointer-events:none;transform:translateY(-50%);transform-origin:0 50%;mix-blend-mode:screen;
   background:url(assets/fx_dbeam.webp) 0 0/800% 100% no-repeat;animation:dbeamf .64s steps(8) forwards}   /* raza lui Marius (#D16), sursa = ochiul dronei */
 @keyframes dbeamf{to{background-position-x:114.2857%}}
 /* drone page */
@@ -5146,9 +5148,9 @@ setInterval(()=>{ const D=shDome, h=C.hero, has=!!h&&h.shield>0&&C.state==='figh
   if(!D.ph){ if(has&&!lowFx()){ D.ph='hold'; D.i=4 } else { if(shDomeEl.style.display!=='none') shDomeEl.style.display='none'; return } }
   if(lowFx()){ D.ph=null; shDomeEl.style.display='none'; return }
   let f, op=1;
-  if(D.ph==='in'){ f=D.i++; if(D.i>4) D.ph='hold', D.i=4 }
+  if(D.ph==='in'){ f=D.i++; op=.6; if(D.i>4) D.ph='hold', D.i=4 }
   else if(D.ph==='hold'){ D.t++; f=4+(Math.floor(D.t/3)%2); op=.28; if(!has){ D.ph='out'; D.i=6 } }
-  else { f=D.i++; op=.8; if(D.i>8){ D.ph=null; shDomeEl.style.display='none'; return } if(f>7) f=7 }
+  else { f=D.i++; op=.45; if(D.i>8){ D.ph=null; shDomeEl.style.display='none'; return } if(f>7) f=7 }
   const S=SHDOME, hh=heroEl.offsetHeight, hw=heroEl.offsetWidth, fh=hh*S.h, fw=fh*.75;
   shDomeEl.style.cssText+=`;display:block;opacity:${op};width:${fw}px;height:${fh}px;left:${hw*HERO_CX-fw/2}px;top:${hh*.97-fh*S.gy}px`;
   shDomeEl.style.backgroundPosition=gridPos(f,S.cols,S.rows) },70);

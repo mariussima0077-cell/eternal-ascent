@@ -22,3 +22,12 @@ Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side 
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (crystals, hammer and fists too), same size in all frames, feet on the same ground line near the bottom of each cell. Do NOT draw the cell lines.
 Animation: a slow, very heavy stomping walk cycle in place, facing LEFT, big heavy steps, the hammer dragging and swinging a little, the free fist swinging, magma cracks glowing, frame 8 leads back to frame 1. No text, no ground, no shadow, no other objects.
 ```
+✅ #B2 primit (`art/rush/B2_lgolem_walk.png` → `AX=440 MON=1 tools/cut_free.py … 2 1.0 0 grid` → `art/mon/lgolem_walk/0-7.png`, 768×640).
+
+## #B3 – MOLTEN TITAN ATTACK (trimis 1 dec) – referință `art/ref/B3_lgolem_attack_ref.jpg` (poza din stânga)
+1536x1024, 4×2 cadre de 384×512, spre STÂNGA, lovitură orizontală cu ciocanul, IMPACT la cadrul 5 (în joc `attack.hit`).
+```
+#B3 – MOLTEN TITAN ATTACK – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Molten Titan as in the reference (massive lava golem of dark volcanic rock plates with glowing orange-red magma cracks, burning eyes, red lava crystals on the shoulders and back, gold-bronze armor bands, torn red cloth banner at the waist, giant rock fists, huge molten stone hammer). Same size as the LEFT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (crystals and hammer too), same size in all frames, feet on the same ground line near the bottom of each cell. Do NOT draw the cell lines.
+Animation, facing LEFT: 1 ready stance holding the hammer · 2 pulls the hammer back over his right shoulder · 3 winds up, body twisting, magma cracks glowing brighter · 4 starts a big horizontal swing toward the LEFT · 5 IMPACT – the hammer fully forward at the LEFT edge of the cell with a burst of lava sparks and a fiery swing trail · 6 follow-through, small embers · 7 pulls the hammer back · 8 back in the ready stance like frame 1. No text, no ground, no shadow, no other objects.
+```

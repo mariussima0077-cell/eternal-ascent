@@ -92,3 +92,6 @@ Descriere: „big proud silver-white wolf with two large glowing crystal-blue fe
 ### #P16 – MOON GUARDIAN RUN (trimis 1 dec) – referință `art/ref/P16_guardian_run_ref.jpg`
 ✅ Poza #P16 primită (`art/pet/P16_guardian_run.png`) → 1:1 → `art/pet/f3_run/0-7.png`.
 ### #P17 – MOON GUARDIAN ATTACK (trimis 1 dec) – referință `art/ref/P17_guardian_attack_ref.jpg`
+✅ Poza #P17 primită (`art/pet/P17_guardian_attack.png`) → ×0,97 → `art/pet/f3_atk/0-7.png`.
+### #P18 – MOON GUARDIAN SKILL „LUNAR BARRIER” (trimis 1 dec) – referință `art/ref/P18_guardian_skill_ref.jpg`
+Ca #P5/#P14 + aripile larg deschise la URLET MAX și o strălucire albastru-verde (de la forma 3 scutul și vindecă – GUARDIAN LIGHT).

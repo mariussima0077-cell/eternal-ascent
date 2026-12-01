@@ -121,8 +121,16 @@
 /* v0.135: în SPIRE / BOSS RUSH se vede iar etajul (bara de stage) și butonul LEAVE (erau ascunse de tot) – aspect provizoriu până la #S1 */
 .game.indg:not(.resdg){--tabh:calc(var(--tabw) * .2109)}
 .game.indg:not(.resdg) .stagebar{display:block!important}
-.game.indg .skip.leave{display:block!important;z-index:6;font:800 11px var(--display);letter-spacing:.1em;color:#ffe3b0;padding:7px 12px;border-radius:99px;
-  background:linear-gradient(180deg,rgba(60,20,30,.92),rgba(20,8,14,.92));border:1.5px solid #c99a45;box-shadow:0 0 8px rgba(0,0,0,.6)}
+.game.indg .skip.leave{display:block!important;box-sizing:border-box;text-align:center;height:auto;z-index:6;width:clamp(112px,32vw,146px);aspect-ratio:360/128;padding:0 clamp(4px,1.3vw,6px) 0 clamp(38px,10.9vw,50px);border:0;border-radius:0;
+  background:url(assets/ui/dg_leave.webp) center/100% 100% no-repeat;font:900 clamp(12px,3.9vw,16px)/1 var(--display);letter-spacing:.1em;color:#ffe3b0;text-shadow:0 1px 2px #000,0 0 6px rgba(190,110,255,.7)}
+.game.indg .skip.leave:active{transform:scale(.95)}
+/* v0.137 (#S2): bannerul FLOOR CLEARED în luptă (assets/ui/dg_floor.webp 900x324) */
+.flb{position:absolute;left:50%;top:30%;width:min(90vw,410px);aspect-ratio:900/324;translate:-50% 0;z-index:30;pointer-events:none;container-type:inline-size;
+  background:url(assets/ui/dg_floor.webp) center/100% 100% no-repeat;animation:flb 1.7s cubic-bezier(.2,.9,.3,1) forwards}
+.flb b{position:absolute;left:12%;right:12%;top:36%;height:32%;display:grid;place-items:center;font:900 10cqw/1 var(--display);letter-spacing:.06em;white-space:nowrap;
+  background:linear-gradient(180deg,#fff4cf,#ffc24a 55%,#d97a1a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .5cqw .4cqw rgba(0,0,0,.85))}
+.flb span{position:absolute;left:12%;right:12%;top:66%;height:16%;display:grid;place-items:center;font:800 5cqw/1 var(--display);letter-spacing:.22em;color:#e6d2ff;text-shadow:0 0 2cqw rgba(190,110,255,.9),0 .3cqw .3cqw #000}
+@keyframes flb{0%{transform:scale(.4);opacity:0}14%{transform:scale(1.08);opacity:1}22%{transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05) translateY(-6%)}}
 </style></head><body>
 <!-- EA-UPDATER: banner UPDATE la pornire (pus în index.html de tools/build.py) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -138,7 +146,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.136.0';
+window.EA_VER='0.137.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -164,6 +172,7 @@ window.EA_VER='0.136.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2957,7 +2966,7 @@ button.ex-slot{cursor:pointer}
   <div class="prog btimer" aria-hidden="true"><i id="hudProg"></i></div>
   <button class="skip" id="btnSkip">NEXT BATTLE ›</button>
   <button class="skip chap" id="btnChap">NEXT CHAPTER »</button>
-  <button class="skip leave" id="btnLeave">‹ LEAVE DUNGEON</button>
+  <button class="skip leave" id="btnLeave" aria-label="Leave dungeon">LEAVE</button>
   <div class="dropnote" id="dropNote" role="status" aria-live="polite"></div>
   <div class="side">
     <button id="sideAnn" class="uimg u-ann_emblem" aria-label="Announcement"><span class="badge" id="annBadge" hidden>!</span><b class="slab">NEWS</b></button>
@@ -5461,7 +5470,7 @@ function dgCleared(){ const d=DG, ch=storyCh(); if(d.sp){ dgEnd(true); return }
       if(f%10===0) addRes(resGift(BOX_K,fc),d.earn);
       if(f%50===0){ P_.bag.push(rollItem(pick(SLOTS),rollRar('itemL'),fc)); d.items=(d.items||0)+1 }
       if(f%100===0){ P_.bag.push(rollItem(pick(SLOTS),rollRar('itemX'),fc)); d.items=(d.items||0)+1 }
-      popup('FLOOR CLEARED','stone',heroX()+40,arena.clientHeight-heroEl.offsetTop+20) }
+      floorBanner(f) }
     d.floor++; saveP(); renderTop(true);
     if(f>=SPIRE_MAX){ toast('THE ETERNAL SPIRE IS CONQUERED!'); setTimeout(()=>{ if(DG===d) dgEnd(true) },900) } return }
   if(d.kind==='rush'){ d.n++; const h=C.hero; d.hp=h?Math.min(h.maxHp,h.hp+h.maxHp*.25):null; if(d.n>(P_.rush||0)) P_.rush=d.n;
@@ -5498,6 +5507,9 @@ function dgEnd(ok,left){ const d=DG; if(!d) return; if(d.sp) return sysEnd(d,ok,
   const head=d.kind==='spire'?`Highest floor: <b>${P_.spire||0}</b>`:d.kind==='rush'?`Bosses defeated: <b>${d.n}</b> · Best: <b>${P_.rush||0}</b>`:`Golem level reached: <b>${d.rl||1}</b> · Best: <b>${P_.resBest||1}</b>`;
   if(d.kind==='res'){ openResResult(d,left); switching=false; nextBattle(false,true); return }   // v56: the user's result page
   openDgResult(d,ok,left,title); switching=false; nextBattle(false,true) }
+/* v0.137 (#S2): bannerul FLOOR CLEARED */
+function floorBanner(f){ const o=document.querySelector('.flb'); if(o) o.remove(); const e=document.createElement('div'); e.className='flb'; e.setAttribute('aria-hidden','true');
+  e.innerHTML=`<b>FLOOR ${f}</b><span>${f%50===0?'MEGA BOSS DEFEATED':f%10===0?'BOSS DEFEATED':'CLEARED'}</span>`; gameEl.appendChild(e); setTimeout(()=>e.remove(),1800) }
 /* v0.136 (#S1): fereastra de rezultat nouă (poza lui Marius). R = dreptunghi în pixelii pozei originale 1254 */
 function openDgResult(d,ok,left,title){ const E=d.earn, P=(x0,y0,x1,y1)=>`left:${((x0-59)/11.36).toFixed(2)}%;top:${((y0-6)/12.32).toFixed(2)}%;width:${((x1-x0)/11.36).toFixed(2)}%;height:${((y1-y0)/12.32).toFixed(2)}%`;
   const st=left?['left','YOU LEFT THE DUNGEON']:ok?['ok',d.kind==='spire'&&(P_.spire||0)>=SPIRE_MAX?'SPIRE CONQUERED!':'CLEARED!']:['bad','DEFEATED'];
@@ -7810,7 +7822,7 @@ for(const n of ['renderDivine','renderArena','renderGuild','renderExp','openExpR
 /* ===================== v52: LOADING SCREEN =====================
    Every picture of the game is downloaded and decoded while this page is up; the bar shows the real progress.
    At 100% the battle starts by itself. Music starts with the first tap (phones only allow sound after a touch). */
-const EA_ASSETS=["assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_dbl.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_tpl.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp"];
+const EA_ASSETS=["assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_dbl.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_tpl.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp"];
 (function(){
   const L=document.getElementById('loader'), fill=document.getElementById('ldBox'), pct=document.getElementById('ldPct');
   const sk=HERO_SKINS[FORM_SKIN[P_.awk||0]], list=(Array.isArray(EA_ASSETS)?EA_ASSETS:[]).concat(sk.sheet.startsWith('assets/')&&!EA_ASSETS.includes(sk.sheet)?[sk.sheet,sk.ult.sheet]:[]), t0=performance.now(), MIN=2600; let done=0, shown=0, ready=false, gone=false;

@@ -30,3 +30,8 @@ Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone
 2 FLOOR CLEARED BANNER – a wide triumphant horizontal banner: a dark purple ornate plate with gold wings/flourishes on both ends, a small gold crest with a glowing purple tower sticking out at the top center, soft purple light rays and sparkles behind it; the wide center empty and dark.
 IMPORTANT: no text, no numbers, no letters; the center of both parts empty. Everything outside the 2 parts pure green. Clean edges, high detail, no watermark.
 ```
+
+✅ Poza #S2 primită (`art/res/S2_leave_banner.png`) → `tools/cut_spire_s2.py` → `assets/ui/dg_leave.webp` (360×128) + `assets/ui/dg_floor.webp` (900×324; verdele scos și din razele mov).
+✅✅ **v0.137.0:** butonul **LEAVE** desenat (Spire / Boss Rush, textul din cod lângă ușă) + bannerul **FLOOR X · CLEARED / BOSS DEFEATED / MEGA BOSS DEFEATED** la fiecare etaj câștigat (`floorBanner(f)`, 1,7 s, în locul textului mic „FLOOR CLEARED”).
+
+## Urmează: monștrii Spire-ului (acum goblin/orc/boss din cap. 1). Pe rând: concept gardian normal → walk → attack → hit/death, apoi boss-ul de la 10 etaje, apoi mega boss-ul de la 50.

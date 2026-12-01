@@ -84,7 +84,7 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 
 - ✅✅ v0.133.0: #R4 pagina BAG + #R5 fereastra itemului + #R6 pagina DUNGEONS (pe tot ecranul, detalii în `PROMPTS_HERO.md`).
 
-- ⏳ **MONȘTRII CAPITOLULUI 2** (1 dec): ✅ conceptele #26 crawler, #30 troll, #35 Bog King → ✅ walk #27 / #31 / #36 → ✅ attack → ✅✅ **v0.134.0: crawler, troll și Bog King NOI în joc** → ⏳ #29 crawler hit+death, #33 TOXIC SLAM, #38 BOG ERUPTION (prompturi gata), apoi #34 / #39 hit+death.
+- ⏳ **MONȘTRII CAPITOLULUI 2** (1 dec): ✅ conceptele #26 crawler, #30 troll, #35 Bog King → ✅ walk #27 / #31 / #36 → ✅ attack → ✅✅ **v0.139.0: crawler, troll și Bog King NOI în joc** → ⏳ #29 crawler hit+death, #33 TOXIC SLAM, #38 BOG ERUPTION (prompturi gata), apoi #34 / #39 hit+death.
 - 1 dec, **v0.135.0: SPIRE** (Marius: „treci la spire”) – bara cu etajul + butonul LEAVE DUNGEON se văd iar în Spire / Boss Rush (erau ascunse, nu puteai ieși). ✅✅ v0.136.0 #S1 fereastra de rezultat nouă, ✅✅ v0.137.0 #S2 butonul LEAVE + bannerul FLOOR CLEARED – planul în `PROMPTS_SPIRE.md` (#S1 rezultat → #S2 LEAVE + FLOOR CLEARED → monștrii Spire-ului).
 
 **Lipsesc (cu aspect provizoriu din cod):** pagina ETERNAL SPIRE (`openSpire`), monștrii capitolelor 2-8 (acum goblin/orc/boss), iconița aplicației.

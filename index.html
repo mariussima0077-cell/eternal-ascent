@@ -146,7 +146,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.156.0';
+window.EA_VER='0.157.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -172,6 +172,8 @@ window.EA_VER='0.156.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
+
 
 
 
@@ -4882,30 +4884,45 @@ function ultStep(dt){ C.ultT-=dt;
 /* v0.142: ULTIMATE DRAGON'S INFERNO (bara vizibilă). Eroul nu se oprește; focul cade pe toți monștrii, apoi BURN. */
 /* v0.143 (#U10): dragonul mic al lui Marius (8 cadre: 0-2 zbor, 3 inspiră, 4-6 foc, 7 închide gura). Vine din stânga în spatele eroului
    (z-index 61 < .knight 62 – regula luptei clare), stă deasupra lui și suflă foc, apoi pleacă în sus-dreapta. */
-const DRAGON_FX={sheet:"assets/fx_dragon.webp",cols:4,rows:4,ar:310/384,w:1.25,fly:[0,1,2,3,4,5,6,7],flyD:.055,breath:[8,9,10,11,12,13,14,15],brD:.1,fire:3,mx:313/384,my:148/310};   // v0.145: 0-7 zborul lin #U10b, 8-15 suflarea lină #U10c (focul pornește la al 4-lea cadru)
+const DRAGON_FX={sheet:"assets/fx_dragon.webp",cols:4,rows:4,ar:310/384,w:1.25,fly:[0,1,2,3,4,5,6,7],flyD:.055,open:[8,9,10],hold:[11,12],close:[13,14,15],brD:.09,holdT:1.5,mx:313/384,my:148/310};   // v0.157: 0-7 zborul lin #U10b, 8-15 suflarea #U10c; gura stă deschisă (11-12 în buclă) cât timp curge jetul
+/* v0.157 (Marius: „tot nu scoate nimic… dacă dă din spate și trece peste erou, no problem”): dragonul stă ÎN SPATELE eroului, la înălțimea capului,
+   și suflă un jet LUNG și GROS aproape orizontal, peste erou, până după ultimul monstru, ~1,5 s (înainte: jet aproape vertical, 0,4 s – nu se vedea). */
 function dragonFly(onFire){ const F=DRAGON_FX, el=document.createElement('div'); el.className='dragonfx';
-  const w=cellW()*F.w, hh=w*F.ar, hx=heroX(), y=heroEl.offsetTop-hh*.95;
+  const w=cellW()*F.w, hh=w*F.ar, hx=heroX(), hTop=heroEl.offsetTop;
+  const x1=Math.max(-w*.2,hx-cellW()*.25-w*F.mx), y=hTop+heroEl.offsetHeight*.12-hh*F.my;   // gura puțin în spatele eroului, la înălțimea capului
   el.style.cssText=`position:absolute;z-index:61;pointer-events:none;width:${w}px;height:${hh}px;top:${y}px;left:0;background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat`;
   arena.appendChild(el);
-  const x0=-w, x1=hx-w*.55, inT=.55, brT=F.breath.length*F.brD, outT=.6; let t=0, fired=false, last=performance.now();
-  const tick=now=>{ if(!el.isConnected) return; t+=Math.min(.05,(now-last)/1000); last=now; let x, yy=y, f;
+  const x0=-w, inT=.55, opT=F.open.length*F.brD, hdT=F.holdT, clT=F.close.length*F.brD, outT=.6; let t=0, fired=false, stream=null, last=performance.now();
+  const mouth=(x,yy)=>[x+w*F.mx,yy+hh*F.my];
+  const tick=now=>{ if(!el.isConnected){ if(stream) stream.end(); return } t+=Math.min(.05,(now-last)/1000); last=now; let x=x1, yy=y, f;
+    const b=Math.sin(t*6)*hh*.02; yy+=b;
     if(t<inT){ const k=t/inT, e=1-(1-k)*(1-k); x=x0+(x1-x0)*e; f=F.fly[Math.floor(t/F.flyD)%F.fly.length] }
-    else if(t<inT+brT){ const i=Math.min(F.breath.length-1,Math.floor((t-inT)/F.brD)); x=x1; f=F.breath[i]; if(!fired && i>=F.fire){ fired=true; dragonStream(x+w*F.mx,y+Math.sin(t*9)*hh*.03+hh*F.my); onFire() } }
-    else if(t<inT+brT+outT){ const k=(t-inT-brT)/outT; x=x1+k*k*vw()*.9; yy=y-k*k*hh*1.6; f=F.fly[Math.floor(t/F.flyD)%F.fly.length] }
+    else if(t<inT+opT){ f=F.open[Math.min(F.open.length-1,Math.floor((t-inT)/F.brD))] }
+    else if(t<inT+opT+hdT){ f=F.hold[Math.floor((t-inT-opT)/F.brD)%F.hold.length];
+      if(!fired){ fired=true; stream=dragonStream(()=>mouth(x1,y+Math.sin(t*6)*hh*.02)); onFire() } }
+    else if(t<inT+opT+hdT+clT){ if(stream){ stream.end(); stream=null } f=F.close[Math.min(F.close.length-1,Math.floor((t-inT-opT-hdT)/F.brD))] }
+    else if(t<inT+opT+hdT+clT+outT){ const k=(t-inT-opT-hdT-clT)/outT; x=x1+k*k*vw()*.9; yy=y+b-k*k*hh*1.6; f=F.fly[Math.floor(t/F.flyD)%F.fly.length] }
     else { el.remove(); return }
-    yy+=Math.sin(t*9)*hh*.03;
     el.style.transform=`translate3d(${x.toFixed(1)}px,${(yy-y).toFixed(1)}px,0)`; el.style.backgroundPosition=gridPos(f,F.cols,F.rows);
     requestAnimationFrame(tick) };
-  requestAnimationFrame(tick); if(!fired&&lowFx()) {} }
-/* v0.146 (#U10d): jetul lung de foc al lui Marius (8 cadre 768×256 pe negru → „screen”), întins din gura dragonului până la monstrul din față.
-   În spatele eroului (z-index 61 – regula luptei clare). */
-const DSTREAM={sheet:"assets/fx_dstream.webp",cols:2,rows:4,frames:8,fd:.09,ox:10/768,h:.62};
-function dragonStream(mx,my){ if(lowFx()) return; const t=alive()[0]; if(!t||!t.el) return;
-  const tx=t.x+(t.knock||0)+t.el.offsetWidth*.45, ty=t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45;
-  const dx=tx-mx, dy=ty-my, len=Math.hypot(dx,dy)/(1-DSTREAM.ox*1.1), ang=Math.atan2(dy,dx), hh=cellW()*DSTREAM.h;
-  const el=document.createElement('div'); el.className='dstream';
-  el.style.cssText=`position:absolute;z-index:61;pointer-events:none;left:${mx-len*DSTREAM.ox}px;top:${my-hh/2}px;width:${len}px;height:${hh}px;transform-origin:${DSTREAM.ox*100}% 50%;transform:rotate(${ang}rad);background:url(${DSTREAM.sheet}) 0 0/${DSTREAM.cols*100}% ${DSTREAM.rows*100}% no-repeat`;
-  arena.appendChild(el); let i=0; const step=()=>{ if(i>=DSTREAM.frames||C.state!=='fight'){ el.remove(); return } el.style.backgroundPosition=gridPos(i++,DSTREAM.cols,DSTREAM.rows); setTimeout(step,DSTREAM.fd*1000) }; step() }
+  requestAnimationFrame(tick) }
+/* v0.146 (#U10d): jetul de foc al lui Marius (8 cadre 768×256 pe negru). v0.157: cadrele 0-2 = pornește, 3-5 = jetul mare (în buclă cât suflă dragonul),
+   6-7 = se stinge. Merge din gura dragonului până DUPĂ ultimul monstru (acoperă tot grupul), urmărește monștrii cât timp curge.
+   În spatele eroului (z-index 61 – eroul se vede prin mijlocul jetului). */
+const DSTREAM={sheet:"assets/fx_dstream.webp",cols:2,rows:4,start:[0,1,2],loop:[3,4,5,4],end:[6,7],fd:.075,ox:10/768,h:.95};
+function dragonStream(getMouth){ const D=DSTREAM, el=document.createElement('div'); el.className='dstream';
+  el.style.cssText=`position:absolute;z-index:61;pointer-events:none;left:0;top:0;transform-origin:${D.ox*100}% 50%;background:url(${D.sheet}) 0 0/${D.cols*100}% ${D.rows*100}% no-repeat`;
+  arena.appendChild(el); let tx=null, ty=null, i=0, ending=false, k=0;
+  const place=()=>{ const [mx,my]=getMouth(), L=alive().filter(g=>g.el); if(L.length){ const far=L.reduce((a,g)=>g.x>a.x?g:a,L[0]), near=L[0];
+      tx=far.x+(far.knock||0)+far.el.offsetWidth*.8; ty=near.el.offsetTop+(near.y||0)+near.el.offsetHeight*.5 }
+    if(tx==null){ tx=mx+vw()*.5; ty=my }
+    const dx=tx-mx, dy=ty-my, len=Math.max(cellW()*1.5,Math.hypot(dx,dy)/(1-D.ox*1.1)), ang=Math.atan2(dy,dx), hh=cellW()*D.h;
+    el.style.width=len+'px'; el.style.height=hh+'px'; el.style.left=(mx-len*D.ox)+'px'; el.style.top=(my-hh/2)+'px'; el.style.transform=`rotate(${ang}rad)` };
+  const step=()=>{ if(!el.isConnected) return; if(C.state!=='fight'){ el.remove(); return }
+    let f; if(k<D.start.length) f=D.start[k]; else if(!ending) f=D.loop[(k-D.start.length)%D.loop.length]; else { if(i>=D.end.length){ el.remove(); return } f=D.end[i++] }
+    k++; place(); el.style.backgroundPosition=gridPos(f,D.cols,D.rows); setTimeout(step,D.fd*1000) };
+  step();
+  return { end(){ ending=true } } }
 function castDragon(){ if(ultStacks()<1||C.state!=='fight') return; P_.ult.c=0; saveP(); renderUlt();
   const list0=alive().slice(); if(!list0.length) return;
   popup(DRAGON.name+'!','rage',heroX()+40,arena.clientHeight-heroEl.offsetTop+24); sfxRage();
@@ -4914,7 +4931,7 @@ function dragonFire(){ const h=C.hero, list=alive().slice(); if(!list.length||C.
   let delay=0; list.forEach(t=>{ if(!t.dead) delay=Math.max(delay,ultFxOn(t)) });
   for(let w=0;w<DRAGON.pulses;w++) setTimeout(()=>{ if(C.state!=='fight') return;
     list.forEach(t=>{ if(t.dead) return; const crit=Math.random()<h.crit; hitEnemy(t,Math.round(h.atk*DRAGON.mult/DRAGON.pulses*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true) });
-    sfxHit(true); if(w===DRAGON.pulses-1) list.forEach(t=>{ if(!t.dead) burnOn(t) }) },delay+w*260) }
+    sfxHit(true); if(w===DRAGON.pulses-1) list.forEach(t=>{ if(!t.dead) burnOn(t) }) },delay+w*420) }   // v0.157: loviturile întinse pe durata jetului
 document.getElementById('ultBtn').onclick=()=>{ if(ultStacks()<1){ toast(`Charging · ${Math.round(P_.ult.c%100)}%`); return } castDragon() };
 document.getElementById('ultAuto').onclick=()=>{ P_.ult.auto=!P_.ult.auto; saveP(); renderUlt(); sfxClick(); toast(P_.ult.auto?'Auto ultimate ON · casts at ×3, or right away on boss stages':'Auto ultimate OFF') };
 renderUlt();

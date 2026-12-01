@@ -542,6 +542,8 @@ No hero, no text, no letters, no small extra symbols, crisp clean edges, the ico
 
 ✅ #U11 primit (`art/U11_dragon_icon.png`). **v0.147.0:** `assets/ui/sk_dinf.webp` 256×256 (cu rama, verdele scos) pe pagina eroului (primul slot SKILLS = ULTIMATE) și în fereastra SKILLS; `assets/ui/ult_icon.webp` = interiorul (butonul ULT rotund). Sloturile SKILLS: Dragon's Inferno, Dragonfire Wrath, Berserk, Shield (Basic Attack rămâne doar în fereastra SKILLS). **ULTIMATE-UL NOU GATA.**
 
+✅ **v0.157.0** (Marius: „tot nu scoate nimic”): dragonul în spatele eroului la înălțimea capului, jet lung și gros peste erou până după ultimul monstru, ~1,5 s – fără poze noi.
+
 ## #H6 – iconițele CRIT DMG + SPEED (PREGĂTIT 1 dec) – referință `art/ref/H6_stat_icons_ref.jpg`
 DOUBLE / TRIPLE scoase (v0.142) → pe placa STATS acum CRIT DMG și SPEED (provizoriu cu `hs_crit` / `hs_atk`). 1536x1024, 2 iconițe (stânga / dreapta), verde. În joc → `assets/ui/hero/hs_cdmg.webp`, `hs_spd.webp` 128×128 (`HS_IC.x2/x3`).
 ```

@@ -90,7 +90,9 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - ⏳ **MONȘTRII CAPITOLULUI 3** (Crystal Depths): concepte #40 golem, #44 Crystal Warden, #49 Amethyst King – prompturi + referințe gata în `PROMPTS_HERO.md`.
 - 1 dec, **v0.135.0: SPIRE** (Marius: „treci la spire”) – bara cu etajul + butonul LEAVE DUNGEON se văd iar în Spire / Boss Rush (erau ascunse, nu puteai ieși). ✅✅ v0.136.0 #S1 fereastra de rezultat nouă, ✅✅ v0.137.0 #S2 butonul LEAVE + bannerul FLOOR CLEARED – planul în `PROMPTS_SPIRE.md` (#S1 rezultat → #S2 LEAVE + FLOOR CLEARED → monștrii Spire-ului).
 
-**Lipsesc (cu aspect provizoriu din cod):** pagina ETERNAL SPIRE (`openSpire`), monștrii capitolelor 3-8 (acum goblin/orc/boss), iconița aplicației.
+- 1 dec, **v0.142.0: SKILLURILE EROULUI REFĂCUTE** (Marius): fără double/triple, BERSERK = viteză + crit + lifesteal, SHIELD o dată sub 10 % HP, DRAGONFIRE WRATH = skill automat la ~7-8 s (fără bară, doar damage), ULTIMATE nou DRAGON'S INFERNO (bara vizibilă, foc + BURN) – provizoriu cu focul #9 până vine dragonul. Bannerul DOUBLE/TRIPLE KILL oprit (pozele vechi șterse). Detalii + promptul #U9 în `PROMPTS_HERO.md` („REWORK SKILLURI EROU”). ⏳ #U9 dragon concept → animația dragonului → iconița ultimate-ului nou.
+
+**Lipsesc (cu aspect provizoriu din cod):** dragonul ultimate-ului (#U9…), iconița DRAGON'S INFERNO, iconițele CRIT DMG / SPEED pe pagina eroului, bannerele KILL, pagina ETERNAL SPIRE (`openSpire`), monștrii capitolelor 3-8 (acum goblin/orc/boss), iconița aplicației.
 
 - 1 dec: **BOSS RUSH – monștrii noi** (Marius: „facem boss rush”) → planul în `PROMPTS_RUSH.md`: 3 boss-i (Molten Titan, Malzarek, Dreadtide) + 3 minioni, rețeta de la cap. 1. ✅ #B1 concept Molten Titan. ✅ #B2 walk. ✅ #B3 attack. ✅ #B4 MAGMA ERUPTION. ⏳ #B5 hit + death trimis.
 

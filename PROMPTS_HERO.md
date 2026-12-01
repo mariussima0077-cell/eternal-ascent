@@ -656,3 +656,24 @@ Animation facing LEFT: 1 hit – recoils, purple crystal chips flying · 2 back 
 ```
 ✅ Primite: #46 dwarf attack (×1,27), #51 cking attack (×1,06), #47 CRYSTAL WARD (×1,2), #52 AMETHYST CALL (×0,95), #48 dwarf death (×1,13), #53 cking death (×0,95), #43 golem death (×1,15) → `art/mon/<nume>_<anim>/`. **v0.154.0:** ✅✅ **CRYSTAL WARDEN și THE AMETHYST KING NOI, complete** (`assets/mon_dwarf.webp`, `mon_cking.webp`, 4 rânduri walk/attack/skill [16-23, impact 6]/hurt [24,25]+die [26-31]; `dwarf` h .9, `cking` h 1.1). Golemul: walk + death tăiate, **lipsește doar #42 attack** – până atunci capitolul 3 are goblin în loc de golem (și golemii chemați de AMETHYST CALL).
 ✅ #42 primit (`art/42_golem_attack.png` ×1,24). **v0.155.0:** Crystal Golem NOU complet (`assets/mon_golem.webp` walk/attack/hurt+die, h .72). ✅✅ **CAPITOLUL 3 COMPLET** (Crystal Golem, Crystal Warden, The Amethyst King).
+
+# MONȘTRII CAPITOLULUI 4 – The Burning Wastes (1 dec)
+Vechii: `scorp` (normal), `magma` (mini „MAGMA COLOSSUS”, skill MELTDOWN – topește armura eroului), `phoenix` (boss „IGNIS, THE UNDYING PHOENIX”, skill SOLAR FLARE + pasiv REBIRTH – renaște o dată din cenușă). Numerotare: scorpion #54 concept → #55 walk → #56 attack → #57 hit+death · Magma Colossus #58 → #59 → #60 → #61 MELTDOWN → #62 · Ignis #63 → #64 walk (zbor) → #65 attack → #66 SOLAR FLARE → #67 hit+death+rebirth.
+
+## #54 – LAVA SCORPION CONCEPT (PREGĂTIT 1 dec) – referință `art/ref/54_scorp_concept_ref.jpg`
+```
+#54 – LAVA SCORPION CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 3 monsters in the reference. A lava scorpion for chapter 4 (The Burning Wastes, a volcanic land): a big armored scorpion with a black volcanic rock shell, glowing orange lava cracks between the plates, two big pincers, a curled tail with a glowing molten stinger, small glowing yellow eyes, little embers around it (idea from the old pixel scorpion in the reference, redrawn cute-scary in the new style). No green on it.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle, 2 walking, 3 striking forward with the stinger; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
+```
+
+## #58 – MAGMA COLOSSUS CONCEPT (mini-boss, PREGĂTIT 1 dec) – referință `art/ref/58_magma_concept_ref.jpg`
+```
+#58 – MAGMA COLOSSUS CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 3 mini-boss in the reference. The chapter 4 mini-boss: a big hulking giant of black volcanic rock with glowing orange-yellow magma flowing through deep cracks, a molten glowing core in the chest, huge rock fists dripping lava, small horns of obsidian, glowing yellow eyes, smoke and embers rising from its shoulders (idea from the old pixel Magma Colossus in the reference, redrawn in the new style). No green on it.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle, 2 walking heavily, 3 raising both fists to slam the ground; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
+```
+
+## #63 – IGNIS, THE UNDYING PHOENIX CONCEPT (boss, PREGĂTIT 1 dec) – referință `art/ref/63_phoenix_concept_ref.jpg`
+```
+#63 – IGNIS, THE UNDYING PHOENIX CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 3 boss in the reference. The chapter 4 boss (The Burning Wastes): a huge majestic phoenix made of living fire, big wide wings of red, orange and gold flames, long flaming tail feathers, a proud head with a golden crest and glowing white-gold eyes, golden talons, a bright burning core in its chest (idea from the old pixel phoenix in the reference, redrawn majestic and scary in the new style). No green on it.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 hovering idle with wings open, 2 flying forward, 3 wings spread wide releasing a burst of solar fire; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image (wings too), all at the same height. No text, no ground, no shadow, no other objects.
+```

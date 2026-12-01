@@ -466,14 +466,15 @@ Marius: „fără double/triple attack; Berserk rămâne dar atacă mai repede +
 - DRAGONFIRE WRATH = SKILL: bară invizibilă `C.skc` (lovituri date/primite ×2,5 + 6/s) → ~la 7-8 s, ATK×4 pe toți, fără BURN/RAGE.
 - ULTIMATE DRAGON'S INFERNO: bara vizibilă `ultBar` (o singură încărcare), ATK×8 pe toți în 3 valuri + BURN 4 s. **PROVIZORIU** focul #9 pe fiecare monstru, până vin pozele dragonului (#U9 → #U10 zbor + suflare → #U11 iconița).
 - Pe pagina eroului: DOUBLE/TRIPLE → CRIT DMG și SPEED (iconițe provizorii `hs_crit`/`hs_atk`).
-- ⏳ De întrebat Marius: „depinde de Awakening” – Awakening e scos; dragonul poate evolua cu nivelul (ca petul, Lv.50/100/150)?
+- ✅ Marius: acum skill micuț (dragon mic, animație simplă); **mai târziu Awakening nou** → skilluri mai mari / dragon mare.
 
-## #U9 – SUMMONED FIRE DRAGON CONCEPT (PREGĂTIT 1 dec) – referință `art/ref/U9_dragon_concept_ref.jpg`
-1536x1024 landscape, fond verde. Dragonul zboară de la stânga la dreapta (de la erou spre monștri) și suflă foc spre dreapta-jos.
+## #U9 – SMALL FIRE DRAGON CONCEPT (PREGĂTIT 1 dec, v2) – referință `art/ref/U9_dragon_concept_ref.jpg`
+Marius (1 dec): „deocamdată skill micuț, nu așa wow; când băgăm Awakening schimbăm cu skill mai mare”. → acum un dragon MIC (cam cât eroul), animație simplă (8 cadre: vine, suflă foc scurt, pleacă). Dragonul mare / skillurile wow vin cu **Awakening-ul nou** (mai târziu).
+1536x1024 landscape, fond verde.
 ```
-#U9 – SUMMONED FIRE DRAGON concept sheet – Eternal Ascent. Glossy painted dark-fantasy mobile RPG style, chibi-heroic proportions, exactly the same style, colors and outline quality as the hero in the reference: young heroic knight, silver-white spiky hair, glowing red eyes, scar on the left cheek, long red scarf, dark purple-black plate armor with gold trim and red diamond gems, big dark greatsword with a glowing red cracked crystal core.
-The hero's summoned fire dragon (the same dragon of orange-gold flames as in the ultimate icon in the reference), now as a real creature: big powerful western dragon, dark crimson-black scales with glowing lava cracks, gold horns and claws, red gems on the forehead and chest like the hero's armor, huge bat wings with glowing orange membranes, flames along the spine and tail tip, fierce glowing eyes. Cute-epic chibi proportions (big head, strong body), but clearly a mighty boss-level dragon, about 3 times taller than the hero.
+#U9 – SMALL FIRE DRAGON concept sheet – Eternal Ascent. Glossy painted dark-fantasy mobile RPG style, chibi proportions, exactly the same style, colors and outline quality as the hero in the reference: young heroic knight, silver-white spiky hair, glowing red eyes, scar on the left cheek, long red scarf, dark purple-black plate armor with gold trim and red diamond gems, big dark greatsword with a glowing red cracked crystal core.
+The hero's small summoned fire dragon: a young dragon about the same size as the hero, dark crimson scales with a few glowing orange cracks, small gold horns, one small red gem on the forehead like the hero's armor, small bat wings with orange membranes, a little flame on the tail tip, brave cute-fierce face. Simple and clean design, not too detailed, not a giant boss.
 Size 1536x1024 landscape, flat pure green #00FF00 background, no shadows on the ground.
-Show 3 poses side by side, all FACING RIGHT: 1) flying, wings spread, side view; 2) breathing a big cone of fire toward the bottom-right, jaws wide open; 3) front 3/4 view, roaring.
+Show 3 poses side by side, all FACING RIGHT: 1) flying, wings spread, side view; 2) breathing a short stream of fire toward the bottom-right, mouth open; 3) front 3/4 view.
 No text, no letters, no hero in the picture, crisp clean edges, nothing touching the borders.
 ```

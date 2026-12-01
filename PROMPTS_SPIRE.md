@@ -35,3 +35,13 @@ IMPORTANT: no text, no numbers, no letters; the center of both parts empty. Ever
 ✅✅ **v0.137.0:** butonul **LEAVE** desenat (Spire / Boss Rush, textul din cod lângă ușă) + bannerul **FLOOR X · CLEARED / BOSS DEFEATED / MEGA BOSS DEFEATED** la fiecare etaj câștigat (`floorBanner(f)`, 1,7 s, în locul textului mic „FLOOR CLEARED”).
 
 ## Urmează: monștrii Spire-ului (acum goblin/orc/boss din cap. 1). Pe rând: concept gardian normal → walk → attack → hit/death, apoi boss-ul de la 10 etaje, apoi mega boss-ul de la 50.
+
+## Notă (1 dec): pagina veche ETERNAL SPIRE (`openSpire`) NU mai e folosită – ENTER de pe DUNGEONS pornește direct lupta. Ce mai e vechi la Spire = monștrii.
+Marius (1 dec): „trimite prompt eternal spire” → începem monștrii Spire-ului (numerotare #S3…, separat de capitolele din celălalt chat). Rețeta ca la cap. 1 (`PROMPTS_HERO.md`, „Cum continuăm cu monștrii”): concept → walk 8 → attack 8 → hit 2 + death 6. În cod: `spire` în `dgStart` (lista `normals`) → tipul nou `sentinel`.
+
+## #S3 – SPIRE SENTINEL CONCEPT (PREGĂTIT 1 dec) – referință `art/ref/S3_sentinel_concept_ref.jpg`
+1536x1024, fond verde, privește spre STÂNGA.
+```
+#S3 – SPIRE SENTINEL CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the chapter 1 goblin in the reference. A Spire Sentinel, the normal monster guarding the Eternal Spire (the magic tower floating among purple clouds in the reference): a living suit of ancient dark purple-black stone armor with gold trim, no body inside, only a glowing purple crystal core in the chest and two glowing purple eyes in the empty helmet, floating purple rune stones around the shoulders, holding a short gold-and-stone halberd. About the same height as the hero. Cute-scary, sturdy, readable when small. Nothing bright green on it.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle, 2 walking forward, 3 swinging the halberd; plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
+```

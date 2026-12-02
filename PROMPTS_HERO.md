@@ -922,7 +922,7 @@ Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 fram
 Smooth in-between animation from START to END of the reference #W1, small change from one frame to the next: frame 1 = START (standing, the big fire dragon spirit curled above and behind him) · frames 2-4 the fire dragon breaks apart into swirling fire ribbons that spiral down around his body and the sword, he starts to bend his knees · frames 5-7 he crouches lower, ready to jump, the fire ribbons get thinner and wrap around him · frame 8 = END (deep crouch, sword held forward, only thin fire swirls around him).
 No text, no numbers, no extra objects, no ground shadow.
 ```
-✅ #W1 primit 2 dec (`art/W1_ult_bridge1.png` → `tools/cut_ultbridge.py <planșa> art/hero/f1_ultW1 8 9`: grila → verde, scale/poziție găsite potrivind cadrul 1 pe cadrul 9 al ultimate-ului (IoU .87, ×.74), picioarele pe linia 373). Cele 24 de cadre vechi salvate în `art/hero/f1_ult24/`; **`tools/build_ult_sheet.py`** face `hero_f1_ult.webp` = 0-8 + W1[1-6] + 9-23 (+ W2 când vine). **v0.170.0:** ultimate 30 cadre, 8×4, `hit` 25, `ds` refăcut.
+✅ #W1 primit 2 dec (`art/W1_ult_bridge1.png` → `tools/cut_ultbridge.py <planșa> art/hero/f1_ultW1 8 9`: grila → verde, scale/poziție găsite potrivind cadrul 1 pe cadrul 9 al ultimate-ului (IoU .87, ×.74), picioarele pe linia 373). Cele 24 de cadre vechi salvate în `art/hero/f1_ult24/`; **`tools/build_ult_sheet.py`** face `hero_f1_ult.webp` = 0-8 + W1[1-6] + 9-23 (+ W2 când vine). **v0.172.0:** ultimate 30 cadre, 8×4, `hit` 25, `ds` refăcut.
 
 ## #W2 – DRAGONFIRE WRATH BRIDGE 2 – trimis 2 dec – referință `art/ref/W2_ult_bridge2_ref.jpg` (START = cadrul vechi 18, END = 19: din aer → aterizare)
 ```

@@ -8,7 +8,7 @@ Un prompt odată, pe rând.
 1. ✅ **#SS1 pagina SELECT STAGE** (pe tot ecranul) – primit 2 dec → ✅✅ v0.166.0 în joc – referința `art/ref/SS1_stage_select_ref.jpg` (`tools/make_ref_stage.py`)
 2. ✅ **#SS2 butoanele de etapă + săgețile rotunde** (pe verde): pătratul de etapă în 5 stări (trecută, curentă, următoarea, blocată cu lacăt, BOSS) + butonul rotund ◀ / ▶ + placa selectorului „MINE LV.” – folosite și în SELECT STAGE, și în Resource Dungeon.
 3. ✅ **#T1 tutorialul** (pe verde): fereastra de explicație, mânuța care arată, butonul SKIP.
-4. ⏳ **#PC1 rama de PC** (TRIMIS 2 dec) (pe verde, interiorul verde = jocul): rama aurie de telefon + fundalul lateral.
+4. ✅ **#PC1 rama de PC** – **TOATE 4 GATA** (pe verde, interiorul verde = jocul): rama aurie de telefon + fundalul lateral.
 
 ## #SS1 – PAGINA SELECT STAGE pe tot ecranul
 1024x1536, pagina = ecran de telefon ~708x1536 în mijloc, margini negre (se taie). Înlocuiește `.ss` din cod: titlu, X, placa capitolului cu 2 butoane rotunde, fereastra mare cu etapele (grila 5 coloane din cod), placa de explicație, butonul auriu CONTINUE.
@@ -53,3 +53,5 @@ Style: dark fantasy RPG UI, polished glossy 2D game art, dark metal and deep pur
 The frame border has the SAME thickness all around (about 90 px). The 4 corners are richly decorated and all 4 alike (gold filigree with a red gem). In the middle of the top border and of the bottom border: one small red diamond gem. Between the corners the border is SIMPLE and uniform (plain gold-trimmed dark metal), so it can be stretched.
 IMPORTANT: no text, no letters, no icons. Clean straight edges, high detail, no watermark.
 ```
+
+✅ #PC1 primit (`art/res/PC1_frame.png`). Verdele scos, rama recompusă la 9:19,5 (1179×2554 → `assets/ui/pc_frame.webp` 560×1213): cele 4 colțuri (300 px) + piatra din mijloc sus/jos neatinse, laturile simple întinse. **v0.171.0:** `frame.html` folosește rama ca strat peste joc (`.frame::after`), jocul în interior (`padding` 8,2 % din lățime). **Toate elementele făcute din cod în v0.165 au acum pozele lui Marius.**

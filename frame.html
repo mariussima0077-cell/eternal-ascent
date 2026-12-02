@@ -17,23 +17,17 @@ body{display:flex;align-items:center;justify-content:center;font-family:"Cinzel"
 .side p{margin:0;font-size:clamp(11px,1vw,15px);letter-spacing:.25em;color:#e8c27a;opacity:.85}
 .side .orn{width:70%;height:2px;margin:14px auto;background:linear-gradient(90deg,transparent,#e8c27a,transparent)}
 .side ul{list-style:none;margin:0;padding:0;font-size:clamp(11px,.95vw,15px);line-height:2;letter-spacing:.12em;color:#f3e9dc;opacity:.75}
-:root{--fh:min(100vh - 28px,100dvh - 28px);--fw:calc(var(--fh) * 9 / 19.5)}
-.frame{position:relative;z-index:3;height:var(--fh);width:min(var(--fw),100vw - 28px);padding:7px;box-sizing:border-box;border-radius:30px;
-  background:linear-gradient(160deg,#fff0c0,#d9a948 18%,#7a5418 40%,#e8c27a 58%,#6b4510 80%,#f3d68a);
-  box-shadow:0 0 0 2px #2a1606,0 0 0 4px #b8862f,0 0 40px rgba(255,170,60,.35),0 20px 60px rgba(0,0,0,.8)}
-.frame::before,.frame::after{content:"";position:absolute;left:50%;width:24px;height:24px;transform:translateX(-50%) rotate(45deg);
-  background:radial-gradient(circle at 40% 40%,#ff6a5a,#b0101c 55%,#4a0408);border:2px solid #e8c27a;box-shadow:0 0 10px rgba(255,60,40,.7);z-index:2}
-.frame::before{top:-15px}.frame::after{bottom:-15px}
-.frame iframe{display:block;width:100%;height:100%;border:0;border-radius:24px;background:#000}
-.c{position:absolute;width:34px;height:34px;border:3px solid #f3d68a;z-index:2;pointer-events:none}
-.c.tl{left:-9px;top:-9px;border-right:0;border-bottom:0;border-radius:18px 0 0 0}.c.tr{right:-9px;top:-9px;border-left:0;border-bottom:0;border-radius:0 18px 0 0}
-.c.bl{left:-9px;bottom:-9px;border-right:0;border-top:0;border-radius:0 0 0 18px}.c.br{right:-9px;bottom:-9px;border-left:0;border-top:0;border-radius:0 0 18px 0}
+:root{--fh:min(100vh - 28px,100dvh - 28px);--fw:calc(var(--fh) * 560 / 1213)}
+/* v0.171 (#PC1): rama lui Marius assets/ui/pc_frame.webp (560x1213, colțurile + pietrele din poză, laturile întinse) peste joc */
+.frame{--w:min(var(--fw),100vw - 28px);position:relative;z-index:3;width:var(--w);height:calc(var(--w) * 1213 / 560);box-sizing:border-box;padding:calc(var(--w) * .082);filter:drop-shadow(0 0 30px rgba(255,170,60,.25)) drop-shadow(0 20px 40px rgba(0,0,0,.8))}
+.frame::after{content:"";position:absolute;inset:0;background:url(assets/ui/pc_frame.webp) 0 0/100% 100% no-repeat;pointer-events:none;z-index:2}
+.frame iframe{display:block;width:100%;height:100%;border:0;border-radius:4.5% / 2.1%;background:#000}
 @media (max-width:900px){.side{display:none}}
 </style></head><body>
 <div class="bg"></div><div class="vig"></div>
 <div class="side l"><h1>ETERNAL<br>ASCENT</h1><div class="orn"></div><p>DARK FANTASY IDLE RPG</p></div>
 <div class="side r"><ul><li>⚔ Auto battles</li><li>🐺 Pets &amp; drones</li><li>🏰 Dungeons</li><li>💰 AFK rewards</li></ul></div>
-<div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+<div class="frame">
   <iframe id="g" src="index.html?framed=1" title="Eternal Ascent" allow="autoplay; fullscreen"></iframe></div>
 <script>
 // harta din fundal = harta capitolului la care e eroul (aceeași salvare, același site)

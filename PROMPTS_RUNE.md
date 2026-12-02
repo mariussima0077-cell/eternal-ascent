@@ -14,3 +14,6 @@ Fără tablă, fără UI, fără text. Centrul (unde stă tabla, ~70 % din lăț
 
 ## #RF3 – BOARD FRAME (rama tablei 7x7) – 1024x1024 – referință `art/ref/RF3_frame_ref.png`
 Doar rama (64 px grosime), interiorul verde #00FF00 gol, fundal exterior verde. → `assets/ui/rf/rf_frame.webp` (cheie de verde, interiorul transparent; celulele întunecate rămân din cod).
+
+## #RF4 – BLAST EXPLOSION (8 cadre) – 1536x1024, 4x2 celule 384x512 – referință `art/ref/RF4_blast_ref.png`
+Pe negru #000000 (efect de lumină, se pune cu blend screen). → `assets/ui/rf/fx_blast.webp` (sheet 8 cadre).

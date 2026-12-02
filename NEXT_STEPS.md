@@ -1,3 +1,8 @@
+## v0.211.0 (2 dec 2026) – CAPITOLUL 8 COMPLET (Abyss Prowler nou)
+- #100-#103 Abyss Prowler (rechin-lup: walk, mușcătură, lovit + moarte) → `assets/mon_prowler.webp` (3 rânduri, h .62), `MON_OK`, `EA_ASSETS`. Acum și CALL OF THE DEEP (sover) cheamă prowleri noi.
+- **Toate capitolele 1-8 + Boss Rush au monștri noi.** Scan complet: MISSING [], doar erorile știute (net blocat în test, openPetSkills fără pet).
+- 🖼 **Mai lipsește**: TREASURE GOLEM cu căruța (`cart`, Resource Dungeon) – acum apare BLOODAXE WARLORD în loc. `clizard` / `vscorp` / `fwolf` nu mai sunt folosiți (minionii Boss Rush = wolf / lizard / scorp) – se pot șterge din `ENEMY`.
+
 ## v0.210.0 (2 dec 2026) – CAP. 8: Tidal Leviathan + Abyssal Sovereign NOI
 - #108-#112 Tidal Leviathan (mini-boss: walk, atac cu tentacula, INK CLOUD cu nor de cerneală violet, lovit, moarte = cască spartă) și #113-#117 Abyssal Sovereign (boss: walk, atac cu tridentul, TIDAL WAVE cu val uriaș, lovit, moarte = se topește în apă, rămân coroana și tridentul) → `assets/mon_levi.webp` (h .95), `mon_sover.webp` (h 1.25), 4 rânduri, `MON_OK`, `EA_ASSETS`. Skill-urile rămân la fel (INK CLOUD = blind 4 s, TIDAL WAVE = scut șters + împins înapoi, pasiv CALL OF THE DEEP).
 - Testat pe 360 px: cap. 8 = `startBattle(8, …)` (SEQ: 4 = Gauntlet, 8 = Gauntlet), etapa 10 levi, etapa 50 sover: 0 erori, eroul se vede.

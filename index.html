@@ -251,7 +251,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.222.0';
+window.EA_VER='0.223.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -277,6 +277,7 @@ window.EA_VER='0.222.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5053,6 +5054,9 @@ function rfDot(){ const e=document.getElementById('rfDot'); if(e) e.hidden=!(rfI
 .rf-g.rfc4.rf-blast i,.rf-g.rfc4.rf-dragon i{--hue:hue-rotate(32deg) brightness(1.15)}
 .rf-g.rf-blast i::after,.rf-g.rf-dragon i::after{display:block;content:"";position:absolute;inset:-8%;border-radius:50%;clip-path:none;opacity:1;background:radial-gradient(circle,rgba(255,240,180,.0) 45%,rgba(255,200,80,.45) 60%,rgba(255,160,40,0) 72%);animation:rfaura 1s ease-in-out infinite alternate}
 @keyframes rfaura{to{transform:scale(1.12);opacity:.5}}
+/* v0.223 (#RF5): raza DRAGON = poza lui Marius, 4 cadre (assets/ui/rf/fx_dbeam.webp 1024x680, pe negru → screen), colorată cu --drgf */
+.rf-db{position:absolute;z-index:3;background:url(assets/ui/rf/fx_dbeam.webp) 0 0/100% 400% no-repeat;mix-blend-mode:screen;filter:var(--drgf,none) brightness(1.15);animation:rfdb .6s steps(4) forwards;pointer-events:none}
+@keyframes rfdb{to{background-position:0 133.3333%}}
 /* v0.222 (#RF4): explozia BLAST = poza lui Marius, 8 cadre (assets/ui/rf/fx_blast.webp 2048x256), pe negru → blend screen */
 .rf-bx{position:absolute;z-index:3;background:url(assets/ui/rf/fx_blast.webp) 0 0/800% 100% no-repeat;mix-blend-mode:screen;animation:rfbx .52s steps(8) forwards;pointer-events:none}
 @keyframes rfbx{to{background-position:114.2857% 0}}
@@ -5066,7 +5070,7 @@ function rfDot(){ const e=document.getElementById('rfDot'); if(e) e.hidden=!(rfI
 .rf{background:url(assets/ui/rf/rf_bg.webp) center/cover no-repeat,#140820}
 .rf::before{background:radial-gradient(ellipse at 50% 55%,rgba(8,3,14,.35),rgba(8,3,14,0) 70%)}
 `; document.head.appendChild(st) })();
-['rune_fire','rune_ice','rune_blood','rune_nature','rune_gold','rune_blast','rune_dragon','rf_bg','rf_frame','fx_blast'].forEach(n=>{ const i=new Image(); i.src=`assets/ui/rf/${n}.webp` });   // preîncărcate: fără flash
+['rune_fire','rune_ice','rune_blood','rune_nature','rune_gold','rune_blast','rune_dragon','rf_bg','rf_frame','fx_blast','fx_dbeam'].forEach(n=>{ const i=new Image(); i.src=`assets/ui/rf/${n}.webp` });   // preîncărcate: fără flash
 const rfEl=document.createElement('div'); rfEl.className='rf'; rfEl.id='rfscreen'; rfEl.hidden=true; document.body.appendChild(rfEl);
 try{ XS.push(rfEl) }catch(e){}
 let RF=null;
@@ -5208,10 +5212,10 @@ function rfBurst(x,y,c){ const C=RF_COL[c]; for(let i=0;i<5;i++){ const p=docume
   p.style.cssText=`left:${(x+.5)/RF_N*100}%;top:${(y+.5)/RF_N*100}%;--b:${C.b};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px`; RF.fx.appendChild(p); setTimeout(()=>p.remove(),600) } }
 function rfFx(f){ const cx=(f.x+.5)/RF_N*100, cy=(f.y+.5)/RF_N*100;
   if(f.sp==='blast'){ const r=document.createElement('i'); r.className='rf-bx'; const s=(f.big?5.6:3.4)/RF_N*100; r.style.cssText=`left:${cx-s/2}%;top:${cy-s/2}%;width:${s}%;height:${s}%`; RF.fx.appendChild(r); setTimeout(()=>r.remove(),560) }   // v0.222: explozia #RF4 (8 cadre)
-  else { const w=(f.big?3:1)/RF_N*100;
-    const h=document.createElement('i'); h.className='rf-beam'; h.style.cssText=`left:0;top:${cy-w/2}%;width:100%;height:${w}%;--dir:90deg;--s0:scaleX(.1);--s1:scaleY(1.6)`; RF.fx.appendChild(h);
-    const v=document.createElement('i'); v.className='rf-beam'; v.style.cssText=`top:0;left:${cx-w/2}%;height:100%;width:${w}%;--dir:180deg;--s0:scaleY(.1);--s1:scaleX(1.6)`; RF.fx.appendChild(v);
-    setTimeout(()=>{ h.remove(); v.remove() },550) } }
+  else { const H=(f.big?3.4:1.25)/RF_N*100;   // v0.223: raza dragonului #RF5 (4 cadre), pe rând și (rotită) pe coloană, culoarea dragonului tău
+    const h=document.createElement('i'); h.className='rf-db'; h.style.cssText=`left:0;top:${cy-H/2}%;width:100%;height:${H}%`; RF.fx.appendChild(h);
+    const v=document.createElement('i'); v.className='rf-db'; v.style.cssText=`left:${cx-50}%;top:${50-H/2}%;width:100%;height:${H}%;rotate:90deg`; RF.fx.appendChild(v);
+    setTimeout(()=>{ h.remove(); v.remove() },620) } }
 /* ---------- rewards ---------- */
 function rfRewards(sc){ const ch=Math.max(1,posOf(Math.max(P_.best||1,1)).ch), u=sc/2500;
   const rw={dust:Math.min(60,Math.floor(sc/120)), gold:Math.round(400*incOf(ch-1)*u*goldMul()), stones:Math.round(Math.min(4,u)*3*Math.pow(1.3,ch-1))};

@@ -144,3 +144,4 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - 2 dec, **v0.173.0: #W2 în ultimate** (aterizarea lină) → DRAGONFIRE WRATH 36 cadre, fără salturi. Skillurile eroului gata (atac 16, BERSERK, ULT). ⏳ De ales cu Marius: atacurile monștrilor / dragonul DRAGON'S INFERNO / alergarea în același stil.
 - 2 dec, **v0.175.0: atacurile monștrilor mai line** (telegraf, timp pe cadru, hit-stop la armele grele, squash & stretch, monstrul lovit se apleacă, eroul lovit împins înapoi) – toți monștrii, fără poze noi. ⏳ Opțional: goblinul în 16 cadre cu poze noi.
 - 2 dec, **v0.176.0: monștrii mai aproape** (coada strânsă, toată pe ecran) + **DRAGON'S INFERNO** cu inspirare ținută și hit-stop. ⏳ #A3 trimis (Discord: dâra tăieturii arăta ca o împunsătură) → înlocuiește cadrele A1 5-8 + A2 1-4.
+- 2 dec, **v0.178.0: #A3 – dâra atacului de bază merge acum de sus în jos** (Discord: arăta ca o împunsătură).

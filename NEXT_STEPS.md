@@ -1,3 +1,9 @@
+## v0.212.0 (2 dec 2026) – AFK REWARDS ÎN DIRECT (Discord, Sisyphus)
+- Pagina AFK REWARDS se actualizează la fiecare secundă cât timp e deschisă: timpul AWAY (cu secunde sub 1 h), gold, XP (cifrele cresc cu un mic „bump”) și prada nouă din lupta care merge în spate. Nu se numără nimic de două ori (doar ce s-a câștigat efectiv; cheltuielile nu scad cifrele).
+- Dacă jucătorul iese din aplicație cu pagina deschisă și revine (> 2 min), recompensele AFK noi intră în ACEEAȘI pagină (nu se mai deschide alta după CLAIM). Butonul EQUIP BEST ▲ apare dacă vine un item mai bun.
+- Cod: `AKL`, `akLive()` (setInterval 1 s), `akEqBind`, `akNum` lângă `afkCheck`. Testat pe 360 px: 0 erori.
+- 🖼 Nu lipsesc poze pentru asta.
+
 ## v0.211.0 (2 dec 2026) – CAPITOLUL 8 COMPLET (Abyss Prowler nou)
 - #100-#103 Abyss Prowler (rechin-lup: walk, mușcătură, lovit + moarte) → `assets/mon_prowler.webp` (3 rânduri, h .62), `MON_OK`, `EA_ASSETS`. Acum și CALL OF THE DEEP (sover) cheamă prowleri noi.
 - **Toate capitolele 1-8 + Boss Rush au monștri noi.** Scan complet: MISSING [], doar erorile știute (net blocat în test, openPetSkills fără pet).

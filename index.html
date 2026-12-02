@@ -30,6 +30,7 @@
 .afk3 .ak-tile.akx i{filter:drop-shadow(0 0 3cqw rgba(190,110,255,.55))}
 .afk3 .ak-tile b{font:900 7.2cqw var(--display);color:#ffd84a;text-shadow:0 0 3cqw rgba(255,200,60,.55),0 .5cqw 0 #3a2404;font-variant-numeric:tabular-nums;line-height:1.1}
 .afk3 .ak-tile.akx b{color:#f1ddff;text-shadow:0 0 3cqw rgba(190,110,255,.6),0 .5cqw 0 #220c3a}
+@keyframes akbump{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}.afk3 .ak-tile b.akbump{animation:akbump .45s ease-out}
 .afk3 .ak-tile span{font:700 3.2cqw var(--display);letter-spacing:.24em;color:#cdbd9c}
 .afk3 .ak3-lh{left:14.8%;top:67.1%;width:70.4%;height:2.5%;font:800 3.6cqw var(--display);letter-spacing:.2em;color:#fff3cf;text-shadow:0 .4cqw 0 #3a0806,0 0 1cqw #000}
 .afk3 .ak3-tray{left:5.8%;top:72.9%;width:88.4%;height:14.6%;overflow-y:auto;display:grid;align-items:center}
@@ -239,7 +240,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.211.0';
+window.EA_VER='0.212.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -265,6 +266,7 @@ window.EA_VER='0.211.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -6025,6 +6027,8 @@ const afkTxt=sec=>{ const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60); ret
 function afkCheck(){ if(gameEl.hidden) return; const now=Date.now(), last=+P_.afkT||0;
   if(!last){ P_.afkT=now; saveP(); return }
   const sec=(now-last)/1000; if(sec<AFK_MIN){ P_.afkT=now; saveP(); return }
+  if(AKL&&!wrapEl.hidden&&panel.classList.contains('afk3')){ P_.afkT=now; const r2=afkGrant(sec); saveP(); renderTop(true);   // v0.212: pagina AFK încă deschisă → noile recompense intră în aceeași pagină
+    AKL.gold+=r2.gold+r2.salv.gold; AKL.xp+=r2.xp; AKL.g=P_.gold||0; AKL.x=P_.xp||0; r2.items.forEach(it=>{ AKL.seen.add(it.id); AKL.items.push(it) }); akLive(); return }
   if(!wrapEl.hidden||switching||xOpen()){ setTimeout(afkCheck,2500); return }   // wait until no window is open
   P_.afkT=now; const r=afkGrant(sec); saveP(); renderTop(true); sfxStart();
   r.items.sort((a,b)=>deltaFor(b)-deltaFor(a)||b.r-a.r);   // v0.159: cele mai bune primele
@@ -6042,8 +6046,28 @@ function afkCheck(){ if(gameEl.hidden) return; const now=Date.now(), last=+P_.af
   document.querySelectorAll('#panel .ak-tile b[data-to]').forEach(b=>{ const to=+b.dataset.to, t0=performance.now(), D=900;
     const f=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); b.textContent='+'+fmt(Math.round(to*e)); if(k<1&&b.isConnected) requestAnimationFrame(f) }; requestAnimationFrame(f) });
   const bind=()=>document.querySelectorAll('#panel [data-sw]').forEach((b,i)=>{ b.style.animationDelay=(.35+i*.06)+'s'; b.onclick=()=>{ sfxClick(); const f=allItems().find(x=>x.id===+b.dataset.sw); if(f) openItemSheet(f) } }); bind();
-  { const eb=document.getElementById('afkEq'); if(eb) eb.onclick=()=>{ sfxClick(); autoEquip(); const box=document.getElementById('afkItems'); if(box){ box.innerHTML=afkIt(r.items); bind() } eb.disabled=true; eb.removeAttribute("id"); eb.textContent="BEST EQUIPPED ✓" } }
-  document.getElementById('afkOk').onclick=()=>{ sfxClick(); closePanel() } }
+  { const eb=document.getElementById('afkEq'); if(eb) akEqBind(eb) }
+  document.getElementById('afkOk').onclick=()=>{ sfxClick(); AKL=null; closePanel() };
+  /* v0.212 (Discord, Sisyphus: „AFK screen să se actualizeze în timp real”): cât timp pagina e deschisă, lupta merge în spate –
+     timpul, gold, XP și prada nouă se adaugă pe pagină în direct (la fiecare secundă), fără să le numere de două ori */
+  AKL={t0:now,cnt,gold:tot,xp:r.xp,g:P_.gold||0,x:P_.xp||0,items:r.items,seen:new Set((P_.bag||[]).map(it=>it.id)),bind,n:r.items.length,sec,born:performance.now()} }
+let AKL=null;
+function akEqBind(eb){ eb.onclick=()=>{ sfxClick(); autoEquip(); const box=document.getElementById('afkItems'); if(box&&AKL){ box.innerHTML=afkIt(AKL.items); AKL.bind() } eb.disabled=true; eb.removeAttribute('id'); eb.textContent='BEST EQUIPPED ✓' } }
+const akLiveTxt=sec=>{ sec=Math.floor(sec); const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60; return h?h+'h '+m+'m':m+'m '+String(s).padStart(2,'0')+'s' };
+function akNum(b,to){ if(!b) return; const from=+b.dataset.cur||+b.dataset.to||0; b.dataset.cur=to; if(to===from) return; const t0=performance.now(), D=450;
+  b.classList.remove('akbump'); void b.offsetWidth; b.classList.add('akbump');
+  const f=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); b.textContent='+'+fmt(Math.round(from+(to-from)*e)); if(k<1&&b.isConnected&&+b.dataset.cur===to) requestAnimationFrame(f) }; requestAnimationFrame(f) }
+function akLive(){ if(!AKL) return; if(wrapEl.hidden||!panel.classList.contains('afk3')){ AKL=null; return }
+  const g=P_.gold||0, x=P_.xp||0; if(g>AKL.g) AKL.gold+=g-AKL.g; if(x>AKL.x) AKL.xp+=x-AKL.x; AKL.g=g; AKL.x=x;   // doar ce s-a câștigat (cheltuielile nu scad recompensa)
+  for(const it of (P_.bag||[])) if(!AKL.seen.has(it.id)){ AKL.seen.add(it.id); AKL.items.push(it) }
+  const live=Math.min(afkMax(),AKL.cnt+(Date.now()-AKL.t0)/1000), full=AKL.sec+(Date.now()-AKL.t0)/1000>afkMax();
+  const bar=panel.querySelector('.ak3-bar'); if(bar){ bar.querySelector('i').style.width=Math.min(100,live/afkMax()*100).toFixed(1)+'%'; bar.querySelector('span').innerHTML=`AWAY <b>${akLiveTxt(live)}</b> · MAX ${afkMax()/3600}H${full?' · FULL':''}` }
+  if(performance.now()-AKL.born>1000){ akNum(panel.querySelector('.ak3-g b'),AKL.gold); akNum(panel.querySelector('.ak3-x b'),AKL.xp) }
+  if(AKL.items.length!==AKL.n){ AKL.n=AKL.items.length; const L=AKL.items, lh=panel.querySelector('.ak3-lh'), tray=panel.querySelector('.ak3-tray');
+    if(lh) lh.textContent=`LOOT · ${L.length} ITEM${L.length===1?'':'S'}`;
+    if(tray){ tray.innerHTML=`<div class="ak-items" id="afkItems">${afkIt(L)}</div>`; AKL.bind() }
+    const eb=panel.querySelector('.ak3-eq'); if(eb&&eb.disabled&&L.some(it=>deltaFor(it)>0)){ eb.disabled=false; eb.id='afkEq'; eb.textContent='EQUIP BEST ▲'; akEqBind(eb) } } }
+setInterval(akLive,1000);
 setInterval(()=>{ if(!gameEl.hidden&&document.visibilityState==='visible'){ P_.afkT=Date.now(); saveP() } },20000);   // playing = not AFK
 document.addEventListener('visibilitychange',()=>{ if(gameEl.hidden) return;
   if(document.visibilityState==='hidden'){ P_.afkT=Date.now(); saveP() } else afkCheck() });

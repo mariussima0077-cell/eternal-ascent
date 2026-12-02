@@ -69,6 +69,8 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
   6. **AFK** – exista deja (fereastra AFK REWARDS, max 6 h) – doar pomenit în tutorial.
   ⏳ **Pozele pentru ce e din cod** (Marius: „aceeași temă, butoane la fel peste tot”) → `PROMPTS_UI165.md`: ✅✅ #SS1 pagina SELECT STAGE (v0.166.0) → ✅✅ #SS2 butoanele de etapă + selectorul MINE LV. (v0.168.0) → ✅✅ #T1 tutorialul (v0.170.0) → ✅✅ #PC1 rama de PC (v0.171.0) – **toate gata**.
 
+- 2 dec, **v0.174.0: iconițele SKILLS de pe pagina eroului tăiate rotund** (Marius: „iconițele sunt pătrate dar cadrele rotunde”) – `clip-path:circle(49%)`, umplu gaura ramei. ⏳ **#D17 pagina DRONES pe tot ecranul** (Marius: „nu este pe tot ecranul”) – prompt TRIMIS (`PROMPTS_DRONE.md`), aceeași așezare ca PETS, sloturile skillurilor pătrate.
+
 ## 🔍 VERIFICAREA REWORK-ULUI (1 dec, Marius: „vezi dacă am omis ceva”)
 Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBILE care n-au fost schimbate deloc de la mutarea din artefact (commit `90e79e7`). Ce e încă VECHI:
 - **Monștrii capitolelor 2-8 + dungeon-uri (~27 tipuri):** lizard, stalker, maw, geode, wolf, igolem, queen, scorp, magma, phoenix, golem, dwarf, cking, crawler, troll, bogking, clizard, vscorp, fwolf, lgolem, demon, pirate, prowler, coral, levi, sover, cart (`*_sheet.webp`). Doar capitolul 1 e nou.

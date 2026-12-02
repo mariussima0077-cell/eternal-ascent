@@ -207,3 +207,8 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
   - Iconițe #SP5 → `assets/ui/sp/` (ember, blade, star, lumi, emblema dragonului, insigna SUPPORT).
   - ⏳ Idei pentru mai târziu: tichetele pentru rune / artefacte (nume propriu), Ascent Tower, fereastra obiectului Companion / Sinteza / Forge pe poze.
 - 2 dec, **v0.198.0: ultimele ferestre din cod pe poze** (Marius: „fă toate pozele ce ai nevoie”) – #UI1 ramă 9-slice, #UI2 butoane (auriu / închis / roșu), #UI3 bârlogul dragonului, #UI4 cerul lui Lumi (`PROMPTS_UI198.md`). Folosite la: fereastra obiectului Companion, SINTEZA, FORGE, THE DRAGON, LUMI, BLADE DASH.
+
+- 2 dec, **v0.200.0: + de FORGE vizibil, ca în Torque Empire, cu BONUS** (Marius: „am dat enhance și nu apare … mică animație de culori pentru + … cu tot cu bonus”). Badge-ul vechi `.s3enh` citea `slotE()` (Enhance scos) → acum `forgeBadge()` cu `slotF()`:
+  - Pe pagina eroului (`.s3fg` în colțul sloturilor), pe iconițele din sac / fereastra itemului (`.fgB.sm`) și în panoul FORGE (`.fgB.big`).
+  - Culoare nouă la fiecare **+10** (`FORGE_COL`, gri → verde → albastru → mov → roz → portocaliu → roșu), strălucire care pulsează + o lumină care trece peste; la **+100** auriu care curge (ca `slvB` din Torque Empire). La FORGE: badge-ul sare, scântei în culoarea treptei, vibrație (`forgeFx`, `_fgPop`).
+  - **BONUS la fiecare +5** (`forgeMs`, `forgeMain`, `forgeSub`): +5/+15/+25… = Bonus stats +4 %, +10/+20/+30… = Main stat +5 % (20 bonusuri până la +100). Panoul FORGE arată câte bonusuri ai și următorul; toast „★ BONUS UNLOCKED!”.

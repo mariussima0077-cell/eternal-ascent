@@ -239,7 +239,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.199.0';
+window.EA_VER='0.200.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -265,6 +265,7 @@ window.EA_VER='0.199.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -3474,6 +3475,26 @@ button.ex-slot{cursor:pointer}
 .incomp .knight .hbars{transform:translateY(370%)}
 .incomp .ultwrap,.incomp .ultbtn,.incomp #ultBtn{visibility:hidden}
 .dg3 .d3-go{left:23.5%;top:89%;width:53%;height:5.5%;border-radius:2cqw;background:none;box-shadow:none;font-weight:900;font-size:5cqw;letter-spacing:.08em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)}
+
+/* v0.200 (Marius): + de FORGE ca în Torque Empire – culoare nouă la fiecare +10, strălucire care pulsează, auriu care curge la +100 */
+.fgB{position:relative;display:inline-block;min-width:1.9em;padding:.12em .42em;border-radius:.6em;font:900 12px/1.15 var(--display);color:#160d02;text-align:center;font-style:normal;letter-spacing:.02em;background:var(--c);border:1.5px solid #1a1206;box-shadow:0 0 6px var(--c);overflow:hidden;animation:fgGlow 1.6s ease-in-out infinite alternate;vertical-align:middle}
+.fgB::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:fgShine 2.6s ease-in-out infinite}
+.fgB.mx{background:linear-gradient(90deg,#ffd54a,#fff3b0,#ffb300,#ff6d00,#ffd54a);background-size:300% 100%;animation:fgGlow 1.6s ease-in-out infinite alternate,fgMx 2s linear infinite}
+@keyframes fgGlow{from{box-shadow:0 0 3px var(--c)}to{box-shadow:0 0 10px var(--c),0 0 3px #fff}}
+@keyframes fgShine{0%,55%{left:-60%}100%{left:130%}}@keyframes fgMx{to{background-position:-300% 0}}
+.fgB.pop{animation:fgPop .6s ease-out,fgGlow 1.6s .6s ease-in-out infinite alternate}
+@keyframes fgPop{0%{transform:scale(1)}30%{transform:scale(1.55);filter:brightness(1.8)}100%{transform:scale(1);filter:none}}
+.slot3 .s3fg{position:absolute;right:-5%;top:-7%;z-index:4;pointer-events:none}
+.slot3 .s3fg .fgB{font-size:clamp(10px,3vw,13px)}
+.ibox .fgB.sm{position:absolute;right:1px;top:1px;z-index:3;font-size:10px;padding:.05em .3em}
+.is-forge .fgB.big{font-size:13px;margin-left:.2em}
+.fgMs{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11px;color:#a99cc8}.fgMs span{opacity:.6}.fgMs span.on{opacity:1;color:#e8e2ff}.fgMs span.nx{opacity:1;color:#ffd36a;flex-basis:100%}.fgMs small{color:#8d80ad}
+.is-forge{position:relative}
+.fgFx{position:absolute;width:0;height:0;pointer-events:none;z-index:6}
+.fgFx i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c),0 0 2px #fff;animation:fgSpk .75s ease-out forwards}
+.fgFx b{position:absolute;left:-40px;width:80px;top:-34px;text-align:center;font:900 15px var(--display);color:#ffd54a;text-shadow:0 0 8px #ff9100,0 2px 2px #000;animation:fgBon .9s ease-out forwards}
+@keyframes fgSpk{0%{transform:translate(0,0) scale(1.4);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+@keyframes fgBon{0%{transform:translateY(8px) scale(.6);opacity:0}25%{transform:none;opacity:1}100%{transform:translateY(-14px);opacity:0}}
 </style>
 
 <div class="loader" id="loader" role="progressbar" aria-label="Loading game files" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -5252,7 +5273,16 @@ function slotF(s){ return (P_.sf&&P_.sf[s])|0 }
 function forgeCap(){ return Math.min(FORGE_MAX,10*storyCh()) }
 function forgeCost(s){ const n=slotF(s); return {gold:rnd2(goldCost(Math.max(1,P_.level))*(.25+.025*n)),fd:4+2*n} }
 function forgeUp(s){ const c=forgeCost(s); if(slotF(s)>=forgeCap()||P_.gold<c.gold||(P_.fd|0)<c.fd) return false; P_.gold-=c.gold; P_.fd=(P_.fd|0)-c.fd; P_.sf=P_.sf||{}; P_.sf[s]=slotF(s)+1; _gt=null; saveP(); renderTop(true); renderPowerChip(); if(C.hero) refreshHeroStats(); return true }
-function itemStats(it){ const o={}, e=slotF(it.s), em=1+.03*e, es=1+.015*e;
+/* v0.200 (Marius: „ca la Torque Empire, cu tot cu bonus”): la fiecare +5 pe slot se deblochează un BONUS – +5,+15,+25… = Bonus stats +4 %, +10,+20,+30… = Main stat +5 % (20 bonusuri până la +100). */
+function forgeMs(e){ return {m:Math.floor(e/10), s:Math.floor((e+5)/10)} }
+function forgeMain(s){ const e=slotF(s); return 1+.03*e+.05*forgeMs(e).m }
+function forgeSub(s){ const e=slotF(s); return 1+.015*e+.04*forgeMs(e).s }
+function forgeMsTxt(l){ return l%10===0?'Main stat +5%':'Bonus stats +4%' }
+/* culoarea + de pe slot: o culoare nouă la fiecare +10, la +100 auriu care curge (ca în Torque Empire) */
+const FORGE_COL=['#bdbdbd','#69f0ae','#40c4ff','#448aff','#b388ff','#ea5cff','#ff4081','#ff9100','#ff3d00','#ff1744','#ffd54a'];
+function forgeTier(e){ return Math.min(10,Math.floor(e/10)) }
+function forgeBadge(e,cls){ if(!e) return ''; const t=forgeTier(e); return `<b class="fgB${t>=10?' mx':''}${cls?' '+cls:''}" style="--c:${FORGE_COL[t]}">+${e}</b>` }
+function itemStats(it){ const o={}, e=slotF(it.s), em=forgeMain(it.s), es=forgeSub(it.s);
   it.m.forEach(([k,v])=>o[k]=(o[k]||0)+v*em); it.sub.forEach(([k,v])=>o[k]=(o[k]||0)+v*es); return o }
 let _gt=null;
 function gearTotals(){ if(_gt) return _gt; const o={};
@@ -5262,7 +5292,7 @@ function gearChanged(){ _gt=null; saveP(); renderPowerChip(); if(!cscreen.hidden
 function powerWith(eq){ const keep=P_.eq; P_.eq=eq; _gt=null; const p=heroPower(heroStats()); P_.eq=keep; _gt=null; return p }
 function fmtStat(k,v){ return STAT[k][1] ? (v*100).toFixed(v<.1?1:0).replace(/\.0$/,'')+'%' : fmt(Math.round(v)) }
 function statLine(k,v){ return `${STAT[k][0]} +${fmtStat(k,v)}` }
-function iconHtml(it,extra=''){ return `<span class="ibox r${it.r} ${extra}" style="--rc:${RAR[it.r].c}"><i class="ic uimg u-it_${it.s}"></i><i class="ifr uimg u-fr_${frameOf(it.r)}"></i>${isEquipped(it)&&slotF(it.s)?`<b class="enh">+${slotF(it.s)}</b>`:''}<i class="ich">${it.r===LTD?'LTD':'Ch.'+it.ch}</i></span>` }
+function iconHtml(it,extra=''){ return `<span class="ibox r${it.r} ${extra}" style="--rc:${RAR[it.r].c}"><i class="ic uimg u-it_${it.s}"></i><i class="ifr uimg u-fr_${frameOf(it.r)}"></i>${isEquipped(it)?forgeBadge(slotF(it.s),'sm'):''}<i class="ich">${it.r===LTD?'LTD':'Ch.'+it.ch}</i></span>` }
 function itemCard(it){ const s=itemStats(it);
   return `<div class="icard" style="--rc:${RAR[it.r].c}">${iconHtml(it)}<div class="iinfo"><div class="iname">${it.name}${isEquipped(it)&&enhLv(it)?` +${enhLv(it)}`:''}</div>
     <div class="irar">${RAR[it.r].n} ${SLOT_NAME[it.s]} · Ch.${it.ch} · Power ${fmt(itemPow(it))}</div>
@@ -5328,13 +5358,14 @@ function autoEquip(){ let changed=0;
 function deltaFor(it){ return powerWith({...P_.eq,[it.s]:it})-heroPower(heroStats()) }
 
 /* slot popup: equipped item + every bag item for that slot, best first */
+let _fgPop=null;   // v0.200: slotul tocmai forjat – badge-ul face „pop”
 function renderSlots(){
   [...SLOTS_L,...SLOTS_R].forEach(([k,n])=>{ const b=document.querySelector(`.slot3[data-k="${k}"]`), it=P_.eq[k];
     b.classList.toggle('has',!!it); b.style.setProperty('--rc',it?RAR[it.r].c:'#8a6a34');
     b.classList.toggle('ltd',!!it&&it.r===LTD);
     b.querySelector('.s3fr').className='s3fr uimg'+(it?' u-fr_'+frameOf(it.r):'');
     b.querySelector('.s3stars').innerHTML=it?'★'.repeat(frameOf(it.r)+1):'';
-    b.querySelector('.s3enh').textContent=slotE(k)?'+'+slotE(k):''; b.querySelector('.s3enh').classList.toggle('idle',!(it&&it.r>=R_LEG));
+    { const fe=b.querySelector('.s3fg'), v=slotF(k), h=it?forgeBadge(v,_fgPop===k?'pop':''):''; if(fe.innerHTML!==h||_fgPop===k) fe.innerHTML=h; } if(_fgPop===k) _fgPop=null;
     b.setAttribute('aria-label',it?`${n}: ${it.name}, ${RAR[it.r].n}`:`${n} slot, empty`);
     b.classList.toggle('better',P_.bag.some(x=>x.s===k&&deltaFor(x)>0)) });
 }
@@ -5944,7 +5975,7 @@ const UI={hero_pg:"assets/ui/hero_pg.webp",hero_pg2:"assets/ui/hero_pg2.webp",hi
 const cscreen=document.getElementById('cscreen');
 (()=>{ const st=document.createElement('style'); st.textContent=Object.entries(UI).map(([k,v])=>`.u-${k}{background-image:url(${v})}`).join('\n'); document.head.appendChild(st) })();
 const SLOTS_L=[['helm','Helmet'],['armor','Armor'],['gloves','Gloves'],['boots','Boots']], SLOTS_R=[['weapon','Weapon'],['ring','Ring'],['amulet','Amulet'],['cape','Cape']];
-function slotHtml([k,n]){return `<button class="slot3" aria-label="${n} slot, empty" data-n="${n}" data-k="${k}"><i class="s3art uimg u-it_${k}"></i><i class="s3fr uimg"></i><span class="s3stars"></span><b class="s3enh"></b><em class="s3plus">+</em></button>`}
+function slotHtml([k,n]){return `<button class="slot3" aria-label="${n} slot, empty" data-n="${n}" data-k="${k}"><i class="s3art uimg u-it_${k}"></i><i class="s3fr uimg"></i><span class="s3stars"></span><b class="s3enh"></b><span class="s3fg"></span><em class="s3plus">+</em></button>`}
 document.getElementById('slotsL').innerHTML=SLOTS_L.map(slotHtml).join('');
 document.getElementById('slotsR').innerHTML=SLOTS_R.map(slotHtml).join('');
 document.querySelectorAll('.slot3').forEach(b=>b.onclick=()=>{sfxClick();openSlot(b.dataset.k)});
@@ -6220,7 +6251,7 @@ function closeItemSheet(){ xHide(itemscreen); sfxClick(); refreshScreens() }
 function openItemSheet(it){ if(!it) return; isArm=false; xShow(itemscreen); renderItemSheet(it); itemscreen.scrollTop=0 }
 function renderItemSheet(it){
   const eqd=isEquipped(it), d=eqd?0:deltaFor(it), v=salvageValue(it), st=itemStats(it), e=enhLv(it), leg=false, R_=RAR[it.r];   // v0.99: fără Enhance
-  const val=k=>it.sub.filter(x=>x[0]===k).reduce((a,x)=>a+x[1],0)*(1+.015*slotF(it.s));
+  const val=k=>it.sub.filter(x=>x[0]===k).reduce((a,x)=>a+x[1],0)*forgeSub(it.s);
   const rows=it.sub.map(([k])=>`<div class="r">${SICON(k)}<span>${STAT[k][0]} <em>+${fmtStat(k,val(k))}</em></span></div>`).join('')||'<div class="none">No bonus stats</div>';
   const pw=eqd?`<span>Power: <em>equipped</em></span>`:`<span>Power: <em class="${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${fmt(Math.abs(d))}</em></span>`;
   const right=true?'':eqd?(leg?`<button class="hit3 is-btn r" id="isR" ${slotE(it.s)>=ENH_MAX?'disabled':''}>ENHANCE<small>${slotE(it.s)>=ENH_MAX?'MAX +'+ENH_MAX:'+'+slotE(it.s)+' → +'+(slotE(it.s)+1)}</small></button>`
@@ -6247,9 +6278,10 @@ function renderItemSheet(it){
     else if(!eqd && sl) ex+=`<div class="is-enh"><b>SLOT +${sl}</b><span>Your ${SLOT_NAME[it.s]} slot is +${sl}. The stats above include it.</span></div>` }
   else if(slotE(it.s)) ex+=`<div class="is-enh"><b>SLOT +${slotE(it.s)}</b><span>The slot's + works on Legendary and higher.</span></div>`;
   if(eqd){ const f=slotF(it.s), cap=forgeCap(), c=forgeCost(it.s), [k]=it.m[0], b=itemStats(it); P_.sf=P_.sf||{}; P_.sf[it.s]=f+1; const n=itemStats(it); P_.sf[it.s]=f; if(!f) delete P_.sf[it.s];   // v0.194: FORGE pe slot
-    ex+=`<div class="is-forge"><div><b>${SLOT_NAME[it.s].toUpperCase()} SLOT FORGE <em>+${f}</em><small> / ${cap}</small></b>
+    ex+=`<div class="is-forge"><div><b>${SLOT_NAME[it.s].toUpperCase()} SLOT FORGE ${forgeBadge(f,'big')||'<em>+0</em>'}<small> / ${cap}</small></b>
       ${f<cap?`<span>${STAT[k][0]} ${fmtStat(k,b[k])} → <em>${fmtStat(k,n[k])}</em></span><span><i class="${P_.gold>=c.gold?'':'short'}">${fmt(c.gold)} gold</i> · <i class="${(P_.fd|0)>=c.fd?'':'short'}"><i class="cg-dust"></i>${fmt(c.fd)} / ${fmt(P_.fd|0)} Forge Dust</i></span>`:`<span>${f>=FORGE_MAX?'MAX':`Max +${cap} for now: reach the next chapter for more`}</span>`}
-      <small>Stays on the slot when you change the item. Forge Dust: <em>SALVAGE OLD</em> in the bag.</small></div>
+      ${(()=>{ const ms=forgeMs(f), nx=f<FORGE_MAX?(Math.floor(f/5)+1)*5:0; return `<div class="fgMs"><span class="${ms.m?'on':''}">Main stat <em>+${ms.m*5}%</em> <small>${ms.m}/10</small></span><span class="${ms.s?'on':''}">Bonus stats <em>+${ms.s*4}%</em> <small>${ms.s}/10</small></span>${nx?`<span class="nx">Next BONUS at <b>+${nx}</b>: ${forgeMsTxt(nx)}</span>`:''}</div>` })()}
+      <small>Every +5 = a BONUS. Stays on the slot when you change the item. Forge Dust: <em>SALVAGE OLD</em> in the bag.</small></div>
       ${f<cap?`<button class="cg-b gold" id="isForge"><i class="cg-bi" style="background-image:url(assets/ui/cg/cgi_forge.webp)"></i>FORGE</button>`:''}</div>` }
   const others=P_.bag.filter(x=>x.s===it.s && x!==it).map(x=>({x,d:deltaFor(x)})).sort((a,b)=>b.d-a.d).slice(0,12);
   if(eqd && others.length) ex+=`<div class="is-swap"><b>SWAP WITH</b><div class="swaprow">${others.map(({x,d})=>`<button class="pick" data-sw="${x.id}" aria-label="${x.name}">${iconHtml(x)}${d>0?'<em class="up">▲</em>':''}</button>`).join('')}</div></div>`;
@@ -6263,8 +6295,16 @@ function renderItemSheet(it){
     if(!isArm){ isArm=true; const b=q('isR'); b.classList.add('arm'); b.innerHTML='TAP AGAIN<small>to salvage</small>'; return }
     xHide(itemscreen); salvage([it]); refreshScreens() };
   isExtra.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{ sfxClick(); openItemSheet(P_.bag.find(x=>x.id===+b.dataset.sw)) });
-  { const fb=document.getElementById('isForge'); if(fb) fb.onclick=()=>{ const c=forgeCost(it.s); if(P_.gold<c.gold||(P_.fd|0)<c.fd){ toast('Not enough gold or Forge Dust (SALVAGE OLD in the bag)'); return } if(forgeUp(it.s)){ sfxShield(); toast(`${SLOT_NAME[it.s]} slot +${slotF(it.s)}`); renderItemSheet(it); if(!cscreen.hidden) renderChar() } } }
+  { const fb=document.getElementById('isForge'); if(fb) fb.onclick=()=>{ const c=forgeCost(it.s); if(P_.gold<c.gold||(P_.fd|0)<c.fd){ toast('Not enough gold or Forge Dust (SALVAGE OLD in the bag)'); return } if(forgeUp(it.s)){ sfxShield(); const nf=slotF(it.s); _fgPop=it.s; toast(nf%5===0?`★ BONUS UNLOCKED! ${SLOT_NAME[it.s]} +${nf}: ${forgeMsTxt(nf)}`:`${SLOT_NAME[it.s]} slot +${nf}`); renderItemSheet(it); forgeFx(nf); if(!cscreen.hidden) renderChar() } } }
 }
+
+/* v0.200: efectul FORGE – badge-ul +N sare, scântei în culoarea treptei, la +5 / +10 … „BONUS!” */
+function forgeFx(nf){ try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
+  const box=document.querySelector('.is-forge'); if(!box) return; const b=box.querySelector('.fgB'); if(b){ b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop') }
+  const o=document.createElement('div'); o.className='fgFx'; o.style.setProperty('--c',FORGE_COL[forgeTier(nf)]);
+  let sp=''; for(let i=0;i<14;i++){ const a=i/14*6.283+Math.random()*.3, d=40+Math.random()*40; sp+=`<i style="--x:${Math.cos(a)*d|0}px;--y:${Math.sin(a)*d|0}px"></i>` }
+  o.innerHTML=sp+(nf%5===0?`<b>BONUS!</b>`:''); const r=b?b.getBoundingClientRect():null, R=box.getBoundingClientRect();
+  o.style.left=(r?r.left-R.left+r.width/2:40)+'px'; o.style.top=(r?r.top-R.top+r.height/2:16)+'px'; box.appendChild(o); setTimeout(()=>o.remove(),900) }
 
 /* ---------- v0.192 (Discord, Sisyphus #suggestions): COMPARE înainte de EQUIP ----------
    Fereastra pe poza itemului (is_bg2): itemul NOU vs cel ECHIPAT, statisticile eroului acum → după (cu ▲▼), POWER care urcă/coboară.

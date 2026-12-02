@@ -1,3 +1,8 @@
+## v0.199.0 (2 dec 2026) – verificare completă + ultimele bucăți din cod pe poze
+- QA automat (Playwright, telefon 360 px): salvare nouă + salvare avansată; toate paginile (Hero, Skills, Stats, Settings, Bag, Item, Compare, Forge, Salvage, Pets, Pet Skills, Lumi, Drone, Blade, Companion Gear: pop / sinteză / auto merge / orbs / bonds / rates, Dungeons 4 taburi, Dragon + feed, Drop Rates) + lupte în story și în toate 4 dungeon-urile (Spire, Boss Rush, Resource, Companion Trial) la viteză mare → **0 erori JS, 0 erori în consolă**.
+- #UI5 + #UI6 (ChatGPT, trimise de Claude) → `assets/ui/ui199/`: rânduri, cutii, bara de nivel, socluri, taburi, butonul rotund ✕ (peste tot) și inelul butoanelor GEAR / LUMI / BLADE. Prompturi: `PROMPTS_UI199.md`.
+- Mai e din cod (mic): chip-urile de statistici din fereastra obiectului Companion, insignele E / lacăt pe iconițe, butoanele ✕ ale paginilor vechi ascunse (Arena, Events, Ranking – nu se pot deschide).
+
 # Eternal Ascent – stare și pași următori
 
 RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons, events, VIP, shop). Regulile de lucru: `CLAUDE.md`.

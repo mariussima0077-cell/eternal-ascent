@@ -213,6 +213,17 @@
   background:linear-gradient(180deg,#fff4cf,#ffc24a 55%,#d97a1a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .5cqw .4cqw rgba(0,0,0,.85))}
 .flb span{position:absolute;left:12%;right:12%;top:66%;height:16%;display:grid;place-items:center;font:800 5cqw/1 var(--display);letter-spacing:.22em;color:#e6d2ff;text-shadow:0 0 2cqw rgba(190,110,255,.9),0 .3cqw .3cqw #000}
 @keyframes flb{0%{transform:scale(.4);opacity:0}14%{transform:scale(1.08);opacity:1}22%{transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05) translateY(-6%)}}
+/* ===== v0.189 (Marius: „toate”): cifre care explodează, scântei, urme după erou ===== */
+.fdmg{animation:fdpop .95s cubic-bezier(.2,.8,.3,1) forwards!important}
+.fdmg.crit{animation:fdcrit 1.2s cubic-bezier(.2,.8,.3,1) forwards!important;z-index:31}
+@keyframes fdpop{0%{opacity:0;transform:translate(-50%,4px) scale(1.7)}10%{opacity:1;transform:translate(-50%,-4px) scale(.9)}18%{transform:translate(-50%,-7px) scale(1.06)}26%{transform:translate(-50%,-9px) scale(1)}72%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-52px) scale(.9)}}
+@keyframes fdcrit{0%{opacity:0;transform:translate(-50%,6px) scale(2.8) rotate(-9deg)}8%{opacity:1;transform:translate(-50%,-6px) scale(1.05) rotate(5deg)}13%{transform:translate(-50%,-8px) scale(1.38) rotate(-4deg)}19%{transform:translate(-50%,-10px) scale(1.16) rotate(2deg)}26%{transform:translate(-50%,-12px) scale(1.24) rotate(0)}78%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-62px) scale(1.06)}}
+.spk{position:absolute;z-index:120;pointer-events:none;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:radial-gradient(circle,#fff 0 35%,var(--sc,#ffb040) 70%);box-shadow:0 0 6px 2px var(--sc,#ffb040);will-change:transform,opacity}
+.spk.l{width:4px;height:26px;margin:-13px 0 0 -2px;border-radius:2px;background:linear-gradient(#fff,var(--sc,#ffb040) 45%,transparent);box-shadow:0 0 5px 1px var(--sc,#ffb040)}
+body.lowfx .spk{box-shadow:none}
+.htrail{position:absolute;z-index:61;pointer-events:none;background-repeat:no-repeat;filter:brightness(1.3) saturate(1.6) sepia(.35) hue-rotate(-25deg);will-change:opacity}
+body.lowfx .htrail{filter:none}
+.fdmg{--h:19px}.fdmg.crit{--h:25px}.fdmg.pet,.fdmg.drone{--h:16px}.fdmg.dot{--h:13px}.fdmg.in{--h:16px}.fdmg.blk{--h:15px}
 </style></head><body>
 <!-- EA-UPDATER: banner UPDATE la pornire (pus în index.html de tools/build.py) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -228,7 +239,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.188.0';
+window.EA_VER='0.189.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -254,6 +265,7 @@ window.EA_VER='0.188.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2024,7 +2036,7 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .dn3 .dn-sk .dn-ic svg,.dn3 .dn-sk .dn-ic img,.dn3 .dn-sk .dn-ic i{border-radius:.8cqw}
 .dn3 .dn-sk b{left:20%;font-size:3.2cqw}.dn3 .dn-sk small{left:20%;font-size:2.4cqw}
 .dn3 .dn-gear{left:7%;top:91%;width:86%;height:4.8%}
-/* v0.181 (#PF1): PROFILE pe poza lui Marius. v0.186: rândul MUSIC scos (e deja în SETTINGS) – placa lui tăiată din poză → assets/ui/pf_bg2.webp (923x1366); pozițiile în % din poză */
+/* v0.181 (#PF1): PROFILE pe poza lui Marius. v0.189: rândul MUSIC scos (e deja în SETTINGS) – placa lui tăiată din poză → assets/ui/pf_bg2.webp (923x1366); pozițiile în % din poză */
 .panel.prof{display:grid;place-items:center}
 .panel.prof>.pf2{position:relative;margin:auto;width:min(94vw,calc((100dvh - 30px) * .6757),420px)!important;aspect-ratio:923/1366;container-type:inline-size;padding:0;
   background:url(assets/ui/pf_bg2.webp) 0 0/100% 100% no-repeat!important;font-family:var(--display);color:#fff3cf;filter:drop-shadow(0 10px 30px rgba(0,0,0,.8))}
@@ -4404,7 +4416,7 @@ function fireNum(tx,cls,x,y){ if(!S.dmg) return; cls=cls||''; let n=parseInt(tx.
   const k=/crit/.test(cls)||/!$/.test(tx)?'crit':/block/.test(cls)?'blk':/enemy|heal|rage/.test(cls)?'in':/pet/.test(cls)?'pet':/drone/.test(cls)?'drone':/dot/.test(cls)?'dot':'';
   const d=document.createElement('div'); d.className='fdmg '+k; d.setAttribute('aria-hidden','true');
   d.innerHTML=`<b>${n}${suf}</b>`;   /* v0.129: cifrele vechi (digits.webp) șterse – cifre din cod */
-  x=Math.max(30,Math.min(arena.clientWidth-30,x)); d.style.left=x+'px'; d.style.bottom=y+'px'; arena.appendChild(d); setTimeout(()=>d.remove(),950) }
+  x=Math.max(30,Math.min(arena.clientWidth-30,x)); d.style.left=x+'px'; d.style.bottom=y+'px'; d.style.setProperty('--dx',rnd(-16,16).toFixed(0)+'px'); arena.appendChild(d); setTimeout(()=>d.remove(),k==='crit'?1250:1000) }
 function groundY(){return parseFloat(getComputedStyle(arena).getPropertyValue('--ground'))||0}
 function baseY(){return heroEl.offsetTop+heroEl.offsetHeight} // bottom of sprites in px from top
 function topOf(el){return arena.clientHeight-(el.offsetTop)}  // distance from bottom to the element's top
@@ -4425,6 +4437,7 @@ function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
   const gx=t.x+t.el.offsetWidth/2, top=topOf(t.el);
   popup(crit?dmg+'!':String(dmg),(src==='pet'?'pet ':src==='drone'?'drone ':src==='dot'?'dot ':'')+(crit?'crit':'')+(big?' ultdmg':''),gx+(src==='dot'?rnd(-14,14):0),top-10);
   if(src!=='dot'){ const fx=document.createElement('div');fx.className='slashfx'+(src==='pet'?' moon':src==='drone'?' arcane':'');fx.style.left=gx+'px';fx.style.top=(t.el.offsetTop+t.el.offsetHeight*.45)+'px';arena.appendChild(fx);setTimeout(()=>fx.remove(),300);
+  sparks(gx-t.el.offsetWidth*.12,t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45,crit?16:big?5:src?5:10,src==='pet'?'#7fc8ff':src==='drone'?'#c08cff':crit?'#ff6a1a':'#ffc860',crit);
   t.el.classList.add('hit');setTimeout(()=>t.el.classList.remove('hit'),90); if(t.T.anim.hurt&&t.hp>0&&t.anim&&t.anim.n==='idle') t.anim={n:'hurt',i:0,t:0}; t.knock=src?(crit?14:9):(crit?20:13); t.hitT=.14; t.lean=Math.max(t.lean||0,(src?2.5:4)*(crit?1.6:1)*(t.el.classList.contains('bb')?.6:1)); if(crit&&src!=='pet'&&src!=='drone') microShake();
   sfxHit(crit) }
   if(t.hp<=0 && t.T.rebirth && !t.reborn){ t.reborn=true; t.hp=Math.round(t.max*.5); t.bar.style.transform=`scaleX(.5)`;
@@ -4615,6 +4628,35 @@ function shakeTick(dt){ if(!_shEls.length) ['scene','arena'].forEach(id=>{ const
   const x=a*(Math.sin(t*47)*.6+Math.sin(t*83+1.3)*.4), y=a*.6*(Math.sin(t*59+2.1)*.6+Math.sin(t*97+.4)*.4);
   _shOn=true; const v=`${x.toFixed(1)}px ${y.toFixed(1)}px`; _shEls.forEach(e=>e.style.translate=v) }
 function shakeField(){ addTrauma(.55) }
+function shEls(){ if(!_shEls.length) ['scene','arena'].forEach(id=>{ const e=document.getElementById(id); if(e) _shEls.push(e) }); return _shEls }
+/* v0.189: CAMERA – zoom pe erou + încetinitor (doar lupta încetinește; dragonul și efectele merg normal = „bullet time”) */
+const CAM={z:1,tz:1,hold:0,ts:1,tts:1,sp:6,on:false};
+function camPunch(z,hold,ts){ if(!S.motion||!heroEl) return; const r=heroEl.getBoundingClientRect(), px=r.left+r.width*.5, py=r.top+r.height*.55;
+  if(!CAM.on) shEls().forEach(e=>{ const b=e.getBoundingClientRect(); e.style.transformOrigin=`${(px-b.left).toFixed(1)}px ${(py-b.top).toFixed(1)}px` });
+  CAM.tz=z; CAM.hold=hold; CAM.tts=ts; CAM.sp=7; CAM.on=true }
+function camRelease(fast){ CAM.tz=1; CAM.tts=1; CAM.hold=0; CAM.sp=fast?16:5 }
+function camReset(){ CAM.z=CAM.tz=CAM.ts=CAM.tts=1; CAM.hold=0; CAM.on=false; shEls().forEach(e=>{ e.style.scale=''; e.style.transformOrigin='' }) }
+function camTick(dt){ if(!CAM.on) return; if(CAM.hold>0){ CAM.hold-=dt; if(CAM.hold<=0) camRelease(false) }
+  const k=Math.min(1,dt*CAM.sp); CAM.z+=(CAM.tz-CAM.z)*k; CAM.ts+=(CAM.tts-CAM.ts)*k;
+  if(CAM.tz===1&&Math.abs(CAM.z-1)<.002&&Math.abs(CAM.ts-1)<.01){ camReset(); return }
+  const v=CAM.z.toFixed(4); shEls().forEach(e=>e.style.scale=v) }
+/* v0.189: SCÂNTEI la lovituri (refolosite, animate pe GPU cu transform/opacity; mai multe la critic; oprite pe grafică LOW) */
+const SPK_POOL=[]; let spkLive=0;
+function sparks(x,y,n,col,big){ if(lowFx()||!arena) return; n=Math.min(n,36-spkLive);
+  for(let i=0;i<n;i++){ const e=SPK_POOL.pop()||document.createElement('i'), line=Math.random()<.45; e.className='spk'+(line?' l':'');
+    e.style.left=x.toFixed(1)+'px'; e.style.top=y.toFixed(1)+'px'; e.style.setProperty('--sc',col); arena.appendChild(e); spkLive++;
+    const ang=rnd(-1.45,.3), d=rnd(26,70)*(big?1.45:1), dx=Math.cos(ang)*d, dy=Math.sin(ang)*d, s=rnd(.7,1.3)*(big?1.3:1), rot=line?(ang*57.3+90).toFixed(0)+'deg':'0deg';
+    const an=e.animate([{transform:`translate(0,0) rotate(${rot}) scale(${s})`,opacity:1},{transform:`translate(${(dx*.7).toFixed(1)}px,${(dy*.7).toFixed(1)}px) rotate(${rot}) scale(${s*.85})`,opacity:1,offset:.45},
+      {transform:`translate(${dx.toFixed(1)}px,${(dy+26).toFixed(1)}px) rotate(${rot}) scale(.15)`,opacity:0}],{duration:rnd(420,680)*(big?1.2:1),easing:'cubic-bezier(.15,.7,.4,1)'});
+    an.onfinish=()=>{ e.remove(); SPK_POOL.push(e); spkLive-- } } }
+/* v0.189: URME după erou (after-image) la BERSERK și la atacurile rapide din modul Berserk – în spatele eroului (z 61) */
+let _trT=0;
+function trailTick(dt){ if(lowFx()||!C.hero||!heroEl) return; const on=C.bsT>0||(C.bers>0&&C.anim&&C.anim.name==='attack'); if(!on){ _trT=0; return }
+  _trT-=dt; if(_trT>0) return; _trT=.065;
+  const src=(C.bsT>0&&!C.bsBody&&bskEl.style.display!=='none')?bskEl:heroBody; if(src.style.visibility==='hidden') return;
+  const a=arena.getBoundingClientRect(), r=src.getBoundingClientRect(); if(!r.width) return; const z=CAM.z||1, cs=getComputedStyle(src), e=document.createElement('div'); e.className='htrail';
+  e.style.cssText=`left:${((r.left-a.left)/z).toFixed(1)}px;top:${((r.top-a.top)/z).toFixed(1)}px;width:${(r.width/z).toFixed(1)}px;height:${(r.height/z).toFixed(1)}px;background-image:${cs.backgroundImage};background-size:${cs.backgroundSize};background-position:${cs.backgroundPosition}`;
+  arena.appendChild(e); e.animate([{opacity:.5},{opacity:0}],{duration:280,easing:'ease-out'}).onfinish=()=>e.remove() }
 function poisonHero(dps,sec){ C.poison={dps,t:sec,acc:0}; heroEl.classList.add('poisoned'); popup('POISONED','heal',heroX(),arena.clientHeight-heroEl.offsetTop+4) }
 function poisonStep(dt){ const p=C.poison,h=C.hero; if(!p||!h||C.state!=='fight') return;
   p.t-=dt; p.acc+=dt;
@@ -4793,10 +4835,10 @@ function combatStep(dt){
 function microShake(){ addTrauma(.3) }
 
 const SLOWMO=.72;      // v52: the whole fight runs at 72% speed so every attack and skill can be seen
-function loop(now){ if(gameEl.hidden){loopOn=false;C.last=0;TRAUMA=0;shakeTick(0);return}
-  const dt=Math.min((now-(C.last||now))/1000,.05); C.last=now; shakeTick(dt);
+function loop(now){ if(gameEl.hidden){loopOn=false;C.last=0;TRAUMA=0;shakeTick(0);camReset();return}
+  const dt=Math.min((now-(C.last||now))/1000,.05); C.last=now; shakeTick(dt); camTick(dt); if(C.state==='fight') trailTick(dt); else if(CAM.on&&CAM.tz!==1) camRelease(true);
   if(C.hstop>0){ C.hstop-=dt }   // v0.166: HIT-STOP – la impactul atacului de bază totul îngheață ~55 ms (crit ~85 ms), lovitura „se simte”
-  else if(!tutEl){ _lf++; _inLoop=true; try{ combatStep(dt*SLOWMO*(window.__v61?vipSpeedNow():1)) } finally{ _inLoop=false } }   // v52: slight slow motion   // v0.179 (Marius): lupta merge și cu paginile / meniurile deschise (doar tutorialul o oprește)
+  else if(!tutEl){ _lf++; _inLoop=true; try{ combatStep(dt*SLOWMO*(window.__v61?vipSpeedNow():1)*CAM.ts) } finally{ _inLoop=false } }   // v52: slight slow motion   // v0.179 (Marius): lupta merge și cu paginile / meniurile deschise (doar tutorialul o oprește)
   requestAnimationFrame(loop)}
 /* v0.165 (Discord, Sisyphus: „we need some tutorials… would make it easier to navigate”): ghid scurt, o singură dată (P_.tut).
    Atingi oriunde → pasul următor; SKIP îl închide. Lupta stă pe pauză cât e deschis. */
@@ -5362,8 +5404,8 @@ function dragonStream(getMouth){ const D=DSTREAM, el=document.createElement('div
 function castDragon(){ if(ultStacks()<1||C.state!=='fight') return; P_.ult.c=0; saveP(); renderUlt();
   const list0=alive().slice(); if(!list0.length) return;
   popup(DRAGON.name+'!','rage',heroX()+40,arena.clientHeight-heroEl.offsetTop+24); sfxRage();
-  dragonFly(()=>dragonFire()) }
-function dragonFire(){ const h=C.hero, list=alive().slice(); if(!list.length||C.state!=='fight') return; bigShake(); C.hstop=Math.max(C.hstop||0,.09);   // v0.176.0: hit-stop când pornește focul
+  camPunch(1.14,2.2,.3); dragonFly(()=>dragonFire()) }   /* v0.189: zoom + încetinitor cât vine dragonul, eliberat la foc */
+function dragonFire(){ const h=C.hero, list=alive().slice(); camRelease(true); if(!list.length||C.state!=='fight') return; bigShake(); C.hstop=Math.max(C.hstop||0,.09);   // v0.176.0: hit-stop când pornește focul
   let delay=0; list.forEach(t=>{ if(!t.dead) delay=Math.max(delay,ultFxOn(t)) });
   for(let w=0;w<DRAGON.pulses;w++) setTimeout(()=>{ if(C.state!=='fight') return;
     list.forEach(t=>{ if(t.dead) return; const crit=Math.random()<h.crit; hitEnemy(t,Math.round(h.atk*DRAGON.mult/DRAGON.pulses*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true) });

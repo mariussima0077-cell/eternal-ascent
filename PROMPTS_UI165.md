@@ -86,3 +86,14 @@ Plan după poză: titlul + X, panglica SOUND (MUSIC ⏻, VOLUME slider, SOUND EF
 Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone and dark metal frame with gold trim, small red gems and glowing purple runes, exactly the same style as the other pages of this game (matching a chibi knight hero in black-gold armor with a red cape). Inside the window: an ornate title plate at the top with a small round red X button on its right; a small dark-red ribbon banner; 3 wide row plates (the 1st and 3rd with a small dark recessed pill-shaped socket at the right end, the 2nd with a long thin dark recessed groove on its right half); a second small dark-red ribbon banner; 3 taller plates, each with a row of small dark recessed button sockets in its lower half (5 sockets, then 3, then 2); 4 more wide row plates, each with the small dark recessed pill-shaped socket at the right end.
 IMPORTANT: ALL plates, ribbons, sockets and buttons EMPTY – no text, no numbers, no letters, no icons, no switches or knobs inside the sockets. Clean edges, high detail, no watermark.
 ```
+
+✅ #ST1 primit (`art/res/ST1_settings.png`, verdele scos → `assets/ui/st_bg.webp` 944×1518). **v0.188.0:** SETTINGS pe poză (blocul CSS „v0.187 (#ST1)”, `openSettings` nou, aceleași setări). Întrerupătoarele, butonul ales și sliderul încă din cod → #ST2. DEVELOPER BUTTONS = 5 atingeri pe titlul SETTINGS.
+
+## #ST2 – PIESELE SETTINGS (TRIMIS 2 dec) – referința `art/ref/ST2_settings_parts_ref.jpg` (`tools/make_ref_st2.py`)
+1024x1024 pe verde: (1) umplutura ON a întrerupătorului (pastilă mov luminoasă 2,5:1), (2) bila aurie, (3) placa butonului ales (5:1), (4) bara plină a sliderului.
+```
+#ST2 SETTINGS PARTS – Eternal Ascent. Game UI parts sheet, 1024x1024, follow the attached layout sketch exactly (same 4 parts, same positions, same shapes and proportions). Pure flat green #00FF00 background everywhere around the parts, the parts fully opaque, no shadow on the green.
+Style: dark fantasy RPG UI, polished glossy 2D game art, exactly the same style as the other pages of this game (deep purple-black stone, gold trim, red gems, glowing purple runes; matching a chibi knight hero in black-gold armor with a red cape).
+Parts: (1) a glowing purple-violet magic pill shape (switch ON fill), thin gold edge, soft inner glow; (2) a round polished gold knob with a small red gem in the center; (3) a wide rounded glowing purple button plate with a thin bright gold rim (the SELECTED option); (4) a long thin glowing purple-violet energy bar with rounded ends (slider fill).
+IMPORTANT: no text, no letters, no numbers, no icons. Clean edges, high detail, no watermark.
+```

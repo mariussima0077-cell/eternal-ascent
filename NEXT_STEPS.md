@@ -163,3 +163,4 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - 2 dec, **v0.178.0: #A3 – dâra atacului de bază merge acum de sus în jos** (Discord: arăta ca o împunsătură).
 
 - 2 dec, **v0.186.0: MUSIC scos din PROFILE** (Marius: „apare deja la Settings”) – placa rândului tăiată din poza #PF1 (`pf_bg2.webp`), verificat pe telefon simulat. ⏳ **#ST1 pagina SETTINGS pe poză TRIMIS** (Marius: „trebuie alta, nu din cod”) – `PROMPTS_UI165.md`, apoi #ST2 (întrerupătoare / butoane / slider).
+- 2 dec, **v0.188.0: SETTINGS pe poza #ST1** (aceleași setări; DEVELOPER BUTTONS = 5 atingeri pe titlu), verificat pe telefon simulat. ⏳ **#ST2 TRIMIS** (umplutura ON, bila, butonul ales, bara sliderului) – `PROMPTS_UI165.md`.

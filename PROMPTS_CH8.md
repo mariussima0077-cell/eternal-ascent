@@ -31,6 +31,27 @@ Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side 
 # Animațiile cap. 8 (trimise de Claude)
 Referințe: `tools/make_ref_pose.py` → `art/ref/NNN_key_ref.jpg`.
 
+## #101 – referință `art/ref/101_prowler_walk_ref.jpg`
+```
+#101 – ABYSS PROWLER WALK – ONE still sprite-sheet image, NOT a GIF. Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same Abyss Prowler as in the reference (a sleek armored deep-sea predator, half shark half wolf, dark-blue scaly body with glowing cyan stripes and veins, a shark fin on the back and spiky fins along the spine, a shark tail, a gold-trimmed armor collar, a wide snarling mouth full of sharp teeth, glowing cyan eyes, clawed legs, small air bubbles around it). Use the MIDDLE pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (tail and claws too – nothing crosses into the next cell), same size in all frames, legs on the same ground line near the bottom of each cell. Do NOT draw lines between the cells.
+Animation: a fast prowling run cycle in place, facing LEFT, low to the ground like a hunting wolf, the tail swishing, bubbles trailing, frame 8 leads back to frame 1. Blue and cyan, NOT green. No text, no ground, no shadow, no other objects.
+```
+
+## #102 – referință `art/ref/102_prowler_attack_ref.jpg`
+```
+#102 – ABYSS PROWLER ATTACK – ONE still sprite-sheet image, NOT a GIF. Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same Abyss Prowler as in the reference (a sleek armored deep-sea predator, half shark half wolf, dark-blue scaly body with glowing cyan stripes and veins, a shark fin on the back and spiky fins along the spine, a shark tail, a gold-trimmed armor collar, a wide snarling mouth full of sharp teeth, glowing cyan eyes, clawed legs, small air bubbles around it) and in its walk sheet. Use the RIGHT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (tail and claws too – nothing crosses into the next cell), same size as the walk, legs on the same ground line near the bottom of each cell. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 crouched, snarling · 2 crouching lower, ready to pounce · 3 leaping forward, mouth opening · 4 jaws wide open · 5 IMPACT: a vicious bite to the LEFT with a cyan water splash · 6 jaws shut, shaking the head · 7 landing back · 8 back to standing (same as walk frame 1). Blue and cyan, NOT green. No text, no ground, no shadow, no other objects.
+```
+
+## #103 – referință `art/ref/103_prowler_death_ref.jpg`
+```
+#103 – ABYSS PROWLER HIT + DEATH – ONE still sprite-sheet image, NOT a GIF. Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same Abyss Prowler as in the reference (a sleek armored deep-sea predator, half shark half wolf, dark-blue scaly body with glowing cyan stripes and veins, a shark fin on the back and spiky fins along the spine, a shark tail, a gold-trimmed armor collar, a wide snarling mouth full of sharp teeth, glowing cyan eyes, clawed legs, small air bubbles around it) and in its walk sheet. Use the LEFT pose of the reference.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (tail and claws too – nothing crosses into the next cell), same size as the walk, legs on the same ground line near the bottom of each cell. Do NOT draw lines between the cells.
+Animation facing LEFT: 1 hit – recoils, a splash of water · 2 back to standing · 3 big hit – staggering, the cyan glow flickering · 4 legs buckling · 5 collapsing on its side · 6 lying on its side, the tail twitching · 7 the cyan stripes fading out · 8 a still dead body lying on its side, no glow, a few bubbles rising. Blue and cyan, NOT green. No text, no ground, no shadow, no other objects.
+```
+
 ## #105 – referință `art/ref/105_coral_walk_ref.jpg`
 ```
 #105 – CORAL CRUSHER WALK – ONE still sprite-sheet image, NOT a GIF. Eternal Ascent. 2D mobile RPG monster sprite sheet, glossy painted dark-fantasy style, exactly the same Coral Crusher as in the reference (a big armored sea crab with a heavy shell of gold-orange coral and purple crystal growths, two huge golden-purple crushing claws, spiky purple legs, small glowing blue eyes). Use the MIDDLE pose of the reference.

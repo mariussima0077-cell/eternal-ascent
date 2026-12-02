@@ -1,3 +1,11 @@
+## v0.216.0 (2 dec 2026) – CURĂȚENIE ÎN COD (Marius: „fă curățenie deocamdată”)
+- Scoși monștrii vechi `clizard` / `vscorp` / `fwolf` din `ENEMY` (+ CSS) – minionii Boss Rush rămân wolf / lizard / scorp.
+- Scoasă fereastra veche de rezultat din Resource Dungeon (`openResResult`, `#rdscreen`, intrarea `rdBox` din `STRETCH`, tasta Back). `RD_CARDS` rămâne (îl folosesc alte ferestre).
+- Scoase **toate funcțiile și constantele pe care nu le mai apela nimeni** (≈ 50 funcții + 12 constante, ~24 KB): cufere vechi, login vechi, `openSalvage` (pagina veche), `itemPow`, variantele `*_old`, panourile vechi ale paginii eroului etc. Găsite cu un analizor (acorn): o funcție e ștearsă doar dacă numele ei nu mai apare nicăieri în fișier.
+- `index.html`: 1 012 869 → 988 439 octeți. Testat pe 360 px: toate paginile (Settings, Stage, Ranking, Character, Pets, Bag, Drop Rates, Companion Gear, Dungeons, Dragon, Lumi, Blade, Drones) + cele 4 dungeon-uri cu ferestrele de rezultat → **0 erori JS**.
+- ⏳ Rămâne (pas mai mare, de făcut cu grijă dacă vrea Marius): codul OPRIT al sistemelor scoase (Expeditions, Artefacts/Relics, Divine, Arena, Guild, Login/Quests/Pass/VIP/Shop/Mail/Roulette, Guardians, Awakening) – ~45 KB care încă pornesc la start (timere, butoane ascunse) și sunt amestecate cu funcții folosite (`away`, `dayNum`, `goldMul`, `merge`, `afkMax`, `critProc`…) → trebuie mutate întâi funcțiile vii, apoi șterse blocurile.
+- 🖼 Mai lipsește (opțional): TREASURE GOLEM cu căruța (`cart`, Resource Dungeon).
+
 ## v0.215.0 (2 dec 2026) – PUNCT ROȘU + GHID PENTRU DRAGON (Discord, Sisyphus: „red dot when we have enough food and a tutorial abt the dragon”)
 - Hrana dragonului = DRAGON EMBERS (`P_.dem`), 1-3 de la fiecare boss (poveste + dungeons). FEED costă 5 + 2 × nivel.
 - Punct roșu `!` pe butonul CHARACTER (`#charDot`) și pe iconița dragonului din pagina eroului (`#drgDot`, frate cu butonul, pentru că butoanele au `clip-path`) când FEED e posibil (`drgAlert()`), actualizat la drop, la FEED și la deschiderea paginii.
@@ -24,7 +32,7 @@
 ## v0.211.0 (2 dec 2026) – CAPITOLUL 8 COMPLET (Abyss Prowler nou)
 - #100-#103 Abyss Prowler (rechin-lup: walk, mușcătură, lovit + moarte) → `assets/mon_prowler.webp` (3 rânduri, h .62), `MON_OK`, `EA_ASSETS`. Acum și CALL OF THE DEEP (sover) cheamă prowleri noi.
 - **Toate capitolele 1-8 + Boss Rush au monștri noi.** Scan complet: MISSING [], doar erorile știute (net blocat în test, openPetSkills fără pet).
-- 🖼 **Mai lipsește**: TREASURE GOLEM cu căruța (`cart`, Resource Dungeon) – acum apare BLOODAXE WARLORD în loc. `clizard` / `vscorp` / `fwolf` nu mai sunt folosiți (minionii Boss Rush = wolf / lizard / scorp) – se pot șterge din `ENEMY`.
+- 🖼 **Mai lipsește**: TREASURE GOLEM cu căruța (`cart`, Resource Dungeon) – acum apare BLOODAXE WARLORD în loc. `clizard` / `vscorp` / `fwolf` – ✅ șterși în v0.216.0.
 
 ## v0.210.0 (2 dec 2026) – CAP. 8: Tidal Leviathan + Abyssal Sovereign NOI
 - #108-#112 Tidal Leviathan (mini-boss: walk, atac cu tentacula, INK CLOUD cu nor de cerneală violet, lovit, moarte = cască spartă) și #113-#117 Abyssal Sovereign (boss: walk, atac cu tridentul, TIDAL WAVE cu val uriaș, lovit, moarte = se topește în apă, rămân coroana și tridentul) → `assets/mon_levi.webp` (h .95), `mon_sover.webp` (h 1.25), 4 rânduri, `MON_OK`, `EA_ASSETS`. Skill-urile rămân la fel (INK CLOUD = blind 4 s, TIDAL WAVE = scut șters + împins înapoi, pasiv CALL OF THE DEEP).

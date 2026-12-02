@@ -5,7 +5,6 @@
 /* v0.89 (1 dec, Marius: „scoți EVENTS, NEWS și EMAIL”) */
 #sideAnn,#sideEvent,#sideMail,#btnAnn,#ldAnn{display:none!important}
 
-
 /* v0.162: pagina AFK cu fundalul lui Marius (#AFK1, assets/ui/afk_bg.webp 716x1536); pozițiile în % din poză */
 .panel.afk3{padding:0!important;display:grid!important;place-items:center;align-content:center;overflow:hidden!important;
   background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url(assets/ui/afk_bg.webp) center/cover!important}
@@ -252,7 +251,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.215.0';
+window.EA_VER='0.216.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,196 +277,6 @@ window.EA_VER='0.215.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 <meta charset="utf-8">
@@ -1357,8 +1166,6 @@ body.calm .ann-title,body.calm .ann-open{animation:none!important}
 .xp i{display:block;height:100%;background:linear-gradient(90deg,#6a3fd0,#a07bff)}
 .info p{margin:6px 0;font:500 16px/1.4 var(--body);color:#ddd0b8}
 
-
-
 /* 7 days check-in */
 .panel.l7{width:min(440px,100%);padding:0;gap:0;overflow-x:hidden;border:2px solid #e2b04e;border-radius:12px;
   background:radial-gradient(ellipse 80% 40% at 50% 100%,rgba(160,30,20,.35),transparent 70%),linear-gradient(180deg,#1b0f14,#120a0d 60%,#0b0608);
@@ -2054,7 +1861,7 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
   font:900 2.4cqw/1 var(--display);letter-spacing:.1em;color:#c7b8ff;pointer-events:none}
 
 /* ===================== v48 ===================== */
-.gob.cart .gimg,.gob.clizard .gimg,.gob.vscorp .gimg,.gob.fwolf .gimg,.gob.lgolem .gimg,.gob.demon .gimg,.gob.pirate .gimg{image-rendering:auto}
+.gob.cart .gimg,.gob.lgolem .gimg,.gob.demon .gimg,.gob.pirate .gimg{image-rendering:auto}
 /* story: no stage tracker, only a small stage label */
 .stagebar.story{display:none}
 .stpill{position:absolute;left:50%;top:calc(var(--top) + 6px);transform:translateX(-50%);z-index:4;display:flex;align-items:baseline;gap:6px;white-space:nowrap;pointer-events:none;
@@ -3401,8 +3208,6 @@ button.ex-slot{cursor:pointer}
 .cmpw .c-stamp{left:50%;top:47%;width:62%;aspect-ratio:533/178;padding:0;border:0;border-radius:0;box-shadow:none;background:url(assets/ui/cp_stamp.webp) 0 0/100% 100% no-repeat;display:grid;place-items:center;rotate:-6deg;filter:drop-shadow(0 0 4cqw rgba(255,60,40,.6)) drop-shadow(0 1.5cqw 2cqw #000)}
 .cmpw .c-stamp span{font:900 6.6cqw/1 var(--display);letter-spacing:.12em;color:#fff1c8;text-shadow:0 0 2cqw rgba(255,190,80,.9),0 .4cqw .4cqw #000}
 
-
-
 /* v0.132 (#R6): pagina DUNGEONS nouă */
 .dg3{position:relative;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .4694));aspect-ratio:721/1536;margin:auto;container-type:inline-size;color:#fff}
 .dgscreen:has(.dg3){display:grid;place-items:center}
@@ -3730,7 +3535,6 @@ button.ex-slot{cursor:pointer}
   </div>
 </div>
 
-
 <div class="petscreen" id="petscreen" hidden role="dialog" aria-modal="true" aria-label="Pets"><div class="ps" id="psBox"></div><div class="egw" id="psGear"></div></div>
 <div class="xscreen dgrscreen" id="dgrscreen" hidden role="dialog" aria-modal="true" aria-label="Dungeon result"><div class="dgr" id="dgrBox"></div></div>
 <div class="xscreen pskscreen" id="pskscreen" hidden role="dialog" aria-modal="true" aria-label="Pet skills"><div class="pskw" id="pskBox"></div></div>
@@ -3742,7 +3546,6 @@ button.ex-slot{cursor:pointer}
 <div class="xscreen awkscreen" id="awkscreen" hidden role="dialog" aria-modal="true" aria-label="Awakening"><div class="awk uimg u-awk2_bg" id="awkBox"></div></div>
 <div class="xscreen expscreen" id="expscreen" hidden role="dialog" aria-modal="true" aria-label="Expeditions"><div class="nw ex uimg u-exp_bg" id="expBox"></div></div>
 <div class="xscreen exrscreen" id="exrscreen" hidden role="dialog" aria-modal="true" aria-label="Expedition result"><div class="rdw uimg u-exr_bg" id="exrBox"></div></div>
-<div class="xscreen rdscreen" id="rdscreen" hidden role="dialog" aria-modal="true" aria-label="Resource Dungeon rewards"><div class="rdw uimg u-rd_bg" id="rdBox"></div></div>
 <div class="xscreen svscreen" id="svscreen" hidden role="dialog" aria-modal="true" aria-label="Salvage"><div class="svw uimg u-salv_bg" id="svBox"></div></div>
 <div class="xscreen awskscreen" id="awskscreen" hidden role="dialog" aria-modal="true" aria-label="Skills"><div class="awsk" id="awskBox"></div></div>
 <div class="xscreen dronescreen" id="dronescreen" hidden role="dialog" aria-modal="true" aria-label="Drone Assist"><div class="dn uimg u-drone_bg" id="dnBox"></div><div class="egw" id="dnGear"></div></div>
@@ -4489,20 +4292,13 @@ function stageFieldOf(ch,st){ const D=chapterOf(ch), F=D.fields, L=chLen(ch), r=
   if(F.length===3){ if(r==='mini') return F[1]; if(r==='boss') return F[2]; return st<=L/2?F[0]:F[2] }
   return F[Math.min(F.length-1,Math.floor((st-1)*F.length/L))] }
 function pickN(arr,n){const a=[...arr];const out=[];while(out.length<n&&a.length)out.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);return out}
-const STATIC_ANIM={walk:{f:[0],d:1,loop:true},idle:{f:[0],d:1,loop:true},attack:{f:[0,0,0,0],d:.11,hit:2}};
+
 const ENEMY={
   // v48 dungeon monsters. Resource Dungeon: the Treasure Golem pulls its loot cart (faces the hero, no flip)
   // Resource Dungeon boss: TREASURE GOLEM with its cart (v51: animated). CRYSTAL QUAKE every ~8 s: crystals burst from the ground, heavy hit.
   cart:{sheet:"assets/cart_sheet.webp",frames:24,h:1.18,ar:'657/230',foot:.031,noflip:true,
     anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.1,loop:true},idle:{f:[0,7],d:.3,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.07,hit:4},skill:{f:[16,17,18,19,20,21,22,23],d:.11,hit:3}},
     skill:{every:8,name:'CRYSTAL QUAKE',tele:true,hit:g=>{ goblinHit(g,1.5); shakeField() }}},
-  // Boss Rush minions (no skills)
-  clizard:{sheet:"assets/clizard_sheet.webp",frames:9,h:.62,ar:'734/320',foot:.03,
-    anim:{walk:{f:[0,1,2,3],d:.11,loop:true},idle:{f:[0,4,0,8],d:.24,loop:true},attack:{f:[5,6,7],d:.1,hit:1}}},
-  vscorp:{sheet:"assets/vscorp_sheet.webp",frames:9,h:.6,ar:'597/320',foot:.03,
-    anim:{walk:{f:[0,1,2,3],d:.11,loop:true},idle:{f:[0,7,8,7],d:.24,loop:true},attack:{f:[4,5,6],d:.1,hit:1}}},
-  fwolf:{sheet:"assets/fwolf_sheet.webp",frames:9,h:.7,ar:'423/320',foot:.06,
-    anim:{walk:{f:[1,2,7,8],d:.11,loop:true},idle:{f:[0,8,0,7],d:.24,loop:true},attack:{f:[3,4,5,6],d:.09,hit:2}}},
   // Boss Rush bosses
   // MOLTEN TITAN: MAGMA ERUPTION every ~8 s: crystals of lava burst from the ground, heavy hit and the hero's armour melts (DEF -50% for 5 s)
   /* v0.205 (#B1-#B5): Molten Titan NOU (walk, attack, MAGMA ERUPTION, hit + death) */
@@ -4677,7 +4473,7 @@ function rkBadge(cls=P_.cls||1,mode=''){ const t=RK_TIER(cls), p=RK_PIP(cls);
 function promoFx(cls){ const d=document.createElement('div'); d.className='rkfx'; d.innerHTML=`<i class="rkfx-rays"></i>${rkBadge(cls,'big')}<b class="rkfx-t">PROMOTED!</b><small>New rank · ${cls} / ${CLASSES.length}</small>`;
   document.body.appendChild(d); d.onclick=()=>d.remove(); setTimeout(()=>d.classList.add('out'),2600); setTimeout(()=>d.remove(),3200) }
 const MAX_LEVEL=CLASSES.length*20;
-const TIERS=[{name:'Gold',c:'gold'},{name:'Crimson',c:'crimson'},{name:'Amethyst',c:'amethyst'}];   // 5 stars per tier
+   // 5 stars per tier
 function levelCap(cls=P_.cls){return cls*20}
 // v53: costs follow the loot of the chapter where that level is expected, so levelling never becomes free or impossible
 function rnd2(n){ const p=Math.pow(10,Math.max(0,Math.floor(Math.log10(Math.max(1,n)))-1)); return Math.round(n/p)*p }
@@ -4785,8 +4581,8 @@ function fireNum(tx,cls,x,y){ if(!S.dmg) return; cls=cls||''; let n=parseInt(tx.
   const d=document.createElement('div'); d.className='fdmg '+k; d.setAttribute('aria-hidden','true');
   d.innerHTML=`<b>${n}${suf}</b>`;   /* v0.129: cifrele vechi (digits.webp) șterse – cifre din cod */
   x=Math.max(30,Math.min(arena.clientWidth-30,x)); d.style.left=x+'px'; d.style.bottom=y+'px'; d.style.setProperty('--dx',rnd(-16,16).toFixed(0)+'px'); arena.appendChild(d); setTimeout(()=>d.remove(),k==='crit'?1250:1000) }
-function groundY(){return parseFloat(getComputedStyle(arena).getPropertyValue('--ground'))||0}
-function baseY(){return heroEl.offsetTop+heroEl.offsetHeight} // bottom of sprites in px from top
+
+ // bottom of sprites in px from top
 function topOf(el){return arena.clientHeight-(el.offsetTop)}  // distance from bottom to the element's top
 
 function heroHit(mul){ const t=alive()[0]; if(!t) return; const h=C.hero; mul=mul||1;
@@ -4854,55 +4650,17 @@ const ODDS={
   goldX:  {kind:'gold',start:2,up:{2:.50,3:.30}},                           // day 7: starts at 15k
   itemX:  {kind:'item',w:[[3,56],[4,27],[5,10],[7,6],[6,1]]}                // day 7 Legendary Chest: Legendary or better, LIMITED 6%
 };
-function makeChest(type,title,ch){ const o=ODDS[type]; return {type,title,ch:ch||posOf(P_.battle||1).ch,t:o.w?null:o.start,tries:o.w?0:4,rolled:false} }
+
 const tierList=o=>o.kind==='gold'?GOLD_TIERS:o.kind==='res'?RES_TIERS:RAR;
-function tierInfo(c){ const o=ODDS[c.type]; if(o.kind==='gold') return {n:GOLD_TIERS[c.t].n,c:GOLD_TIERS[c.t].c,label:fmt(GOLD_TIERS[c.t].g)+' Gold'};
-  const x=tierList(o)[c.t]; return {n:x.n,c:x.c,label:o.kind==='res'?x.n+' Box':x.n} }
+
 function rollW(c){ const o=ODDS[c.type]; if(c.rolled) return; c.t=o.w[wpick(o.w.map(x=>x[1]))][0]; c.rolled=true; c.tries=0 }
 function resGift(k,ch){ return {xp:Math.round(150*k*incOf(ch-1)),stones:Math.max(1,Math.round(1.5*k*Math.pow(1.3,ch-1))),es:0,pe:Math.round(40*k*(1+.3*(ch-1))),dg:Math.round(30*k*(1+.3*(ch-1)))} }
 const pctTxt=v=>(v<1?v.toFixed(1):String(v)).replace(/\.0$/,'')+'%';
 function oddsTable(o){ const L=tierList(o); return `<div class="oddtab">${o.w.map(([t,p])=>`<span style="--oc:${L[t].c}"><b>${o.kind==='res'?L[t].n:L[t].n}</b><em>${pctTxt(p)}</em></span>`).join('')}</div>` }
-function nextTiers(c){ const o=ODDS[c.type]; return Object.keys(o.up).map(Number).sort((a,b)=>a-b) }
-let _cid=0;
+
 /* detailed treasure chest: oak planks, metal straps in the tier colour, rivets, corner plates.
    kind 'gold' = lid ajar with coins spilling out; 'item' = closed with a glowing jewel lock. */
-function chestArt(kind,c,cls='chest-svg'){ const id='ch'+(++_cid), g=kind==='gold';
-  const coins=g?`<g>${[[38,44],[50,40],[62,38],[74,40],[86,44],[44,48],[58,45],[72,45],[82,48],[56,50],[68,50]].map(([x,y],i)=>
-      `<ellipse cx="${x}" cy="${y}" rx="7" ry="3.2" fill="url(#${id}m)" stroke="#6a3f02" stroke-width=".8"/>`).join('')}
-      <path d="M30 46q30-18 60 0" fill="none" stroke="#fff6c8" stroke-width="1" opacity=".6"/>
-      <path d="M52 30l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#fff"/><path d="M80 34l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#fff"/></g>`:'';
-  const lid=g?`<g transform="rotate(-14 16 52)">`:'<g>';
-  return `<svg class="${cls}" viewBox="0 0 120 110" aria-hidden="true"><defs>
-    <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5428"/><stop offset=".55" stop-color="#5e3616"/><stop offset="1" stop-color="#3a200c"/></linearGradient>
-    <linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a0663a"/><stop offset="1" stop-color="#5a3214"/></linearGradient>
-    <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
-    <radialGradient id="${id}j" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
-    <linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f5b81f"/><stop offset="1" stop-color="#9a5e05"/></linearGradient>
-    <radialGradient id="${id}r"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>
-    <ellipse cx="60" cy="102" rx="50" ry="6" fill="rgba(0,0,0,.55)"/>
-    ${g?`<ellipse cx="60" cy="46" rx="44" ry="20" fill="url(#${id}r)"/>`:`<circle cx="60" cy="66" r="30" fill="url(#${id}r)" opacity=".7"/>`}
-    <!-- body -->
-    <rect x="14" y="52" width="92" height="46" rx="4" fill="url(#${id}w)" stroke="#1e0e04" stroke-width="2"/>
-    <path d="M16 66h88M16 80h88" stroke="#2a1406" stroke-width="1.6" opacity=".8"/><path d="M16 64h88M16 78h88" stroke="#b07a48" stroke-width=".8" opacity=".45"/>
-    ${coins}
-    <!-- lid -->
-    ${lid}<path d="M12 54V44c0-17 21-28 48-28s48 11 48 28v10z" fill="url(#${id}l)" stroke="#1e0e04" stroke-width="2"/>
-      <path d="M14 42c6-12 24-20 46-20s40 8 46 20" fill="none" stroke="#2a1406" stroke-width="1.5" opacity=".8"/>
-      <path d="M12 50h96v6H12z" fill="${c}" stroke="#1e0e04" stroke-width="1.5"/><path d="M12 50h96v6H12z" fill="url(#${id}b)"/>
-      <path d="M26 19c0 0 0 30 0 35h9V17z" fill="${c}" stroke="#1e0e04" stroke-width="1.5"/><path d="M85 17v37h9c0-5 0-35 0-35z" fill="${c}" stroke="#1e0e04" stroke-width="1.5"/>
-      <path d="M26 19v35h9V17zM85 17v37h9V19z" fill="url(#${id}b)"/></g>
-    <!-- straps + corners -->
-    <path d="M26 56h9v42h-9zM85 56h9v42h-9zM14 90h92v8H14z" fill="${c}" stroke="#1e0e04" stroke-width="1.5"/>
-    <path d="M26 56h9v42h-9zM85 56h9v42h-9z" fill="url(#${id}b)"/>
-    <path d="M14 82l10 16H14zM106 82l-10 16h10z" fill="${c}" stroke="#1e0e04" stroke-width="1.2"/>
-    ${[[30.5,62],[30.5,74],[30.5,86],[89.5,62],[89.5,74],[89.5,86]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#fff" opacity=".85"/><circle cx="${x}" cy="${y}" r="1.8" fill="none" stroke="#1e0e04" stroke-width=".6"/>`).join('')}
-    <!-- lock -->
-    <path d="M50 58h20v14c0 6-5 10-10 12-5-2-10-6-10-12z" fill="url(#${id}m)" stroke="#3a2002" stroke-width="1.6"/>
-    ${g?`<circle cx="60" cy="68" r="5.5" fill="#fff3b0" stroke="#8a5a06"/><path d="M60 64.5l1.1 2.4 2.6.3-2 1.7.6 2.6-2.3-1.3-2.3 1.3.6-2.6-2-1.7 2.6-.3z" fill="#c98a0a"/>`
-       :`<path d="M60 61l6 6-6 9-6-9z" fill="url(#${id}j)" stroke="#1e0e04" stroke-width="1"/><path d="M58 63l2-2 2 2" stroke="#fff" stroke-width="1" fill="none" opacity=".8"/>`}
-  </svg>` }
-function chestSvg(c,kind){ return `<i class="chest-svg ${kind==='res'?'rbox':''} uimg u-${kind==='res'?'rbox':'chest_'+(kind==='gold'?'gold':'item')}" style="--rc:${c}"></i>` }
-function queueChests(list){ P_.chests=(P_.chests||[]).concat(list); saveP(); openChest() }
+
 /* v55: NO BOXES anywhere. Everything that used to come in a box is given straight away. */
 const BOX_K=2.22;     // average size of the old Resource Box (Small 50% ... Dragon 1%)
 function addRes(r,E){ P_.xp+=r.xp||0; P_.gold+=r.gold||0; P_.stones=(P_.stones||0)+(r.stones||0); P_.es=(P_.es||0)+(r.es||0); P_.pe=(P_.pe||0)+(r.pe||0); P_.dg=(P_.dg||0)+(r.dg||0);
@@ -4921,67 +4679,18 @@ function chapterClearPanel(ch,r,x){ setTimeout(()=>{ if(!wrapEl.hidden) return t
   document.querySelectorAll('#panel [data-sw]').forEach(b=>b.onclick=()=>{ sfxClick(); const f=allItems().find(y=>y.id===+b.dataset.sw); if(f) openItemSheet(f) });
   document.getElementById('ccOk').onclick=()=>{ sfxClick(); closePanel() } },700) }
 function tryChest(c){ if(c.tries<=0) return false; const p=ODDS[c.type].up[c.t]; c.tries--; if(p && Math.random()<p){ c.t++; return true } return false }
-function openChest(){
-  const q=P_.chests||[]; const c=q[0]; if(!c){ C.lock=false; return } C.lock=true;
-  if(ODDS[c.type].w) return openRollChest(c,q);
-  const o=ODDS[c.type], ti=tierInfo(c), p=o.up[c.t], done=c.tries<=0||p==null;
-  const path=[o.start,...nextTiers(c).map(t=>t+1)].filter((v,i,a)=>a.indexOf(v)===i);
-  openPanel(`<h2>${c.title.toUpperCase()}</h2>${q.length>1?`<div class="chest-count">Chest 1 of ${q.length}</div>`:''}
-    <div class="chest" id="chestBox" style="--rc:${ti.c}">${chestSvg(ti.c,o.kind)}<div class="chest-rar">${ti.label}</div></div>
-    <div class="tries">${Array.from({length:4},(_,i)=>`<i class="${i<c.tries?'on':''}"></i>`).join('')}</div>
-    <div class="odds">${path.map(t=>{const x=o.kind==='gold'?GOLD_TIERS[t]:RAR[t];return `<span style="color:${x.c}">${o.kind==='gold'?fmt(x.g):x.n}</span>`}).join(' → ')}
-      <br><small>${done?'Ready to open!':`Next upgrade chance: <b>${Math.round(p*100)}%</b> per tap`}</small></div>
-    <button class="lvbtn ${done?'':'promo'}" id="chestBtn">${done?'OPEN':'TRY · '+c.tries+' LEFT'}</button>
-    <div class="chest-row">${done?'':'<button class="mini-btn" id="chestAuto">USE ALL TRIES</button>'}${q.length>1?'<button class="mini-btn gold" id="chestAll">AUTO-OPEN ALL</button>':''}</div>`);
-  const pc=document.getElementById('panelClose'); if(pc) pc.remove();
-  const roll=()=>{ if(done||C.rolling) return; C.rolling=true; const box=document.getElementById('chestBox'); box.classList.add('shake'); sfxClick();
-    const tiers=path; let k=0; const cyc=setInterval(()=>{ k++; const t=tiers[k%tiers.length], x=o.kind==='gold'?GOLD_TIERS[t]:RAR[t];
-      box.style.setProperty('--rc',x.c); box.querySelector('.chest-svg').style.setProperty('--rc',x.c) },90);
-    setTimeout(()=>{ clearInterval(cyc); const up=tryChest(c); if(up){ sfxStart(); toast(`Upgraded to ${tierInfo(c).label}!`) } else sfxBlock(); saveP(); C.rolling=false; openChest() },900) };
-  document.getElementById('chestBox').onclick=roll;
-  document.getElementById('chestBtn').onclick=()=>{ if(!done) roll(); else claimChest() };
-  const au=document.getElementById('chestAuto'); if(au) au.onclick=()=>{ let up=0; while(c.tries>0 && ODDS[c.type].up[c.t]!=null) if(tryChest(c)) up++; saveP(); if(up) sfxStart(); else sfxBlock(); openChest() };
-  const al=document.getElementById('chestAll'); if(al) al.onclick=openAllChests;
-}
+
 function openAllChests(){ const got=[], res={xp:0,stones:0,es:0,pe:0,dg:0}; let gold=0;
   (P_.chests||[]).forEach(x=>{ const o=ODDS[x.type]; if(o.w) rollW(x); else while(x.tries>0 && o.up[x.t]!=null) tryChest(x);
     const r=grant(x); if(r.item) got.push(r.item); gold+=r.gold||0; if(r.res) for(const k in res) res[k]+=r.res[k] });
   P_.chests=[]; saveP(); renderTop(true); sfxStart(); C.lock=false; showLoot(got,gold,res) }
 /* item boxes and resource boxes: one roll from the % table */
-function openRollChest(c,q){ const o=ODDS[c.type], L=tierList(o), c0=c.rolled?tierInfo(c).c:'#e8c27a';
-  openPanel(`<h2>${c.title.toUpperCase()}</h2>${q.length>1?`<div class="chest-count">Box 1 of ${q.length}</div>`:''}
-    <div class="chest" id="chestBox" style="--rc:${c0}">${chestSvg(c0,o.kind)}<div class="chest-rar" id="chestRar">${c.rolled?tierInfo(c).label:'?'}</div></div>
-    ${oddsTable(o)}
-    <button class="lvbtn promo" id="chestBtn">OPEN</button>
-    ${q.length>1?'<div class="chest-row"><button class="mini-btn gold" id="chestAll">AUTO-OPEN ALL</button></div>':''}`);
-  const pc=document.getElementById('panelClose'); if(pc) pc.remove();
-  const go=()=>{ if(C.rolling) return; if(c.rolled) return claimChest(); C.rolling=true; sfxClick();
-    const box=document.getElementById('chestBox'), lab=document.getElementById('chestRar'); box.classList.add('shake');
-    const ts=o.w.map(x=>x[0]); let k=0; const cyc=setInterval(()=>{ const x=L[ts[k++%ts.length]]; box.style.setProperty('--rc',x.c); box.querySelector('.chest-svg').style.setProperty('--rc',x.c); lab.textContent=x.n; lab.style.color=x.c },85);
-    setTimeout(()=>{ clearInterval(cyc); rollW(c); saveP(); const ti=tierInfo(c); box.style.setProperty('--rc',ti.c); lab.textContent=ti.label; lab.style.color=ti.c;
-      if(c.t>=(o.kind==='res'?3:R_LEG)) sfxStart(); else sfxShield(); setTimeout(()=>{ C.rolling=false; claimChest() },550) },1100) };
-  document.getElementById('chestBox').onclick=go; document.getElementById('chestBtn').onclick=go;
-  const al=document.getElementById('chestAll'); if(al) al.onclick=()=>{ if(!C.rolling) openAllChests() };
-}
+
 function grant(c){ const o=ODDS[c.type]; if(o.w) rollW(c);
   if(o.kind==='gold'){ const g=GOLD_TIERS[c.t].g; P_.gold+=g; return {gold:g} }
   if(o.kind==='res'){ const r=resGift(RES_TIERS[c.t].k,c.ch); P_.xp+=r.xp; P_.stones=(P_.stones||0)+r.stones; P_.es=(P_.es||0)+r.es; P_.pe=(P_.pe||0)+r.pe; P_.dg=(P_.dg||0)+r.dg; return {res:r,tier:c.t,gold:0} }
   const it=rollItem(pick(SLOTS),c.t,c.ch); P_.bag.push(it); return {item:it,gold:0} }
-function claimChest(){ const c=(P_.chests||[]).shift(); if(!c) return; const r=grant(c); saveP(); renderTop(true); sfxStart();
-  const more=(P_.chests||[]).length;
-  if(r.item){ const it=r.item;
-    openPanel(`<h2>YOU GOT</h2><div class="chest-reveal" style="--rc:${RAR[it.r].c}">${iconHtml(it)}</div>${itemCard(it)}
-      <div class="sheet-btns"><button class="lvbtn" id="crEq">EQUIP</button>${more?`<button class="lvbtn promo" id="crNext">NEXT CHEST (${more})</button>`:''}</div>`);
-    document.getElementById('crEq').onclick=()=>{ equip(it.id); more?openChest():(C.lock=false,closePanel()) };
-  } else if(r.res){ const T=RES_TIERS[r.tier];
-    openPanel(`<h2>YOU GOT</h2><div class="chest-rar" style="text-align:center;color:${T.c};--rc:${T.c}">${T.n.toUpperCase()} BOX</div>${resRow(r.res)}
-      ${more?`<button class="lvbtn promo" id="crNext">NEXT CHEST (${more})</button>`:''}`);
-  } else {
-    openPanel(`<h2>YOU GOT</h2><div class="gold-reveal">${RES_ICON.gold}<b>+${fmt(r.gold)}</b><span>Gold</span></div>
-      ${more?`<button class="lvbtn promo" id="crNext">NEXT CHEST (${more})</button>`:''}`);
-  }
-  const n=document.getElementById('crNext'); if(n){ document.getElementById('panelClose').remove(); n.onclick=openChest } else C.lock=false;
-}
+
 function resRow(r){ return `<div class="resgot">${[['xp','XP',r.xp],['stone','Promotion',r.stones],['pet','Pet Essence',r.pe],['gear','Drone Gears',r.dg]].filter(x=>x[2]).map(([k,n,v])=>`<div class="rg"><i class="uimg u-ic_${k}"></i><b>+${fmt(v)}</b><span>${n}</span></div>`).join('')}</div>` }
 function showLoot(items,gold,res,title){ items.sort((a,b)=>b.r-a.r);
   openPanel(`<h2>${title||'REWARDS'}</h2>${gold?`<div class="gold-reveal small">${RES_ICON.gold}<b>+${fmt(gold)}</b><span>Gold</span></div>`:''}${res&&(res.xp||res.es||res.stones||res.pe||res.dg)?resRow(res):''}
@@ -5284,7 +4993,7 @@ document.getElementById('btnChap').onclick=()=>{ if(switching) return; sfxClick(
   battle=chStart(next); nextBattle(); };
 
 /* combat sounds (short, quiet) */
-let lastSfx=0;
+
 function tone(f0,f1,dur,type,vol,dest){const ctx=A.ctx,t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g);g.connect(dest||A.sfx);o.start(t);o.stop(t+dur+.02)}
 function noise(dur,f0,f1,vol){const ctx=A.ctx,t=ctx.currentTime,n=ctx.createBufferSource();n.buffer=A.noise;const f=ctx.createBiquadFilter();f.type='bandpass';f.Q.value=1.4;
@@ -5297,7 +5006,6 @@ function sfxBlock(){ if(sfxOk()) tone(1300,900,.18,'triangle',.08) }
 function sfxSmash(){ if(sfxOk()){ tone(90,30,.9,'sine',.5); noise(.6,600,90,.3) } }
 function sfxRage(){ if(sfxOk()){ tone(140,55,.7,'sawtooth',.12); noise(.5,300,120,.15) } }
 function sfxShield(){ if(sfxOk()){ tone(523,1046,.35,'sine',.08,A.rev); tone(784,1568,.4,'triangle',.05,A.rev) } }
-
 
 /* =====================================================================
    ITEMS: 8 slots, 6 rarities, drops from monsters, bag, equip, auto-equip,
@@ -5318,9 +5026,7 @@ const LIMITED={weapon:'Dawnbreaker',helm:'Crown of First Light',armor:'Aegis of 
   ring:'Halo Seal',amulet:'Heart of the Morning Star',cape:'Mantle of First Light'}, LIMITED_CH=6;
 const STAT={atk:['ATK',0],hp:['HP',0],def:['DEF',0],spd:['SPD',0],crit:['CRT Rate',1],critDmg:['CRT DMG',1],res:['RES',1],
   atkPct:['ATK',1],hpPct:['HP',1],defPct:['DEF',1],shield:['Shield',1]};
-const MAIN={weapon:[['atk',7]],helm:[['hp',55]],armor:[['def',4],['hp',25]],gloves:[['crit',.02]],boots:[['spd',5]],
-  ring:[['critDmg',.08]],amulet:[['atkPct',.04]],cape:[['res',.025],['def',2]]};
-const SUBBASE={atk:3,hp:22,def:2,spd:2,crit:.008,critDmg:.03,res:.01,atkPct:.02,hpPct:.025,defPct:.025,shield:.006};
+
 const ENH_MAX=15;
 const NAMES={weapon:['Blade','Longsword','Greatsword','Fang'],helm:['Helm','Visor','Crown','Greathelm'],armor:['Plate','Cuirass','Mail','Aegis'],
   gloves:['Gauntlets','Grips','Claws','Fists'],boots:['Greaves','Treads','Boots','Striders'],ring:['Band','Ring','Seal','Loop'],
@@ -5357,17 +5063,10 @@ function rollItem(slot,r,ch){
   P_.nid=(P_.nid||0)+1;
   return {id:P_.nid,s:slot,r,ch:r===LTD?1:ch,m,sub,e:0,g:155,name:r===LTD?LIMITED[slot]:`${PREF[rr]} ${pick(NAMES[slot])}`} }
 /* puterea „pe hârtie” a unui item (aceeași pentru toți – se vede ordinea pe capitole) */
-function itemPow(it){ let p=0; const o=itemStats(it); for(const k in o) p+=o[k]*(G_W[k]||0); return Math.round(p) }
-function rollItem_old(slot,r,ch){
-  const sc=r===LTD?LIMITED_CH:ch, roll=()=>r===LTD?1.05+Math.random()*.1:.9+Math.random()*.2;
-  const m=MAIN[slot].map(([k,b])=>[k,b*RMULT[r]*statScale(k,sc)*roll()]);
-  const pool=Object.keys(SUBBASE).filter(k=>!MAIN[slot].some(x=>x[0]===k));
-  const sub=pickN(pool,SUBN[r]).map(k=>[k,SUBBASE[k]*SUBM[r]*statScale(k,sc)*roll()]);
-  P_.nid=(P_.nid||0)+1;
-  return {id:P_.nid,s:slot,r,ch:r===LTD?1:ch,m,sub,e:0,name:r===LTD?LIMITED[slot]:`${PREF[Math.min(r,6)]} ${pick(NAMES[slot])}`} }
+
 /* v47: enhancement lives on the SLOT (P_.se), so a +10 stays when you swap items. It applies to Legendary+ items in that slot. */
 function slotE(){ return 0 }   // v0.99: Enhance scos (Marius) – P_.se rămâne în salvare
-function slotE_old(s){ return (P_.se&&P_.se[s])||0 }
+
 function enhLv(it){ return it&&it.r>=R_LEG?slotE(it.s):0 }
 /* v0.194: FORGE (Marius: „enhance pe slot, cu bani + resursă din salvage”) – nivelul stă pe SLOT (P_.sf), rămâne când schimbi itemul.
    +3 % la statistica principală și +1,5 % la cele bonus pe nivel, la toate raritățile. Cost: gold + Forge Dust (din SALVAGE OLD). Max = 10 × capitolul atins (max 100). */
@@ -5394,13 +5093,8 @@ function gearTotals(){ if(_gt) return _gt; const o={};
 function gearChanged(){ _gt=null; saveP(); renderPowerChip(); if(!cscreen.hidden) renderChar() }
 function powerWith(eq){ const keep=P_.eq; P_.eq=eq; _gt=null; const p=heroPower(heroStats()); P_.eq=keep; _gt=null; return p }
 function fmtStat(k,v){ return STAT[k][1] ? (v*100).toFixed(v<.1?1:0).replace(/\.0$/,'')+'%' : fmt(Math.round(v)) }
-function statLine(k,v){ return `${STAT[k][0]} +${fmtStat(k,v)}` }
+
 function iconHtml(it,extra=''){ return `<span class="ibox r${it.r} ${extra}" style="--rc:${RAR[it.r].c}"><i class="ic uimg u-it_${it.s}"></i><i class="ifr uimg u-fr_${frameOf(it.r)}"></i>${isEquipped(it)?forgeBadge(slotF(it.s),'sm'):''}<i class="ich">${it.r===LTD?'LTD':'Ch.'+it.ch}</i></span>` }
-function itemCard(it){ const s=itemStats(it);
-  return `<div class="icard" style="--rc:${RAR[it.r].c}">${iconHtml(it)}<div class="iinfo"><div class="iname">${it.name}${isEquipped(it)&&enhLv(it)?` +${enhLv(it)}`:''}</div>
-    <div class="irar">${RAR[it.r].n} ${SLOT_NAME[it.s]} · Ch.${it.ch} · Power ${fmt(itemPow(it))}</div>
-    <div class="imain">${it.m.map(([k])=>statLine(k,s[k])).join(' · ')}</div>
-    ${it.sub.length?`<div class="isub">${it.sub.map(([k])=>statLine(k,it.sub.filter(x=>x[0]===k).reduce((a,x)=>a+x[1],0)*(1+.04*enhLv(it)))).join('<br>')}</div>`:''}</div></div>` }
 
 /* drops */
 const DROP={normal:{p:.10,w:[80,14,4,1.5,.4,.08,.02]},minion:{p:.03,w:[95,4.5,.5,0,0,0,0]},mini:{p:1,w:[15,42,28,10,3.5,1,.5]},boss:{p:1,w:[0,22,40,25,9,3,1]}};   // v0.156: toate gradele pot cădea din capitolul 1 (Marius)
@@ -5492,7 +5186,7 @@ const svscreen=document.getElementById('svscreen'), svBox=document.getElementByI
 const SV_BTN=[[9.4,43.2,39.5,7.6,22.6,47.1],[51.2,43.2,39.5,7.6,64.8,47.1],[9.4,52.3,39.5,7.8,22.6,56.3],[51.2,52.3,39.5,7.8,64.8,56.3]];   // button box + count text (% of the art)
 const SV_R=[0,1,2,R_LEG];
 const SV_AUTO=['Off','Normal','Up to Rare','Up to Epic'];
-function openSalvage(){ return }   /* v0.128: SALVAGE scos (Marius) */
+   /* v0.128: SALVAGE scos (Marius) */
 function renderSalvage(){
   const list=r=>(P_.bag||[]).filter(x=>x.r<=r), cnt=r=>list(r).length, val=r=>list(r).reduce((a,x)=>a+salvageValue(x).es,0);
   const L=salvLast;
@@ -5523,10 +5217,7 @@ const STAT_ICON={
   critDmg:'<svg viewBox="0 0 32 32"><path d="M16 2l3 8 8-3-4 7 7 4-8 2 2 8-7-5-6 6v-8l-8-1 6-5-4-7 8 3z" fill="url(#gOrange)" stroke="#5a2200" stroke-width="1.1" stroke-linejoin="round"/><circle cx="16" cy="16" r="4" fill="#fff3c0"/></svg>',
   res:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.5" fill="url(#gGreen)" stroke="#0b3d18" stroke-width="1.3"/><path d="M10 16.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   shield:'<svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-4.8 12.5-11 14.5C9.8 27.5 5 22 5 15V7z" fill="url(#gGold)" stroke="#5a3a02" stroke-width="1.3"/><path d="M16 9l2 4.5 4.8.4-3.7 3.1 1.2 4.7L16 19.2l-4.3 2.5 1.2-4.7-3.7-3.1 4.8-.4z" fill="#fff6d0"/></svg>'};
-const TAB_ICON={
-  Stats:'<svg viewBox="0 0 32 32"><path d="M5 27V15h5v12zM13.5 27V6h5v21zM22 27v-8h5v8z" fill="url(#gGold)" stroke="#4a2c02" stroke-width="1"/></svg>',
-  Skills:'<svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-4.8 12.5-11 14.5C9.8 27.5 5 22 5 15V7z" fill="url(#gGold)" stroke="#4a2c02" stroke-width="1.2"/><path d="M16.5 8c1 3.5 4.5 4.5 4.5 9a5 5 0 01-10 0c0-2 1-3.3 1-3.3s.5 2 2 2.3c-.5-3.3 1.5-5.5 2.5-8z" fill="url(#gRed)"/></svg>',
-  Bag:'<svg viewBox="0 0 32 32"><path d="M12 4h8l-1.5 4c5 1.5 8.5 6.5 8.5 11.5C27 25.5 22 29 16 29S5 25.5 5 19.5C5 14.5 8.5 9.5 13.5 8z" fill="url(#gOrange)" stroke="#4a1e00" stroke-width="1.3"/><path d="M10 17h12" stroke="#4a1e00" stroke-width="2.4"/><rect x="14" y="15" width="4" height="5" rx="1" fill="url(#gGold)" stroke="#4a2c02"/></svg>'};
+
 let bagFilter='all';
 function renderPowerChip(){ const e=document.getElementById('tbPow'); if(e){ const t=fmt(heroPower(heroStats())); e.innerHTML=`<b class="${t.length>7?'sm':''}">${t}</b>` } }
 
@@ -5538,7 +5229,6 @@ function enhance(it){ if(!it||!isEquipped(it)||it.r<R_LEG) return; const c=enhCo
   P_.gold-=c.gold; P_.es-=c.es; P_.se=P_.se||{};
   if(Math.random()<enhChance(it)){ P_.se[it.s]=e+1; sfxStart(); toast(`${SLOT_NAME[it.s]} slot is now +${e+1}!`) } else { sfxBlock(); toast('Enhancement failed. Nothing is lost but the cost') }
   gearChanged(); renderTop(true) }
-
 
 /* ---------- bottom bar ---------- */
 document.getElementById('tabChar').onclick=()=>{sfxClick();openChar()};
@@ -5583,18 +5273,16 @@ function renderRank(){ const d=lbData[lbBy], L=d&&d.list||[], mine=lbMine();
 document.getElementById('tabRank').onclick=openRank;
 setTimeout(()=>lbSub(true),8000); setInterval(()=>{ if(!document.hidden) lbSub(false) },60000);
 
-
-
 /* ---------- right-side shortcuts ---------- */
 
 document.getElementById('sideMail').style.backgroundImage=`url(${"assets/side1.webp"})`;
 let mailRead=store.get('mailRead',false); if(mailRead) document.getElementById('mailBadge').hidden=true;
 /* 7-day login: one check-in per calendar day, the 7-day cycle starts over after day 7. Rewards come later. */
 function todayKey(){ const d=new Date(); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}` }
-function loginState(){ const L=P_.login||(P_.login={n:0,last:''}); const can=L.last!==todayKey(); if(can && L.n>=7) L.n=0; return {L,can} }
+
 function updateEventBadge(){ document.getElementById('eventBadge').hidden=true }   // v52: the 7-day login is gone, only the Event icon stays
 /* what each day gives: one more chest every day (chests open with the same 4-try percentage system) */
-const CHEST_NAME={gold:'Gold Chest',goldL:'Lucky Gold Chest',goldX:'Legendary Gold',item:'Item Chest',itemL:'Lucky Item Chest',itemX:'Legendary Chest',res:'Resource Box'};
+
 const LOGIN=[
   [['gold',1]],
   [['gold',1],['item',1],['res',1]],
@@ -5603,29 +5291,10 @@ const LOGIN=[
   [['gold',2],['item',3],['res',1]],
   [['goldL',3],['itemL',3],['res',2]],
   [['goldX',1],['itemX',1],['goldL',2],['itemL',3],['res',3]]];
-function loginChests(d){ const day=`Day ${d+1}`, out=[];
-  LOGIN[d].forEach(([t,n])=>{ for(let k=0;k<n;k++) out.push(makeChest(t,`${day} · ${CHEST_NAME[t]}`)) }); return out }
-function dayCount(d){ return LOGIN[d].reduce((a,[,n])=>a+n,0) }
-function dayDetail(d){ return LOGIN[d].map(([t,n])=>`<b>${n}×</b> ${CHEST_NAME[t]}${n>1?'s':''}`).join(' · ') }
-function chestMini(kind,c){ return `<i class="mini-chest uimg u-chest_${kind==='gold'?'gold':'item'}_s" ${c?`style="--rc:${c}"`:''}></i>` }
-function dayIcon(d){ const D=LOGIN[d], g=D.some(([t])=>t.startsWith('gold')), it=D.some(([t])=>t.startsWith('item'));
-  if(d===6) return `<span class="ck2">${chestMini('gold','#ff3b3b')}${chestMini('item','#4ff0ff')}</span>`;
-  return `<span class="ck2 ${g&&it?'':'one'}">${g?chestMini('gold'):''}${it?chestMini('item'):''}</span>` }
+
 function tillMidnight(){ const n=new Date(), m=new Date(n); m.setHours(24,0,0,0); const s=Math.max(0,(m-n)/1000);
   return `${Math.floor(s/3600)}h ${String(Math.floor(s%3600/60)).padStart(2,'0')}m` }
-function openEvent(sel){ const {L,can}=loginState(); if(sel==null) sel=Math.min(6,L.n);
-  openPanel(`<div class="l7head uimg u-login_head" role="img" aria-label="7 Days Check-in. Log in for 7 consecutive days and claim valuable rewards!"><button class="l7x" id="l7x" aria-label="Close">✕</button></div>
-    <div class="l7body"><div class="l7row">${Array.from({length:7},(_,i)=>{ const done=i<L.n, next=i===L.n&&can;
-      return `<button class="l7day ${done?'done':''} ${next?'next':''} ${i===6?'big':''} ${i===sel?'sel':''}" data-day="${i}" aria-label="Day ${i+1}: ${dayCount(i)} chests${done?', claimed':''}">
-        <span class="l7tab">DAY ${i+1}</span>${dayIcon(i)}<b class="l7n">${dayCount(i)}</b><small>${i===6?'LEGEND':'CHESTS'}</small>
-        ${done?'<em class="l7ok">✔<br>CLAIMED</em>':''}</button>` }).join('')}</div>
-    <p class="l7info"><span>Day ${sel+1}</span> ${dayDetail(sel)}</p>
-    <button class="l7claim" id="btnCheck" ${can?'':'disabled'}><i class="uimg u-ic_gift"></i><span>${can?'CLAIM':'CLAIMED'}</span></button>
-    <p class="l7hint">${can?`Day ${L.n+1} is ready. Gold chests get 4 tries; item and resource boxes show their odds.`:`Next reward in <b>${tillMidnight()}</b>`}</p></div>`,'l7');
-  document.getElementById('l7x').onclick=closePanel;
-  document.querySelectorAll('.l7day').forEach(b=>b.onclick=()=>{ sfxClick(); openEvent(+b.dataset.day) });
-  const b=document.getElementById('btnCheck'); if(b&&can) b.onclick=()=>{ const d=L.n; L.n++; L.last=todayKey(); saveP(); sfxShield(); updateEventBadge(); queueChests(loginChests(d)) };
-}
+
 /* v52: EVENTS tab = the Magic Roulette picture (nothing to spin yet) */
 const evscreen=document.getElementById('evscreen');
 function openEvents(){ xShow(evscreen) }
@@ -6147,39 +5816,16 @@ document.getElementById('slotsL').innerHTML=SLOTS_L.map(slotHtml).join('');
 document.getElementById('slotsR').innerHTML=SLOTS_R.map(slotHtml).join('');
 document.querySelectorAll('.slot3').forEach(b=>b.onclick=()=>{sfxClick();openSlot(b.dataset.k)});
 const fmtPct=v=>Math.round(v*100)+'%';
-let csTab='stats';
-function stageName(b){const p=posOf(b);return `${p.ch}-${p.st}`}
-function starsHtml(cls){ const tier=TIERS[Math.floor((cls-1)/5)], lit=(cls-1)%5+1;
-  return Array.from({length:5},(_,i)=>`<i class="${i<lit?'on '+tier.c:''}"></i>`).join('') }
+
 const WING='<svg viewBox="0 0 60 24" aria-hidden="true"><path d="M58 12C46 3 30 1 4 6c10 1 18 3 24 6-9-1-17 0-24 3 10 0 19 1 26 4-6 0-11 1-16 3 16 1 32-2 44-10z" fill="url(#gGold)" stroke="#5a3a02" stroke-width=".8"/></svg>';
-function reqPill(icon,have,need){ const ok=have>=need;
-  return `<div class="req ${ok?'ok':'short'}">${RES_ICON[icon]}<span><b>${fmt(have)}</b> / ${fmt(need)}</span>${ok?'<i class="tick">✓</i>':''}</div>` }
+
 function panelTitle(t){ return `<div class="ptitle"><span class="w l">${WING}</span><b>${t}</b><span class="w r">${WING}</span></div>` }
-function levelPanel(){ const L=P_.level, cap=levelCap();
-  if(L>=MAX_LEVEL) return panelTitle('MAX LEVEL')+'<p class="empty">A legend of the Eternal Tower.</p>';
-  if(L>=cap) return panelTitle('LEVEL CAP')+`<p class="empty">Lv.${cap} is the cap for ${CLASSES[P_.cls-1]}. Promote to keep levelling.</p><button class="bigbtn" id="goPromo">GO TO PROMOTE</button>`;
-  const xc=xpCost(L), gc=goldCost(L), nx=heroStats(L+1), st=heroStats();
-  return panelTitle(`LEVEL UP · ${L} → ${L+1}`)+`<div class="reqrow">${reqPill('xp',P_.xp,xc)}<span class="arr">»</span>${reqPill('gold',P_.gold,gc)}</div>
-    <div class="gainrow">HP <b>+${fmt(nx.maxHp-st.maxHp)}</b> · ATK <b>+${fmt(nx.atk-st.atk)}</b> · DEF <b>+${fmt(nx.def-st.def)}</b></div>
-    <div class="btnrow"><button class="bigbtn" id="btnLv" ${canLevel()?'':'disabled'}>LEVEL UP</button><button class="bigbtn alt" id="btnLvMax" ${canLevel()?'':'disabled'}>×MAX</button></div>` }
-function promoPanel(){ if(P_.cls>=CLASSES.length) return panelTitle('FINAL CLASS')+`<p class="empty">${CLASSES[P_.cls-1]} is the highest class.</p>`;
-  const pc=promoCost(P_.cls), cap=levelCap(), nx=heroStats(P_.level,P_.cls+1), st=heroStats();
-  return panelTitle(`PROMOTE TO ${CLASSES[P_.cls].toUpperCase()}`)+`<div class="reqrow">${reqPill('stone',P_.stones||0,pc.stones)}<span class="arr">»</span>${reqPill('gold',P_.gold,pc.gold)}</div>
-    <div class="gainrow">HP <b>+${fmt(nx.maxHp-st.maxHp)}</b> · ATK <b>+${fmt(nx.atk-st.atk)}</b> · DEF <b>+${fmt(nx.def-st.def)}</b> · Crit <b>+1%</b></div>
-    ${P_.level<cap?`<p class="need-lv">Reach <b>Lv.${cap}</b> to promote</p>`:''}
-    <button class="bigbtn promo" id="btnPromo" ${canPromote()?'':'disabled'}>PROMOTE</button>` }
+
 function enhancePanel(){
   return panelTitle('ENHANCE')+`<p class="empty">The + belongs to the <b>slot</b>: it stays when you change items. It works on Legendary and higher, up to +${ENH_MAX}.</p>
     <div class="enhslots">${SLOTS.map(k=>{ const it=P_.eq[k], ok=it&&it.r>=R_LEG;
       return `<button class="enhslot ${ok?'':'off'}" ${it?`data-en="${it.id}"`:'disabled'} aria-label="${SLOT_NAME[k]} +${slotE(k)}">${it?iconHtml(it):`<i class="uimg u-it_${k} ghost"></i>`}<b>+${slotE(k)}</b><span>${SLOT_NAME[k]}</span></button>` }).join('')}</div>` }
-function skillsPanel(){ const st=heroStats(), SK=skillShield(), sh=Math.round(st.maxHp*SK.pct);
-  return panelTitle('SKILLS')+`<div class="skc"><div class="sk-icon uimg u-sk_ult"></div><div><div class="sk-name">Dragonfire Wrath <span class="pill">Skill</span></div>
-      <p>Hits <em>all enemies</em> for <em>${fmt(st.atk*ULT.mult)}</em> per charge, up to <em>×3</em>. Then <em>Rage</em>.</p></div></div>
-    <div class="skc"><div class="sk-icon uimg u-sk_berserk"></div><div><div class="sk-name">Bloodfire Berserk <span class="pill">Passive</span></div><p>${bskText(st)}</p></div></div>
-    <div class="skc"><div class="sk-icon uimg u-shield"></div><div><div class="sk-name">Indomitable Shield <span class="pill">Passive</span></div>
-      <p>Once per battle, below <em>10% HP</em>: shield of <em>${(SK.pct*100).toFixed(1)}%</em> Max HP (<em>${fmt(sh)}</em>).</p></div></div>
-    <div class="skc"><div class="sk-icon basic">${STAT_ICON.atk}</div><div><div class="sk-name">Basic Attack</div>
-      <p>Hits for <em>${fmt(st.atk)}</em> every ${st.aspd.toFixed(2)}s. Crits deal <em>${fmtPct(st.critDmg)}</em>.</p></div></div>` }
+
 function renderChar(){
   const st=heroStats(), L=P_.level, cap=levelCap(), last=P_.cls>=CLASSES.length;
   document.getElementById('csName').textContent=heroName().toUpperCase();
@@ -6383,7 +6029,7 @@ function petUnlock(){ if(petOn()) return; P_.pet={lv:1,f:0}; P_.pe=(P_.pe||0)+PE
   document.getElementById('petGo').onclick=()=>{ sfxClick(); closePanel(); openPets() } }
 function petSprite(f,anim,frame=0){ const F=PET_FORMS[f];
   const n=petNF(F); return `<i class="petsprite ${anim?'anim':''}" data-f="${f}" style="background-image:url(${F.sheet});background-size:${shSize(n,F.cols)};aspect-ratio:${F.fw}/${F.fh};${anim?`--pd:${(16*.14).toFixed(2)}s`:`background-position:${shPos(frame,n,F.cols)}`}"></i>` }
-function petStars(n){ return `<span class="stars">${Array.from({length:6},(_,i)=>i<n?'<i class="on"></i>':'').join('')}</span>` }
+
 let petView=null, petTab='up';
 const petscreen=document.getElementById('petscreen'), psBox=document.getElementById('psBox');
 function closePets(){ petscreen.hidden=true; document.body.classList.remove('petopen'); petView=null; sfxClick(); if(!cscreen.hidden) renderChar() }
@@ -6560,7 +6206,7 @@ function openNews(){ xShow(newsscreen) }
 document.getElementById('nwX').onclick=()=>{ sfxClick(); xHide(newsscreen) };
 
 /* ---------- PETS (drawn on the mockup; every number is live) ---------- */
-let petPage='info';
+
 /* v0.127 (#P24): pagina PETS nouă PE TOT ECRANUL (fundalul lui Marius assets/ui/pet_bg3.webp, 728x1536) – fără file, fără MY PETS */
 function renderPets(){ const pt=P_.pet, f=pt.f, F=PET_FORMS[f], cap=petCap(), view=petView??f, V=PET_FORMS[view];
   const pe=P_.pe||0, cost=petLvCost(pt.lv), atMax=pt.lv>=PET_MAX&&f>=3, atCap=pt.lv>=cap, evo=f<3?PET_EVO[f]:null, canUp=canPetUp();
@@ -6694,7 +6340,7 @@ function cgAutoMerge(quiet){ const c=cgInit(); let fed=0, syn=0, up=0, guard=0, 
   if(fed||syn){ _cgt=null; _gt=null; saveP() }
   if(!quiet) toast(fed||syn?`Auto merge: ${fed} copies fed · ${syn} synthesis${syn>1?'es':''} (${up} upgraded)`:'Nothing to merge (Normal + Rare only)');
   return {fed,syn,up} }
-function cgPowNum(it){ return cgMainV(it) }   // același slot = aceeași statistică principală → se compară direct
+   // același slot = aceeași statistică principală → se compară direct
 function cgBetter(it){ const e=cgEqItem(it.s); return !cgIsEq(it)&&(!e||cgMainV(it)>cgMainV(e)) }
 
 /* ---------- COMPANION TRIAL (al 4-lea dungeon) ---------- */
@@ -6833,7 +6479,7 @@ function dgCh(){ return DG&&(DG.kind==='res'||DG.kind==='comp')&&DG.ml?DG.ml:sto
 function dgDay(){ const t=todayKey(); if(!P_.dgd||P_.dgd.d!==t) P_.dgd={d:t,rush:0,res:0,comp:0}; P_.dgd.comp=P_.dgd.comp|0; return P_.dgd }
 function storyCh(){ return posOf(Math.max(P_.best||1,P_.battle||1,battle||1)).ch }   // furthest chapter reached
 function dgPool(){ const ch=storyCh(), real=CHAPTERS.filter(c=>c.n<=ch); return real.length?real:[CHAPTERS[0]] }
-const fieldImg=id=>FIELDS.find(f=>f.id===id).img;
+
 function openDungeons(tab){ if(tab) dgTab=tab; xShow(dgscreen); renderDungeons() }
 /* v0.132 (#R6): pagina DUNGEONS nouă pe tot ecranul – assets/ui/dg_bg3.webp (721x1536); vitrina = harta dungeon-ului ales */
 function renderDungeons(){ const day=dgDay(), left=k=>Math.max(0,DG_TRIES-(day[k]|0));
@@ -7017,17 +6663,7 @@ function openDgResult(d,ok,left,title){ const E=d.earn, P=(x0,y0,x1,y1)=>`left:$
   xShow(dgrscreen); fitText(dgrBox.querySelector('.dr-t'),5.4); fitText(dgrBox.querySelector('.dr-s'),6.6) }
 const dgrscreen=document.getElementById('dgrscreen'), dgrBox=document.getElementById('dgrBox');
 document.getElementById('btnLeave').onclick=()=>{ if(!DG||switching) return; sfxClick(); dgEnd(false,true) };
-/* v56: RESOURCE DUNGEON result = the user's page. 6 cards always shown (XP, Gold, Promotion, Enhance, Pet Essence, Drone Gears). */
-const rdscreen=document.getElementById('rdscreen'), rdBox=document.getElementById('rdBox');
-const RD_CARDS=[['xp',12.2,48.3],['gold',39.5,48.3],['stones',66.9,48.3],['es',12.2,64.2],['pe',39.5,64.2],['dg',66.9,64.2]];
-function openResResult(d,left){ const E=d.earn||{};
-  rdBox.innerHTML=`<div class="rd-head"><span>${left?'You left the mine.':'The golem won this time.'} Golem level reached: <b>${d.rl||1}</b> · Best: <b>${P_.resBest||1}</b></span>${d.items?`<small>+${d.items} item${d.items>1?'s':''} added to your bag</small>`:''}</div>`+
-    RD_CARDS.map(([k,l,t])=>{ const v=E[k]||0; return `<b class="rd-n ${v?'':'zero'}" style="left:${l}%;top:${t}%;width:21.7%;height:4.4%">+${fmt(v)}</b>` }).join('')+
-    `<i class="rd-promo uimg u-ic_stone" aria-hidden="true"></i>
-    <button class="hit3" id="rdOk" style="left:27.2%;top:75.6%;width:45.6%;height:8.8%;border-radius:99px" aria-label="Continue"></button>`;
-  document.getElementById('rdOk').onclick=()=>{ sfxClick(); xHide(rdscreen) };
-  xShow(rdscreen) }
-
+const RD_CARDS=[['xp',12.2,48.3],['gold',39.5,48.3],['stones',66.9,48.3],['es',12.2,64.2],['pe',39.5,64.2],['dg',66.9,64.2]]; /* pozițiile cartonașelor (folosite de alte ferestre) */
 
 /* ===================== v56: AWAKENING (5 states) =====================
    Basic State -> Awakening I -> II -> III -> Ultimate. Each one is unlocked ONLY with Awakening Stones (10 / 20 / 40 / 80),
@@ -7059,7 +6695,7 @@ function applyUltSkin(){ const f=P_.awk||0, U=ULT_SETS[f], b=U.box; ULT.frames=U
   heroEl.classList.remove('awk1','awk2','awk3','awk4'); if(f) heroEl.classList.add('awk'+f) }
 applyUltSkin();
 function canAwaken(){ return false }   // v0.99: Awakening scos (Marius)
-function canAwaken_old(){ const A=AWK[(P_.awk||0)+1]; return !!A && (P_.ac||0)>=A.cr }
+
 function awakenNow(){ if(!canAwaken()) return false; const A=AWK[P_.awk+1]; P_.ac-=A.cr; P_.awk++; saveP(); applyUltSkin();
   if(C.hero) refreshHeroStats(); renderTop(true); renderPowerChip(); return true }
 
@@ -7077,11 +6713,6 @@ function enemyFx(g,dt){ // burn / bleed ticks, DEF down, stun. Returns true whil
   return false }
 function critProc(t){ const c=awS().cr; if(!c||!t||t.dead||Math.random()>=c.p) return; const a=C.hero.atk;
   dotOn(t,c.k,c.t,a*c.d); if(c.v) vulnOn(t,c.v,c.t) }
-function ultAfter(){ const s=awS(), a=C.hero?C.hero.atk:0; if(!s.uB&&!s.uV&&!s.uS) return;
-  setTimeout(()=>{ if(C.state!=='fight') return; alive().forEach(t=>{ if(s.uB) dotOn(t,'burn',s.uB.t,a*s.uB.d); if(s.uV) vulnOn(t,s.uV.v,s.uV.t);
-      if(s.uS){ t.stunT=Math.max(t.stunT||0,s.uS); t.el.classList.add('gstun') } });
-    popup(s.uS?'BURN · DEF DOWN · STUN':'BURN · DEF DOWN','rage',heroX()+60,arena.clientHeight-heroEl.offsetTop+30) },650) }
-function shieldExtras(){ const s=awS(); if(s.dr){ C.dr=s.drT; heroEl.classList.add('dragonguard') } if(s.ccT) C.ccImm=Math.max(C.ccImm||0,s.ccT) }
 
 /* ---------- skill texts (every number is live) ---------- */
 function awSkillTexts(f){ const keep=P_.awk; P_.awk=f; try{ return awSkillTexts_(f) } finally{ P_.awk=keep } }
@@ -7315,10 +6946,10 @@ function renderDrones(){ const d=P_.drone, f=d.f, F=DRONE_FORMS[f], view=droneVi
     else { sfxClick(); if(!atMax) toast('Not enough Drone Gears. Get them in the Resource Dungeon and Resource Boxes') }
     renderDrones() };
   q('dnUp').onclick=()=>up(1); q('dnMax').onclick=()=>up(0); egRender('drone') }
-XS.push(awkscreen,awskscreen,dronescreen,evscreen,rankscreen,svscreen,rdscreen);
+XS.push(awkscreen,awskscreen,dronescreen,evscreen,rankscreen,svscreen);
 addEventListener('keydown',e=>{ if(e.key!=='Escape'||!wrapEl.hidden) return;
   if(!exrscreen.hidden) return document.getElementById('exrOk').click(); if(!expscreen.hidden) return document.getElementById('exX').click();
-  if(!rdscreen.hidden) return document.getElementById('rdOk').click(); if(!svscreen.hidden) return document.getElementById('svX').click(); if(!rankscreen.hidden) return xHide(rankscreen); if(!evscreen.hidden) return xHide(evscreen); if(!awskscreen.hidden) return xHide(awskscreen); if(!awkscreen.hidden) return xHide(awkscreen); if(!dronescreen.hidden) return xHide(dronescreen) });
+  if(!svscreen.hidden) return document.getElementById('svX').click(); if(!rankscreen.hidden) return xHide(rankscreen); if(!evscreen.hidden) return xHide(evscreen); if(!awskscreen.hidden) return xHide(awskscreen); if(!awkscreen.hidden) return xHide(awkscreen); if(!dronescreen.hidden) return xHide(dronescreen) });
 droneSync();
 
 /* ===================== v59: EXPEDITIONS =====================
@@ -7365,7 +6996,7 @@ function expWho(who){ return who==='duo'?['pet','drone']:[who] }
 function expRunOf(w){ const r=(P_.exp||{}).run||{}; return r[w]||(w==='drone'&&r.pet&&r.pet.who==='duo'?r.pet:null) }
 function expAvail(w){ return (w==='pet'?petOn():droneOn()) && !expRunOf(w) }
 function expChance(m){ const b=egBonus(m.who); return Math.max(EXP_BAL.min,Math.min(EXP_BAL.max,expPow(m.who)/m.req*EXP_BAL.base+b.sc/100)) }
-function expGreat(who){ return EXP_BAL.great+egBonus(who).gs/100 }
+
 function expDurMs(m){ return Math.round(m.h*EXP_H*(1-egBonus(m.who).dur/100)) }
 function expStart(i,now=Date.now()){ if(!expOn()) return false; const B=expBoard(now), m=B.list[i]; if(!m||m.used) return false;
   if(!expWho(m.who).every(expAvail)) return false; const b=egBonus(m.who);
@@ -7434,7 +7065,7 @@ const pctR=v=>Math.round(v*100)+'%';
 /* ---------- EXPEDITIONS page (News page frame, temporary picture until the final one arrives) ---------- */
 const expscreen=document.getElementById('expscreen'), expBox=document.getElementById('expBox'), exrscreen=document.getElementById('exrscreen'), exrBox=document.getElementById('exrBox');
 XS.push(expscreen,exrscreen);
-function openExp(){ if(!expOn()){ toast('Clear Chapter 1 to unlock Expeditions'); return } expBoard(); xShow(expscreen); renderExp(); const b=document.getElementById('exBody'); if(b) b.scrollTop=0 }
+
 function compName(w){ return w==='pet'?PET_FORMS[P_.pet.f].n:DRONE_FORMS[P_.drone.f].n }
 function compPic(w){ return w==='pet'?petSprite(P_.pet.f,false):droneSprite(P_.drone.f) }
 function renderExp(){ const now=Date.now(), B=expBoard(now), E=P_.exp;
@@ -7550,7 +7181,6 @@ setInterval(()=>{ if(!P_.exp) return; expSync();
     if(redo){ const b=document.getElementById('exBody'), st=b?b.scrollTop:0; renderExp(); const b2=document.getElementById('exBody'); if(b2) b2.scrollTop=st } } },1000);
 expInit(); expSync();
 
-
 /* ===================== v54: ARTIFACTS + RELICS =====================
    Both use the user's 6 frames: Common, Uncommon, Rare, Epic, Legendary, Mythic (own rarity list, not the gear one).
    Every piece you own is ALWAYS active (nothing to equip). A duplicate turns into Artifact Shards / Relic Dust,
@@ -7587,8 +7217,7 @@ function colTotals(){ const o={hero:0,pet:0,drone:0,found:0,rows:0,full:0};
     colRows(k).forEach(n=>{ if(n>=6){ o.rows++; o.hero+=COL_ROW } else all=false }); if(all){ o.full++; o.hero+=COL_ALL } }
   o.pet=o.drone=o.hero; return o }
 function compBonus(){ return {pet:0,drone:0} }   // v0.99: fără bonus pet/drone de la artefacte
-function compBonus_old(){ const o={pet:0,drone:0}; for(const k of ['a','r']){ const A=arK(k); for(const id in A.own){ const r=+id.split('_')[0], v=arComp(r,A.own[id]); o.pet+=v; o.drone+=v } }
-  const c=colTotals(); o.pet+=c.pet; o.drone+=c.drone; return o }
+
 function arVal(k,i,r,lv){ const K=arK(k).K[i], v=AR_BASE[r]*K.m*(1+.08*(Math.max(1,lv)-1)); return K.flat?v:v/100 }
 function arTxt(k,i,v){ const K=arK(k).K[i]; return K.flat?`+${v.toFixed(1)} ${K.n}`:`+${(v*100).toFixed(v<.1?2:1)}% ${K.n}` }
 function arCost(r,lv){ return Math.round(AR_CB[r]*Math.pow(lv,1.15)) }
@@ -7597,16 +7226,14 @@ function resonance(){ let L=0; for(const v of Object.values(P_.rels||{})) L+=v; 
 function arTotals(k){ const A=arK(k), o={}; for(const id in A.own){ const [r,i]=id.split('_').map(Number); const key=A.K[i].k; o[key]=(o[key]||0)+arVal(k,i,r,A.own[id]) } return o }
 function resBonus(){ const t=resonance().tier, o={atkPct:t*.01,hpPct:t*.01,defPct:t*.01}; RES_MS.forEach(([n,k,v])=>{ if(t>=n) o[k]=(o[k]||0)+v }); return o }
 function arBonus(){ return {} }   // v0.99: Artefacts, Relics, Resonance, Collection scoase (Marius)
-function arBonus_old(){ const o={}, c=colTotals(); for(const s of [arTotals('a'),arTotals('r'),resBonus(),{atkPct:c.hero,hpPct:c.hero}]) for(const k in s) o[k]=(o[k]||0)+s[k]; return o }
+
 function arRoll(t){ t=Math.min(1,Math.max(0,t)); return wpick(AR_W.map((v,i)=>v*Math.pow(1+2*t,i))) }
 function arGain(){ return {} }   // v0.99: nu mai cad artefacte / relicve
-function arGain_old(k,r,i){ const A=arK(k), id=r+'_'+i;
-  if(!A.own[id]){ A.own[id]=1; return {nu:1} }
-  P_[A.cur]=(P_[A.cur]||0)+AR_DUP[r]; return {sh:AR_DUP[r]} }
+
 function arFound(k,r,i,g){ if(!g.nu) return; DN.push({ar:k,r,i}); if(!dnBusy) dnNext(); if(C.hero) refreshHeroStats(); renderPowerChip() }
 function arCan(k,id){ const A=arK(k), lv=A.own[id]; if(!lv) return false; const r=+id.split('_')[0]; return lv<AR_MAX[r] && (P_[A.cur]||0)>=arCost(r,lv) }
 function arAlert(){ return false }
-function arAlert_old(k){ const A=arK(k); return Object.keys(A.own).some(id=>arCan(k,id)) }
+
 function arUp(k,id,n){ const A=arK(k), r=+id.split('_')[0]; let c=0; while(arCan(k,id)&&(!n||c<n)){ P_[A.cur]-=arCost(r,A.own[id]); A.own[id]++; c++ } return c }
 function arUpgradeAll(k){ let c=0; for(let g=0;g<5000;g++){ const A=arK(k); let best=null, bc=Infinity;
     for(const id in A.own){ if(!arCan(k,id)) continue; const cc=arCost(+id.split('_')[0],A.own[id]); if(cc<bc){ bc=cc; best=id } }
@@ -7770,9 +7397,9 @@ function dwNeed(w){ const o=dwOwn(w.id); if(!o) return SYS_BAL.dw.unlock[dwT(w)]
 function dwPass(w,o){ o=o||dwOwn(w.id); if(!o) return 0; const B=SYS_BAL.dw; return B.pass[dwT(w)]*(1+B.passLv*(o.lv-1))*(1+B.passSt*(o.st-1)) }
 function dwSt(id){ const o=dwOwn(id); return o?o.st:0 }
 function dwOn(){ return false }   // v0.99: Divine Weapons scoase (Marius)
-function dwOn_old(){ return expDoneCh()>=SYS_BAL.ar.unlockCh }
+
 function dwBonus(){ return {} }
-function dwBonus_old(){ const o={}; if(!P_.dw) return o; for(const w of DW){ const p=dwPass(w); if(!p) continue; o.atkPct=(o.atkPct||0)+p; o.hpPct=(o.hpPct||0)+p; o[w.x[0]]=(o[w.x[0]]||0)+p*w.x[1] } return o }
+
 function sysBonus(){ const a=dwBonus(), g=gdBonus(); for(const k in g) if(k!=='gold') a[k]=(a[k]||0)+g[k]; return a }
 function goldMul(){ return 1+(gdBonus().gold||0) }
 function dwCd(w){ const s=dwSt(w.id); return w.cd-(w.id==='spear'&&s>=4?2:w.id==='bow'&&s>=5?2:w.id==='hammer'&&s>=5?3:0) }
@@ -8168,7 +7795,6 @@ sysInit(); arSync(); gdSync(); dwSync();
 addEventListener('keydown',e=>{ if(e.key!=='Escape'||!wrapEl.hidden||!exrscreen.hidden||!rankscreen.hidden) return;   // Android Back
   for(const [el,fn] of [[dwscreen,()=>{ xHide(dwscreen); if(!cscreen.hidden) renderChar() }],[apscreen,()=>xHide(apscreen)],[gdscreen,()=>xHide(gdscreen)]]) if(!el.hidden){ sfxClick(); fn(); e.stopImmediatePropagation(); return } },true);
 
-
 /* ===================== v61: DAILY LIFE + VIP + SHOP + MAIL + MAGIC ROULETTE =====================
    Every number of these systems is in META_BAL (one place, easy to tune).
    Save: P_.lg (30-day login), P_.q (daily / weekly quests), P_.ev (weekly event), P_.ps (season pass), P_.vip, P_.pay (purchases),
@@ -8309,8 +7935,7 @@ function qClaimAll(kind){ let n=0; for(const q of qList(kind)) n+=qClaim(kind,q.
 function qChest(kind,i){ const Q=qDay(), ch=kind==='daily'?Q.dch:Q.wch; if(ch[i]||qAct(kind)<qNeed(kind,i)) return null; ch[i]=1;
   const o=rwGive(rwMake((kind==='daily'?META_BAL.dRew:META_BAL.wRew)[i]),'quest'); if(kind==='weekly') psAdd(META_BAL.pass.wxp); saveP(); metaDots(); return o }
 function qAlert(){ return false }   // v0.88: QUESTS scoase din joc
-function qAlert_old(){ const Q=qDay(); for(const kind of ['daily','weekly']){ const got=kind==='daily'?Q.dgot:Q.wgot, ch=kind==='daily'?Q.dch:Q.wch;
-    if(qList(kind).some(q=>!got[q.k]&&qCnt(kind,q)>=q.n)) return true; for(let i=0;i<5;i++) if(!ch[i]&&qAct(kind)>=qNeed(kind,i)) return true } return false }
+
 const [qscreen,qBox]=sxPage('q','Quests'); let qTab='daily';
 function openQuests(t){ if(t) qTab=t; xShow(qscreen); renderQuests() }
 function renderQuests(keep){ const kind=qTab, Q=qDay(), got=kind==='daily'?Q.dgot:Q.wgot, ch=kind==='daily'?Q.dch:Q.wch, act=qAct(kind), mx=qMax(kind), R=kind==='daily'?META_BAL.dRew:META_BAL.wRew;
@@ -8344,7 +7969,7 @@ function evSync(){ const E=P_.ev, w=weekNum();
       mailAdd(`${e.n}: final rank #${pos}`,`The ${e.n} is over. You finished <b>#${pos}</b> with ${fmt(op)} points. Here is your ranking reward.`,R[1],'Event Herald') } }
   return E }
 function evAdd(k,n){ return }   // v0.89: EVENTS scoase
-function evAdd_old(k,n){ if(!P_.ev) return; const E=evSync(), p=evCur().pt[k]; if(!p) return; E.pts+=p*n; if(evIs('bhunt')&&k==='boss') P_.evt=(P_.evt||0)+2*n }
+
 function evRankList(w,f){ const R=srng(w*977+13), out=[]; for(let i=0;i<20;i++){ const top=4200*Math.pow(1-i/22,1.6)+R()*200;
     out.push({n:AR_NAMES[0][Math.floor(R()*AR_NAMES[0].length)]+' '+AR_NAMES[1][Math.floor(R()*AR_NAMES[1].length)],v:Math.round(top*Math.min(1,f*1.1))}) } return out }
 function evRankPos(pts,w,f){ return evRankList(w,f).filter(x=>x.v>pts).length+1 }
@@ -8520,11 +8145,9 @@ function renderShop(keep){ const F=fsDay(); let body='';
 function fsAlert(){ return false }   // v0.88: SHOP scos din joc (era: !F.gift||fsSupLeft()===0)
 
 /* =============================== MAIL (letters with rewards) =============================== */
-let _mid=0;
+
 function mailAdd(){ return }   // v0.89: MAIL scos din joc
-function mailAdd_old(t,body,spec,from,concrete){ if(!P_.mail) P_.mail=[]; const o=concrete?spec:rwMake(spec);
-  P_.mail.unshift({id:Date.now()+'_'+(_mid++),t,b:body,from:from||'Game Team',r:o,ts:Date.now(),read:0,got:Object.keys(o||{}).length?0:1});
-  if(P_.mail.length>60) P_.mail.length=60; saveP(); metaDots() }
+
 function mailUnread(){ return (P_.mail||[]).filter(m=>!m.got||!m.read).length }
 function mailClaim(m){ if(!m||m.got) return null; m.got=1; m.read=1; rwGive(m.r,'mail'); return m.r }
 const [mailscreen,mailBox]=sxPage('mail','Mail'); let mailOpenId=null;
@@ -8576,7 +8199,7 @@ function rlAnim(r){ rlBusy=true; const cells=[...rouBox.querySelectorAll('[data-
 
 /* =============================== FAST AFK =============================== */
 function faMax(){ return 0 }   // v0.88: FAST AFK scos din joc
-function faMax_old(){ return META_BAL.vip.fast(vipLv())+(P_.pay&&P_.pay.mc&&P_.pay.mc.until>dayNum()?1:0) }
+
 function faLeft(){ const F=P_.fa; if(F.d!==dayNum()){ F.d=dayNum(); F.n=0 } return faMax()-F.n }
 function fastAfk(){ if(faLeft()<=0) return null; P_.fa.n++; const r=afkGrant(META_BAL.fast.h*3600); qAdd('fafk'); saveP(); renderTop(true); return r }
 function openFastAfk(){ const n=faLeft(); openPanel(`<h2>FAST AFK</h2><p class="empty">Get <b>${META_BAL.fast.h} hour</b> of AFK rewards right now (gold, XP, equipment), from stage <b>${afkStage().ch}-${afkStage().st}</b>.</p>
@@ -9179,7 +8802,7 @@ function guCap(o){ return ALLY_BAL.gu.capPerStar*o.st }
 function guShNeed(g){ const o=guOwn(g.id); return !o||o.st>=5?0:ALLY_BAL.gu.star[o.st-1] }
 function guPass(g,o){ o=o||guOwn(g.id); if(!o) return 0; const B=ALLY_BAL.gu; return B.pass[tierOf(g.r)]*(1+B.passLv*(o.lv-1))*(1+B.passSt*(o.st-1)) }
 function guBonus(){ return {} }   // v0.88: fără bonus de la guardians
-function guBonus_old(){ const o={}; if(!P_.gu||!P_.gu.own) return o; for(const g of GU){ const p=guPass(g); if(p){ o.atkPct=(o.atkPct||0)+p; o.hpPct=(o.hpPct||0)+p } } return o }
+
 function guMult(g){ const o=guOwn(g.id), B=ALLY_BAL.gu; return o?(1+B.skLv*(o.lv-1))*(1+B.skSt*(o.st-1)):1 }
 function guText(g){ return g.d.replace('{d}',Math.round(g.dm*guMult(g)*100)+'%') }
 function guCost(n){ return n===10?(evIs('sfest')?8:10):1 }
@@ -9343,7 +8966,6 @@ const STRETCH={
   pfBox:{art:'profile_bg',ar:1229/1280,rows:[[21.25,.5],[39.14,1],[47.78,1],[61.82,1],[76.35,1],[91.24,.5]]},
   /* psBox: v0.127 pagina PETS nouă pe tot ecranul – nu se mai întinde */
   arBox:{art:'art_bg',ar:941/1671,rows:[[28.49,1],[38.36,1],[47.94,1],[57.75,1],[67.5,1],[77.56,1],[86.0,1]]},
-  rdBox:{art:'rd_bg',ar:1064/1478,rows:[[40.55,1],[56.9,.5],[72.9,1]]},
   exrBox:{art:'exr_bg',ar:1064/1478,rows:[[40.55,1],[56.9,.5],[72.9,1]]},
   expBox:{art:'exp_bg',ar:900/1009,rows:[[37.46,1],[52.53,1],[66.8,1]]},
   dwBox:{art:'exp_bg',ar:900/1009,rows:[[37.46,1],[52.53,1],[66.8,1]]},apBox:{art:'exp_bg',ar:900/1009,rows:[[37.46,1],[52.53,1],[66.8,1]]},gdBox:{art:'exp_bg',ar:900/1009,rows:[[37.46,1],[52.53,1],[66.8,1]]},
@@ -9375,7 +8997,7 @@ function fitOpenPages(){ for(const id of Object.keys(STRETCH)){ const b=document
   if(id==='isBox') fitPage(b,availH()-isExtra.offsetHeight-24); else if(id==='pfBox') fitPage(b,availH()-44); else fitPage(b) } }
 addEventListener('resize',()=>requestAnimationFrame(fitOpenPages));
 
-for(const n of ['renderDivine','renderArena','renderGuild','renderExp','openExpResult','renderSalvage','openResResult','renderDungeons','openSpire','openNews','renderItemSheet','openPetSkills','renderPets','openPanel']){ const f=window[n];
+for(const n of ['renderDivine','renderArena','renderGuild','renderExp','openExpResult','renderSalvage','renderDungeons','openSpire','openNews','renderItemSheet','openPetSkills','renderPets','openPanel']){ const f=window[n];
   window[n]=function(){ const r=f.apply(this,arguments); fitOpenPages(); return r } }
 
 /* ===================== v52: LOADING SCREEN =====================

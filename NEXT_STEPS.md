@@ -16,6 +16,8 @@ Cercetarea (PixiJS, sprite-uri AI, game feel, WebView Android) a fost făcută p
 - ✅ **v0.189.0** (Marius: „nu văd diferența” → „toate”): (1) ultimate DRAGON de film – `camPunch` zoom 1.14 pe erou + încetinitor .3 (doar lupta; dragonul merge normal) cât vine dragonul, eliberat brusc la foc (`camRelease`), oprit dacă REDUCED MOTION; (2) cifrele de damage mai mari, „explodează” (`fdpop`/`fdcrit` – criticele mari, se clatină), plutesc în lateral (`--dx`); (3) SCÂNTEI la lovituri (`sparks`, refolosite, WAAPI, oprite pe LOW; aurii / albastre pet / mov dronă, 16 la critic); (4) URME după erou (`trailTick`) la activarea BERSERK și la atacurile din modul Berserk, în spatele eroului (z 61).
 - ⏳ Următoarele idei (când vrea Marius): timing per cadru + hit-stop și pe Berserk / Shield; mai târziu PixiJS doar pentru arena de luptă (pas mare, de discutat).
 
+- 2 dec, **v0.199.0** (Discord #suggestions, Sisyphus + Marius): (1) **Resource Dungeon – „jocul înghețat”**: fereastra de rezultat folosea poza veche `rd_bg.webp` (ștearsă) → cifre fără cutii și butonul CONTINUE invizibil. Acum folosește aceeași fereastră ca Spire / Boss Rush (`openDgResult`, `dg_res.webp`, titlul RUN COMPLETE). `openResResult` + `RD_CARDS` au rămas nefolosite (de șters la curățenie). (2) **lupta la mijloc**: eroul la `vw*.5 - cellW*.42` (min `.26 vw`) în loc de `.42 vw`, monștrii merg mai repede spre el (`vw*.34/s` în loc de `.2`); (3) **încă un mic zoom out** (`--cellh` clamp(92px,15.8dvh,152px)). Bara dragonului la 50 % la fiecare stage: **NU** (Marius).
+
 ## Notița curentă (30 nov 2026, v0.62.0)
 **Făcut:**
 - Jocul mutat din artefact pe GitHub: `index.html` + 398 de poze în `assets/` (toate verificate cu sha256).

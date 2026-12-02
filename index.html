@@ -239,7 +239,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.198.0';
+window.EA_VER='0.199.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -265,6 +265,7 @@ window.EA_VER='0.198.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2574,7 +2575,8 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 @keyframes rkpulse{50%{filter:drop-shadow(0 0 3.5cqw rgba(255,200,80,.9)) brightness(1.08)}}
 .dg-rank:active{transform:scale(.94)}.dg-rank:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* battle: smaller characters, no stage bar inside dungeons */
-.arena{--cellh:clamp(100px,17.3dvh,165px)!important}   /* v0.121: zoom out ~15 % (Marius: „totul e foarte mare”) */
+.arena{--cellh:clamp(92px,15.8dvh,152px)!important}   /* v0.199: încă un mic zoom out (~8 %, Discord: „ecranul e prea îngust”) */
+.arena-old{--cellh:clamp(100px,17.3dvh,165px)}   /* v0.121: zoom out ~15 % (Marius: „totul e foarte mare”) */
 .game.indg .stagebar{display:none!important}
 /* v55: Resource Dungeon boss bar (the user's picture): every full bar = the golem levels up */
 .resbar{display:none;position:absolute;left:50%;top:var(--top);transform:translateX(-50%);z-index:4;width:min(var(--tabw),100vw);aspect-ratio:1100/360;container-type:inline-size;
@@ -4594,7 +4596,7 @@ function startBattle(ch,st,sp){
   const s=heroStats(); C.hero={...s,hp:s.maxHp,shield:0,shieldMax:Math.round(s.maxHp*skillShield().pct),cd:.5};
   heroEl.classList.remove('dead','hurt','stunned','poisoned','melted','scorched','frozen','silenced','blinded'); C.silence=0; C.blind=0; C.stun=0; C.poison=null; C.melt=0; C.scorch=0; document.getElementById('stun').hidden=true; document.getElementById('tele').classList.remove('on');
   if(C.anim&&C.anim.name==='ko') play('idle');
-  C.shUsed=false; C.skc=0; C.skT=0; C.hx=vw()*.42; updateBars();
+  C.shUsed=false; C.skc=0; C.skT=0; C.hx=Math.max(vw()*.26,vw()*.5-cellW()*.42); updateBars();   // v0.199: lupta la mijlocul ecranului (eroul puțin în stânga, monștrii vin spre centru)
   C.ultT=0; C.rage=0; bskReset(); heroEl.classList.remove('raging','ulting'); document.getElementById('ultFire').classList.remove('on'); heroBody.style.visibility=''; ultEl.style.display='none'; renderUlt();
   px(heroEl,heroX()-cellW()*HERO_CX);
   // each stage: one more goblin and a little stronger (stage 5 = mini boss, stage 10 = boss)
@@ -4997,7 +4999,7 @@ function combatStep(dt){
   live.forEach((g,i)=>{
     if(enemyFx(g,dt)||g.dead) return;   // v51: burn / bleed / DEF down / stunned by the ultimate
     const target=slotX(i,g), moving=g.x>target+1;
-    if(moving){ g.x=Math.max(target,g.x-vw()*.2*dt); if(g.anim.n!=='attack'&&g.anim.n!=='rebirth') gAnim(g,'walk') }
+    if(moving){ g.x=Math.max(target,g.x-vw()*.34*dt);   /* v0.199: monștrii ajung mai repede */ if(g.anim.n!=='attack'&&g.anim.n!=='rebirth') gAnim(g,'walk') }
     else if(g.anim.n==='walk') gAnim(g,'idle');
     if(g.knock>0){ g.knock*=Math.exp(-dt*14); if(g.knock<.3) g.knock=0 }   // v0.166: knockback care se oprește lin (nu liniar)
     // generic monster skill (chapter 2+)
@@ -6771,15 +6773,15 @@ function dgEnd(ok,left){ const d=DG; if(!d) return; if(d.sp) return sysEnd(d,ok,
   saveP(); renderTop(true);
   const E=d.earn, title={spire:'ETERNAL SPIRE',rush:'BOSS RUSH',res:'RESOURCE DUNGEON',comp:'COMPANION TRIAL'}[d.kind];
   const head=d.kind==='spire'?`Highest floor: <b>${P_.spire||0}</b>`:d.kind==='rush'?`Bosses defeated: <b>${d.n}</b> · Best: <b>${P_.rush||0}</b>`:`Golem level reached: <b>${d.rl||1}</b> · Best: <b>${P_.resBest||1}</b>`;
-  if(d.kind==='res'){ openResResult(d,left); switching=false; nextBattle(false,true); return }   // v56: the user's result page
+  /* v0.199: Resource Dungeon folosește aceeași fereastră ca Spire / Boss Rush (poza veche rd_bg ștearsă → cifre fără cutii, CONTINUE invizibil, „jocul înghețat”) */
   openDgResult(d,ok,left,title); switching=false; nextBattle(false,true) }
 /* v0.137 (#S2): bannerul FLOOR CLEARED */
 function floorBanner(f){ const o=document.querySelector('.flb'); if(o) o.remove(); const e=document.createElement('div'); e.className='flb'; e.setAttribute('aria-hidden','true');
   e.innerHTML=`<b>FLOOR ${f}</b><span>${f%50===0?'MEGA BOSS DEFEATED':f%10===0?'BOSS DEFEATED':'CLEARED'}</span>`; gameEl.appendChild(e); setTimeout(()=>e.remove(),1800) }
 /* v0.136 (#S1): fereastra de rezultat nouă (poza lui Marius). R = dreptunghi în pixelii pozei originale 1254 */
 function openDgResult(d,ok,left,title){ const E=d.earn, P=(x0,y0,x1,y1)=>`left:${((x0-59)/11.36).toFixed(2)}%;top:${((y0-6)/12.32).toFixed(2)}%;width:${((x1-x0)/11.36).toFixed(2)}%;height:${((y1-y0)/12.32).toFixed(2)}%`;
-  const st=left?['left','YOU LEFT THE DUNGEON']:ok?['ok',d.kind==='spire'&&(P_.spire||0)>=SPIRE_MAX?'SPIRE CONQUERED!':'CLEARED!']:['bad','DEFEATED'];
-  const head=d.kind==='comp'?`Trial Lv.<b>${d.ml||1}</b> · Waves cleared <b>${d.n}</b> / ${CG_WAVES}`:d.kind==='spire'?`Highest floor <b>${P_.spire||0}</b> / ${SPIRE_MAX}`:`Bosses defeated <b>${d.n}</b> · Best <b>${P_.rush||0}</b>`;
+  const st=left?['left','YOU LEFT THE DUNGEON']:d.kind==='res'?['ok','RUN COMPLETE']:ok?['ok',d.kind==='spire'&&(P_.spire||0)>=SPIRE_MAX?'SPIRE CONQUERED!':'CLEARED!']:['bad','DEFEATED'];
+  const head=d.kind==='res'?`Golem level reached <b>${d.rl||1}</b> · Best <b>${P_.resBest||1}</b>`:d.kind==='comp'?`Trial Lv.<b>${d.ml||1}</b> · Waves cleared <b>${d.n}</b> / ${CG_WAVES}`:d.kind==='spire'?`Highest floor <b>${P_.spire||0}</b> / ${SPIRE_MAX}`:`Bosses defeated <b>${d.n}</b> · Best <b>${P_.rush||0}</b>`;
   const R=d.kind==='comp'?[['xp','XP',E.xp],['gold','GOLD',E.gold],['pet','PET GEAR',E.cgp||0],['gear','DRONE GEAR',E.cgd||0],['orb','ORBS',E.orb||0]]:[['xp','XP',E.xp],['gold','GOLD',E.gold],['stone','PROMOTION',E.stones],['pet','ESSENCE',E.pe],['gear','GEARS',E.dg]], CX=[155,348,540,733,926];
   const any=R.some(x=>x[2]);
   dgrBox.innerHTML=`<b class="dr-t" style="${P(400,140,852,212)}"><span>${title}</span></b>

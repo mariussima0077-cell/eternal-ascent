@@ -85,6 +85,8 @@ Cercetarea (PixiJS, sprite-uri AI, game feel, WebView Android) a fost făcută p
 
 - 2 dec, **v0.183.0: RANGUL separat de nume** (Marius: „promotion-ul schimbă numele – separat, cu badge cu animații”): fără nume ales = „Hero”; clasa (15 ranguri, la 20 de niveluri) = badge `rkBadge()` lângă nume (bara de sus, pagina eroului, PROFILE), 5 trepte × 3 stele, luciu + puls; PROMOTE → animația „PROMOTED!”. ✅✅ v0.185.0: badge-urile pe pozele #RB1 (`assets/ui/rank/rk1..15.webp`).
 
+- 2 dec, **v0.187.0: iconițele SKILLS de pe pagina eroului încadrate bine** (Marius: „tot nu sunt încadrate bine”) – iconițele au rama lor pătrată desenată (colțuri + ornamentul de sus) care se vedea în cerc → mărite ×1,3 ca rama lor să iasă din cerc, tăiate în elipsa găurii (`clip-path:ellipse(48.5% 46% at 50% 47%)`), butonul 16,6×17,6 cqw; acum poza umple gaura și inelul auriu se vede de jur împrejur.
+
 ## 🔍 VERIFICAREA REWORK-ULUI (1 dec, Marius: „vezi dacă am omis ceva”)
 Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBILE care n-au fost schimbate deloc de la mutarea din artefact (commit `90e79e7`). Ce e încă VECHI:
 - **Monștrii capitolelor 2-8 + dungeon-uri (~27 tipuri):** lizard, stalker, maw, geode, wolf, igolem, queen, scorp, magma, phoenix, golem, dwarf, cking, crawler, troll, bogking, clizard, vscorp, fwolf, lgolem, demon, pirate, prowler, coral, levi, sover, cart (`*_sheet.webp`). Doar capitolul 1 e nou.

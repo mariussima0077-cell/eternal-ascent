@@ -887,6 +887,8 @@ Smooth in-between animation that goes through POSE 1 → POSE 2 → POSE 3 → P
 No text, no numbers, no extra objects, no ground shadow.
 ```
 
+✅ #A1 primit 2 dec (`art/A1_atk_part1.png`; liniile negre ale grilei făcute verzi, apoi `cut_free.py … 2 auto 0 grid` = ×1,343 → `art/hero/f1_atkA1/0-7.png`). De aliniat la integrare: cadrul 0 e cu ~19 px mai la stânga decât idle (de mutat tot setul ca picioarele să cadă pe idle). Cadrele 4-5 aproape la fel = pregătirea ținută (bine).
+
 ## #A2 – BASIC ATTACK PART 2 (urmarea + revenirea) – trimis 2 dec – referință `art/ref/A2_atk_part2_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, fond verde, spre DREAPTA. Cadrul 8 trebuie să fie exact idle-ul (bucla se leagă).
 ```

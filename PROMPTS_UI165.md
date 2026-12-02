@@ -7,8 +7,8 @@ Un prompt odată, pe rând.
 ## Lista (ordinea)
 1. ✅ **#SS1 pagina SELECT STAGE** (pe tot ecranul) – primit 2 dec → ✅✅ v0.166.0 în joc – referința `art/ref/SS1_stage_select_ref.jpg` (`tools/make_ref_stage.py`)
 2. ✅ **#SS2 butoanele de etapă + săgețile rotunde** (pe verde): pătratul de etapă în 5 stări (trecută, curentă, următoarea, blocată cu lacăt, BOSS) + butonul rotund ◀ / ▶ + placa selectorului „MINE LV.” – folosite și în SELECT STAGE, și în Resource Dungeon.
-3. ⏳ **#T1 tutorialul** (TRIMIS 2 dec) (pe verde): fereastra de explicație, mânuța care arată, butonul SKIP.
-4. **#PC1 rama de PC** (pe verde, interiorul verde = jocul): rama aurie de telefon + fundalul lateral.
+3. ✅ **#T1 tutorialul** (pe verde): fereastra de explicație, mânuța care arată, butonul SKIP.
+4. ⏳ **#PC1 rama de PC** (TRIMIS 2 dec) (pe verde, interiorul verde = jocul): rama aurie de telefon + fundalul lateral.
 
 ## #SS1 – PAGINA SELECT STAGE pe tot ecranul
 1024x1536, pagina = ecran de telefon ~708x1536 în mijloc, margini negre (se taie). Înlocuiește `.ss` din cod: titlu, X, placa capitolului cu 2 butoane rotunde, fereastra mare cu etapele (grila 5 coloane din cod), placa de explicație, butonul auriu CONTINUE.
@@ -41,4 +41,15 @@ Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone
 2 = a pointing hand in a black-and-gold knight gauntlet, index finger pointing straight UP, glossy, clear outline.
 3 = a small rounded dark button with a gold rim (pill shape).
 IMPORTANT: no text, no numbers, no letters, no icons on the window and the buttons (the game adds the text). Clean edges, high detail, no watermark.
+```
+
+✅ #T1 primit (`art/res/T1_tutorial.png`). ChatGPT a pus mânuța pe un cartonaș → mânuța decupată din fundalul mov (pixelii mov = fundal, cea mai mare bucată rămasă) → `assets/ui/tut_hand.webp` 96×190; fereastra → `tut_box.webp` 800×422, SKIP → `tut_skip.webp` 240×81 (verdele scos). **v0.170.0:** tutorialul pe poze: „1 / 7” în plăcuța de sus, titlul + textul în fereastră, mânuța de metal (întoarsă când butonul e jos), SKIP pe butonul nou (blocul CSS „v0.169 (#T1)”).
+
+## #PC1 – RAMA DE PC (TRIMIS 2 dec) – referința `art/ref/PC1_frame_ref.jpg` (`tools/make_ref_pc1.py`)
+1024x1024, interiorul verde. Se folosește ca „9-slice” (`border-image`): colțurile rămân, laturile se întind pe înălțimea ecranului (rama e 9:19,5, ChatGPT nu face poze așa înalte).
+```
+#PC1 GAME FRAME – Eternal Ascent. Square ornate frame, 1024x1024, follow the attached layout sketch exactly. The INSIDE of the frame is pure flat green #00FF00 and everything outside the frame is also pure flat green #00FF00.
+Style: dark fantasy RPG UI, polished glossy 2D game art, dark metal and deep purple-black stone with thick gold trim, small red gems and glowing purple runes, exactly the same style as the other pages of this game (matching a chibi knight hero in black-gold armor with a red cape).
+The frame border has the SAME thickness all around (about 90 px). The 4 corners are richly decorated and all 4 alike (gold filigree with a red gem). In the middle of the top border and of the bottom border: one small red diamond gem. Between the corners the border is SIMPLE and uniform (plain gold-trimmed dark metal), so it can be stretched.
+IMPORTANT: no text, no letters, no icons. Clean straight edges, high detail, no watermark.
 ```

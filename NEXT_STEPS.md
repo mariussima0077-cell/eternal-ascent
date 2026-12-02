@@ -67,7 +67,7 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
   4. **RESOURCE DUNGEON pe niveluri fixe** – „MINE LV. ◀ N ▶” (1 … capitolul maxim, `P_.resLv`, implicit maximul); golemul și recompensele = capitolul ales (`DG.ml`, `dgCh()`), nu mai cresc singure cu progresul.
   5. **TUTORIAL** – 7 pași la prima pornire (și pentru jucătorii existenți, o dată – `P_.tut`): bun venit, bara de stage, ULT, CHARACTER, DUNGEONS, viteza, AFK. Lumină pe buton + mânuță, SKIP, lupta pe pauză cât e deschis. `tutStart(true)` îl repornește.
   6. **AFK** – exista deja (fereastra AFK REWARDS, max 6 h) – doar pomenit în tutorial.
-  ⏳ **Pozele pentru ce e din cod** (Marius: „aceeași temă, butoane la fel peste tot”) → `PROMPTS_UI165.md`: ✅✅ #SS1 pagina SELECT STAGE (v0.166.0) → ✅✅ #SS2 butoanele de etapă + selectorul MINE LV. (v0.168.0) → ⏳ #T1 tutorialul (TRIMIS) → #PC1 rama de PC.
+  ⏳ **Pozele pentru ce e din cod** (Marius: „aceeași temă, butoane la fel peste tot”) → `PROMPTS_UI165.md`: ✅✅ #SS1 pagina SELECT STAGE (v0.166.0) → ✅✅ #SS2 butoanele de etapă + selectorul MINE LV. (v0.168.0) → ✅✅ #T1 tutorialul (v0.170.0) → ⏳ #PC1 rama de PC (TRIMIS).
 
 ## 🔍 VERIFICAREA REWORK-ULUI (1 dec, Marius: „vezi dacă am omis ceva”)
 Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBILE care n-au fost schimbate deloc de la mutarea din artefact (commit `90e79e7`). Ce e încă VECHI:

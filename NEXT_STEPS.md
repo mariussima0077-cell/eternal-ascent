@@ -71,6 +71,8 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 - 2 dec, **v0.174.0: iconițele SKILLS de pe pagina eroului tăiate rotund** (Marius: „iconițele sunt pătrate dar cadrele rotunde”) – `clip-path:circle(49%)`, umplu gaura ramei. ✅✅ **v0.177.0: #D17 pagina DRONES pe tot ecranul** (`PROMPTS_DRONE.md`). + **Textele nu mai ies din cadru** (Marius: „scrisul de pe echipamente iese din cadru”): `fitLine()` micșorează textul pe un rând până încape (fereastra itemului: nume, raritate, statistici, Type/Rarity/Power; plăcile tuturor paginilor prin `FIT_SEL` + MutationObserver); numele monștrilor (ex. ISOLDE, THE FROST QUEEN) nu mai ies din ecran. Verificat automat pe telefon simulat (`ovf.js` – caută textul care depășește cutia) cu iteme Transcendent, nivel 300, gold 987B: BAG, 8 iteme, pagina eroului, DUNGEONS, DRONES – OK.
 
+- 2 dec, **v0.179.0: lupta merge și cu paginile deschise** (Marius: „jocul să ruleze dacă deschid altă pagină / meniu”) – `loop()`: `combatStep` rulează mereu, doar tutorialul îl oprește (înainte: pauză la CHARACTER, PETS, BAG, DUNGEONS, ferestre). Testat: cu CHARACTER + BAG deschise eroul a trecut de la 1-1 la 1-4, gold/XP cresc.
+
 ## 🔍 VERIFICAREA REWORK-ULUI (1 dec, Marius: „vezi dacă am omis ceva”)
 Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBILE care n-au fost schimbate deloc de la mutarea din artefact (commit `90e79e7`). Ce e încă VECHI:
 - **Monștrii capitolelor 2-8 + dungeon-uri (~27 tipuri):** lizard, stalker, maw, geode, wolf, igolem, queen, scorp, magma, phoenix, golem, dwarf, cking, crawler, troll, bogking, clizard, vscorp, fwolf, lgolem, demon, pirate, prowler, coral, levi, sover, cart (`*_sheet.webp`). Doar capitolul 1 e nou.

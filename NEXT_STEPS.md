@@ -1,3 +1,7 @@
+## v0.207.0 (2 dec 2026) – CAPITOLUL 7 COMPLET (The Resonance Maw + The Hollow Geode noi)
+- #90-#94 Maw (walk, attack, RESONANT SHRIEK cu unde violet, lovit, moarte = se sparge în vârtej) și #95-#99 Geode (walk „șarpe”, mușcătură, CRYSTAL ERUPTION cu țepi din pământ, moarte = grămadă de pietre) → `assets/mon_maw.webp`, `mon_geode.webp` (4 rânduri), `MON_OK`, `EA_ASSETS`. Geode h 1.12 (la 1.22 mușcătura acoperea eroul).
+- Capitolul 7 are acum toți monștrii noi (lizard, stalker, maw, geode). **Următorul: capitolul 8** (prowler, coral, levi, sover) + Malzarek / Dreadtide în Boss Rush.
+
 ## v0.206.0 (2 dec 2026) – CAPITOLUL 7: Crystal Lizard + Crystal Stalker NOI; minionii Boss Rush
 - Pozele făcute de Claude în ChatGPT (`PROMPTS_CH7.md`, #82-#99; referințe `tools/make_ref_ch78.py` + `tools/make_ref_pose.py`), urcate în `art/inbox/` și mutate la locul lor.
 - **Lizard** (#82 concept, #83 walk, #84 attack, #85 hit+death) și **Stalker** (#86-#89) în joc: `assets/mon_lizard.webp`, `mon_stalker.webp` (3 rânduri: walk / attack / hurt+die), `MON_OK`, `EA_ASSETS`.

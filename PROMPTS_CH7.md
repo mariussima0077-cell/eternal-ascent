@@ -1,4 +1,4 @@
-# Capitolul 7 – The Crystal Mines (monștrii noi)
+# Capitolul 7 – The Crystal Mines (monștrii noi) – ✅ COMPLET v0.206-v0.207 (lizard, stalker, maw, geode în joc)
 
 Rețeta ca la cap. 6: concept → walk → attack → (skill) → hit+death. Trimise de Claude direct în ChatGPT (Chrome-ul lui Marius), pozele urcate pe GitHub prin „Upload files”.
 Numerotare: lizard #82 concept → #83 walk → #84 attack → #85 hit+death; stalker #86 → #87 → #88 → #89; Resonance Maw (mini) #90 → #91 walk → #92 attack → #93 skill → #94 hit+death; Hollow Geode (boss) #95 → #96 walk → #97 attack → #98 skill → #99 hit+death.

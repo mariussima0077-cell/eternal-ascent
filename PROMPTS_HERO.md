@@ -942,3 +942,4 @@ Atacurile monștrilor = 8 cadre cu salturi (ca atacul vechi al eroului) + rulate
 5. **Reacția monstrului lovit**: se apleacă / se rotește puțin înapoi cu easing (NU flash alb – regula lui Marius: monstrul își păstrează culorile).
 6. Eroul lovit: împins puțin înapoi și revine lin.
 7. Screen shake doar la lovituri mari (boss smash), nu la fiecare.
+✅✅ **v0.175.0: toate cele 7 aplicate la TOȚI monștrii (fără poze noi)** – `monDur(A,i,n)`: telegraful = cadrul hit-2 ×2,6 (smash/skill ×3,4), lovitura ×.55, impactul ×1,8, revenirea ×1,05 (`A.ds` are prioritate); squash la telegraf / stretch + avânt la lovitură (pe faze, în locul sinusului vechi); `g.lean` = monstrul lovit se apleacă înapoi (rotate, exp(-12·dt)), fără flash alb; în `goblinHit`: `C.hstop` .035 (normal) / .06 (mini, boss) / .1 (smash) + `C.hk` = eroul împins înapoi 6 / 11 / 16 px, revine lin; screen shake rămâne doar la smash / ultimate / crit mic. Verificat pe 360 px: goblin și BLOODAXE WARLORD.

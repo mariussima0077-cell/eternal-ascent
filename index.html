@@ -176,7 +176,7 @@
 .hp-stats{left:7.81%;top:57.73%;width:84.38%;height:8.23%;column-gap:7cqw}
 .hp-st{font-size:3.3cqw;gap:2cqw}.hp-st i,.hp-st i.hs-ic{width:4.8cqw;height:4.8cqw}.hp-st b{font-size:3.8cqw}.hp-st em{font-size:3cqw;width:5cqw}
 .hp-sk{top:76.03%}.hp-sk>button{width:15.5cqw;height:15.5cqw}
-/* v0.174 (Marius: „iconițele sunt pătrate dar cadrele rotunde”): iconița tăiată rotund, exact în gaura ramei */
+/* v0.175.0 (Marius: „iconițele sunt pătrate dar cadrele rotunde”): iconița tăiată rotund, exact în gaura ramei */
 .hp-sk>button{background-size:104%;clip-path:circle(49% at 50% 50%);filter:none}.hp-sk>button.ult{animation:none}
 .hp-rail{left:3.61%;top:81.47%;width:92.19%;height:4.44%}
 .hp1 .c4-lt{left:22.95%;top:89.43%}
@@ -228,7 +228,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.174.0';
+window.EA_VER='0.175.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -254,6 +254,7 @@ window.EA_VER='0.174.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -4259,7 +4260,7 @@ function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
   const gx=t.x+t.el.offsetWidth/2, top=topOf(t.el);
   popup(crit?dmg+'!':String(dmg),(src==='pet'?'pet ':src==='drone'?'drone ':src==='dot'?'dot ':'')+(crit?'crit':'')+(big?' ultdmg':''),gx+(src==='dot'?rnd(-14,14):0),top-10);
   if(src!=='dot'){ const fx=document.createElement('div');fx.className='slashfx'+(src==='pet'?' moon':src==='drone'?' arcane':'');fx.style.left=gx+'px';fx.style.top=(t.el.offsetTop+t.el.offsetHeight*.45)+'px';arena.appendChild(fx);setTimeout(()=>fx.remove(),300);
-  t.el.classList.add('hit');setTimeout(()=>t.el.classList.remove('hit'),90); if(t.T.anim.hurt&&t.hp>0&&t.anim&&t.anim.n==='idle') t.anim={n:'hurt',i:0,t:0}; t.knock=src?(crit?14:9):(crit?20:13); t.hitT=.14; if(crit&&src!=='pet'&&src!=='drone') microShake();
+  t.el.classList.add('hit');setTimeout(()=>t.el.classList.remove('hit'),90); if(t.T.anim.hurt&&t.hp>0&&t.anim&&t.anim.n==='idle') t.anim={n:'hurt',i:0,t:0}; t.knock=src?(crit?14:9):(crit?20:13); t.hitT=.14; t.lean=Math.max(t.lean||0,(src?2.5:4)*(crit?1.6:1)*(t.el.classList.contains('bb')?.6:1)); if(crit&&src!=='pet'&&src!=='drone') microShake();
   sfxHit(crit) }
   if(t.hp<=0 && t.T.rebirth && !t.reborn){ t.reborn=true; t.hp=Math.round(t.max*.5); t.bar.style.transform=`scaleX(.5)`;
     t.anim={n:t.T.anim.rebirth?'rebirth':'skill',i:0,t:0}; t.skillT=0; t.el.classList.add('reborn');   /* v0.159: cenușă → renaște (#67) */ setTimeout(()=>t.el.classList.remove('reborn'),1600);
@@ -4475,12 +4476,18 @@ function goblinHit(g,heavy){ const h=C.hero; if(!h||C.state!=='fight') return; c
   if(h.shield>0){ const a=Math.min(h.shield,dmg); h.shield-=a; dmg-=a; popup('-'+a,'block',hx-14,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.35); sfxBlock(); }
   if(dmg>0){ h.hp-=dmg; checkBerserk(); popup('-'+dmg,'enemy',hx+10,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.25);
     heroEl.classList.add('hurt'); setTimeout(()=>heroEl.classList.remove('hurt'),110); heroFlinch(); }
+  { const bb=g.el&&g.el.classList.contains('bb'); C.hstop=Math.max(C.hstop||0,heavy===true?.1:bb?.06:.035); C.hk=Math.max(C.hk||0,heavy===true?16:bb?11:6) }   // v0.175.0: HIT-STOP (armele grele mai lung) + eroul împins puțin înapoi
   updateBars();
   if(h.hp<=0){ C.state='lost'; heroEl.classList.add('dead'); heroKO(); toast('Defeated. Try again');
     setTimeout(()=>{ if(C.state==='lost') nextBattle(false,'lost') },1600) }
 }
 
 function gAnim(g,n){ if(g.anim.n!==n) g.anim={n,i:0,t:0} }
+/* v0.175.0: timpul fiecărui cadru la atacurile monștrilor (fără poze noi): TELEGRAF = arma ridicată ținută mai mult (la smash/skill și mai mult),
+   lovitura rapidă, IMPACTUL ținut, revenirea puțin mai lentă. A.ds (dacă există) are prioritate. */
+function monDur(A,i,n){ if(A.ds) return A.ds[i]!=null?A.ds[i]:A.d; if(A.hit==null||A.loop||!(n==='attack'||n==='smash'||n==='skill')) return A.d;
+  const h=A.hit, T=Math.max(0,h-2), heavy=n!=='attack';
+  if(i===T) return A.d*(heavy?3.4:2.6); if(i>T&&i<h) return A.d*.55; if(i===h) return A.d*1.8; return i>h?A.d*1.05:A.d }
 function combatStep(dt){
   const h=C.hero; if(!h) return;
   if(C.run){ runStep(dt); return }
@@ -4560,7 +4567,7 @@ function combatStep(dt){
     }
     if(C.state==='fight' && !moving && g.anim.n!=='attack' && g.anim.n!=='rage' && g.anim.n!=='smash' && g.anim.n!=='skill' && g.anim.n!=='rebirth'){ g.cd-=dt*(g.raging>0?1.4:1); if(g.cd<=0) gAnim(g,'attack') }
     const A=g.T.anim[g.anim.n], spd=(g.raging>0?1.4:1)*(g.anim.n==='attack'?1.45:g.anim.n==='walk'?1.25:(g.anim.n==='skill'||g.anim.n==='smash')?.8:1); g.anim.t+=dt*spd;
-    while(g.anim.t>=A.d){ g.anim.t-=A.d; g.anim.i++;
+    let D; while(g.anim.t>=(D=monDur(A,g.anim.i,g.anim.n))){ g.anim.t-=D; g.anim.i++;
       if(g.anim.n==='attack' && g.anim.i===A.hit) goblinHit(g);
       if(g.anim.n==='skill' && g.anim.i===A.hit && !(g.el.classList.contains('reborn'))){ document.getElementById('tele').classList.remove('on'); g.T.skill.hit(g); sfxSmash() }
       if(g.anim.n==='smash' && g.anim.i===A.hit){ document.getElementById('tele').classList.remove('on'); goblinHit(g,true);
@@ -4576,15 +4583,19 @@ function combatStep(dt){
     g.img.style.backgroundPosition=g.T.grid?gridPos(fr,g.T.grid.cols,g.T.grid.rows):`${g.T.frames>1?fr*100/(g.T.frames-1):0}% 0`;
     g.bob+=dt*(moving?(g.T.still?11:0):2.4);
     let by=moving?(g.T.still?-Math.abs(Math.sin(g.bob))*5:-Math.abs(Math.sin(g.bob*2.2))*1.5):Math.sin(g.bob)*1, lx=0, sq=1, sx=1;
-    if(g.anim.n==='attack'||g.anim.n==='skill'||g.anim.n==='smash'){ const AA=g.T.anim[g.anim.n], pr=Math.min(1,(g.anim.i+g.anim.t/AA.d)/AA.f.length), w=Math.sin(pr*Math.PI);
-      lx=-w*vw()*(g.T.still?.06:g.anim.n==='attack'?.035:.02); sq=1+w*(g.T.still?.06:.025); sx=1+w*.02 }
+    if(g.anim.n==='attack'||g.anim.n==='skill'||g.anim.n==='smash'){ const AA=g.T.anim[g.anim.n], n=g.anim.n, ii=g.anim.i, h=AA.hit!=null?AA.hit:Math.floor(AA.f.length/2), T=Math.max(0,h-2), f=Math.min(1,g.anim.t/monDur(AA,ii,n)), hv=n!=='attack'?1.4:1;
+      let w=0, pre=0;   // v0.175.0: SQUASH la ridicarea armei (telegraf), STRETCH + avânt spre erou la lovitură, revenire lină
+      if(ii<h){ pre=ii<T?0:ii===T?f:1-f; if(ii===h-1||(h-1===T&&ii===T)) w=f*.8; sq=1-.05*pre*hv; sx=1+.035*pre*hv }
+      else { const k=ii===h?1:Math.max(0,1-((ii-h-1)+f)/Math.max(1,AA.f.length-h-1)), e=k*k; w=e; sx=1+.05*e*hv; sq=1-.025*e*hv }
+      lx=-w*vw()*(g.T.still?.06:n==='attack'?.035:.02) }
     else if(!moving){ sq=1+Math.sin(g.bob)*.018; sx=1-Math.sin(g.bob)*.008 }
     if(g.hitT>0){ g.hitT=Math.max(0,g.hitT-dt); const k=g.hitT/.14; sq*=1-.07*k; sx*=1+.05*k }
+    if(g.lean>0){ g.lean*=Math.exp(-dt*12); if(g.lean<.15) g.lean=0 }   // v0.175.0: monstrul lovit se apleacă puțin înapoi și revine lin (fără flash alb)
     const dy=g.depth!=null?g.depth*heroEl.offsetHeight:slotY(i); g.y+=(dy-g.y)*Math.min(1,dt*4); g.el.style.zIndex=Math.round(60+dy)+(g.summoned?40:0);
     { const p=Math.max(0,g.hp)/g.max; if(g._p!==p){ g._p=p; g.hpF.style.setProperty('--p',p.toFixed(4)) }
       if(g.shF){ const s=Math.min(1,Math.max(0,g.shieldHp||0)/(g.shMax||g.max*.25)); if(g._s!==s){ g._s=s; g.shF.style.setProperty('--p',s.toFixed(4)) } } }
     g.el.style.transform=`translate3d(${g.x+(g.knock||0)+lx}px,${g.y}px,0)`;
-    g.img.style.transform=`translateY(${by.toFixed(2)}px) scaleX(${((g.T.noflip?1:-1)*g.sc*sx).toFixed(4)}) scaleY(${(sq*g.sc).toFixed(4)})`;
+    g.img.style.transform=`translateY(${by.toFixed(2)}px) rotate(${(g.lean||0).toFixed(2)}deg) scaleX(${((g.T.noflip?1:-1)*g.sc*sx).toFixed(4)}) scaleY(${(sq*g.sc).toFixed(4)})`;
   });
   // hero attacks the front goblin when it is in reach
   h.cd-=dt;
@@ -4602,7 +4613,8 @@ function combatStep(dt){
     const ox=cw*HERO_CX+Math.cos(C.orbitA)*cw*.36-orbitEl.offsetWidth/2, oy=ch*.42+s*ch*.08-orbitEl.offsetHeight/2;
     orbitEl.style.transform=`translate3d(${ox}px,${oy}px,0) scale(${.8+.2*(s+1)/2})`; orbitEl.style.zIndex=s>0?3:1; }
   let lunge=0; if(C.anim&&C.anim.name==='attack'){ const A=ANIM.attack, pr=Math.min(1,(C.anim.i+C.anim.t/fdur(A,C.anim))/A.f.length); lunge=Math.sin(pr*Math.PI)*cellW()*(A.ds?.03:.06) }   // v0.166: pasul e desenat în cele 16 cadre → împingerea din cod mai mică
-  px(heroEl,heroX()-cellW()*HERO_CX+lunge);
+  if(C.hk>0){ C.hk*=Math.exp(-dt*12); if(C.hk<.3) C.hk=0 }   // v0.175.0: eroul lovit revine lin
+  px(heroEl,heroX()-cellW()*HERO_CX+lunge-(C.hk||0));
 }
 function microShake(){ if(!S.shake) return; const e=document.getElementById('scene'); e.classList.remove('mshake'); void e.offsetWidth; e.classList.add('mshake') }
 

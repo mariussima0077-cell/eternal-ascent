@@ -1,3 +1,10 @@
+## v0.217.0 (2 dec 2026) – EMBERS ȘI DIN MINI BOȘI (Discord, Sisyphus: „the bosses don't really drop the embers”)
+- Cauza: `drgDrop` dădea embers DOAR pentru `rank:'boss'` (boss de capitol, Boss Rush, ultimul val Trial, Spire Archon) – mini boșii (★ la 10 stage-uri) și Spire Warden (afișat „Boss”, dar `rank:'mini'`) nu dădeau nimic.
+- Acum: boss = 1-3 embers (100 %), mini boss = 1 ember (100 %), Treasure Golem (`inf`) nimic. Popup-ul „+N DRAGON EMBER(S)” apare imediat (înainte după 0,9 s, se pierdea la trecerea la bătălia următoare).
+- Textele din ghidul DRAGON și pagina THE DRAGON actualizate.
+- Testat: mini +1, boss +1-3, normal 0, golem 0, 0 erori JS.
+- 🖼 Nu lipsesc poze.
+
 ## v0.216.0 (2 dec 2026) – CURĂȚENIE ÎN COD (Marius: „fă curățenie deocamdată”)
 - Scoși monștrii vechi `clizard` / `vscorp` / `fwolf` din `ENEMY` (+ CSS) – minionii Boss Rush rămân wolf / lizard / scorp.
 - Scoasă fereastra veche de rezultat din Resource Dungeon (`openResResult`, `#rdscreen`, intrarea `rdBox` din `STRETCH`, tasta Back). `RD_CARDS` rămâne (îl folosesc alte ferestre).

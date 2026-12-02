@@ -251,7 +251,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.216.0';
+window.EA_VER='0.217.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -277,6 +277,7 @@ window.EA_VER='0.216.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 <meta charset="utf-8">
@@ -4948,7 +4949,7 @@ function tutEnd(){ P_[tutK||'tut']=1; tutL=null; tutK='tut'; saveP(); if(tutEl){
 /* v0.215 (Discord, Sisyphus 2 dec: „red dot when we have enough food and a tutorial abt the dragon”): ghid DRAGON o singură dată (P_.tutDrg),
    după primul Dragon Ember (sau la pornire pentru cine are deja embers / dragon Lv.2+). Punct roșu pe CHARACTER și pe iconița dragonului când FEED e posibil. */
 const DRG_TUT=[
-  {t:'YOUR DRAGON',d:'Bosses (story and dungeons) drop <em>1-3 Dragon Embers</em>. Embers are the <em>food</em> of your dragon.'},
+  {t:'YOUR DRAGON',d:'Bosses drop <em>1-3 Dragon Embers</em>, mini bosses (★ stages, Spire Wardens) drop <em>1</em>. Embers are the <em>food</em> of your dragon.'},
   {el:'tabChar',t:'FEED THE DRAGON',d:'Open <em>CHARACTER</em> and tap the <em>dragon skill</em> (first round icon), then press <em>FEED</em>.'},
   {t:'STRONGER FIRE',d:'Every dragon level gives <em>+3% dragon fire</em>. Every 10 levels the dragon gets a <em>new color</em>. A <em>red dot</em> means you can feed him!'}];
 function drgTut(){ if(P_.tutDrg||!P_.tut) return; if(tutEl||DG||xOpen()||!wrapEl.hidden||switching){ setTimeout(drgTut,3000); return }
@@ -5420,8 +5421,9 @@ const drgCost=lv=>5+2*lv;
 function drgColOk(i){ return drgLv()>=DRG_COL[i].lv }
 function drgCol(){ const d=drgInit(); let i=d.col|0; if(!drgColOk(i)) i=0; return DRG_COL[i] }
 function drgApply(){ document.documentElement.style.setProperty('--drgf',drgCol().f) }
-function drgDrop(t){ if((t.rank||'')!=='boss') return; const n=1+Math.floor(Math.random()*3); P_.dem=(P_.dem|0)+n;
-  const x=t.x+(t.el?t.el.offsetWidth/2:0), y=arena.clientHeight-(t.el?t.el.offsetTop:0)-50; setTimeout(()=>popup(`+${n} DRAGON EMBER${n>1?'S':''}`,'drop r3',x,y),900); drgDots(); if(!P_.tutDrg) setTimeout(drgTut,2500) }
+/* v0.217 (Discord, Sisyphus: „bosses don't really drop the embers”): mini boșii (★, Spire Warden) dau și ei 1 ember; popup-ul apare imediat */
+function drgDrop(t){ const rk=t.rank||''; if(rk!=='boss'&&rk!=='mini') return; if(t.inf) return; const n=rk==='boss'?1+Math.floor(Math.random()*3):1; P_.dem=(P_.dem|0)+n;
+  const x=t.x+(t.el?t.el.offsetWidth/2:0), y=arena.clientHeight-(t.el?t.el.offsetTop:0)-50; popup(`+${n} DRAGON EMBER${n>1?'S':''}`,'drop r3',x,y); drgDots(); if(!P_.tutDrg) setTimeout(drgTut,2500) }
 function drgFeed(){ const d=drgInit(); if(d.lv>=DRG_MAX) return 0; let n=0;
   while(d.lv<DRG_MAX&&P_.dem>=drgCost(d.lv)){ P_.dem-=drgCost(d.lv); d.lv++; n++; const k=DRG_COL.findIndex(c=>c.lv===d.lv); if(k>0) d.col=k }
   if(n){ saveP(); drgApply() } drgDots(); return n }
@@ -5435,7 +5437,7 @@ function openDragon(){ drgInit();
     <div class="drg-cols">${DRG_COL.map((c,i)=>`<button class="drg-c ${(d.col|0)===i&&drgColOk(i)?'on':''} ${drgColOk(i)?'':'lock'}" data-dc="${i}" style="--dc:${c.c}" aria-label="${c.n}"><i></i><small>${drgColOk(i)?c.n:'Lv.'+c.lv}</small></button>`).join('')}</div>
     <div class="drg-feed"><span><i class="drg-em"></i> Dragon Embers: <b class="${P_.dem>=cost?'':'short'}">${fmt(P_.dem|0)}</b>${d.lv<DRG_MAX?` / ${cost}`:''}</span>
       <button class="cg-b ${P_.dem>=cost&&d.lv<DRG_MAX?'gold':'off'}" id="drgFeed" ${P_.dem>=cost&&d.lv<DRG_MAX?'':'disabled'}>${d.lv>=DRG_MAX?'MAX':'FEED'}</button></div>
-    <p class="drg-note">Dragon Embers drop from <em>bosses</em> (story and dungeons).</p></div>`,'drg');
+    <p class="drg-note">Dragon Embers: <em>1-3</em> from every boss, <em>1</em> from every mini boss (★ stages, Spire Wardens).</p></div>`,'drg');
   const p=document.querySelector('.drg-p'); if(!p) return;
   p.querySelector('#drgFeed').onclick=()=>{ const n=drgFeed(); if(n){ sfxShield(); toast(`Dragon Lv.${P_.drg.lv}`); if(!cscreen.hidden) renderChar() } openDragon() };
   p.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.dc; if(!drgColOk(i)){ toast(`Unlocks at Dragon Lv.${DRG_COL[i].lv}`); return } sfxClick(); P_.drg.col=i; saveP(); drgApply(); openDragon() }) }

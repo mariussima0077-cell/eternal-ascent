@@ -34,3 +34,5 @@ def pad(src,dst):
     a=Image.open(os.path.join(R,src)).convert('RGB'); o=Image.new('RGB',(1024,1536),(0,0,0)); o.paste(a,((1024-a.width)//2,0)); o.save(os.path.join(R,'art','ref',dst),quality=92)
 pad('assets/ui/bag_bg.webp','CG4_bag_bg_padded.jpg')
 pad('assets/ui/dg_bg3.webp','CG5_dg_bg3_padded.jpg')
+# v0.197: #SP5 iconițele dragonului, ale lui Lumi și BLADE DASH
+if os.environ.get('SP5'): sheet('SP5_icons_ref.jpg','#SP5 DRAGON + LUMI + BLADE ICONS  1536x1024',3,2,['1 DRAGON EMBER','2 BLADE DASH skill','3 STAR ORB skill','4 LUMI portrait','5 DRAGON emblem','6 SUPPORT badge'],380)

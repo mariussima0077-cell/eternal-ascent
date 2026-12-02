@@ -58,3 +58,17 @@ Only the effect – no owl, no character, no monster. No text, no letters, no wa
 - **BLADE DASH** (`BLADE`, `bladeStart`, `bladeTick`, `bladeFx`): la 7 s drona zboară la primul monstru, taie (2,2× damage-ul dronei), se întoarce. Toate formele.
 - **Dragonul** (`DRG_COL`, `openDragon`, `drgFeed`, `drgDrop`): Dragon Lv.1-60 hrănit cu Dragon Embers din boși; +3 % foc pe nivel; 7 culori la Lv.1/10/20/30/40/50/60 (filtru CSS pe dragon, jet, flăcări, burn); pagina se deschide din cercul DRAGON'S INFERNO de pe pagina eroului; culoarea se poate alege dintre cele deblocate.
 - Previzualizări trimise lui Marius: `preview_lupta.mp4`, `preview_dragon_culori.png`, `preview_dragon_pagina.png`.
+
+Marius (2 dec, 11:03): „totul îmi place – la dragon mai fă poze de ce ai nevoie și bagă pe live”.
+
+## #SP5 – ICONIȚE (Dragon Ember, Blade Dash, Star Orb, portretul lui Lumi, emblema dragonului, insigna SUPPORT) – 1536x1024, 3×2 de 512×512 – referință `art/ref/SP5_icons_ref.jpg` + `art/ref/CG_style_ref.jpg` + conceptele
+```
+#SP5 ICONS – Eternal Ascent. Mobile game icon sheet, glossy painted dark-fantasy RPG style, exactly the same style as the attached STYLE REFERENCE icons (rich gold metal, glowing magic, crystals, thick clean outlines, soft highlights). Size 1536x1024, flat pure green #00FF00 background, 3 columns x 2 rows = 6 cells of 512x512, follow the attached numbered sketch exactly: ONE icon per cell, centered, about 380x380 px, every icon fully inside its cell. Do NOT draw the cell lines, the white boxes, the numbers or the labels.
+1 DRAGON EMBER – a glowing fiery ember crystal shaped like a small dragon scale, orange-red fire inside, small sparks.
+2 BLADE DASH – round gold skill badge: a small gold-and-blue arcane drone dashing forward with a bright blue energy blade slash.
+3 STAR ORB – round gold skill badge: a glowing blue-white five-pointed star with a sparkling trail.
+4 LUMI – round gold portrait badge with the face and shoulders of the attached cute chibi celestial owl (silver-white feathers, big glowing blue eyes, blue crescent-moon mark, small gold crown tuft).
+5 DRAGON EMBLEM – a fierce red dragon head in profile inside an ornate round gold crest, small flames.
+6 SUPPORT – a small gold shield-shaped badge with a blue star and a tiny wing.
+No text, no letters, no numbers, no shadow on the background, crisp clean edges, high detail, no watermark.
+```

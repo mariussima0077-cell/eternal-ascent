@@ -239,7 +239,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.191.0';
+window.EA_VER='0.192.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -265,6 +265,7 @@ window.EA_VER='0.191.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -3201,6 +3202,73 @@ button.ex-slot{cursor:pointer}
 .is2 .is-btn.l{left:11.5%!important;top:81.5%!important;width:35.5%!important;height:6%!important;background:none!important;box-shadow:none!important;color:#3a1c00!important;font-size:5cqw!important;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)!important}
 .is2 .is2-close{position:absolute;left:53%;top:81.5%;width:36%;height:6%;background:none!important;box-shadow:none!important;display:grid;place-items:center;font:900 5cqw/1 var(--display)!important;letter-spacing:.12em;color:#e8e0ff!important;text-shadow:0 .4cqw .4cqw #000}
 .is2 .is2-close::after,.is2 .is-btn.l::after{content:none!important}
+/* v0.192 (Discord, Sisyphus): COMPARE înainte de EQUIP – pe aceeași poză a ferestrei itemului (is_bg2.webp, 924x1449) */
+.cmpscreen{z-index:17;background:rgba(2,2,8,.86);display:grid;place-items:center;overflow:hidden}
+.cmpw{position:relative;width:min(100vw,calc((100dvh - var(--sat) - var(--sab) - 20px) * .6377));aspect-ratio:924/1449;background:url(assets/ui/is_bg2.webp) 0 0/100% 100% no-repeat;container-type:inline-size;color:#f3ecdf;animation:cmpIn .42s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes cmpIn{0%{opacity:0;transform:scale(.8) translateY(4%)}100%{opacity:1;transform:none}}
+.cmpw .c-t{position:absolute;left:26%;top:9.5%;width:48%;height:5%;display:grid;place-items:center;font:900 5.6cqw/1 var(--display);letter-spacing:.16em;color:#fff3cf;text-shadow:0 0 2cqw rgba(255,120,60,.6),0 .5cqw .5cqw #000}
+.cmpw .c-new{position:absolute;left:12.4%;top:19.6%;width:19.6%;aspect-ratio:1;display:grid;animation:cNewIn .55s .12s cubic-bezier(.2,.9,.3,1.3) both}
+.cmpw .c-new .ibox{width:100%!important}
+.cmpw .c-new::before{content:'';position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 55%,transparent),transparent 62%);animation:cGlow 1.8s .6s ease-in-out infinite;pointer-events:none;z-index:-1}
+.cmpw .c-badge{position:absolute;left:58%;bottom:-13%;translate:-50% 0;padding:.6cqw 2cqw;border-radius:3cqw;background:linear-gradient(#ffd56a,#c07a12);color:#3a1c00;font:900 2.8cqw/1 var(--display);letter-spacing:.1em;box-shadow:0 .4cqw 1cqw #000;white-space:nowrap;z-index:3}
+.cmpw .c-badge.old{background:linear-gradient(#8a86a8,#3e3a58);color:#fff}
+@keyframes cNewIn{0%{opacity:0;transform:translateX(120%) rotate(18deg) scale(.6)}70%{transform:translateX(-6%) rotate(-4deg) scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes cGlow{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+.cmpw .c-info{position:absolute;left:39.5%;right:11%;top:19.2%;height:12.4%;display:flex;flex-direction:column;justify-content:center;gap:1.1cqw;min-width:0}
+.cmpw .c-nm{font:900 4.2cqw/1.1 var(--display);color:var(--rc);text-shadow:0 0 2cqw color-mix(in srgb,var(--rc) 55%,transparent),0 .4cqw .4cqw #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:cFade .4s .3s both}
+.cmpw .c-rr{font:700 3cqw/1 var(--display);color:#e3d2b4;white-space:nowrap;animation:cFade .4s .36s both}
+.cmpw .c-old{display:flex;align-items:center;gap:1.8cqw;margin-top:.6cqw;padding-top:1.2cqw;border-top:1px solid rgba(255,210,120,.25);min-width:0;animation:cOldIn .5s .42s cubic-bezier(.2,.9,.3,1.2) both}
+.cmpw .c-old .ibox{width:8.6cqw!important}.cmpw .c-old .ibox .ich{display:none}
+.cmpw .c-old span{display:flex;flex-direction:column;gap:.5cqw;min-width:0}
+.cmpw .c-old small{font:800 2.4cqw/1 var(--display);letter-spacing:.12em;color:#b9b2d6}
+.cmpw .c-old b{font:800 3.2cqw/1.1 var(--display);color:var(--oc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 .3cqw .3cqw #000}
+@keyframes cOldIn{0%{opacity:0;transform:translateX(-30%)}100%{opacity:1;transform:none}}
+@keyframes cFade{0%{opacity:0;transform:translateY(30%)}100%{opacity:1;transform:none}}
+.cmpw .c-tab{position:absolute;left:11.5%;width:77%;top:36.2%;height:21.4%;display:flex;flex-direction:column;justify-content:space-between;padding:1.2cqw 0}
+.cmpw .c-r{display:grid;grid-template-columns:6cqw 1fr 15cqw 4cqw 15cqw 14cqw;align-items:center;column-gap:1cqw;font:800 3.1cqw/1 var(--display);white-space:nowrap;animation:cRow .38s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(.45s + var(--i) * .07s)}
+.cmpw .c-r.h{font-size:2.5cqw;letter-spacing:.12em;color:#b9a77c;animation-delay:.4s}
+.cmpw .c-r i.ic{width:5.2cqw;aspect-ratio:1;background:center/contain no-repeat}
+.cmpw .c-r .k{color:#e8dcc0;overflow:hidden;text-overflow:ellipsis}
+.cmpw .c-r .a{text-align:right;color:#cfc6b0}.cmpw .c-r .ar{text-align:center;color:#8f84b0}.cmpw .c-r .b{text-align:right;color:#fff}
+.cmpw .c-r .d{text-align:right;font-size:3cqw}
+.cmpw .c-r.h .a,.cmpw .c-r.h .b,.cmpw .c-r.h .d{color:#b9a77c}
+.cmpw .up{color:#5dff7a!important;text-shadow:0 0 1.6cqw rgba(60,255,110,.45)}.cmpw .down{color:#ff6464!important;text-shadow:0 0 1.6cqw rgba(255,60,60,.4)}.cmpw .same{color:#8e88a6!important}
+.cmpw .c-r .d em{display:inline-block;font-style:normal;animation:cArrow 1.4s calc(.9s + var(--i) * .07s) ease-in-out infinite}
+.cmpw .c-r .d.down em{animation-name:cArrowD}
+@keyframes cRow{0%{opacity:0;transform:translateX(-8%)}100%{opacity:1;transform:none}}
+@keyframes cArrow{0%,60%,100%{transform:none}30%{transform:translateY(-30%)}}
+@keyframes cArrowD{0%,60%,100%{transform:none}30%{transform:translateY(30%)}}
+.cmpw .c-pw{position:absolute;left:11.5%;width:77%;top:63.4%;height:11.8%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;animation:cFade .45s .85s both}
+.cmpw .c-pw small{font:800 2.8cqw/1 var(--display);letter-spacing:.22em;color:#d9c48e}
+.cmpw .c-pw .v{display:flex;align-items:center;gap:2.4cqw;font:900 6cqw/1 var(--display);color:#fff3cf;text-shadow:0 0 2cqw rgba(255,170,60,.5),0 .5cqw .5cqw #000}
+.cmpw .c-pw .v .o{color:#cfc6b0;font-size:4.6cqw}.cmpw .c-pw .v .arw{color:#ffcf5a;font-size:4.4cqw}
+.cmpw .c-pw .dl{font:900 3.6cqw/1 var(--display);padding:.8cqw 2.6cqw;border-radius:3cqw;background:rgba(0,0,0,.4)}
+.cmpw .c-pw .note{font:700 2.5cqw/1 var(--display);color:#a59fc0;letter-spacing:.04em}
+.cmpw .c-pw.pop .n{animation:cPop .35s ease-out}
+@keyframes cPop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.cmpw .c-btn{position:absolute;top:81.5%;height:6%;display:grid;place-items:center;font:900 5cqw/1 var(--display)!important;letter-spacing:.1em;background:none!important;border:0;box-shadow:none!important;cursor:pointer;overflow:hidden;animation:cFade .4s .95s both}
+.cmpw .c-eq{left:11.5%;width:35.5%;color:#3a1c00!important;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)}
+.cmpw .c-no{left:53%;width:36%;color:#e8e0ff!important;text-shadow:0 .4cqw .4cqw #000}
+.cmpw .c-eq.good::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:cShine 2.2s 1.4s ease-in-out infinite}
+@keyframes cShine{0%{left:-40%}45%,100%{left:120%}}
+.cmpw .c-btn:active{transform:scale(.94)}
+/* EQUIP: noul item „intră” – flash în culoarea rarității, inel, ștampila EQUIPPED */
+.cmpw .c-burst{position:absolute;left:22.2%;top:26%;width:0;height:0;pointer-events:none}
+.cmpw.go .c-burst::before,.cmpw.go .c-burst::after{content:'';position:absolute;left:-30cqw;top:-30cqw;width:60cqw;height:60cqw;border-radius:50%;border:1.4cqw solid var(--rc);box-shadow:0 0 4cqw var(--rc),inset 0 0 4cqw var(--rc);animation:cRing .6s ease-out both}
+.cmpw.go .c-burst::after{animation-delay:.12s;border-width:.8cqw}
+@keyframes cRing{0%{transform:scale(.1);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.cmpw.go .c-new{animation:cNewGo .6s ease-out both}
+@keyframes cNewGo{0%{transform:none}35%{transform:scale(1.25);filter:brightness(1.8) drop-shadow(0 0 3cqw var(--rc))}100%{transform:scale(1.05);filter:none}}
+.cmpw.go .c-old{animation:cOldOut .4s ease-in both}
+@keyframes cOldOut{100%{opacity:0;transform:translateX(-40%) scale(.7)}}
+.cmpw .c-stamp{position:absolute;left:50%;top:44%;translate:-50% -50%;font:900 9cqw/1 var(--display);letter-spacing:.12em;color:#ffe9a8;padding:2cqw 5cqw;border:.8cqw solid #ffcf5a;border-radius:2cqw;background:rgba(20,8,30,.78);text-shadow:0 0 3cqw rgba(255,180,60,.9);box-shadow:0 0 5cqw rgba(255,170,40,.6);opacity:0;pointer-events:none;rotate:-8deg}
+.cmpw.go .c-stamp{animation:cStamp .5s .1s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes cStamp{0%{opacity:0;transform:scale(2.4)}100%{opacity:1;transform:scale(1)}}
+.cmpscreen.out .cmpw{animation:cmpOut .25s ease-in both}
+@keyframes cmpOut{100%{opacity:0;transform:scale(.9)}}
+.calm .cmpw,.calm .cmpw *,.calm .cmpw *::before,.calm .cmpw *::after{animation:none!important}
+@media (prefers-reduced-motion:reduce){.cmpw,.cmpw *,.cmpw *::before,.cmpw *::after{animation:none!important}}
+
 
 /* v0.132 (#R6): pagina DUNGEONS nouă */
 .dg3{position:relative;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .4694));aspect-ratio:721/1536;margin:auto;container-type:inline-size;color:#fff}
@@ -3408,6 +3476,7 @@ button.ex-slot{cursor:pointer}
 <div class="xscreen gdscreen" id="gdscreen" hidden role="dialog" aria-modal="true" aria-label="Guild"><div class="nw ex uimg u-exp_bg" id="gdBox"></div></div>
 <div class="xscreen rankscreen" id="rankscreen" hidden role="dialog" aria-modal="true" aria-label="Dungeons Ranking"><div class="rk" id="rkBox"></div></div>
 <div class="xscreen itemscreen" id="itemscreen" hidden role="dialog" aria-modal="true" aria-label="Item stats"><div class="isw" id="isWrap"><div class="is uimg u-is_bg" id="isBox"></div><div class="is-extra" id="isExtra"></div></div></div>
+<div class="xscreen cmpscreen" id="cmpscreen" hidden role="dialog" aria-modal="true" aria-label="Compare items"><div class="cmpw" id="cmpBox"></div></div>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -5899,7 +5968,7 @@ if(P_.pe==null) P_.pe=0;
 petSync();
 
 /* ===================== v47: full-screen pages ===================== */
-const XS=['stselscreen','bagscreen','newsscreen','dgscreen','spirescreen','itemscreen','pskscreen','dgrscreen'].map(id=>document.getElementById(id));
+const XS=['stselscreen','bagscreen','newsscreen','dgscreen','spirescreen','itemscreen','pskscreen','dgrscreen','cmpscreen'].map(id=>document.getElementById(id));
 function xOpen(){ for(const e of XS) if(!e.hidden) return true; return false }
 function xShow(e){ e.hidden=false; document.body.classList.add('charopen') }
 function xHide(e){ e.hidden=true; if(!xOpen()&&cscreen.hidden&&petscreen.hidden) document.body.classList.remove('charopen') }
@@ -5907,9 +5976,10 @@ function refreshScreens(){ if(!petscreen.hidden) renderPets(); if(typeof dronesc
 const gl=c=>`<i class="gl">${c}</i>`;
 const SICON=k=>STAT_ICON[{atkPct:'atk',hpPct:'hp',defPct:'def'}[k]||k]||'';
 addEventListener('keydown',e=>{ if(e.key!=='Escape'||!wrapEl.hidden) return;
+  if(!cmpscreen.hidden) return cmpClose();
   if(!itemscreen.hidden) return closeItemSheet(); if(!pskscreen.hidden) return xHide(pskscreen);
   for(const id of ['spirescreen','dgscreen','newsscreen','bagscreen']){ const el=document.getElementById(id); if(!el.hidden){ sfxClick(); return xHide(el) } } });
-XS.forEach(e=>e.addEventListener('click',ev=>{ if(ev.target===e && e.id!=='bagscreen'){ e.id==='itemscreen'?closeItemSheet():(sfxClick(),xHide(e)) } }));
+XS.forEach(e=>e.addEventListener('click',ev=>{ if(ev.target===e && e.id!=='bagscreen' && e.id!=='cmpscreen'){ e.id==='itemscreen'?closeItemSheet():(sfxClick(),xHide(e)) } }));
 
 /* ---------- ITEM STATS ---------- */
 const itemscreen=document.getElementById('itemscreen'), isBox=document.getElementById('isBox'), isExtra=document.getElementById('isExtra');
@@ -5949,13 +6019,56 @@ function renderItemSheet(it){
   isExtra.innerHTML=ex;
   const q=id=>document.getElementById(id);
   q('isClose').onclick=closeItemSheet;
-  q('isL').onclick=()=>{ if(eqd){ unequip(it.s); closeItemSheet() } else { equip(it.id); renderItemSheet(it) } };
+  q('isL').onclick=()=>{ if(eqd){ unequip(it.s); closeItemSheet() } else openCompare(it) };   // v0.192: COMPARE înainte de EQUIP
   if(q('isR')) q('isR').onclick=()=>{ sfxClick();
     if(eqd&&leg){ const c=enhCost(it); if(P_.gold<c.gold||(P_.es||0)<c.es){ toast('Not enough gold or Enhance Stones ✦'); return } enhance(it); renderItemSheet(it); return }
     if(eqd){ closeItemSheet(); openBag(it.s); return }
     if(!isArm){ isArm=true; const b=q('isR'); b.classList.add('arm'); b.innerHTML='TAP AGAIN<small>to salvage</small>'; return }
     xHide(itemscreen); salvage([it]); refreshScreens() };
   isExtra.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{ sfxClick(); openItemSheet(P_.bag.find(x=>x.id===+b.dataset.sw)) });
+}
+
+/* ---------- v0.192 (Discord, Sisyphus #suggestions): COMPARE înainte de EQUIP ----------
+   Fereastra pe poza itemului (is_bg2): itemul NOU vs cel ECHIPAT, statisticile eroului acum → după (cu ▲▼), POWER care urcă/coboară.
+   EQUIP = flash în culoarea rarității + ștampila EQUIPPED, apoi fereastra itemului (acum echipat). Slot gol → se echipează direct. */
+const cmpscreen=document.getElementById('cmpscreen'), cmpBox=document.getElementById('cmpBox');
+let cmpBusy=false;
+function statsWith(eq){ const keep=P_.eq; P_.eq=eq; _gt=null; const st=heroStats(); P_.eq=keep; _gt=null; return st }
+const CMP_ROWS=[['hp','HP',s=>s.maxHp,0],['atk','ATK',s=>s.atk,0],['def','DEF',s=>s.def,0],['crit','CRIT',s=>s.crit,1],['cdmg','CRIT DMG',s=>s.critDmg,1],['spd','SPEED',s=>1/s.aspd,2]];
+function cmpVal(t,v){ return t===1?(v*100).toFixed(v<.1?1:0).replace(/\.0$/,'')+'%':t===2?v.toFixed(2)+'/s':fmt(Math.round(v)) }
+function cmpDelta(t,d){ const a=Math.abs(d); return t===1?(a*100).toFixed(1).replace(/\.0$/,'')+'%':t===2?a.toFixed(2):fmt(Math.round(a)) }
+function cmpClose(){ if(cmpBusy) return; sfxClick(); cmpscreen.classList.add('out'); setTimeout(()=>{ cmpscreen.classList.remove('out'); xHide(cmpscreen) },S.motion?230:0) }
+function openCompare(it){
+  const old=P_.eq[it.s]; if(!old){ equip(it.id); sfxShield(); renderItemSheet(it); return }
+  const A_=statsWith({...P_.eq}), B_=statsWith({...P_.eq,[it.s]:it}), pa=heroPower(A_), pb=heroPower(B_), dp=pb-pa, R_=RAR[it.r];
+  const rows=CMP_ROWS.map(([ic,n,f,t],i)=>{ const a=f(A_), b=f(B_), d=b-a, eps=t===0?.5:t===1?.0005:.005, c=d>eps?'up':d<-eps?'down':'same';
+    return `<div class="c-r" style="--i:${i+1}"><i class="ic" style="background-image:url(assets/ui/hero/hs_${ic}.webp)"></i><span class="k">${n}</span><span class="a">${cmpVal(t,a)}</span><span class="ar">›</span><span class="b ${c}">${cmpVal(t,b)}</span><span class="d ${c}">${c==='same'?'–':`<em>${c==='up'?'▲':'▼'}</em>${cmpDelta(t,d)}`}</span></div>` }).join('');
+  const pc=dp>0?'up':dp<0?'down':'same';
+  cmpBox.className='cmpw'; cmpBox.style.setProperty('--rc',R_.c); cmpBox.style.setProperty('--oc',RAR[old.r].c);
+  cmpBox.innerHTML=`<b class="c-t">COMPARE</b>
+    <div class="c-new">${iconHtml(it)}<b class="c-badge">NEW</b></div><i class="c-burst"></i>
+    <div class="c-info"><div class="c-nm">${it.name}</div><div class="c-rr">${R_.n} ${SLOT_NAME[it.s]} · ${it.r===LTD?'Limited':'Ch.'+it.ch}</div>
+      <div class="c-old">${iconHtml(old)}<span><small>EQUIPPED NOW</small><b>${old.name}</b></span></div></div>
+    <div class="c-tab"><div class="c-r h" style="--i:0"><span></span><span class="k">HERO</span><span class="a">NOW</span><span class="ar"></span><span class="b">NEW</span><span class="d">±</span></div>${rows}</div>
+    <div class="c-pw"><small>⚡ POWER</small><div class="v"><span class="o">${fmt(pa)}</span><span class="arw">➜</span><span class="n ${pc}" id="cmpPw">${fmt(pa)}</span></div>
+      <span class="dl ${pc}">${pc==='same'?'NO CHANGE':(pc==='up'?'▲ +':'▼ −')+fmt(Math.abs(dp))}</span><span class="note">${old.name.length>22?'The old item':old.name} goes back to the BAG</span></div>
+    <button class="c-btn c-eq${pc==='up'?' good':''}" id="cmpEq">EQUIP</button><button class="c-btn c-no" id="cmpNo">CANCEL</button>
+    <b class="c-stamp">EQUIPPED!</b>`;
+  cmpscreen.classList.remove('out'); xShow(cmpscreen); cmpBusy=false;
+  requestAnimationFrame(()=>{ fitLine(cmpBox.querySelector('.c-rr')); cmpBox.querySelectorAll('.c-r').forEach(r=>{ const k=r.querySelector('.k'); if(k) fitLine(k) }) });
+  /* POWER urcă / coboară de la valoarea de acum la cea nouă */
+  const pe=document.getElementById('cmpPw'), anim=S.motion&&!RM.matches;
+  if(!anim) pe.textContent=fmt(pb);
+  else { const t0=performance.now()+850, dur=750;
+    const step=now=>{ if(cmpscreen.hidden||!pe.isConnected) return; const k=Math.min(1,Math.max(0,(now-t0)/dur)), e=1-Math.pow(1-k,3);
+      pe.textContent=fmt(Math.round(pa+(pb-pa)*e)); if(k<1) requestAnimationFrame(step); else { const w=pe.closest('.c-pw'); w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop') } };
+    requestAnimationFrame(step) }
+  document.getElementById('cmpNo').onclick=cmpClose;
+  document.getElementById('cmpEq').onclick=()=>{ if(cmpBusy) return; cmpBusy=true;
+    equip(it.id); sfxShield(); pe.textContent=fmt(pb);
+    const done=()=>{ cmpBusy=false; cmpscreen.classList.remove('out'); xHide(cmpscreen); if(!itemscreen.hidden) renderItemSheet(it); refreshScreens() };
+    if(!anim) return done();
+    cmpBox.classList.add('go'); setTimeout(()=>{ cmpscreen.classList.add('out'); setTimeout(done,230) },820) };
 }
 
 /* ---------- BAG ---------- */

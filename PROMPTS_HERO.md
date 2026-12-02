@@ -932,3 +932,13 @@ Smooth in-between animation from START to END of the reference #W2, small change
 No text, no numbers, no extra objects, no ground shadow.
 ```
 ✅ #W2 primit 2 dec (`art/W2_ult_bridge2.png` → `AIR=1 tools/cut_ultbridge.py <planșa> art/hero/f1_ultW2 23 24` – ATENȚIE: START/END = indicii din planșa CURENTĂ a jocului (după W1 cadrele vechi 17/18 sunt 23/24); AIR = scale/poziție trec lin de la START la END, fără lipit de pământ). `tools/build_ult_sheet.py` → **36 cadre**, 8×5. **v0.173.0:** `ult` frames 36, rows 5, `hit` 31, `ds` cu W2 (.035-.045). DRAGONFIRE WRATH fără salturi – verificat pe 360 px.
+
+# MONȘTRII – cercetare online (2 dec, Marius: „mai verifică online tips and tricks”) – încă neaplicat, de ales cu Marius
+Atacurile monștrilor = 8 cadre cu salturi (ca atacul vechi al eroului) + rulate ×1,45. Trucuri fără poze noi:
+1. **Telegraf**: ridicarea armei ținută mai mult (~.2-.3 s) ca să se vadă că vine lovitura; la boss mai lung.
+2. **Lovitura rapidă + impactul ținut** (timp pe cadru `ds`, ca la erou).
+3. **Hit-stop** și când monstrul lovește eroul (mai lung la armele grele: orc, boss).
+4. **Squash & stretch mic** din cod (se ghemuiește la ridicare, se întinde la lovitură) – „se citește adesea mai bine decât cadre în plus”.
+5. **Reacția monstrului lovit**: se apleacă / se rotește puțin înapoi cu easing (NU flash alb – regula lui Marius: monstrul își păstrează culorile).
+6. Eroul lovit: împins puțin înapoi și revine lin.
+7. Screen shake doar la lovituri mari (boss smash), nu la fiecare.

@@ -8,3 +8,6 @@ Pe verde #00FF00. Tăiere: `tools/cut_sheet.py` (4x2) → `assets/ui/rf/rune_fir
 Prompt: vezi chatul din 2 dec (același text ca mai jos).
 
 Next: #RF2 rama tablei + fundal, #RF3 efecte (explozie BLAST, raza DRAGON, particule) pe negru, #RF4 iconița RUNE FORGE, #RF5 ferestrele de start / rezultat.
+
+## #RF2 – BACKGROUND (fundalul ecranului Rune Forge) – 1024x1536 portret – referință `art/ref/RF2_bg_ref.png`
+Fără tablă, fără UI, fără text. Centrul (unde stă tabla, ~70 % din lățime, între 30 % și 78 % din înălțime) mai întunecat și liniștit. → `assets/ui/rf/rf_bg.webp` (cover).

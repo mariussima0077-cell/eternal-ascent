@@ -1,3 +1,4 @@
+## v0.227.0 (2 dec 2026) – RELICS: relicvele eroului = pozele lui Marius (#RL1) → `assets/ui/rl/rl_hero_*.webp` (`tools/cut_relics.py`, `RL_IMG`). Urmează #RL2 PET (prompt trimis), #RL3 DRONE.
 ## v0.226.0 (2 dec 2026) – RUNE FORGE: ferestrele (start, rezultat, RELICS) pe poza lui Marius (#RF7) → `assets/ui/rf/rf_win.webp`, nine-slice 215/100/150/100. Toate pozele #RF1–#RF7 sunt în joc. 🖼 Lipsesc: pozele relicvelor (#RL…). Urmează: ranking Rune Forge.
 ## v0.225.0 (2 dec 2026) – RELICS (Rune Forge pasul 2, Marius: „relicvele bonus la tot”)
 - Din RUNE FORGE → butonul RELICS. 6 locuri: 2 HERO, 2 PET, 2 DRONE. Relicva = proprietar + element (fire / ice / blood / nature / gold, ca runele) + grad 0-5 (Normal → Ascended).

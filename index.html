@@ -251,7 +251,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.226.0';
+window.EA_VER='0.227.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -277,6 +277,7 @@ window.EA_VER='0.226.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5261,6 +5262,7 @@ var RL_V={atkPct:[.02,.035,.055,.08,.11,.15],hpPct:[.02,.035,.055,.08,.11,.15],d
 var RL_SN={atkPct:'ATK',hpPct:'HP',defPct:'DEF',critDmg:'CRIT DMG',crit:'CRIT RATE',petDmg:'PET DMG',droneDmg:'DRONE DMG',dragonDmg:'DRAGON FIRE',goldPct:'GOLD'};
 var RL_SET=[{2:{atkPct:.04},4:{atkPct:.10,dragonDmg:.25}},{2:{hpPct:.05},4:{hpPct:.12,defPct:.10}},{2:{critDmg:.08},4:{critDmg:.20,crit:.02}},
   {2:{petDmg:.06,droneDmg:.06},4:{petDmg:.15,droneDmg:.15}},{2:{goldPct:.08},4:{goldPct:.20,atkPct:.04}}];
+var RL_IMG={hero:1};   // v0.227: pozele lui Marius pentru relicve (#RL1 hero; pet / drone urmează – până atunci runa)
 var RL_ODDS=[.60,.28,.09,.025,.005], RL_COST=50, RL_COST10=450, RL_MAXINV=120, RL_GN=6;
 var _rlt=null;
 function rlInit(){ if(!P_.rlx||typeof P_.rlx!=='object') P_.rlx={inv:[],eq:{},n:1}; const R=P_.rlx; R.inv=R.inv||[]; R.eq=R.eq||{}; R.n=R.n||1; return R }
@@ -5317,7 +5319,7 @@ const rlPct=v=>(Math.round(v*1000)/10).toString().replace(/\.0$/,'')+'%';
 .rl-sum h2{margin:0;font:900 28px/1 var(--display);letter-spacing:.1em;color:#fff3c8;text-shadow:0 0 14px #ff8a2a}
 `; document.head.appendChild(st) })();
 function rlIcon(r,cls='',extra=''){ if(!r) return `<span class="rl-ic empty ${cls}" style="--rc:#6b4a20;--img:url(assets/ui/rf/rune_fire.webp)"><i></i>${extra}</span>`;
-  return `<span class="rl-ic g${r.g} ${cls}" style="--rc:${RAR[r.g].c};--img:url(assets/ui/rf/rune_${RL_E[r.e]}.webp)"><i></i><b>${RL_O[r.o].n[0]}</b>${rlIsEq(r)?'<u>E</u>':''}${extra}</span>` }
+  return `<span class="rl-ic g${r.g} ${cls}" style="--rc:${RAR[r.g].c};--img:url(${RL_IMG[r.o]?`assets/ui/rl/rl_${r.o}_${RL_E[r.e]}.webp`:`assets/ui/rf/rune_${RL_E[r.e]}.webp`})"><i></i><b>${RL_O[r.o].n[0]}</b>${rlIsEq(r)?'<u>E</u>':''}${extra}</span>` }
 function rlBonusHtml(){ const t=rlTotals(); const ks=Object.keys(RL_SN).filter(k=>t[k]);
   return ks.length?ks.map(k=>`<span>${RL_SN[k]} <b>+${rlPct(t[k])}</b></span>`).join(''):'<span style="opacity:.6">Equip relics to get bonuses</span>' }
 function rlSetHtml(){ const c=rlSets(); return RL_E.map((e,i)=>{ const S=RL_SET[i], f=o=>Object.entries(o).map(([k,v])=>`${RL_SN[k]} +${rlPct(v)}`).join(', ');

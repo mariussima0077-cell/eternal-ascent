@@ -21,3 +21,7 @@ Soluția: o ramă 9-slice (#UI1, `border-image`, merge la orice mărime) + plăc
 ```
 #UI4 LUMI SKY – Eternal Ascent. Square mobile game background picture, glossy painted dark-fantasy RPG style, the same style, colors and lighting as the attached map. Size 1024x1024. A magical night sky for a celestial owl: deep blue starry sky, a big glowing full moon in the upper right, soft violet clouds, floating blue crystals and tiny glowing stars, silver tree branches at the lower left corner. The center stays open (the game puts a small owl in the middle). No animals, no creatures, no people, no text, no watermark.
 ```
+
+## ✅ Rezultat (2 dec, v0.198.0)
+Toate 4 primite din prima (`art/ui198/`), tăiate cu `tools/cut_ui198.py` → `assets/ui/ui198/`: `ui_frame.webp` (600×600, `border-image` slice 70), `btn_gold/dark/red.webp` (640 lățime, slice 0 60), `show_dragon.jpg`, `show_lumi.jpg`.
+În joc (blocul CSS „v0.198”): fereastra obiectului Companion, fereastra SINTEZEI, panoul FORGE, ferestrele THE DRAGON / LUMI / BLADE DASH – rama #UI1; butoanele `.cg-b` = placa închisă / aurie, CLOSE = placa roșie; vitrina dragonului = bârlogul de lavă, vitrina lui Lumi = cerul cu lună.

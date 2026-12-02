@@ -199,3 +199,4 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
   - **Dragonul**: Dragon Lv.1-60 (`P_.drg`), Dragon Embers (`P_.dem`) din boși, +3 % foc pe nivel, 7 culori (Crimson, Azure, Amethyst, Emerald, Golden, Abyssal, Celestial) la Lv.1/10/…/60 – filtru CSS pe dragon, jet, flăcări, burn. Pagina THE DRAGON = cercul DRAGON'S INFERNO de pe pagina eroului.
   - Iconițe #SP5 → `assets/ui/sp/` (ember, blade, star, lumi, emblema dragonului, insigna SUPPORT).
   - ⏳ Idei pentru mai târziu: tichetele pentru rune / artefacte (nume propriu), Ascent Tower, fereastra obiectului Companion / Sinteza / Forge pe poze.
+- 2 dec, **v0.198.0: ultimele ferestre din cod pe poze** (Marius: „fă toate pozele ce ai nevoie”) – #UI1 ramă 9-slice, #UI2 butoane (auriu / închis / roșu), #UI3 bârlogul dragonului, #UI4 cerul lui Lumi (`PROMPTS_UI198.md`). Folosite la: fereastra obiectului Companion, SINTEZA, FORGE, THE DRAGON, LUMI, BLADE DASH.

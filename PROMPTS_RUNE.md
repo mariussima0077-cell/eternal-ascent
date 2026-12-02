@@ -32,3 +32,4 @@ O singură ramă goală (placă de titlu sus, interior mov închis), textul / bu
 ## #RL1 – HERO RELICS (Ember Heart, Frost Sigil, Blood Chalice, Warden Bark, Sun Idol) – 1536x1024 – referință `art/ref/RL1_hero_ref.png` → `assets/ui/rl/rl_hero_<element>.webp`
 Next: #RL2 PET RELICS (fangs), #RL3 DRONE RELICS (cores), #RL4 altarul / fundal RELICS.
 ## #RL2 – PET RELICS (Flame / Frost / Blood / Thorn / Gold Fang) – 1536x1024, 3x2 – referință `art/ref/RL2_pet_ref.png` → `python3 tools/cut_relics.py art/rl/RL2_pet.png pet`
+## #RL3 – DRONE RELICS (Flame / Frost / Blood / Verdant / Gold Core) – 1536x1024, 3x2 – referință `art/ref/RL3_drone_ref.png` → `python3 tools/cut_relics.py art/rl/RL3_drone.png drone`

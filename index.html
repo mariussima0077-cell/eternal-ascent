@@ -239,7 +239,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.190.0';
+window.EA_VER='0.191.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -265,6 +265,7 @@ window.EA_VER='0.190.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -3435,7 +3436,7 @@ const S={music:store.get('music',true),vol:store.get('vol',0.7),sfx:store.get('s
 document.body.classList.toggle('calm',!S.motion);
 /* v57: graphics quality. low = canvases at 1x, no glow / drop-shadow filters, fewer effects (best for weak phones)
    medium = 1.5x canvases · high = up to 2x canvases (crisp particles and fire on HD screens), all effects */
-const lowFx=()=>S.q==='low';
+const lowFx=()=>S.q==='low'||!!window.EA_SLEEP;   // v0.191: și în POWER SAVE
 function qDpr(){ const d=devicePixelRatio||1; return S.q==='low'?1:S.q==='medium'?Math.min(d,1.5):Math.min(d,2) }
 function applyGfx(){ const b=document.body; b.classList.toggle('lowfx',S.q==='low'); b.classList.toggle('sharpfx',!!S.sharp); window.EA_FPS=S.fps;
   if(typeof DPR!=='undefined'){ DPR=qDpr(); try{ fit(); fitG(); SW=0 }catch(e){} }
@@ -5563,7 +5564,8 @@ renderTop(false);
    While the game is closed the hero keeps fighting at the last stage you cleared: gold, XP and equipment only.
    Counted up to 6 hours. The rewards are added the moment you come back and shown in a small window. */
 const AFK_MAX=6*3600, AFK_MIN=120, AFK_IPH=2; const AFK_KPM=()=>BAL.afk;   // max 6 h · from 2 min away · 2.5 monster-kills of loot per minute · 2 items per hour
-function afkStage(){ return posOf(Math.max(1,Math.min(totalStages(),(P_.best||1)-1))) }
+/* v0.191 (Discord, Sisyphus): AFK-ul farmează etapa ținută cu FARM ↻ (P_.hold), nu sare pe ultima etapă trecută */
+function afkStage(){ const h=+P_.hold||0; if(h>0&&h<(P_.best||1)) return posOf(h); return posOf(Math.max(1,Math.min(totalStages(),(P_.best||1)-1))) }
 function afkGrant(sec){ sec=Math.max(0,Math.min(window.__v61?afkMax():AFK_MAX,sec)); const p=afkStage(), CHD=chapterOf(p.ch);
   const cs=incOf(p.ch-1)*(CHD.mix?2:1), sf=Math.pow(BAL.G,(p.st-1)/p.len), kills=sec/60*AFK_KPM();
   const xp=Math.round(20*cs*sf*kills), gold=Math.round(12*cs*sf*kills*goldMul()), items=[], salv={es:0,gold:0};
@@ -5599,6 +5601,38 @@ function afkCheck(){ if(gameEl.hidden) return; const now=Date.now(), last=+P_.af
 setInterval(()=>{ if(!gameEl.hidden&&document.visibilityState==='visible'){ P_.afkT=Date.now(); saveP() } },20000);   // playing = not AFK
 document.addEventListener('visibilitychange',()=>{ if(gameEl.hidden) return;
   if(document.visibilityState==='hidden'){ P_.afkT=Date.now(); saveP() } else afkCheck() });
+
+/* ===================== v0.191: POWER SAVE (Discord, Sisyphus: „farm 24/7 fără să încălzească telefonul”) =====================
+   După 3 min fără nicio atingere (jocul deschis), ecranul devine negru cu un rezumat simplu; lupta merge mai departe NORMAL
+   (aceeași etapă, aceeași viteză), dar: FPS 20 (bucla are pasul max .05 s → viteza luptei rămâne aceeași), nimic nu se mai desenează
+   sub ecranul negru (visibility:hidden), efecte ca la QUALITY LOW, sunetul oprit. O atingere oriunde → jocul revine. */
+(function(){ const IDLE=180000; let lastIn=Date.now(), on=false, ov=null, t0=0, g0=0, w0=0, l0=0, iv=0, fps0=60;
+  const st=document.createElement('style'); st.textContent=`
+#eaSleep{position:fixed;inset:0;z-index:2147483000;background:#000;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;color:#cdbd9c;font:600 14px var(--body);touch-action:none;user-select:none;-webkit-user-select:none}
+#eaSleep h3{margin:0;font:900 22px var(--display);letter-spacing:.24em;color:#f0cf86;text-shadow:0 0 12px rgba(240,200,120,.35)}
+#eaSleep .sl-st{font:700 13px var(--display);letter-spacing:.16em}#eaSleep .sl-st b{color:#ffd84a}
+#eaSleep .sl-g{display:grid;grid-template-columns:auto auto;gap:6px 18px;font:700 13px var(--display);letter-spacing:.1em;justify-content:center}
+#eaSleep .sl-g b{color:#fff3d6;text-align:left;font-variant-numeric:tabular-nums}#eaSleep .sl-g span{text-align:right}
+#eaSleep em{font-style:italic;opacity:.6;animation:slb 3s ease-in-out infinite}@keyframes slb{50%{opacity:.25}}
+body.eaSleep>*:not(#eaSleep){visibility:hidden!important}`; document.head.appendChild(st);
+  const txt=sec=>{ const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s_=Math.floor(sec%60); return h?h+'h '+m+'m':m?m+'m '+s_+'s':s_+'s' };
+  function draw(){ if(!ov) return; const p=posOf(typeof battle!=='undefined'&&battle?battle:(P_.battle||1));
+    ov.innerHTML=`<h3>POWER SAVE</h3><div class="sl-st">STAGE <b>${p.ch}-${p.st}</b>${P_.hold?' · FARM ↻':''}</div>
+      <div class="sl-g"><span>TIME</span><b>${txt((Date.now()-t0)/1000)}</b><span>WINS</span><b>+${fmt((P_.wins||0)-w0)}</b><span>GOLD</span><b>+${fmt((P_.gold||0)-g0)}</b><span>LEVEL</span><b>${P_.level||1}${(P_.level||1)>l0?' (+'+((P_.level||1)-l0)+')':''}</b></div>
+      <em>Tap anywhere to wake up</em>` }
+  function sleep(){ if(on||gameEl.hidden||document.visibilityState!=='visible'||(typeof tutEl!=='undefined'&&tutEl)) return;
+    on=true; window.EA_SLEEP=1; t0=Date.now(); g0=P_.gold||0; w0=P_.wins||0; l0=P_.level||1;
+    fps0=window.EA_FPS; window.EA_FPS=20; document.body.classList.add('eaSleep','lowfx');
+    ov=document.createElement('div'); ov.id='eaSleep'; document.body.appendChild(ov); draw(); iv=setInterval(draw,1000);
+    try{ if(A.ctx&&A.ctx.state==='running') A.ctx.suspend() }catch(e){} }
+  function wake(){ lastIn=Date.now(); if(!on) return; on=false; window.EA_SLEEP=0; clearInterval(iv); if(ov){ ov.remove(); ov=null }
+    document.body.classList.remove('eaSleep'); window.EA_FPS=fps0; applyGfx();
+    try{ if(A.ctx&&A.ctx.state==='suspended') A.ctx.resume() }catch(e){} }
+  ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,e=>{ if(on){ e.preventDefault(); e.stopPropagation(); wake() } else lastIn=Date.now() },{capture:true,passive:false}));
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') lastIn=Date.now() });
+  setInterval(()=>{ if(!on&&Date.now()-lastIn>=IDLE) sleep() },5000);
+  window.eaSleepNow=sleep; window.eaWake=wake;   // pentru teste
+})();
 
 /* ---------- character page ---------- */
 const UI={hero_pg:"assets/ui/hero_pg.webp",hero_pg2:"assets/ui/hero_pg2.webp",hi_pets:"assets/ui/hero/hi_pets.webp",hi_drones:"assets/ui/hero/hi_drones.webp",hi_bag:"assets/ui/hero/hi_bag.webp",hi_xp:"assets/ui/hero/hi_xp.webp",hi_gold:"assets/ui/hero/hi_gold.webp",hi_promo:"assets/ui/hero/hi_promo.webp",awk2_bg:"assets/ui/awk2_bg.webp",rd_bg:"assets/ui/rd_bg.webp",salv_bg:"assets/ui/salv_bg.webp",awf0:"assets/ui/awf0.webp",awf1:"assets/ui/awf1.webp",awf2:"assets/ui/awf2.webp",awf3:"assets/ui/awf3.webp",awk_bg:"assets/ui/awk_bg.webp",awsk0:"assets/ui/awsk0.webp",awsk1:"assets/ui/awsk1.webp",awsk2:"assets/ui/awsk2.webp",awsk3:"assets/ui/awsk3.webp",drone_bg:"assets/ui/drone_bg2.webp",drone_poster:"assets/ui/drone_poster2.webp",ic_gear:"assets/ui/ic_gear.webp",ic_ac:"assets/ui/ic_ac.webp",dg2_spire:"assets/ui/dg2_spire.webp",dg2_rush:"assets/ui/dg2_rush.webp",dg2_res:"assets/ui/dg2_res.webp",pet_bg2:"assets/ui/pet_bg2.webp",pet_bg:"assets/ui/pet_bg.webp",profile_bg:"assets/ui/profile_bg.webp",kill_double:"assets/ui/kill_double.webp",kill_triple:"assets/ui/kill_triple.webp",kill_quad:"assets/ui/kill_quad.webp",kill_penta:"assets/ui/kill_penta.webp",is_bg:"assets/ui/is_bg.webp",bag_top:"assets/ui/bag_top.webp",bag_bot:"assets/ui/bag_bot.webp",bf_all:"assets/ui/bf_all.webp",bf_0:"assets/ui/bf_0.webp",bf_1:"assets/ui/bf_1.webp",bf_2:"assets/ui/bf_2.webp",bf_3:"assets/ui/bf_3.webp",bf_4:"assets/ui/bf_4.webp",bf_5:"assets/ui/bf_5.webp",bf_6:"assets/ui/bf_6.webp",bf_7:"assets/ui/bf_7.webp",news_bg:"assets/ui/news_bg.webp",psk_bg:"assets/ui/psk_bg.webp",spire_bg:"assets/ui/spire_bg.webp",dg_bg:"assets/ui/dg_bg.webp",dg_rush_t:"assets/ui/dg_rush_t.webp",dg_spire_t:"assets/ui/dg_spire_t.webp",sk_ult:"assets/ui/sk_ult.webp",sk_dinf:"assets/ui/sk_dinf.webp",sk_berserk:"assets/ui/sk_berserk.webp",bsk_art:"assets/ui/bsk_art.webp",login_head:"assets/ui/login_head.webp",ic_gift:"assets/ui/ic_gift.webp",sk_shield:"assets/ui/sk_shield.webp",sk_sword:"assets/ui/sk_sword.webp",sk_dragon:"assets/ui/sk_dragon.webp",crest2:"assets/ui/crest2.webp",portrait3:"assets/ui/portrait3.webp",ic_xp:"assets/ui/ic_xp.webp",ic_gold:"assets/ui/ic_gold.webp",ic_stone:"assets/ui/ic_stone.webp",ic_es:"assets/ui/ic_es.webp",nav_pets:"assets/ui/nav_pets.webp",portrait2:"assets/ui/portrait2.webp",nav_character:"assets/ui/nav_character.webp",nav_equipment:"assets/ui/nav_equipment.webp",nav_upgrade:"assets/ui/nav_upgrade.webp",nav_promote:"assets/ui/nav_promote.webp",nav_enhance:"assets/ui/nav_enhance.webp",nav_awaken:"assets/ui/nav_awaken.webp",nav_skills:"assets/ui/nav_skills.webp",nav_costume:"assets/ui/nav_costume.webp",st_hp:"assets/ui/st_hp.webp",st_atk:"assets/ui/st_atk.webp",st_def:"assets/ui/st_def.webp",st_crit:"assets/ui/st_crit.webp",st_spd:"assets/ui/st_spd.webp",ult_icon:"assets/ui/ult_icon.webp",ult_art:"assets/ui/ult_art.webp",chest_item:"assets/ui/chest_item.webp",chest_gold:"assets/ui/chest_gold.webp",chest_item_s:"assets/ui/chest_item_s.webp",chest_gold_s:"assets/ui/chest_gold_s.webp",it_helm:"assets/ui/it_helm.webp",it_armor:"assets/ui/it_armor.webp",it_gloves:"assets/ui/it_gloves.webp",it_boots:"assets/ui/it_boots.webp",it_weapon:"assets/ui/it_weapon.webp",it_ring:"assets/ui/it_ring.webp",it_amulet:"assets/ui/it_amulet.webp",it_cape:"assets/ui/it_cape.webp",crest:"assets/ui/crest.webp",portrait:"assets/ui/portrait.webp",shield:"assets/ui/sk_shield.webp",lock:"assets/ui/lock.webp",art_bg:"assets/ui/art_bg.webp",rel_bg:"assets/ui/rel_bg.webp",

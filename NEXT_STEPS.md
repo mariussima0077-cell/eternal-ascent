@@ -83,7 +83,7 @@ Cercetarea (PixiJS, sprite-uri AI, game feel, WebView Android) a fost făcută p
 
 - 2 dec, **v0.180.0: PROFILE refăcut** (Discord, Sisyphus: apăsând pe avatar apărea pagina veche goală – `profile_bg` ștearsă) – fereastră nouă din cod în aceeași temă + **numele se poate schimba** (RENAME ✎, max 14, fără < >). ✅✅ v0.181.0: fereastra pe poza #PF1 (`PROMPTS_UI165.md`). ⚠ SETTINGS e încă pagina veche (fundal estompat) – de refăcut după.
 
-- 2 dec, **v0.183.0: RANGUL separat de nume** (Marius: „promotion-ul schimbă numele – separat, cu badge cu animații”): fără nume ales = „Hero”; clasa (15 ranguri, la 20 de niveluri) = badge `rkBadge()` lângă nume (bara de sus, pagina eroului, PROFILE), 5 trepte × 3 stele, luciu + puls; PROMOTE → animația „PROMOTED!”. ⏳ #RB1 pozele badge-urilor TRIMIS (`PROMPTS_UI165.md`).
+- 2 dec, **v0.183.0: RANGUL separat de nume** (Marius: „promotion-ul schimbă numele – separat, cu badge cu animații”): fără nume ales = „Hero”; clasa (15 ranguri, la 20 de niveluri) = badge `rkBadge()` lângă nume (bara de sus, pagina eroului, PROFILE), 5 trepte × 3 stele, luciu + puls; PROMOTE → animația „PROMOTED!”. ✅✅ v0.185.0: badge-urile pe pozele #RB1 (`assets/ui/rank/rk1..15.webp`).
 
 ## 🔍 VERIFICAREA REWORK-ULUI (1 dec, Marius: „vezi dacă am omis ceva”)
 Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBILE care n-au fost schimbate deloc de la mutarea din artefact (commit `90e79e7`). Ce e încă VECHI:

@@ -1,3 +1,11 @@
+## v0.218.0 (2 dec 2026) – RUNE FORGE, pasul 1: mini-jocul match-3 (Marius: „relic cu un mini joc gen candy crush”, „combo șmecher”, rewards gold / promotion stones / resurse)
+- Buton nou în bara de jos: RUNE FORGE (`#tabRune`, iconiță PROVIZORIE din cod, punct roșu când ai încercări). Ecran `#rfscreen` (în `XS`).
+- Tabla 7×7, 5 rune (fire, ice, blood, nature, gold – forme diferite), 60 s, scor liber. Swipe sau tap-tap. 4 la rând = BLAST (3×3), 5 = DRAGON (rând + coloană, culoarea dragonului `--drgf`), 2 speciale schimbate = mega (5×5 sau 3 rânduri + 3 coloane). Lanțuri = COMBO ×n (NICE / GREAT / AWESOME / INFERNO…), combo ≥4 = +2 s. Hint după 5 s, SHUFFLE dacă nu mai sunt mutări. Sunete WebAudio, vibrație la combo ≥3.
+- Încercări: 3 pe zi + 1 la fiecare boss (max 5) – `P_.rf` {d, t, best, bd, plays}. Recompense (`rfRewards`): Relic Dust (`P_.rdust`, max 60), gold și Promotion Stones după capitol, Pet Essence / Drone Parts dacă sunt deblocate, Dragon Embers la 4500+ / 9000+.
+- Clase CSS cu prefix `rf-` / `rfc0-4` (atenție: `.c3`, `.sel` etc. există deja global!).
+- Testat pe 360 px: joc complet, speciale, combo, ecran final, 0 erori JS.
+- URMEAZĂ: pasul 2 – RELICS (6 locuri: 2 erou, 2 pet, 2 dronă; altar cu Relic Dust, grade, merge 3→1, set bonus), pasul 3 – ranking Rune Forge (fără recompense), pasul 4 – prompturi poze.
+- 🖼 Lipsesc (din cod acum): iconița butonului RUNE FORGE, cele 5 rune + BLAST + DRAGON, rama tablei, fundalul ecranului, efectele (explozie, raza dragonului), fereastra de start / rezultat.
 ## v0.217.0 (2 dec 2026) – EMBERS ȘI DIN MINI BOȘI (Discord, Sisyphus: „the bosses don't really drop the embers”)
 - Cauza: `drgDrop` dădea embers DOAR pentru `rank:'boss'` (boss de capitol, Boss Rush, ultimul val Trial, Spire Archon) – mini boșii (★ la 10 stage-uri) și Spire Warden (afișat „Boss”, dar `rank:'mini'`) nu dădeau nimic.
 - Acum: boss = 1-3 embers (100 %), mini boss = 1 ember (100 %), Treasure Golem (`inf`) nimic. Popup-ul „+N DRAGON EMBER(S)” apare imediat (înainte după 0,9 s, se pierdea la trecerea la bătălia următoare).

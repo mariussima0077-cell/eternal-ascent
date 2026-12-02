@@ -239,7 +239,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.194.0';
+window.EA_VER='0.195.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -265,6 +265,7 @@ window.EA_VER='0.194.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -3336,12 +3337,17 @@ button.ex-slot{cursor:pointer}
 .cg-open b{position:absolute;bottom:7%;font:900 2.7cqw/1 var(--display);letter-spacing:.08em;color:#fff1c8;text-shadow:0 .3cqw .3cqw #000}
 .dn .cg-open{top:19%}
 .cg4 .cg-title{font-size:6.2cqw;letter-spacing:.08em}
-.cg4 .b4-f>i{display:block;width:78%;height:78%;background-size:contain;background-repeat:no-repeat;background-position:center;filter:brightness(.75) saturate(.8)}
+.cg4 .b4-f>i{display:block;width:78%;height:78%;background-size:contain;background-repeat:no-repeat;background-position:center;filter:brightness(.75) saturate(.8)}.cg4 .b4-f.on>i{filter:none}
 .cg4 .b4-f b{font-size:2.8cqw}
 .cg-orb{display:inline-block;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 6%,var(--oc,#9a7cff) 22%,color-mix(in srgb,var(--oc,#9a7cff) 45%,#000) 70%,#000 100%);
   box-shadow:0 0 0 .35cqw var(--rc,#c9973f),0 0 1.6cqw var(--oc,#9a7cff)}
 .cg-orb.f{width:62%;--oc:#b07cff;--rc:#d9a94a}.cg-orb.off{opacity:.25;--oc:#777;--rc:#555;box-shadow:inset 0 0 0 .3cqw #777}
-.u-ic_orb{background:radial-gradient(circle at 35% 30%,#fff 0 6%,#b07cff 22%,#3a2068 70%,#000 100%)!important;border-radius:50%}
+.u-ic_orb{background:url(assets/ui/cg/orb_droneDmg.webp) center/contain no-repeat!important}
+.cg-orb.img{background:center/contain no-repeat;box-shadow:none;border-radius:0;filter:drop-shadow(0 0 .6cqw var(--rc)) drop-shadow(0 .3cqw .3cqw #000)}
+.d3-cg{display:grid;place-items:center}.d3-cg i,.cg-open i{background-size:contain;background-repeat:no-repeat;background-position:center}.d3-cg i{width:72%;height:72%;margin-top:-14%}.d3-cg b{position:absolute;bottom:7%}
+.cg-ti{display:inline-block;width:9cqw;height:9cqw;vertical-align:middle;margin-right:1.4cqw;background:center/contain no-repeat}
+.cg-bi{display:inline-block;width:1.5em;height:1.5em;vertical-align:middle;margin-right:.25em;background:center/contain no-repeat}
+.cg-dust{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.3em;margin-right:.2em;background:url(assets/ui/cg/cgi_dust.webp) center/contain no-repeat}
 .cg-board{position:absolute;left:7.5%;top:24.6%;width:85%;height:22.6%;display:flex;flex-direction:column;justify-content:space-between;padding:1cqw 1cqw .6cqw;box-sizing:border-box;
   border-radius:2cqw;background:linear-gradient(180deg,rgba(60,32,100,.55),rgba(20,10,36,.55));box-shadow:inset 0 0 0 .35cqw rgba(217,169,74,.55)}
 .cg-row{display:flex;align-items:center;gap:2.2cqw}
@@ -6142,9 +6148,9 @@ function renderItemSheet(it){
   else if(slotE(it.s)) ex+=`<div class="is-enh"><b>SLOT +${slotE(it.s)}</b><span>The slot's + works on Legendary and higher.</span></div>`;
   if(eqd){ const f=slotF(it.s), cap=forgeCap(), c=forgeCost(it.s), [k]=it.m[0], b=itemStats(it); P_.sf=P_.sf||{}; P_.sf[it.s]=f+1; const n=itemStats(it); P_.sf[it.s]=f; if(!f) delete P_.sf[it.s];   // v0.194: FORGE pe slot
     ex+=`<div class="is-forge"><div><b>${SLOT_NAME[it.s].toUpperCase()} SLOT FORGE <em>+${f}</em><small> / ${cap}</small></b>
-      ${f<cap?`<span>${STAT[k][0]} ${fmtStat(k,b[k])} → <em>${fmtStat(k,n[k])}</em></span><span><i class="${P_.gold>=c.gold?'':'short'}">${fmt(c.gold)} gold</i> · <i class="${(P_.fd|0)>=c.fd?'':'short'}">${fmt(c.fd)} / ${fmt(P_.fd|0)} Forge Dust</i></span>`:`<span>${f>=FORGE_MAX?'MAX':`Max +${cap} for now: reach the next chapter for more`}</span>`}
+      ${f<cap?`<span>${STAT[k][0]} ${fmtStat(k,b[k])} → <em>${fmtStat(k,n[k])}</em></span><span><i class="${P_.gold>=c.gold?'':'short'}">${fmt(c.gold)} gold</i> · <i class="${(P_.fd|0)>=c.fd?'':'short'}"><i class="cg-dust"></i>${fmt(c.fd)} / ${fmt(P_.fd|0)} Forge Dust</i></span>`:`<span>${f>=FORGE_MAX?'MAX':`Max +${cap} for now: reach the next chapter for more`}</span>`}
       <small>Stays on the slot when you change the item. Forge Dust: <em>SALVAGE OLD</em> in the bag.</small></div>
-      ${f<cap?`<button class="cg-b gold" id="isForge">FORGE</button>`:''}</div>` }
+      ${f<cap?`<button class="cg-b gold" id="isForge"><i class="cg-bi" style="background-image:url(assets/ui/cg/cgi_forge.webp)"></i>FORGE</button>`:''}</div>` }
   const others=P_.bag.filter(x=>x.s===it.s && x!==it).map(x=>({x,d:deltaFor(x)})).sort((a,b)=>b.d-a.d).slice(0,12);
   if(eqd && others.length) ex+=`<div class="is-swap"><b>SWAP WITH</b><div class="swaprow">${others.map(({x,d})=>`<button class="pick" data-sw="${x.id}" aria-label="${x.name}">${iconHtml(x)}${d>0?'<em class="up">▲</em>':''}</button>`).join('')}</div></div>`;
   isExtra.innerHTML=ex;
@@ -6255,7 +6261,7 @@ function renderPets(){ const pt=P_.pet, f=pt.f, F=PET_FORMS[f], cap=petCap(), vi
   const bh=27*V.h/1.08, bw=bh*(1536/728)*(V.fw/V.fh);
   psBox.classList.add('ps3');
   psBox.innerHTML=`
-    <b class="p3t p3-title">PETS</b><button class="hit3 p3-x" id="psX" aria-label="Close"></button><button class="cg-open" id="psCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/pet/psk_claw.webp)"></i><b>GEAR</b></button>
+    <b class="p3t p3-title">PETS</b><button class="hit3 p3-x" id="psX" aria-label="Close"></button><button class="cg-open" id="psCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button>
     <b class="p3t p3-name">${V.n.toUpperCase()}</b><b class="p3t p3-stars">${'★'.repeat(V.stars)}</b>
     <div class="p3-big ${view>f?'locked':''}" style="height:${bh.toFixed(2)}%;width:${bw.toFixed(2)}%;top:${(42.6-bh*(1-V.foot)).toFixed(2)}%">${petSprite(view,true)}</div>
     ${view>f?`<div class="p3-lock">🔒<br>EVOLVES AT LV.${V.lv}</div>`:''}
@@ -6314,12 +6320,12 @@ BAL.cgK=1;   // v0.194: tăria monștrilor din COMPANION TRIAL (× stageK)
    - LOCK (nu intră în sinteză / hrănire), AUTO MERGE (doar Normal și Rare).
    În COMPANION TRIAL atacă doar petul și drona; eroul doar stă (monștrii îl lovesc pe el, viața lui = viața echipei). */
 const CG_SLOTS=[
-  {k:'collar',n:'Collar',o:'pet',st:'hpPct',ic:'assets/ui/pet/psk_barrier.webp'},
-  {k:'claws',n:'Claws',o:'pet',st:'petDmg',ic:'assets/ui/pet/psk_claw.webp'},
-  {k:'talis',n:'Talisman',o:'pet',st:'defPct',ic:'assets/ui/pet/psk_star.webp'},
-  {k:'core',n:'Core',o:'drone',st:'atkPct',ic:'assets/ui/drone/dsk_beam.webp'},
-  {k:'cannon',n:'Cannon',o:'drone',st:'droneDmg',ic:'assets/ui/drone/dsk_bolt.webp'},
-  {k:'chip',n:'Chip',o:'drone',st:'critDmg',ic:'assets/ui/drone/dsk_lens.webp'}];
+  {k:'collar',n:'Collar',o:'pet',st:'hpPct',ic:'assets/ui/cg/cg_collar.webp'},
+  {k:'claws',n:'Claws',o:'pet',st:'petDmg',ic:'assets/ui/cg/cg_claws.webp'},
+  {k:'talis',n:'Talisman',o:'pet',st:'defPct',ic:'assets/ui/cg/cg_talis.webp'},
+  {k:'core',n:'Core',o:'drone',st:'atkPct',ic:'assets/ui/cg/cg_core.webp'},
+  {k:'cannon',n:'Cannon',o:'drone',st:'droneDmg',ic:'assets/ui/cg/cg_cannon.webp'},
+  {k:'chip',n:'Chip',o:'drone',st:'critDmg',ic:'assets/ui/cg/cg_chip.webp'}];
 const CG_S=Object.fromEntries(CG_SLOTS.map(s=>[s.k,s]));
 const CG_G=6, CG_DROPMAX=4, CG_LVMAX=100, CG_MAX=200, ORB_MAX=200;   // 6 grade: Normal, Rare, Epic, Legendary, Mythic, Ascended (RAR 0-5)
 const CG_UP=[.80,.60,.40,.25,.10];          // șansa ca sinteza să urce un grad (din gradul g)
@@ -6409,7 +6415,7 @@ const cgscreen=document.getElementById('cgscreen'), cgBox=document.getElementByI
 let cgFilter='all', cgPop=null, cgSyn=null;
 function openCG(f){ if(!cgOn()){ toast('Unlock the pet and the drone first'); return } cgInit(); if(f) cgFilter=f; cgPop=null; cgSyn=null; xShow(cgscreen); renderCG() }
 const cgIc=(it,ex='')=>`<span class="ibox r${it.g} ${ex}" style="--rc:${RAR[it.g].c}"><i class="ic" style="background:url(${CG_S[it.s].ic}) center/contain no-repeat"></i><i class="ifr" style="background:url(assets/ui/fr_${frameOf(it.g)}.webp) center/100% 100% no-repeat"></i><i class="ich">${it.lv>=CG_LVMAX?'MAX':'Lv.'+it.lv}</i>${it.lk?'<b class="cg-lk">🔒</b>':''}${cgIsEq(it)?'<b class="cg-eqm">E</b>':''}</span>`;
-const orbIc=(o,ex='')=>`<i class="cg-orb ${ex}" style="--oc:${ORB_C[o.t]};--rc:${RAR[o.g].c}"></i>`;
+const orbIc=(o,ex='')=>`<i class="cg-orb img ${ex}" style="--oc:${ORB_C[o.t]};--rc:${RAR[o.g].c};background-image:url(assets/ui/cg/orb_${o.t}.webp)"></i>`;   // v0.195: pozele #CG2
 function cgSlotBox(S){ const it=cgEqItem(S.k);
   return `<button class="cg-sl" data-cs="${S.k}" aria-label="${S.n}${it?', '+cgName(it):', empty'}">${it?cgIc(it):`<span class="ibox cg-empty"><i class="ic" style="background:url(${S.ic}) center/contain no-repeat"></i></span>`}<small>${S.n.toUpperCase()}</small></button>` }
 function renderCG(){ const c=cgInit(), T=cgTotals();
@@ -6427,7 +6433,7 @@ function renderCG(){ const c=cgInit(), T=cgTotals();
   cgBox.innerHTML=`<b class="b4t b4-title cg-title">COMPANION GEAR</b><button class="hit3 b4-x" id="cgX" aria-label="Close"></button>
     <b class="b4t b4-cnt ${c.items.length>=CG_MAX?'full':''}">${c.items.length} / ${CG_MAX}</b>
     <button class="hit3 b4t b4-auto" id="cgSynB" aria-label="Synthesis">SYNTHESIS</button>
-    ${keys.map((k,i)=>`<button class="b4-f ${cgFilter===k?'on':''}" data-cf="${k}" aria-pressed="${cgFilter===k}" aria-label="${i===0?'All':k==='orbs'?'Soul orbs':k==='bond'?'Bonds':CG_S[k].n}" style="left:${FX[i]}%">${i===0?'<b>ALL</b>':k==='orbs'?'<i class="cg-orb f"></i>':k==='bond'?'<b>BOND</b>':`<i style="background-image:url(${CG_S[k].ic})"></i>`}</button>`).join('')}
+    ${keys.map((k,i)=>`<button class="b4-f ${cgFilter===k?'on':''}" data-cf="${k}" aria-pressed="${cgFilter===k}" aria-label="${i===0?'All':k==='orbs'?'Soul orbs':k==='bond'?'Bonds':CG_S[k].n}" style="left:${FX[i]}%">${i===0?'<b>ALL</b>':k==='orbs'?'<i style="background-image:url(assets/ui/cg/orb_petDmg.webp)"></i>':k==='bond'?'<i style="background-image:url(assets/ui/cg/cgi_bond.webp)"></i>':`<i style="background-image:url(${CG_S[k].ic})"></i>`}</button>`).join('')}
     <div class="cg-board">
       <div class="cg-row"><b class="cg-who">PET</b>${CG_SLOTS.slice(0,3).map(cgSlotBox).join('')}</div>
       <div class="cg-links">${CG_BOND.map(B=>{ const a=cgEqItem(B.a), b=cgEqItem(B.b), g=a&&b?Math.min(a.g,b.g):-1; return `<i class="cg-ln ${g>=0?'on':''}" style="${g>=0?`--rc:${RAR[g].c}`:''}" title="Bond"></i>` }).join('')}</div>
@@ -6435,7 +6441,7 @@ function renderCG(){ const c=cgInit(), T=cgTotals();
       <div class="cg-sum">${sum||'<span>Equip gear to power up your hero, pet and drone</span>'}</div>
     </div>
     <div class="b4-grid cg-grid ${cgFilter==='orbs'||cgFilter==='bond'?'list':''}">${list}</div>
-    <button class="hit3 b4t b4-sell" id="cgAuto">AUTO MERGE</button>
+    <button class="hit3 b4t b4-sell" id="cgAuto"><i class="cg-bi" style="background-image:url(assets/ui/cg/cgi_auto.webp)"></i>AUTO MERGE</button>
     <button class="hit3 b4t b4-aeq on" id="cgTrial">TRIAL ▶</button>
     <button class="hit3 b4t b4-odds" id="cgRates">RATES %</button>
     <button class="hit3 b4t b4-close" id="cgClose" aria-label="Close">CLOSE</button>
@@ -6482,7 +6488,7 @@ function cgPopBind(){ const c=cgInit(), it=c.items.find(x=>x.id===cgPop.id); if(
 function cgSynHtml(){ const c=cgInit(), g=cgSyn.g, R=c.items.filter(x=>x.g===g&&cgSynthOk(x)), sel=cgSyn.sel.filter(id=>R.some(x=>x.id===id)); cgSyn.sel=sel;
   const cnt=gg=>c.items.filter(x=>x.g===gg&&cgSynthOk(x)).length;
   return `<div class="cg-pop" role="dialog" aria-label="Synthesis"><div class="cg-pin syn" style="--rc:${RAR[g].c}">
-    <button class="cg-px" id="cgsX" aria-label="Close">✕</button><b class="cg-st">SYNTHESIS</b>
+    <button class="cg-px" id="cgsX" aria-label="Close">✕</button><b class="cg-st"><i class="cg-ti" style="background-image:url(assets/ui/cg/cgi_synth.webp)"></i>SYNTHESIS</b>
     <p class="cg-hint">Put <em>3 items of the same grade</em> at <em>Lv.100</em> (any type). You get a random item: <em>${Math.round((CG_UP[g]||0)*100)}%</em> ${RAR[g+1]?`<b style="color:${RAR[g+1].c}">${RAR[g+1].n}</b>`:''}, otherwise <b style="color:${RAR[g].c}">${RAR[g].n}</b> again. Orbs go back to your bag.</p>
     <div class="cg-gt">${Array.from({length:CG_G-1},(_,i)=>`<button class="${i===g?'on':''}" data-sg="${i}" style="--rc:${RAR[i].c}">${RAR[i].n}<small>${cnt(i)}</small></button>`).join('')}</div>
     <div class="cg-trio">${[0,1,2].map(i=>{ const it=sel[i]&&c.items.find(x=>x.id===sel[i]); return `<button class="cg-tb" data-ts="${i}">${it?cgIc(it):'<span class="ibox cg-empty"><b>+</b></span>'}</button>` }).join('<i>+</i>')}<i>=</i><span class="ibox cg-empty q"><b>?</b></span></div>
@@ -6537,7 +6543,7 @@ function renderDungeons(){ const day=dgDay(), left=k=>Math.max(0,DG_TRIES-(day[k
     <b class="d3t d3-name">${D.t}</b>
     <div class="d3t d3-info"><span>${D.d}</span></div><div class="d3t d3-sm"><span>${D.sm}</span></div>
     ${dgTab==='res'?`<div class="d3t d3-lv"><button class="d3-lb" data-rl="-1" aria-label="Lower mine level" ${resLv()<=1?'disabled':''}>◀</button><span>MINE LV. <em>${resLv()}</em><small> / ${resMax()}</small></span><button class="d3-lb" data-rl="1" aria-label="Higher mine level" ${resLv()>=resMax()?'disabled':''}>▶</button></div>`:''}
-    ${dgTab==='comp'&&cgOn()?`<div class="d3t d3-lv"><button class="d3-lb" data-cl="-1" data-rl="-1" aria-label="Lower trial level" ${cgLv()<=1?'disabled':''}>◀</button><span>TRIAL LV. <em>${cgLv()}</em><small> / ${cgLvMax()}</small></span><button class="d3-lb" data-cl="1" data-rl="1" aria-label="Higher trial level" ${cgLv()>=cgLvMax()?'disabled':''}>▶</button></div><button class="d3-cg" id="dgCg">GEAR</button>`:''}
+    ${dgTab==='comp'&&cgOn()?`<div class="d3t d3-lv"><button class="d3-lb" data-cl="-1" data-rl="-1" aria-label="Lower trial level" ${cgLv()<=1?'disabled':''}>◀</button><span>TRIAL LV. <em>${cgLv()}</em><small> / ${cgLvMax()}</small></span><button class="d3-lb" data-cl="1" data-rl="1" aria-label="Higher trial level" ${cgLv()>=cgLvMax()?'disabled':''}>▶</button></div><button class="d3-cg" id="dgCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button>`:''}
     <button class="hit3 d3t d3-go" id="dgEnter">${D.go}</button>`;
   dgBox.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{ sfxClick(); if(b.dataset.cl) P_.cgLv=Math.max(1,Math.min(cgLvMax(),cgLv()+(+b.dataset.cl))); else P_.resLv=Math.max(1,Math.min(resMax(),resLv()+(+b.dataset.rl))); saveP(); renderDungeons() });
   { const g=document.getElementById('dgCg'); if(g) g.onclick=()=>{ sfxClick(); xHide(dgscreen); openCG() } }
@@ -6907,7 +6913,7 @@ function renderDrones(){ const d=P_.drone, f=d.f, F=DRONE_FORMS[f], view=droneVi
   const atCap=d.lv>=cap, atMax=d.lv>=DRONE_MAX&&f>=3, evo=f<3?DRONE_EVO[f]:null, cost=droneLvCost(d.lv), canUp=canDroneUp(), canEvo=canDroneEvo();
   const PH=V.ph*1.25, bh=PH/15.36, bw=PH*V.fw/V.fh/7.36, prev=f?DRONE_FORMS[f-1].cap:0, pct=atMax?100:Math.min(100,(d.lv-prev)/Math.max(1,cap-prev)*100);
   dnBox.classList.add('dn3');   /* v0.175 (#D17): pagina DRONES nouă PE TOT ECRANUL – assets/ui/drone_bg3.webp (736x1536) */
-  dnBox.innerHTML=`<button class="cg-open" id="dnCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/drone/dsk_bolt.webp)"></i><b>GEAR</b></button><b class="dn-t dn-title">DRONE</b><button class="hit3" id="dnX" style="left:88.7%;top:3.4%;width:9.5%;height:4.6%;border-radius:50%" aria-label="Close"></button>
+  dnBox.innerHTML=`<button class="cg-open" id="dnCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button><b class="dn-t dn-title">DRONE</b><button class="hit3" id="dnX" style="left:88.7%;top:3.4%;width:9.5%;height:4.6%;border-radius:50%" aria-label="Close"></button>
     <b class="dn-t dn-name">${V.n.toUpperCase()}</b><b class="dn-t dn-stars">${'★'.repeat(V.stars)}</b>
     <div class="dn-big ${view>f?'locked':''}" style="width:${bw.toFixed(2)}%;height:${bh.toFixed(2)}%;left:${(50-bw/2).toFixed(2)}%;top:${((520-PH/2)/15.36).toFixed(2)}%">${droneSprite(view)}</div>
     ${view>f?`<div class="dn-lock">🔒<br>UPGRADES AT LV.${V.lv}</div>`:''}

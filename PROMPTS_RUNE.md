@@ -26,3 +26,8 @@ Rotundă, ca CHARACTER / DUNGEONS / RANKING din bara de jos (fără text). → `
 
 ## #RF7 – FEREASTRA RUNE FORGE (start + rezultat) – 1024x1536, pe verde – referință `art/ref/RF7_window_ref.png`
 O singură ramă goală (placă de titlu sus, interior mov închis), textul / butoanele rămân din cod. → `assets/ui/rf/rf_win.webp`.
+
+# RELICS – prompturi (v0.226)
+15 relicve = 3 proprietari (HERO, PET, DRONE) × 5 elemente (fire, ice, blood, nature, gold). Câte un prompt pe proprietar, 3x2 celule de 512x512 pe verde, a 6-a goală. Rama de grad și litera H/P/D rămân din cod.
+## #RL1 – HERO RELICS (Ember Heart, Frost Sigil, Blood Chalice, Warden Bark, Sun Idol) – 1536x1024 – referință `art/ref/RL1_hero_ref.png` → `assets/ui/rl/rl_hero_<element>.webp`
+Next: #RL2 PET RELICS (fangs), #RL3 DRONE RELICS (cores), #RL4 altarul / fundal RELICS.

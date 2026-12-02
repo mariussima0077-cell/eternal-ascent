@@ -228,7 +228,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.175.0';
+window.EA_VER='0.176.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -254,6 +254,7 @@ window.EA_VER='0.175.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -4220,7 +4221,11 @@ function alive(){return C.gobs.filter(g=>!g.dead)}
 function slotX(i,g){ // left edge of goblin i in the queue
   const w=g.el.offsetWidth; if(g.T.big) return Math.max(heroX()+cellW()*.18,vw()-w*.9);
   if(g.depth!=null){ const alive_=alive(); const front=alive_.length<2;   // paired bosses: front one near the hero, back one at the far right
-    return (front||g.depth>=0)?Math.min(heroX()+cellW()*.36, vw()-w*.94):vw()-w*.8 } return Math.min(heroX()+cellW()*.42+i*w*.24, vw()-w*(.94-Math.min(i,2)*.22)) }   // big monsters stay on screen
+    return (front||g.depth>=0)?Math.min(heroX()+cellW()*.34, vw()-w*.94):Math.min(heroX()+cellW()*.34+w*.5, vw()-w*.96) }
+  // v0.176.0 (Marius: „să vină monștrii mai aproape, câteodată stau fix la colțul hărții”): coada e mai strânsă și stă toată pe ecran
+  // (înainte al 2-lea / al 3-lea monstru stăteau pe jumătate în afara ecranului, la margine); primul tot nu e lipit de erou
+  const x0=heroX()+cellW()*.36, xMax=vw()-w*.97, step=Math.min(w*.2, i?Math.max(0,(xMax-x0)/Math.max(1,alive().length-1)):0);
+  return Math.min(x0+i*step, xMax) }   // big monsters stay on screen
 const SLOT_Y=[0,-14,10,-26,20];      // depth offsets so a crowd spreads up and down a little
 function slotY(i){return SLOT_Y[i%SLOT_Y.length]*heroEl.offsetHeight/180}
 function updateBars(){const h=C.hero; if(!h) return;
@@ -5146,7 +5151,7 @@ function ultStep(dt){ C.ultT-=dt;
 /* v0.142: ULTIMATE DRAGON'S INFERNO (bara vizibilă). Eroul nu se oprește; focul cade pe toți monștrii, apoi BURN. */
 /* v0.143 (#U10): dragonul mic al lui Marius (8 cadre: 0-2 zbor, 3 inspiră, 4-6 foc, 7 închide gura). Vine din stânga în spatele eroului
    (z-index 61 < .knight 62 – regula luptei clare), stă deasupra lui și suflă foc, apoi pleacă în sus-dreapta. */
-const DRAGON_FX={sheet:"assets/fx_dragon.webp",cols:4,rows:4,ar:310/384,w:1.25,fly:[0,1,2,3,4,5,6,7],flyD:.055,open:[8,9,10],hold:[11,12],close:[13,14,15],brD:.09,holdT:1.5,mx:313/384,my:148/310};   // v0.159: 0-7 zborul lin #U10b, 8-15 suflarea #U10c; gura stă deschisă (11-12 în buclă) cât timp curge jetul
+const DRAGON_FX={sheet:"assets/fx_dragon.webp",cols:4,rows:4,ar:310/384,w:1.25,fly:[0,1,2,3,4,5,6,7],flyD:.055,open:[8,9,10],openDs:[.09,.13,.22],hold:[11,12],close:[13,14,15],brD:.09,holdT:1.5,mx:313/384,my:148/310};   // v0.159: 0-7 zborul lin #U10b, 8-15 suflarea #U10c; gura stă deschisă (11-12 în buclă) cât timp curge jetul
 /* v0.157 (Marius: „tot nu scoate nimic… dacă dă din spate și trece peste erou, no problem”): dragonul stă ÎN SPATELE eroului, la înălțimea capului,
    și suflă un jet LUNG și GROS aproape orizontal, peste erou, până după ultimul monstru, ~1,5 s (înainte: jet aproape vertical, 0,4 s – nu se vedea). */
 function dragonFly(onFire){ const F=DRAGON_FX, el=document.createElement('div'); el.className='dragonfx';
@@ -5154,12 +5159,12 @@ function dragonFly(onFire){ const F=DRAGON_FX, el=document.createElement('div');
   const x1=Math.max(-w*.2,hx-cellW()*.25-w*F.mx), y=hTop+heroEl.offsetHeight*.12-hh*F.my;   // gura puțin în spatele eroului, la înălțimea capului
   el.style.cssText=`position:absolute;z-index:61;pointer-events:none;width:${w}px;height:${hh}px;top:${y}px;left:0;background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat`;
   arena.appendChild(el);
-  const x0=-w, inT=.55, opT=F.open.length*F.brD, hdT=F.holdT, clT=F.close.length*F.brD, outT=.6; let t=0, fired=false, stream=null, last=performance.now();
+  const x0=-w, inT=.55, opT=F.openDs.reduce((a,b)=>a+b,0), hdT=F.holdT, clT=F.close.length*F.brD, outT=.6; let t=0, fired=false, stream=null, last=performance.now();
   const mouth=(x,yy)=>[x+w*F.mx,yy+hh*F.my];
   const tick=now=>{ if(!el.isConnected){ if(stream) stream.end(); return } t+=Math.min(.05,(now-last)/1000); last=now; let x=x1, yy=y, f;
     const b=Math.sin(t*6)*hh*.02; yy+=b;
     if(t<inT){ const k=t/inT, e=1-(1-k)*(1-k); x=x0+(x1-x0)*e; f=F.fly[Math.floor(t/F.flyD)%F.fly.length] }
-    else if(t<inT+opT){ f=F.open[Math.min(F.open.length-1,Math.floor((t-inT)/F.brD))] }
+    else if(t<inT+opT){ let e=t-inT, j=0; while(j<F.open.length-1&&e>=F.openDs[j]){ e-=F.openDs[j]; j++ } f=F.open[j] }   // v0.176.0: inspiră (burta se aprinde) – ultimul cadru ținut mai mult înainte de foc
     else if(t<inT+opT+hdT){ f=F.hold[Math.floor((t-inT-opT)/F.brD)%F.hold.length];
       if(!fired){ fired=true; stream=dragonStream(()=>mouth(x1,y+Math.sin(t*6)*hh*.02)); onFire() } }
     else if(t<inT+opT+hdT+clT){ if(stream){ stream.end(); stream=null } f=F.close[Math.min(F.close.length-1,Math.floor((t-inT-opT-hdT)/F.brD))] }
@@ -5189,7 +5194,7 @@ function castDragon(){ if(ultStacks()<1||C.state!=='fight') return; P_.ult.c=0; 
   const list0=alive().slice(); if(!list0.length) return;
   popup(DRAGON.name+'!','rage',heroX()+40,arena.clientHeight-heroEl.offsetTop+24); sfxRage();
   dragonFly(()=>dragonFire()) }
-function dragonFire(){ const h=C.hero, list=alive().slice(); if(!list.length||C.state!=='fight') return; bigShake();
+function dragonFire(){ const h=C.hero, list=alive().slice(); if(!list.length||C.state!=='fight') return; bigShake(); C.hstop=Math.max(C.hstop||0,.09);   // v0.176.0: hit-stop când pornește focul
   let delay=0; list.forEach(t=>{ if(!t.dead) delay=Math.max(delay,ultFxOn(t)) });
   for(let w=0;w<DRAGON.pulses;w++) setTimeout(()=>{ if(C.state!=='fight') return;
     list.forEach(t=>{ if(t.dead) return; const crit=Math.random()<h.crit; hitEnemy(t,Math.round(h.atk*DRAGON.mult/DRAGON.pulses*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true) });

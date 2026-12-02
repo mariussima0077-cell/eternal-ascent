@@ -17,3 +17,6 @@ Doar rama (64 px grosime), interiorul verde #00FF00 gol, fundal exterior verde. 
 
 ## #RF4 – BLAST EXPLOSION (8 cadre) – 1536x1024, 4x2 celule 384x512 – referință `art/ref/RF4_blast_ref.png`
 Pe negru #000000 (efect de lumină, se pune cu blend screen). → `assets/ui/rf/fx_blast.webp` (sheet 8 cadre).
+
+## #RF5 – DRAGON FIRE BEAM (4 cadre) – 1536x1024, 4 rânduri de 1536x256 – referință `art/ref/RF5_beam_ref.png`
+Pe negru. Raza orizontală a dragonului (rând); pe coloană se rotește 90° din cod; culoarea se schimbă cu `--drgf`. → `assets/ui/rf/fx_dbeam.webp`.

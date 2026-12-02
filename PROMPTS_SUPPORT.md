@@ -28,3 +28,25 @@ An energy blade slash that cuts an enemy, from upper-left to lower-right:
 1 a small bright spark, 2 a thin blue energy blade line appears, 3 SLASH – a wide bright crescent cut of blue-white light, 4 SLASH MAX – the brightest, widest cut with gold sparks, 5 a second short cross cut, 6 the cuts fade and break into light, 7 small sparks and shards, 8 almost gone, a few faint sparks.
 Only the effect – no drone, no character, no monster. No text, no letters, no watermark.
 ```
+
+✅ #SP1 și #DM1 primite din prima (`art/sp/SP1_lumi_concept.png`, `art/sp/DM1_blade_fx.png`). Poza 1 din concept = `art/sp/lumi_pose1.png` (referința animațiilor).
+
+## #SP2 – LUMI IDLE (plutire) – 1536x1024, 4×2 cadre de 384×512 – referință `art/ref/SP2_lumi_idle_ref.jpg` + `art/sp/SP1_lumi_concept.png`
+```
+#SP2 LUMI IDLE (hover loop) – Eternal Ascent. Mobile game sprite sheet, glossy painted chibi dark-fantasy RPG style, exactly the same character as the attached concept, pose 1 (Lumi the Star Owl: small cute chibi celestial owl, round fluffy silver-white body with pale lavender-blue feather tips, big glowing light-blue eyes, glowing blue crescent-moon mark on the forehead, small gold crown-like feather tuft, wings with glowing blue star patterns, tiny gold talons, small gold collar with a blue star crystal). Size 1536x1024, flat pure green #00FF00 background, follow the attached sketch exactly: 4 columns x 2 rows = 8 frames of 384x512, facing RIGHT, the owl hovering in the air at the SAME size and the SAME height in every frame, every frame fully inside its cell. Do NOT draw the cell lines, numbers or labels.
+A smooth hovering loop: 1 wings up, 2 wings mid, 3 wings down, 4 wings mid, 5 wings up, 6 wings mid, 7 wings down, 8 = same as frame 1. The body bobs very slightly. No text, no ground, no shadow on the background, crisp clean edges, high detail, no watermark.
+```
+
+## #SP3 – LUMI ATTACK „STAR ORB” – 1536x1024, 4×2 cadre – referință `art/ref/SP3_lumi_attack_ref.jpg` + conceptul
+```
+#SP3 LUMI ATTACK "STAR ORB" – Eternal Ascent. Mobile game sprite sheet, glossy painted chibi dark-fantasy RPG style, exactly the same character as the attached concept (Lumi the Star Owl: small cute chibi celestial owl, round fluffy silver-white body with pale lavender-blue feather tips, big glowing light-blue eyes, glowing blue crescent-moon mark on the forehead, small gold crown-like feather tuft, wings with glowing blue star patterns, tiny gold talons, small gold collar with a blue star crystal). Size 1536x1024, flat pure green #00FF00 background, follow the attached sketch exactly: 4 columns x 2 rows = 8 frames of 384x512, facing RIGHT, hovering, the SAME size as the concept in every frame, every frame fully inside its cell. Do NOT draw the cell lines, numbers or labels.
+It throws a glowing star at an enemy far to the right: 1 ready (like pose 1), 2 wings pull back, 3 a small blue-white star grows between the wings, 4 THROW – wings swing forward and the small star flies off to the right (still near the owl, inside the cell), 5 follow-through, 6 wings back, 7 recover, 8 = ready again. No text, no ground, no shadow on the background, crisp clean edges, high detail, no watermark.
+```
+
+## #SP4 – STAR ORB proiectil + impact – 1536x1024, 4×2 cadre, pe NEGRU – referință `art/ref/SP4_star_orb_ref.jpg`
+```
+#SP4 STAR ORB projectile and impact – Eternal Ascent. Mobile game visual effect sprite sheet, glossy painted dark-fantasy RPG style, glowing blue-white starlight with a few gold sparkles (the magic of a celestial moon owl). Size 1536x1024, flat pure black #000000 background, follow the attached sketch exactly: 4 columns x 2 rows = 8 frames of 384x512, every frame centered in its cell and fully inside it. Do NOT draw the cell lines, numbers or labels.
+Frames 1-4: the flying STAR ORB – a small bright five-pointed star inside a soft blue glow, flying to the RIGHT with a short sparkling trail to the LEFT, slightly rotating from frame to frame (a loop).
+Frames 5-8: the IMPACT on an enemy – 5 a bright starburst flash, 6 a bigger ring of blue-white light with small stars, 7 sparkles spreading out, 8 fading sparkles.
+Only the effect – no owl, no character, no monster. No text, no letters, no watermark.
+```

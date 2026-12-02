@@ -86,7 +86,7 @@ Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 fram
 Animation facing LEFT: 1 standing · 2 the wings spread wide, the runes on the armor glow · 3 raising the void orb, a purple magic circle forms in front of him · 4 the orb blazing, purple lightning around him · 5 pointing the orb forward to the LEFT, energy gathering · 6 IMPACT: a thick purple void beam fires far to the LEFT out of the cell edge · 7 the beam fading, sparks · 8 back to standing. Void energy purple and violet, NOT green. No text, no ground, no shadow, no other objects.
 ```
 
-## #B10 – MALZAREK HIT + DEATH (trimis de Claude 2 dec) – referință `art/ref/B10_demon_ref.jpg`
+## #B10 – MALZAREK HIT + DEATH (✅ în joc v0.208) – referință `art/ref/B10_demon_ref.jpg`
 ```
 #B10 – MALZAREK, THE VOID LORD HIT + DEATH – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Malzarek as in the reference (a tall demon lord in dark black and gold spiked armor with glowing violet runes, big curved horns, long white-violet hair, glowing purple eyes, large torn purple-black bat wings, a flowing dark cape, one clawed hand holding a swirling purple void orb) and in his walk sheet. Use the LEFT pose of the reference.
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (wings too), same size in all frames, feet on the same ground line near the bottom of each cell. Do NOT draw the cell lines.
@@ -114,7 +114,7 @@ Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 fram
 Animation facing LEFT: 1 standing · 2 raising the cutlass high, ghost mist swirling · 3 a ghostly cyan wave rising behind him · 4 a small translucent ghost ship appearing in the cyan wave above him · 5 pointing the cutlass forward to the LEFT, the ghost ship and wave surging forward · 6 IMPACT: the ghost ship and a big cyan wave crash far to the LEFT out of the cell edge · 7 cyan mist and sparkles fading · 8 back to standing. Ghost fire cyan and blue, NOT green. No text, no ground, no shadow, no other objects.
 ```
 
-## #B15 – DREADTIDE HIT + DEATH (trimis de Claude 2 dec) – referință `art/ref/B15_pirate_ref.jpg`
+## #B15 – DREADTIDE HIT + DEATH (✅ în joc v0.208) – referință `art/ref/B15_pirate_ref.jpg`
 ```
 #B15 – CAPTAIN DREADTIDE HIT + DEATH – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Captain Dreadtide as in the reference (a big undead ghost pirate captain, black tricorn hat with a skull emblem, long pale-blue ghostly beard, glowing cyan eyes, dark rotten captain's coat with gold trim and skull decorations, a heavy cutlass glowing with cyan ghost fire, cyan spectral flames and sea mist around him) and in his walk sheet. Use the LEFT pose of the reference.
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (cutlass too), same size in all frames, feet on the same ground line near the bottom of each cell. Do NOT draw the cell lines.

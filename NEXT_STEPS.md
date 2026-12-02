@@ -1,3 +1,9 @@
+## v0.208.0 (2 dec 2026) – BOSS RUSH: Malzarek + Dreadtide NOI (toți bossii Boss Rush au poze noi)
+- #B6-#B10 Malzarek (walk, atac, VOID BEAM cu rază violet, lovit, moarte = se topește în fum violet, rămân coarnele) și #B11-#B15 Captain Dreadtide (walk, atac cu sabia de foc albastru, PHANTOM SHIP cu val, lovit, moarte = fantomă care se stinge, rămân haina și sabia) → `assets/mon_demon.webp`, `mon_pirate.webp` (4 rânduri, grilă ca lgolem), `MON_OK`, `EA_ASSETS`. Skill-urile (VOID BEAM = silence + ult −30 %, PHANTOM SHIP = scut șters + blind) rămân la fel. Malzarek h 1.1 (aripile mari ajungeau peste erou la 1.2), Dreadtide h 1.2.
+- Unelte noi: `tools/respace.py` (planșă ChatGPT cu cadre care se ating – sabia intră în celula vecină: fiecare bucată merge în celula ei, celulele se depărtează, apoi `cut_free … grid` normal) – folosit la #B13 rândul 2. `tools/fade_edge.py` (estompează o margine tăiată drept) – ATENȚIE: pe foldere întregi prinde și marginile normale ale corpului; folosit doar pe raza lui Malzarek (skill 5-6).
+- Verificat pe telefon 360 px cadru cu cadru în Boss Rush (mers, atac, skill, lovit, moarte): 0 erori, eroul se vede, raza nu mai are margine dreaptă.
+- ⏳ Cap. 8: conceptul #100 prowler gata (`art/100_prowler_concept.png`); în ChatGPT se fac #105 coral walk, #109 levi walk, #114 sover walk.
+
 ## v0.207.0 (2 dec 2026) – CAPITOLUL 7 COMPLET (The Resonance Maw + The Hollow Geode noi)
 - #90-#94 Maw (walk, attack, RESONANT SHRIEK cu unde violet, lovit, moarte = se sparge în vârtej) și #95-#99 Geode (walk „șarpe”, mușcătură, CRYSTAL ERUPTION cu țepi din pământ, moarte = grămadă de pietre) → `assets/mon_maw.webp`, `mon_geode.webp` (4 rânduri), `MON_OK`, `EA_ASSETS`. Geode h 1.12 (la 1.22 mușcătura acoperea eroul).
 - Capitolul 7 are acum toți monștrii noi (lizard, stalker, maw, geode). **Următorul: capitolul 8** (prowler, coral, levi, sover) + Malzarek / Dreadtide în Boss Rush.

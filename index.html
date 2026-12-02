@@ -239,7 +239,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.200.0';
+window.EA_VER='0.201.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -265,6 +265,7 @@ window.EA_VER='0.200.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -1830,7 +1831,7 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .game.indg .skip:not(.leave){display:none}
 .game.indg .skip.leave{display:block}
 .stagebar.dgmode #stNodes,.stagebar.dgmode .st-line{display:none}
-.stagebar.dgmode .st-title{letter-spacing:.04em;font-size:clamp(11px,3.6vw,15px)}
+.stagebar.dgmode .st-title{letter-spacing:.04em;font-size:clamp(11px,3.6vw,15px);top:50%}   /* v0.201: titlul în mijlocul plăcii (fără caseta goală dedesubt) */
 /* legendary+ drop banner */
 .dropnote{position:absolute;left:50%;top:calc(var(--top) + var(--tabh) + 8px);z-index:30;display:flex;align-items:center;gap:8px;pointer-events:none;
   padding:5px 14px 5px 6px;border-radius:10px;border:1px solid var(--rc,#ffb82e);opacity:0;translate:-50% -14px;transition:opacity .25s,translate .3s cubic-bezier(.2,1.4,.4,1);
@@ -3471,9 +3472,11 @@ button.ex-slot{cursor:pointer}
 /* în COMPANION TRIAL eroul nu atacă: fără butonul ULT */
 .incomp #ultBtn,.incomp .ultbar{opacity:.35;pointer-events:none}
 /* v0.196 (Marius): în COMPANION TRIAL eroul NU apare – se bat doar petul și drona; bara de HP (viața echipei) stă deasupra petului */
-.incomp .knight>:not(.hbars){visibility:hidden}.incomp .knight .ragebar,.incomp .knight .hbu{display:none}
-.incomp .knight .hbars{transform:translateY(370%)}
+/* v0.201 (Marius, 2 dec): eroul pus ÎNAPOI în COMPANION TRIAL (petul îi punea scut unui erou invizibil). Stă și primește loviturile, NU atacă; se bat petul și drona */
+.incomp .knight .ragebar{display:none}
 .incomp .ultwrap,.incomp .ultbtn,.incomp #ultBtn{visibility:hidden}
+/* v0.201: cercul gol din stânga jos = încărcarea GUARDIANS (sistem scos) – ascuns peste tot */
+.guchg,.game.hasgu .guchg,.game.indg .guchg{display:none!important}
 .dg3 .d3-go{left:23.5%;top:89%;width:53%;height:5.5%;border-radius:2cqw;background:none;box-shadow:none;font-weight:900;font-size:5cqw;letter-spacing:.08em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)}
 
 /* v0.200 (Marius): + de FORGE ca în Torque Empire – culoare nouă la fiecare +10, strălucire care pulsează, auriu care curge la +100 */

@@ -1,3 +1,8 @@
+## v0.209.0 (2 dec 2026) – CAP. 8: Coral Crusher NOU
+- #104-#107 Coral Crusher (walk, atac cu cleștele, lovit + moarte = crab pe spate, coralul cade) → `assets/mon_coral.webp` (3 rânduri), `MON_OK`, `EA_ASSETS`, h .66. Testat în cap. 8 pe 360 px: 0 erori.
+- Unealtă nouă `tools/walk_scale.py` (scale-ul walk-ului unui monstru nou: corp ≈ 360 px lățime / 420 px înălțime, ca ceilalți).
+- ⏳ În ChatGPT: #112 levi death, #117 sover death, #102 prowler attack (gata: levi walk/attack/skill, sover walk/attack/skill, prowler walk – tăiate în `art/mon/`). Apoi #103 prowler death.
+
 ## v0.208.0 (2 dec 2026) – BOSS RUSH: Malzarek + Dreadtide NOI (toți bossii Boss Rush au poze noi)
 - #B6-#B10 Malzarek (walk, atac, VOID BEAM cu rază violet, lovit, moarte = se topește în fum violet, rămân coarnele) și #B11-#B15 Captain Dreadtide (walk, atac cu sabia de foc albastru, PHANTOM SHIP cu val, lovit, moarte = fantomă care se stinge, rămân haina și sabia) → `assets/mon_demon.webp`, `mon_pirate.webp` (4 rânduri, grilă ca lgolem), `MON_OK`, `EA_ASSETS`. Skill-urile (VOID BEAM = silence + ult −30 %, PHANTOM SHIP = scut șters + blind) rămân la fel. Malzarek h 1.1 (aripile mari ajungeau peste erou la 1.2), Dreadtide h 1.2.
 - Unelte noi: `tools/respace.py` (planșă ChatGPT cu cadre care se ating – sabia intră în celula vecină: fiecare bucată merge în celula ei, celulele se depărtează, apoi `cut_free … grid` normal) – folosit la #B13 rândul 2. `tools/fade_edge.py` (estompează o margine tăiată drept) – ATENȚIE: pe foldere întregi prinde și marginile normale ale corpului; folosit doar pe raza lui Malzarek (skill 5-6).

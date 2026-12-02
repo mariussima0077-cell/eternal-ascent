@@ -228,7 +228,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.182.0';
+window.EA_VER='0.183.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -254,6 +254,7 @@ window.EA_VER='0.182.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2042,6 +2043,40 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 #pf2Set{top:65%}#pf2Title{top:74.3%}#pf2Reset{top:84%}
 .pf2-btn .armtx{display:none}.pf2-btn.armed .armtx{display:inline}.pf2-btn.armed .pf2-rt{display:none}.pf2-btn.armed{animation:armp .7s ease-in-out infinite}
 .pf2-note{left:8%;top:91.6%;width:84%;font:600 2.8cqw var(--body,serif);color:#ff9a8a;text-align:center}
+/* v0.182: RANGUL (clasa din promotion) = badge separat de nume, cu animații; 5 trepte de culoare × 3 stele.
+   Provizoriu din cod până vin pozele #RB1 (badge-urile lui Marius). */
+.rkb{display:inline-flex;align-items:center;gap:.4em;vertical-align:middle;font:900 1em/1 var(--display);letter-spacing:.08em;white-space:nowrap}
+.rkb-ic{position:relative;flex:none;width:1.7em;height:1.9em;clip-path:polygon(50% 0,100% 18%,94% 66%,50% 100%,6% 66%,0 18%);display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(160deg,var(--k1),var(--k2) 55%,var(--k3));box-shadow:inset 0 0 0 .12em rgba(255,255,255,.35)}
+.rkb-ic::before{content:"";position:absolute;inset:.14em;clip-path:inherit;background:radial-gradient(circle at 50% 35%,var(--k4),#140a1c 75%)}
+.rkb-ic::after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:rkshine 3.2s ease-in-out infinite}
+.rkb-ic u{position:relative;z-index:1;text-decoration:none;font-size:.42em;line-height:1;color:#fff6d0;text-shadow:0 0 .4em var(--k2),0 .1em .1em #000;letter-spacing:-.05em}
+.rkb b{background:linear-gradient(180deg,#fff,var(--k1) 50%,var(--k2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .08em .08em #000)}
+.rkb{filter:drop-shadow(0 0 .25em var(--kg))}
+.rkb.t1{--k1:#f0c79a;--k2:#a8652c;--k3:#5a3010;--k4:#6a3a1c;--kg:rgba(220,140,70,.35)}
+.rkb.t2{--k1:#f4f8ff;--k2:#9aa8c0;--k3:#4a5670;--k4:#3a4660;--kg:rgba(190,215,255,.45)}
+.rkb.t3{--k1:#fff1b0;--k2:#e0a830;--k3:#7a5010;--k4:#7a4a10;--kg:rgba(255,200,60,.6)}
+.rkb.t4{--k1:#ffb0a0;--k2:#e0202c;--k3:#5a0610;--k4:#7a0a18;--kg:rgba(255,50,40,.7)}
+.rkb.t5{--k1:#e8fbff;--k2:#8a6cff;--k3:#2a1a6a;--k4:#4a2a9a;--kg:rgba(150,120,255,.85)}
+.rkb.t4,.rkb.t5{animation:rkglow 1.8s ease-in-out infinite}
+.rkb.t5 .rkb-ic::after{animation-duration:1.8s}
+@keyframes rkshine{0%,55%{left:-60%}85%,100%{left:130%}}
+@keyframes rkglow{50%{filter:drop-shadow(0 0 .6em var(--kg)) drop-shadow(0 0 .2em var(--k1))}}
+.rkb.mini{margin-right:.35em;font-size:1em}.rkb.mini .rkb-ic{width:1.15em;height:1.3em}.rkb.mini .rkb-ic u{display:none}
+#tbName{display:flex!important;align-items:center}#tbName span{overflow:hidden;text-overflow:ellipsis}
+#csSub{display:inline-flex!important;align-items:center;gap:.5em;white-space:nowrap}#csSub .rkb{font-size:1em}.rkb>b{font-size:1em!important;font-family:var(--display)!important}
+.pf2-rk{left:20%;top:31.8%;width:60%;height:3.6%;display:flex;align-items:center;justify-content:center;font-size:4cqw}
+/* animația de PROMOTION */
+.rkfx{position:fixed;inset:0;z-index:2100;display:grid;place-items:center;align-content:center;gap:10px;background:radial-gradient(circle,rgba(30,10,50,.75),rgba(0,0,0,.85));animation:rkin .35s ease-out;font-family:var(--display);color:#fff3cf;cursor:pointer}
+.rkfx.out{opacity:0;transition:opacity .6s}
+.rkfx-rays{position:absolute;left:50%;top:44%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,210,110,.28) 0 8deg,transparent 8deg 22deg);mask:radial-gradient(circle,#000 20%,transparent 68%);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);animation:rkspin 8s linear infinite}
+.rkb.big{position:relative;flex-direction:column;gap:12px;font-size:22px;animation:rkpop .7s cubic-bezier(.2,1.6,.4,1) both}
+.rkb.big .rkb-ic{width:4.2em;height:4.7em}.rkb.big .rkb-ic u{font-size:.5em}
+.rkfx-t{position:relative;font-size:30px;letter-spacing:.2em;background:linear-gradient(180deg,#fff6dc,#f0cf86 55%,#c9973f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a0604);animation:rkpop .6s .25s both}
+.rkfx small{position:relative;font-size:12px;letter-spacing:.16em;opacity:.8}
+@keyframes rkin{from{opacity:0}}@keyframes rkspin{to{transform:rotate(360deg)}}
+@keyframes rkpop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
 /* v0.166 (#SS1): pagina SELECT STAGE = poza lui Marius assets/ui/ss_bg.webp (721x1536); pozițiile în % din poză */
 .ss{position:relative;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .4694));aspect-ratio:721/1536;margin:auto;container-type:inline-size;
   background:url(assets/ui/ss_bg.webp) 0 0/100% 100% no-repeat;font-family:var(--display);color:#fff3cf;animation:pagein .25s ease-out}
@@ -4191,8 +4226,14 @@ const ENEMY={
    Each class multiplies HP/ATK/DEF by 1.2 and adds Crit, Crit DMG and RES. Skills grow a little every level. */
 const CLASSES=['Squire','Knight','Dragon Knight','Dragon Lord','Flame Warden','Crimson Paladin','Blood Templar','Inferno Knight',
   'Wyrmslayer','Dragon Sovereign','Ascendant','Eternal Guardian','Celestial Dragoon','Godslayer','Eternal Champion'];
-/* v53: until the player types a name, the hero is called by his class, so every promotion brings a new name */
-function heroName(){ return P_.nameSet&&P_.name?P_.name:CLASSES[(P_.cls||1)-1] }
+/* v0.182 (Marius: „promotion-ul să fie separat de numele nostru, cu un badge cu animații”): numele jucătorului NU mai e clasa.
+   Fără nume ales = „Hero”; clasa (Squire … Eternal Champion) apare ca RANG: badge-ul rkBadge() lângă nume. */
+function heroName(){ return P_.nameSet&&P_.name?P_.name:'Hero' }
+const RK_TIER=c=>Math.min(5,Math.ceil(c/3)), RK_PIP=c=>((c-1)%3)+1;   // 5 trepte (bronz, argint, aur, dragon, celest) × 3
+function rkBadge(cls=P_.cls||1,mode=''){ const t=RK_TIER(cls), p=RK_PIP(cls);
+  return `<span class="rkb t${t} ${mode}" title="Rank ${cls}/${CLASSES.length}: ${CLASSES[cls-1]}"><i class="rkb-ic"><u>${'★'.repeat(p)}</u></i>${mode==='mini'?'':`<b>${CLASSES[cls-1].toUpperCase()}</b>`}</span>` }
+function promoFx(cls){ const d=document.createElement('div'); d.className='rkfx'; d.innerHTML=`<i class="rkfx-rays"></i>${rkBadge(cls,'big')}<b class="rkfx-t">PROMOTED!</b><small>New rank · ${cls} / ${CLASSES.length}</small>`;
+  document.body.appendChild(d); d.onclick=()=>d.remove(); setTimeout(()=>d.classList.add('out'),2600); setTimeout(()=>d.remove(),3200) }
 const MAX_LEVEL=CLASSES.length*20;
 const TIERS=[{name:'Gold',c:'gold'},{name:'Crimson',c:'crimson'},{name:'Amethyst',c:'amethyst'}];   // 5 stars per tier
 function levelCap(cls=P_.cls){return cls*20}
@@ -5344,7 +5385,7 @@ const shown={gems:P_.gems,gold:P_.gold};
 function countTo(key,el){const from=shown[key],to=P_[key],t0=performance.now();
   if(from===to){el.textContent=fmt(to);return} el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
   (function step(now){const k=Math.min((now-t0)/700,1);shown[key]=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=fmt(shown[key]);if(k<1)requestAnimationFrame(step);else shown[key]=to})(t0)}
-function renderTop(anim){ renderPowerChip(); updateEventBadge(); annBadge();document.getElementById('tbName').textContent=heroName(); fitText(document.getElementById('tbName'),3.4);document.getElementById('tbLv').textContent='Lv. '+P_.level;
+function renderTop(anim){ renderPowerChip(); updateEventBadge(); annBadge();{ const tn=document.getElementById('tbName'); tn.innerHTML=rkBadge(P_.cls,'mini')+`<span>${String(heroName()).replace(/[&<>"]/g,"")}</span>`; fitText(tn,3.4) }document.getElementById('tbLv').textContent='Lv. '+P_.level;
   if(anim){countTo('gems',document.getElementById('tbGems'));countTo('gold',document.getElementById('tbGold'))}
   else{shown.gems=P_.gems;shown.gold=P_.gold;document.getElementById('tbGems').textContent=fmt(P_.gems);document.getElementById('tbGold').textContent=fmt(P_.gold)}}
 function reward(stage,chapter,first=true){   // stage clear bonus: gems on boss stages (only the first time; XP and gold come from each kill)
@@ -5360,14 +5401,14 @@ function levelUp(max){ let n=0;
 function canPromote(){ const c=promoCost(P_.cls); return P_.cls<CLASSES.length && P_.level>=levelCap() && P_.stones>=c.stones && P_.gold>=c.gold }
 function promote(){ if(!canPromote()) return; const c=promoCost(P_.cls);
   P_.stones-=c.stones; P_.gold-=c.gold; P_.cls++; saveP(); renderTop(true); sfxStart(); flashChar('promo');
-  toast(`Promoted to ${CLASSES[P_.cls-1]}!`); renderChar() }
+  promoFx(P_.cls); renderChar() }
 document.getElementById('tbPlusGems').onclick=document.getElementById('tbPlusGold').onclick=()=>{sfxClick();toast('The shop opens in a later update')};
 /* v0.181 (#PF1): fereastra pe poza lui Marius. v0.180 (Discord, Sisyphus: „when we click the character icon we have this” – poza veche profile_bg era ștearsă): PROFILUL refăcut,
    aceeași temă (plăci mov-negre cu ramă aurie) + numele se poate schimba (RENAME). Provizoriu din cod până vine poza #PF1. */
 document.getElementById('tbAvatar').onclick=()=>{sfxClick(); const pw=heroPower(heroStats()), b=posOf(Math.max(1,P_.best||1));
   openPanel(`<div class="pf2" id="pf2Box" role="group" aria-label="Profile">
   <b class="pf2-title">PROFILE</b><button class="pf2-x" id="pf2X" aria-label="Close">✕</button>
-  <div class="pf2-av"><i></i></div>
+  <div class="pf2-av"><i></i></div><div class="pf2-rk">${rkBadge(P_.cls)}</div>
   <div class="pf2-namebox"><input id="pf2Name" class="pf2-name" maxlength="14" aria-label="Hero name" value="${heroName().replace(/"/g,'&quot;')}"></div><button class="pf2-ed" id="pf2Ed" aria-label="Rename">✎</button>
   <small class="pf2-hint">Tap your name to change it (max 14 letters)</small>
   <div class="pf2-stats"><div><small>LEVEL</small><b>${P_.level}</b></div><div><small>POWER</small><b>${fmt(pw)}</b></div><div><small>BEST STAGE</small><b>${b.ch}-${b.st}</b></div></div>
@@ -5382,7 +5423,7 @@ document.getElementById('tbAvatar').onclick=()=>{sfxClick(); const pw=heroPower(
       armT=setTimeout(()=>{armed=false;rb.classList.remove('armed');document.getElementById('pf2Note').hidden=true},4000); return }
     clearTimeout(armT); resetProgress(); };
   const inp=document.getElementById('pf2Name');
-  const save=()=>{const v=inp.value.replace(/[<>]/g,'').trim().slice(0,14); if(!v){ inp.value=heroName(); return } if(v!==heroName()){P_.name=v;P_.nameSet=v!==CLASSES[P_.cls-1];saveP();renderTop(false);toast('Name changed: '+v)}};
+  const save=()=>{const v=inp.value.replace(/[<>]/g,'').trim().slice(0,14); if(!v){ inp.value=heroName(); return } if(v!==heroName()){P_.name=v;P_.nameSet=true;saveP();renderTop(false);toast('Name changed: '+v)}};
   inp.onchange=inp.onblur=save; inp.onkeydown=e=>{ if(e.key==='Enter') inp.blur() };
   document.getElementById('pf2Ed').onclick=()=>{ sfxClick(); inp.focus(); inp.select() };
   const sw=document.getElementById('pf2Mus');sw.onclick=()=>{S.music=!S.music;sw.setAttribute('aria-checked',S.music);applyMusic();sfxClick()};
@@ -5487,8 +5528,8 @@ function skillsPanel(){ const st=heroStats(), SK=skillShield(), sh=Math.round(st
 function renderChar(){
   const st=heroStats(), L=P_.level, cap=levelCap(), last=P_.cls>=CLASSES.length;
   document.getElementById('csName').textContent=heroName().toUpperCase();
-  document.getElementById('csSub').textContent=`LV.${L} · ${CLASSES[P_.cls-1].toUpperCase()}`;
-  const se=document.getElementById('csStars'); se.innerHTML=starsHtml(P_.cls); se.setAttribute('aria-label',`Class ${P_.cls} of ${CLASSES.length}`);
+  document.getElementById('csSub').innerHTML=`<span>LV.${L}</span>`+rkBadge(P_.cls); requestAnimationFrame(()=>fitLine(document.getElementById('csSub').parentElement));
+  const se=document.getElementById('csStars'); se.innerHTML=''; se.setAttribute('aria-label',`Class ${P_.cls} of ${CLASSES.length}`);
   document.getElementById('csPower').textContent=fmt(heroPower(st));
   document.getElementById('csRes').innerHTML=[['xp','XP',P_.xp],['gold','Gold',P_.gold],['stone','Promotion',P_.stones||0]]   /* v0.103: pagina nouă – iconiță + număr pe plăcile goale */
     .map(r=>{ const t=fmt(r[2]); return `<div class="hp-rc" role="img" aria-label="${r[1]}: ${t}"><i class="uimg u-hi_${r[0]==='stone'?'promo':r[0]}"></i><b class="${t.length>7?'sm':''}">${t}</b></div>` }).join('');

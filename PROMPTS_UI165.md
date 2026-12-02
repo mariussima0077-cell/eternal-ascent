@@ -65,3 +65,13 @@ IMPORTANT: ALL plates and buttons EMPTY – no text, no numbers, no letters, no 
 ```
 
 ✅ #PF1 primit (`art/res/PF1_profile.png`, verdele scos, și gaura portretului e transparentă → `assets/ui/pf_bg.webp` 923×1500). **v0.181.0:** PROFILE pe poză (blocul CSS „v0.181 (#PF1)”): titlul, X pe butonul roșu, fața eroului (`av_hero`) în spatele ramei rotunde, numele + ✎ pe butonul auriu, Level / Power / Best stage în cele 3 plăci, MUSIC, SETTINGS, TITLE SCREEN, RESET PROGRESS (roșu, două atingeri).
+
+## #RB1 – BADGE-URILE DE RANG (promotion) (TRIMIS 2 dec) – referința `art/ref/RB1_rank_badges_ref.jpg` (`tools/make_ref_rb1.py`)
+Marius (2 dec): „promotion schimbă numele – să fie separat de numele nostru, cu niște badge cu animații”. **v0.183.0:** numele jucătorului nu mai e clasa (fără nume ales = „Hero”); clasa = RANG, badge `rkBadge()` lângă nume (bara de sus – doar scutul; pagina eroului „LV.x + badge + KNIGHT”; PROFILE sub portret), 5 trepte de culoare (bronz, argint, aur, dragon roșu, celest) × 3 stele, luciu care trece peste scut, treptele 4-5 pulsează; la PROMOTE animația „PROMOTED!” (raze care se rotesc, badge-ul mare sare). Badge-urile sunt deocamdată din cod → pozele #RB1.
+1024x1536 pe verde, 15 badge-uri (3 pe rând × 5 rânduri), fiecare treaptă = un rând.
+```
+#RB1 RANK BADGES – Eternal Ascent. Game UI icon sheet, 1024x1536, follow the attached layout sketch exactly: 15 rank badges, 3 per row, 5 rows, same positions; each badge a little bigger and richer than the one before it. Pure flat green #00FF00 background everywhere around the badges, the badges fully opaque, no shadow on the green.
+Style: dark fantasy RPG, polished glossy 2D game art, ornate heraldic shield emblems with a dragon motif, exactly the same style as the other UI of this game (deep purple-black, gold trim, red gems; matching a chibi knight hero in black-gold armor with a red cape).
+Row 1 BRONZE (worn bronze shields: 1 plain, 2 with a small sword, 3 with crossed swords). Row 2 SILVER (polished silver shields with a small dragon head, growing wings at the sides). Row 3 GOLD (shining gold shields with red gems and a dragon crest, bigger wings). Row 4 CRIMSON DRAGON (blood-red and black dragon-scale shields with gold horns, fiery glow). Row 5 CELESTIAL (white-gold and violet shields with glowing purple crystals, halo and big radiant wings; the last one is the most epic, with a crown).
+IMPORTANT: no text, no letters, no numbers on the badges. Clean edges, high detail, no watermark.
+```

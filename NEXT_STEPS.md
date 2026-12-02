@@ -82,6 +82,8 @@ Cercetarea (PixiJS, sprite-uri AI, game feel, WebView Android) a fost făcută p
 
 - 2 dec, **v0.180.0: PROFILE refăcut** (Discord, Sisyphus: apăsând pe avatar apărea pagina veche goală – `profile_bg` ștearsă) – fereastră nouă din cod în aceeași temă + **numele se poate schimba** (RENAME ✎, max 14, fără < >). ✅✅ v0.181.0: fereastra pe poza #PF1 (`PROMPTS_UI165.md`). ⚠ SETTINGS e încă pagina veche (fundal estompat) – de refăcut după.
 
+- 2 dec, **v0.183.0: RANGUL separat de nume** (Marius: „promotion-ul schimbă numele – separat, cu badge cu animații”): fără nume ales = „Hero”; clasa (15 ranguri, la 20 de niveluri) = badge `rkBadge()` lângă nume (bara de sus, pagina eroului, PROFILE), 5 trepte × 3 stele, luciu + puls; PROMOTE → animația „PROMOTED!”. ⏳ #RB1 pozele badge-urilor TRIMIS (`PROMPTS_UI165.md`).
+
 ## 🔍 VERIFICAREA REWORK-ULUI (1 dec, Marius: „vezi dacă am omis ceva”)
 Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBILE care n-au fost schimbate deloc de la mutarea din artefact (commit `90e79e7`). Ce e încă VECHI:
 - **Monștrii capitolelor 2-8 + dungeon-uri (~27 tipuri):** lizard, stalker, maw, geode, wolf, igolem, queen, scorp, magma, phoenix, golem, dwarf, cking, crawler, troll, bogking, clizard, vscorp, fwolf, lgolem, demon, pirate, prowler, coral, levi, sover, cart (`*_sheet.webp`). Doar capitolul 1 e nou.

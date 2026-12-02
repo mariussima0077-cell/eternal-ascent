@@ -1,3 +1,11 @@
+## v0.206.0 (2 dec 2026) – CAPITOLUL 7: Crystal Lizard + Crystal Stalker NOI; minionii Boss Rush
+- Pozele făcute de Claude în ChatGPT (`PROMPTS_CH7.md`, #82-#99; referințe `tools/make_ref_ch78.py` + `tools/make_ref_pose.py`), urcate în `art/inbox/` și mutate la locul lor.
+- **Lizard** (#82 concept, #83 walk, #84 attack, #85 hit+death) și **Stalker** (#86-#89) în joc: `assets/mon_lizard.webp`, `mon_stalker.webp` (3 rânduri: walk / attack / hurt+die), `MON_OK`, `EA_ASSETS`.
+- Unelte noi: `tools/mon_scale.py` (scale față de walk, automat), `tools/clean_slivers.py` (scoate bucățile rupte din celula vecină – NU pe maw, are cristale care plutesc).
+- **Boss Rush – minionii** (Marius a vrut la Spire „cei mici din ce am făcut”): `RUSH_MIN` = lup (cap. 6), șopârla (cap. 7), scorpionul (cap. 4) în loc de fwolf / clizard / vscorp (fără poze noi necesare).
+- ⏳ În lucru: Resonance Maw (#90-#94: walk, attack, skill gata, death trimis), Hollow Geode (#95-#99: death trimis), Malzarek (#B6 concept, #B7 walk gata, #B8 attack trimis), Dreadtide (#B11, #B12 gata, #B13 trimis).
+- ⚠ ChatGPT a dat uneori un **GIF** în loc de planșă (B7/B12) → cere „ONE still sprite-sheet image, NOT a GIF”. Uneori arată 2 variante („Which option do you prefer?”) → alege una.
+
 ## v0.205.0 (2 dec 2026) – MOLTEN TITAN nou în Boss Rush
 - #B5 (lovit + moarte) trimis de Claude în ChatGPT → `art/rush/B5_lgolem_death.png` → `art/mon/lgolem_die/` (cut_free AX=440 MON=1 … grid) → `tools/build_mon_sheet.py lgolem walk attack skill die` → `assets/mon_lgolem.webp`. `ENEMY.lgolem` pe grilă (ca magma), MAGMA ERUPTION la 8 s, `MON_OK` + `EA_ASSETS`. Verificat cadru cu cadru în Boss Rush (mers, atac, skill, lovit, moarte → grămadă de pietre).
 - **Metoda nouă pentru poze (fără Marius)**: Claude trimite promptul + referința în ChatGPT (Chrome), apoi copiază poza (F8 → clipboard PNG) și o lipește (Ctrl+V) în pagina GitHub „Upload files” → `art/inbox/` → commit; după `git pull` le mută la locul lor.

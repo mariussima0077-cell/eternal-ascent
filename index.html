@@ -228,7 +228,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.179.0';
+window.EA_VER='0.180.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -254,6 +254,7 @@ window.EA_VER='0.179.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2015,6 +2016,31 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .dn3 .dn-sk .dn-ic svg,.dn3 .dn-sk .dn-ic img,.dn3 .dn-sk .dn-ic i{border-radius:.8cqw}
 .dn3 .dn-sk b{left:20%;font-size:3.2cqw}.dn3 .dn-sk small{left:20%;font-size:2.4cqw}
 .dn3 .dn-gear{left:7%;top:91%;width:86%;height:4.8%}
+/* v0.180: PROFILUL nou (aceeași temă: plăci mov-negre, ramă aurie, gemuri roșii) */
+.panel.prof>.pf2{position:relative;margin:auto;width:min(92vw,360px)!important;max-width:calc(100vw - 24px);box-sizing:border-box;padding:22px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;
+  border-radius:16px;background:linear-gradient(180deg,#2a1640,#120a20 60%,#0b0614)!important;box-shadow:0 0 0 2px #c9973f,0 0 0 4px #2a1606,0 0 0 6px #8a6424,0 0 30px rgba(170,90,255,.35),0 10px 40px rgba(0,0,0,.8);font-family:var(--display);color:#fff3cf}
+.pf2::before,.pf2::after{content:"";position:absolute;left:50%;width:16px;height:16px;transform:translateX(-50%) rotate(45deg);background:radial-gradient(circle at 40% 40%,#ff6a5a,#b0101c 60%,#4a0408);border:2px solid #e8c27a}
+.pf2::before{top:-11px}.pf2::after{bottom:-11px}
+.pf2-title{font-size:22px;letter-spacing:.16em;background:linear-gradient(180deg,#fff6dc,#f0cf86 55%,#c9973f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a0604)}
+.pf2-x{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:2px solid #e8c27a;background:radial-gradient(circle at 40% 35%,#c8202c,#6a0a10);color:#fff3cf;font:900 15px/1 sans-serif;cursor:pointer}
+.pf2-av{width:96px;height:96px;border-radius:50%;padding:4px;background:linear-gradient(160deg,#fff0c0,#c9973f 40%,#6b4510 70%,#e8c27a);box-shadow:0 0 18px rgba(255,170,60,.45)}
+.pf2-av i{display:block;width:100%;height:100%;border-radius:50%;background:#120a20 url(assets/ui/av_hero.webp) 50% 60%/112% no-repeat}
+.pf2-namebox{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px 6px 14px;box-sizing:border-box;border-radius:24px;background:linear-gradient(180deg,rgba(40,22,70,.95),rgba(14,8,28,.95));box-shadow:0 0 0 2px #c9973f}
+.pf2-name{flex:1;min-width:0;border:0;outline:0;background:none;color:#fff3cf;font:900 20px var(--display);letter-spacing:.06em;text-align:center}
+.pf2-ed{width:34px;height:34px;flex:none;border-radius:50%;border:0;cursor:pointer;font:900 16px/1 sans-serif;color:#2a1606;background:radial-gradient(circle at 40% 35%,#fff0c0,#e8c27a 50%,#8a6424);box-shadow:0 2px 0 #4a2e0a}
+.pf2-hint{margin-top:-6px;font:600 11px var(--body,serif);color:#cbbcff;opacity:.8}
+.pf2-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.pf2-stats div{display:grid;justify-items:center;padding:8px 4px;border-radius:10px;background:rgba(10,6,20,.7);box-shadow:inset 0 0 0 1.5px #6b4a1a}
+.pf2-stats small{font-size:9px;letter-spacing:.12em;color:#e8c27a}.pf2-stats b{font-size:17px;color:#fff3cf}
+.pf2-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 14px;box-sizing:border-box;border-radius:12px;background:rgba(10,6,20,.7);box-shadow:inset 0 0 0 1.5px #6b4a1a;font-size:15px;letter-spacing:.12em}
+.pf2-sw{width:52px;height:28px;border-radius:14px;border:2px solid #c9973f;background:#2a1606;padding:0;cursor:pointer;position:relative}
+.pf2-sw i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff0c0,#e8c27a 50%,#8a6424);transition:left .2s}
+.pf2-sw[aria-checked="true"]{background:#5a2a8a}.pf2-sw[aria-checked="true"] i{left:26px}
+.pf2 .pf2-btn{position:relative;left:auto;top:auto;height:auto;width:100%;padding:12px;border-radius:12px;border:2px solid #c9973f;cursor:pointer;font:900 15px var(--display);letter-spacing:.12em;color:#fff3cf;background:linear-gradient(180deg,#3a2258,#1a0e2c);box-shadow:0 3px 0 #0a0510;position:relative}
+.pf2-btn.red{background:linear-gradient(180deg,#8a1420,#4a060c)}
+.pf2-btn .armtx{display:none}.pf2-btn.armed .armtx{display:inline}.pf2-btn.armed .pf2-rt{display:none}.pf2-btn.armed{box-shadow:0 0 14px rgba(255,60,40,.9)}
+.pf2-note{margin:0;font:600 12px var(--body,serif);color:#ff9a8a;text-align:center}
+.panel.prof{display:grid;place-items:center}
 /* v0.166 (#SS1): pagina SELECT STAGE = poza lui Marius assets/ui/ss_bg.webp (721x1536); pozițiile în % din poză */
 .ss{position:relative;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .4694));aspect-ratio:721/1536;margin:auto;container-type:inline-size;
   background:url(assets/ui/ss_bg.webp) 0 0/100% 100% no-repeat;font-family:var(--display);color:#fff3cf;animation:pagein .25s ease-out}
@@ -5334,28 +5360,33 @@ function promote(){ if(!canPromote()) return; const c=promoCost(P_.cls);
   P_.stones-=c.stones; P_.gold-=c.gold; P_.cls++; saveP(); renderTop(true); sfxStart(); flashChar('promo');
   toast(`Promoted to ${CLASSES[P_.cls-1]}!`); renderChar() }
 document.getElementById('tbPlusGems').onclick=document.getElementById('tbPlusGold').onclick=()=>{sfxClick();toast('The shop opens in a later update')};
-document.getElementById('tbAvatar').onclick=()=>{sfxClick();openPanel(`<div class="pf uimg u-profile_bg ${S.music?'':'mute'}" id="pfBox" role="group" aria-label="Profile">
-  <h2 class="sr">PROFILE</h2>
-  <input id="pName" class="pf-name" maxlength="14" aria-label="Name" value="${heroName().replace(/"/g,'&quot;')}">
-  <i class="pf-wave"></i>
-  <button class="pf-sw" id="swMusic2" role="switch" aria-checked="${S.music}" aria-label="Music"></button>
-  <button class="pf-b" id="btnTitle" aria-label="Title screen"></button>
-  <button class="pf-b" id="btnReset" aria-label="Reset progress"><span class="armtx">TAP AGAIN TO CONFIRM</span></button>
-  <button class="pf-b" id="pfClose" aria-label="Close"></button>
-  <button class="pf-set" id="pfSet" aria-label="Settings">⚙</button>
-  <p class="pf-note" id="resetNote" hidden>This erases level, gold, gems, pet and stage.</p></div>`,'prof');
-  const rb=document.getElementById('btnReset'); let armed=false, armT;
+/* v0.180 (Discord, Sisyphus: „when we click the character icon we have this” – poza veche profile_bg era ștearsă): PROFILUL refăcut,
+   aceeași temă (plăci mov-negre cu ramă aurie) + numele se poate schimba (RENAME). Provizoriu din cod până vine poza #PF1. */
+document.getElementById('tbAvatar').onclick=()=>{sfxClick(); const pw=heroPower(heroStats()), b=posOf(Math.max(1,P_.best||1));
+  openPanel(`<div class="pf2" id="pf2Box" role="group" aria-label="Profile">
+  <b class="pf2-title">PROFILE</b><button class="pf2-x" id="pf2X" aria-label="Close">✕</button>
+  <div class="pf2-av"><i></i></div>
+  <div class="pf2-namebox"><input id="pf2Name" class="pf2-name" maxlength="14" aria-label="Hero name" value="${heroName().replace(/"/g,'&quot;')}"><button class="pf2-ed" id="pf2Ed" aria-label="Rename">✎</button></div>
+  <small class="pf2-hint">Tap your name to change it (max 14 letters)</small>
+  <div class="pf2-stats"><div><small>LEVEL</small><b>${P_.level}</b></div><div><small>POWER</small><b>${fmt(pw)}</b></div><div><small>BEST STAGE</small><b>${b.ch}-${b.st}</b></div></div>
+  <div class="pf2-row"><span>MUSIC</span><button class="pf2-sw" id="pf2Mus" role="switch" aria-checked="${S.music}" aria-label="Music"><i></i></button></div>
+  <button class="pf2-btn" id="pf2Set">⚙ SETTINGS</button>
+  <button class="pf2-btn" id="pf2Title">TITLE SCREEN</button>
+  <button class="pf2-btn red" id="pf2Reset"><span class="pf2-rt">RESET PROGRESS</span><span class="armtx">TAP AGAIN TO CONFIRM</span></button>
+  <p class="pf2-note" id="pf2Note" hidden>This erases level, gold, gear, pet, drone and stage.</p></div>`,'prof');
+  const rb=document.getElementById('pf2Reset'); let armed=false, armT;
   rb.onclick=()=>{ sfxClick();
-    if(!armed){ armed=true; rb.classList.add('armed'); document.getElementById('resetNote').hidden=false;
-      armT=setTimeout(()=>{armed=false;rb.classList.remove('armed');document.getElementById('resetNote').hidden=true},4000); return }
+    if(!armed){ armed=true; rb.classList.add('armed'); document.getElementById('pf2Note').hidden=false;
+      armT=setTimeout(()=>{armed=false;rb.classList.remove('armed');document.getElementById('pf2Note').hidden=true},4000); return }
     clearTimeout(armT); resetProgress(); };
-  const inp=document.getElementById('pName');
-  inp.onchange=inp.onblur=()=>{const v=inp.value.trim().slice(0,14);if(v&&v!==heroName()){P_.name=v;P_.nameSet=v!==CLASSES[P_.cls-1];saveP();renderTop(false)}};
-  inp.onkeydown=e=>{ if(e.key==='Enter') inp.blur() };
-  const sw=document.getElementById('swMusic2');sw.onclick=()=>{S.music=!S.music;sw.setAttribute('aria-checked',S.music);document.getElementById('pfBox').classList.toggle('mute',!S.music);applyMusic();sfxClick()};
-  document.getElementById('btnTitle').onclick=()=>{closePanel();leaveGame()};
-  document.getElementById('pfClose').onclick=closePanel;
-  document.getElementById('pfSet').onclick=()=>{ closePanel(); openSettings() };
+  const inp=document.getElementById('pf2Name');
+  const save=()=>{const v=inp.value.replace(/[<>]/g,'').trim().slice(0,14); if(!v){ inp.value=heroName(); return } if(v!==heroName()){P_.name=v;P_.nameSet=v!==CLASSES[P_.cls-1];saveP();renderTop(false);toast('Name changed: '+v)}};
+  inp.onchange=inp.onblur=save; inp.onkeydown=e=>{ if(e.key==='Enter') inp.blur() };
+  document.getElementById('pf2Ed').onclick=()=>{ sfxClick(); inp.focus(); inp.select() };
+  const sw=document.getElementById('pf2Mus');sw.onclick=()=>{S.music=!S.music;sw.setAttribute('aria-checked',S.music);applyMusic();sfxClick()};
+  document.getElementById('pf2Title').onclick=()=>{closePanel();leaveGame()};
+  document.getElementById('pf2X').onclick=closePanel;
+  document.getElementById('pf2Set').onclick=()=>{ closePanel(); openSettings() };
 };
 function resetProgress(){
   Object.assign(P_,{name:P_.name,level:1,xp:0,gems:100,gold:0,battle:1,best:1,wins:0,stones:0,cls:1,bag:[],eq:{},es:0,pe:0,pet:null,se:{},spire:0,rush:0,dgd:null,arts:{},rels:{},ash:0,rsd:0,resBest:0,afkT:0,exp:{},dw:{},ar:null,gd:{},dve:0,arc:0,gc:0}); if(typeof sysInit==='function'){ sysInit(); dwSync() } if(typeof expInit==='function'){ expInit(); EXP_AWAY.pet=EXP_AWAY.drone=false } DG=null; gameEl.classList.remove('indg','resdg'); if(typeof petSync==='function') petSync(); P_.ult={c:0,auto:P_.ult?P_.ult.auto:false,ch:1}; P_.chests=[]; P_.login={n:0,last:''}; if(typeof renderUlt==='function') renderUlt(); _gt=null; renderPowerChip(); saveP(); renderTop(false);

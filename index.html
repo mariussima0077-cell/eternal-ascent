@@ -1388,6 +1388,7 @@ body.calm .ann-title,body.calm .ann-open{animation:none!important}
 .bskcut.go::before{animation-duration:1s!important}.bskcut.go i{animation-duration:1s!important}.bskcut.go b{animation-duration:1s!important}
 /* ultimate */
 .knight .burnico{position:absolute;left:50%;top:-24%;width:18px;height:18px;margin-left:-9px;background:url(assets/ui/st_burn.webp) center/contain no-repeat;filter:drop-shadow(0 1px 2px #000)}
+.bladefx{position:absolute;z-index:63;pointer-events:none;background:url(assets/fx_blade.webp) 0 0/400% 200% no-repeat;mix-blend-mode:screen}
 .burnfx{position:absolute;left:-15%;width:130%;bottom:2%;height:115%;z-index:5;pointer-events:none;background-repeat:no-repeat;opacity:.9}
 /* v0.197: culoarea dragonului (pe niveluri) – dragonul, jetul de foc, flăcările de pe monștri */
 .dragonfx,.dstream,.arena .ultfx,.burnfx{filter:var(--drgf,none)}
@@ -6942,14 +6943,33 @@ function droneBeam(){ const live=alive().filter(onStage); if(!live.length||!C.he
   const b=document.createElement('div'); b.className='dbeam'; b.style.left=sx+'px'; b.style.top=sy+'px'; const t0=live[0], ty=t0.el.offsetTop+(t0.y||0)+t0.el.offsetHeight*.5, tx=t0.x+t0.el.offsetWidth*.5+(t0.knock||0), ang=Math.atan2(ty-sy,Math.max(40,tx-sx)); b.style.width=((vw()-sx)/Math.cos(ang))+'px'; b.style.transform=`translateY(-50%) rotate(${ang*180/Math.PI}deg)`; arena.appendChild(b); setTimeout(()=>b.remove(),650);
   popup('ARCANE OVERDRIVE','drone',sx+60,arena.clientHeight-sy+20); sfxShield();
   setTimeout(()=>{ if(C.state!=='fight') return; live.forEach(t=>{ const crit=Math.random()<C.hero.crit; hitEnemy(t,Math.round(dmg*(crit?C.hero.critDmg:1)*rnd(.92,1.08)),crit,true,'drone') }); chargeUlt(25) },220) }
+/* v0.197: BLADE DASH (Marius: „o dronă care atacă de aproape”) – la ~7 s drona zboară până la primul monstru, îl taie
+   (efectul #DM1 assets/fx_blade.webp) și se întoarce lângă erou. Toate formele (mișcarea e din cod). */
+const BLADE={sheet:'assets/fx_blade.webp',fd:.05,cd:7,mult:2.2,go:.2,hold:.28,back:.32};
+function bladeFx(t){ if(!t||!t.el) return; const mh=t.el.offsetHeight, fh=mh*1.15, fw=fh*.75, el=document.createElement('div'); el.className='bladefx';
+  el.style.cssText=`left:${(t.x+(t.knock||0)+t.el.offsetWidth/2-fw/2).toFixed(1)}px;top:${(t.el.offsetTop+(t.y||0)+mh*.45-fh/2).toFixed(1)}px;width:${fw.toFixed(1)}px;height:${fh.toFixed(1)}px`;
+  arena.appendChild(el); let i=0; const step=()=>{ if(i>=8){ el.remove(); return } el.style.backgroundPosition=gridPos(i,4,2); i++; setTimeout(step,BLADE.fd*1000) }; step() }
+function bladeStart(D,t){ const w=droneEl.offsetWidth, h=droneEl.offsetHeight;
+  const ty=(t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.42)-(droneEl.offsetTop+h*.5);
+  D.dash={t:0,tg:t,x0:D.x,tx:t.x+(t.knock||0)+t.el.offsetWidth*.18-w*.15,ty,hit:false} }
+function bladeTick(D,dt){ const S=D.dash; S.t+=dt; const t=S.tg, G=BLADE.go, Hd=BLADE.hold, B=BLADE.back; let x, y, rot=0;
+  if(S.t<G){ const k=S.t/G, e=k*k*(3-2*k); x=S.x0+(S.tx-S.x0)*e; y=S.ty*e; rot=k*360 }
+  else if(S.t<G+Hd){ x=S.tx; y=S.ty;
+    if(!S.hit){ S.hit=true; if(t&&!t.dead&&C.state==='fight'&&C.hero){ const h=C.hero, crit=Math.random()<h.crit; bladeFx(t); hitEnemy(t,Math.max(1,Math.round(h.atk*droneAtkPct()*BLADE.mult*(crit?h.critDmg:1)*rnd(.92,1.08))),crit,true,'drone'); sfxHit(true); C.hstop=Math.max(C.hstop||0,.05) } } }
+  else if(S.t<G+Hd+B){ const k=(S.t-G-Hd)/B, e=k*k*(3-2*k), home=S.home??(S.home=D.homeX); x=S.tx+(home-S.tx)*e; y=S.ty*(1-e); rot=-k*180 }
+  else { D.dash=null; return false }
+  D.x=x; const w=droneEl.offsetWidth; droneEl.style.transform=`translate3d(${(x-w*.5).toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(0)}deg)`; return true }
 function droneStep(dt){ if(!droneOn()||away('drone')||!C.hero||!C.dr_) return; const D=C.dr_, F=droneForm();
   if(F.nf>1){ const pos=k=>droneImg.style.backgroundPosition=shPos(k,F.nf,F.cols);   // plutirea (#D5) + atacul ARCANE BOLT (#D6)
     if(D.ai!=null){ D.at+=dt; if(D.at>=.065){ D.at=0; D.ai++; if(D.ai===F.atk.shot&&!D.shot){ D.shot=true; if(C.state==='fight') droneBolt() } if(D.ai>=F.atk.n){ D.ai=null; D.i=0 } } if(D.ai!=null) pos(F.atk.a+D.ai) }
     if(D.ai==null){ D.t+=dt; if(D.t>=.11){ D.t=0; D.i=(D.i+1)%(F.idle||F.nf); pos(D.i) } } }
     if(C.state==='fight'){ D.cd-=dt; if(P_.drone.f>=3) D.ov-=dt; const front=alive()[0];
     if(D.cd<=0 && onStage(front)){ D.cd=droneCd(); if(F.atk){ D.ai=0; D.at=0; D.shot=false; droneImg.style.backgroundPosition=shPos(F.atk.a,F.nf,F.cols) } else { droneBolt(); droneEl.classList.remove('fire'); void droneEl.offsetWidth; droneEl.classList.add('fire') } }
-    if(P_.drone.f>=3 && D.ov<=0 && onStage(front)){ D.ov=12; droneBeam() } }
-  const w=droneEl.offsetWidth, tx=C.run?heroX()-cellW()*.92:Math.max(w*.5+2,heroX()-cellW()*.92); D.x=D.x==null?tx:D.x+(tx-D.x)*Math.min(1,dt*4); D.b=(D.b||0)+dt;
+    if(P_.drone.f>=3 && D.ov<=0 && onStage(front)){ D.ov=12; droneBeam() }
+    D.bd=(D.bd??3)-dt; if(D.bd<=0 && !D.dash && front && front.el && onStage(front)){ D.bd=BLADE.cd; bladeStart(D,front) } }
+  const w=droneEl.offsetWidth, tx=C.run?heroX()-cellW()*.92:Math.max(w*.5+2,heroX()-cellW()*.92); D.homeX=tx;
+  if(D.dash){ if(C.state!=='fight') D.dash=null; else if(bladeTick(D,dt)) return }
+  D.x=D.x==null?tx:D.x+(tx-D.x)*Math.min(1,dt*4); D.b=(D.b||0)+dt;
   droneEl.style.transform=`translate3d(${(D.x-w*.5).toFixed(1)}px,${(Math.sin(D.b*2.2)*5).toFixed(1)}px,0)` }
 function tryDroneUnlock(){ if(droneOn()||gameEl.hidden||posOf(Math.max(P_.best||1,1)).ch<2) return;
   if(!wrapEl.hidden||C.lock||!cscreen.hidden||switching||!petOn()){ setTimeout(tryDroneUnlock,1700); return } droneUnlock() }

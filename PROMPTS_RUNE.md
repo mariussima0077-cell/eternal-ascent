@@ -23,3 +23,6 @@ Pe negru. Raza orizontală a dragonului (rând); pe coloană se rotește 90° di
 
 ## #RF6 – ICONIȚA BUTONULUI RUNE FORGE – 1024x1024, pe verde – referință `art/ref/RF6_icon_ref.png`
 Rotundă, ca CHARACTER / DUNGEONS / RANKING din bara de jos (fără text). → `assets/ui/rf/btn_rune.webp`.
+
+## #RF7 – FEREASTRA RUNE FORGE (start + rezultat) – 1024x1536, pe verde – referință `art/ref/RF7_window_ref.png`
+O singură ramă goală (placă de titlu sus, interior mov închis), textul / butoanele rămân din cod. → `assets/ui/rf/rf_win.webp`.

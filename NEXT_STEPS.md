@@ -1,3 +1,4 @@
+## v0.224.0 (2 dec 2026) – RUNE FORGE: butonul din bara de jos = poza lui Marius (#RF6) → `assets/ui/rf/btn_rune.webp`. Urmează #RF7 fereastra (start / rezultat).
 ## v0.223.0 (2 dec 2026) – RUNE FORGE: raza DRAGON = poza lui Marius (#RF5) → `assets/ui/rf/fx_dbeam.webp` (4 cadre, rând + coloană rotită, culoarea dragonului). Urmează #RF6 iconița butonului (prompt trimis), #RF7 ferestrele.
 ## v0.222.0 (2 dec 2026) – RUNE FORGE: explozia BLAST = poza lui Marius (#RF4) → `assets/ui/rf/fx_blast.webp` (8 cadre, blend screen, .52 s). Urmează #RF5 raza dragonului, #RF6 iconița butonului.
 ## v0.221.0 (2 dec 2026) – RUNE FORGE: rama tablei = poza lui Marius (#RF3) → `assets/ui/rf/rf_frame.webp`; tabla în `.rf-wrap` (runele tăiate în interior, rama iese în afară, tabla ~76vw). Urmează #RF4 explozie (trimis), #RF5 raza dragonului.

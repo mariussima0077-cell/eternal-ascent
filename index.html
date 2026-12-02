@@ -251,7 +251,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.225.0';
+window.EA_VER='0.226.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -277,6 +277,7 @@ window.EA_VER='0.225.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5056,6 +5057,12 @@ function rfDot(){ const e=document.getElementById('rfDot'); if(e) e.hidden=!(rfI
 .rf-g.rfc4.rf-blast i,.rf-g.rfc4.rf-dragon i{--hue:hue-rotate(32deg) brightness(1.15)}
 .rf-g.rf-blast i::after,.rf-g.rf-dragon i::after{display:block;content:"";position:absolute;inset:-8%;border-radius:50%;clip-path:none;opacity:1;background:radial-gradient(circle,rgba(255,240,180,.0) 45%,rgba(255,200,80,.45) 60%,rgba(255,160,40,0) 72%);animation:rfaura 1s ease-in-out infinite alternate}
 @keyframes rfaura{to{transform:scale(1.12);opacity:.5}}
+/* v0.226 (#RF7): ferestrele Rune Forge / Relics = poza lui Marius (assets/ui/rf/rf_win.webp 1024x1536), nine-slice 215/100/150/100; titlul stă în placa de sus */
+.rf-card,.rl-pg{background:none!important;box-shadow:none!important;border:solid transparent;border-width:68px 30px 46px;border-image:url(assets/ui/rf/rf_win.webp) 215 100 150 100 fill stretch;padding:4px 10px 8px!important;filter:drop-shadow(0 10px 24px rgba(0,0,0,.75))}
+.rf-card h2,.rl-pg h2{margin:-55px 0 22px!important;font-size:24px!important;line-height:34px!important}
+.rf-card .rf-x,.rl-pg .rf-x{top:-60px!important;right:-2px!important;width:30px;height:30px;font-size:14px}
+.rl-pg{overflow:visible!important;max-height:none!important;margin:64px 0 24px;flex:none}
+.rf:has(.rl-pg){justify-content:flex-start;overflow-y:auto;scrollbar-width:none}
 /* v0.224 (#RF6): butonul RUNE FORGE = poza lui Marius */
 #tabRune{background:url(assets/ui/rf/btn_rune.webp) center/100% no-repeat!important;box-shadow:0 3px 8px rgba(0,0,0,.7)!important}
 #tabRune::before{display:none}
@@ -5075,7 +5082,7 @@ function rfDot(){ const e=document.getElementById('rfDot'); if(e) e.hidden=!(rfI
 .rf{background:url(assets/ui/rf/rf_bg.webp) center/cover no-repeat,#140820}
 .rf::before{background:radial-gradient(ellipse at 50% 55%,rgba(8,3,14,.35),rgba(8,3,14,0) 70%)}
 `; document.head.appendChild(st) })();
-['rune_fire','rune_ice','rune_blood','rune_nature','rune_gold','rune_blast','rune_dragon','rf_bg','rf_frame','fx_blast','fx_dbeam'].forEach(n=>{ const i=new Image(); i.src=`assets/ui/rf/${n}.webp` });   // preîncărcate: fără flash
+['rune_fire','rune_ice','rune_blood','rune_nature','rune_gold','rune_blast','rune_dragon','rf_bg','rf_frame','fx_blast','fx_dbeam','rf_win','btn_rune'].forEach(n=>{ const i=new Image(); i.src=`assets/ui/rf/${n}.webp` });   // preîncărcate: fără flash
 const rfEl=document.createElement('div'); rfEl.className='rf'; rfEl.id='rfscreen'; rfEl.hidden=true; document.body.appendChild(rfEl);
 try{ XS.push(rfEl) }catch(e){}
 let RF=null;

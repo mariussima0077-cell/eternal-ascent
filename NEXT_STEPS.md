@@ -1,3 +1,8 @@
+## v0.205.0 (2 dec 2026) – MOLTEN TITAN nou în Boss Rush
+- #B5 (lovit + moarte) trimis de Claude în ChatGPT → `art/rush/B5_lgolem_death.png` → `art/mon/lgolem_die/` (cut_free AX=440 MON=1 … grid) → `tools/build_mon_sheet.py lgolem walk attack skill die` → `assets/mon_lgolem.webp`. `ENEMY.lgolem` pe grilă (ca magma), MAGMA ERUPTION la 8 s, `MON_OK` + `EA_ASSETS`. Verificat cadru cu cadru în Boss Rush (mers, atac, skill, lovit, moarte → grămadă de pietre).
+- **Metoda nouă pentru poze (fără Marius)**: Claude trimite promptul + referința în ChatGPT (Chrome), apoi copiază poza (F8 → clipboard PNG) și o lipește (Ctrl+V) în pagina GitHub „Upload files” → `art/inbox/` → commit; după `git pull` le mută la locul lor.
+- ⏳ În lucru: conceptele cap. 7 ✅ primite (`art/inbox/82,86,90,95_*_concept.png`) → urmează walk / attack / skill / hit+death (`PROMPTS_CH7.md`).
+
 ## v0.204.0 (2 dec 2026) – scan complet + echilibru + curățenie
 - Marius: „fă un scan … ce mai lipsește” → QA pe telefon simulat (salvare nouă, nivel 150, cap. 7, Boss Rush): 0 erori JS, toate paginile merg.
 - **Echilibru**: `kOf` încă înmulțea monștrii cu sistemele scoase (artefacte, divine, guild, guardians: ×1,9 la cap. 8 … ×9,3 la cap. 50). Măsurat (`/home/claude/qa/bal.js`): FORGE (70 % din max) + Companion Gear dau eroului cam la fel până la cap. ~30 (FORGE ×1,4 cap. 2 → ×3,4 de la cap. 10), apoi se opresc → factorul sistemelor e acum plafonat la `SYS_CAP` = 4,8 (nimic nu se schimbă sub cap. ~30, după cap. 30 monștrii nu mai cresc din sistemele care nu există).

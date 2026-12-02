@@ -42,7 +42,7 @@ Animation, facing LEFT: 1 ready stance · 2 grips the hammer with both hands, ma
 ```
 ✅ #B4 primit (`art/rush/B4_lgolem_skill.png` → `art/mon/lgolem_skill/0-7.png`, scale 1,0). IMPACT = cadrul 6 (index 5).
 
-## #B5 – MOLTEN TITAN HIT + DEATH (trimis 1 dec) – referință `art/ref/B5_lgolem_death_ref.jpg`
+## #B5 – MOLTEN TITAN HIT + DEATH (trimis 1 dec, retrimis de Claude 2 dec – ✅ primit `art/rush/B5_lgolem_death.png` → `art/mon/lgolem_die/`; v0.205.0: MOLTEN TITAN NOU ÎN JOC, `assets/mon_lgolem.webp`) – referință `art/ref/B5_lgolem_death_ref.jpg`
 1536x1024, 4×2 cadre de 384×512, spre STÂNGA: cadrele 1-2 = lovit (`hurt`), 3-8 = moare (`die`): cade pe spate spre DREAPTA și se sfărâmă în pietre răcite.
 ```
 #B5 – MOLTEN TITAN HIT + DEATH – Eternal Ascent. 2D mobile RPG boss sprite sheet, glossy painted dark-fantasy style, exactly the same Molten Titan as in the reference (massive lava golem of dark volcanic rock plates with glowing orange-red magma cracks, burning eyes, red lava crystals on the shoulders and back, gold-bronze armor bands, torn red cloth banner at the waist, giant rock fists, huge molten stone hammer). Same size as the LEFT pose of the reference.

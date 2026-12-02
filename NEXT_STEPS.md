@@ -60,6 +60,14 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 - 1 dec, **v0.140.0: restul skillurilor verificate** (Marius: „vezi și restul de skills”), cu petul și drona la forma 4: MOON CLAW, LUNAR BARRIER, CHAIN SPARK, ARCANE BOLT, OVERDRIVE, INDOMITABLE SHIELD, BURN. Reparat: **raza OVERDRIVE și bolturile dronei treceau peste erou** → acum în spatele lui (`.dbeam`/`.dbolt` z-index 70→61); **petul stătea în fața eroului** (coada peste el) → în spate (`.petw` 63→61); domul de scut se ridica opac → .6 la apariție, .45 la dispariție. Regulile pentru viitor sunt în `CLAUDE.md` („Regulile luptei clare”).
 
+- 2 dec, **v0.165.0: SUGESTIILE DE PE DISCORD (Sisyphus, #suggestions)** – Marius: „le facem pe toate”:
+  1. **Rama pe PC** – pe ecran lat (lățime > 0,8 × înălțime și > 700 px) `index.html` trimite la **`frame.html`**: jocul într-un iframe de telefon (9:19,5) cu ramă aurie, fundal = harta capitolului estompată, titlul în stânga. Iframe-ul = `index.html?framed=1`. `sw.js`: doar `/` → index.html (înainte orice navigare primea index.html). `frame.html` e și în `version.json` (`tools/build.py`).
+  2. **„Merge pe apă”** – pe PC harta (portret) era tăiată pe lățime și eroul ajungea pe lac; rezolvat de rama de la (1) – pe telefon eroul era deja pe drum. (Capitolul 6 = lac înghețat, e gheață, intenționat.)
+  3. **SELECT STAGE** – atingi bara „1-1 / 10” (are ▼) → alegi capitolul ◀ ▶ și orice etapă trecută. Eroul rămâne pe ea (`P_.hold`, pe bară „FARM ↻”) până apeși CONTINUE ▶ (= cea mai bună etapă). `nextBattle`: `P_.hold` are prioritate față de FARM-ul automat.
+  4. **RESOURCE DUNGEON pe niveluri fixe** – „MINE LV. ◀ N ▶” (1 … capitolul maxim, `P_.resLv`, implicit maximul); golemul și recompensele = capitolul ales (`DG.ml`, `dgCh()`), nu mai cresc singure cu progresul.
+  5. **TUTORIAL** – 7 pași la prima pornire (și pentru jucătorii existenți, o dată – `P_.tut`): bun venit, bara de stage, ULT, CHARACTER, DUNGEONS, viteza, AFK. Lumină pe buton + mânuță, SKIP, lupta pe pauză cât e deschis. `tutStart(true)` îl repornește.
+  6. **AFK** – exista deja (fereastra AFK REWARDS, max 6 h) – doar pomenit în tutorial.
+
 ## 🔍 VERIFICAREA REWORK-ULUI (1 dec, Marius: „vezi dacă am omis ceva”)
 Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBILE care n-au fost schimbate deloc de la mutarea din artefact (commit `90e79e7`). Ce e încă VECHI:
 - **Monștrii capitolelor 2-8 + dungeon-uri (~27 tipuri):** lizard, stalker, maw, geode, wolf, igolem, queen, scorp, magma, phoenix, golem, dwarf, cking, crawler, troll, bogking, clizard, vscorp, fwolf, lgolem, demon, pirate, prowler, coral, levi, sover, cart (`*_sheet.webp`). Doar capitolul 1 e nou.

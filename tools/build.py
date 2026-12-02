@@ -12,7 +12,7 @@ i = html.index('<body>') + len('<body>')
 html = html[:i] + '\n' + upd + html[i:]
 open(idx, 'w', encoding='utf-8').write(html)
 h = lambda p: hashlib.sha256(open(os.path.join(ROOT, p), 'rb').read()).hexdigest()[:12]
-files = {'index.html': h('index.html')}
+files = {'index.html': h('index.html'), 'frame.html': h('frame.html')}
 for d, _, fs in os.walk(os.path.join(ROOT, 'assets')):
     for f in sorted(fs):
         p = os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, '/')

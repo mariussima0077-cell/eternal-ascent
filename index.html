@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>html,body{margin:0;padding:0;background:#0b0708}/* v0.85 (1 dec, Marius: „șterge din joc VIP, PASS, ARENA, GUILD”): butoanele scoase. Codul rămâne oprit (salvările nu se pierd). */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><script>/* v0.165: pe ecran lat (PC) jocul se deschide în rama frame.html */try{if(window.top===window.self&&!/[?&]framed/.test(location.search)&&!/frame\.html$/.test(location.pathname)&&innerWidth>innerHeight*.8&&innerWidth>700)location.replace("frame.html")}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>html,body{margin:0;padding:0;background:#0b0708}/* v0.85 (1 dec, Marius: „șterge din joc VIP, PASS, ARENA, GUILD”): butoanele scoase. Codul rămâne oprit (salvările nu se pierd). */
 #sdPass,#sdVip,#tabArena,#tabGuild,#shVip,#evPs{display:none!important}
 /* v0.88 (1 dec, Marius: „șterge LOGIN, QUESTS, SHOP, FAST AFK, GUARDIANS și sistemele lor”) */
 #sdLogin,#sdQuest,#sdShop,#sdFast,#sdGuard,#tbPlusGems,#tbPlusGold,#evLg{display:none!important}
@@ -226,7 +226,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.164.0';
+window.EA_VER='0.165.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -252,6 +252,7 @@ window.EA_VER='0.164.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -1960,6 +1961,38 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .stpill em{font-style:normal;font-weight:900;font-size:10px;letter-spacing:.14em;color:#ffb35a;margin-left:2px}
 .stpill.boss{border-color:#ff7a3a;box-shadow:0 0 12px rgba(255,90,20,.7)}.stpill.boss em{color:#ff6a3a}
 .stpill:empty,.game.indg .stpill{display:none}
+.tut{position:fixed;inset:0;z-index:2000;cursor:pointer;font-family:var(--display);color:#fff3cf}
+.tut-dim{position:absolute;inset:0;background:rgba(4,2,10,.72)}
+.tut-hole{position:absolute;box-shadow:0 0 0 9999px rgba(4,2,10,.72),0 0 0 3px #ffd36a,0 0 24px 6px rgba(255,211,106,.7);animation:tutp 1.2s ease-in-out infinite}
+@keyframes tutp{50%{box-shadow:0 0 0 9999px rgba(4,2,10,.72),0 0 0 5px #ffd36a,0 0 34px 10px rgba(255,211,106,.9)}}
+.tut-hand{position:absolute;font-size:30px;font-style:normal;filter:drop-shadow(0 2px 4px #000);animation:tuth .8s ease-in-out infinite alternate}
+.tut-hand.up{transform:rotate(180deg);animation-name:tuthu}
+@keyframes tuth{to{translate:0 -10px}}@keyframes tuthu{to{translate:0 10px}}
+.tut-box{position:absolute;left:50%;transform:translateX(-50%);width:min(86vw,330px);box-sizing:border-box;padding:14px 16px 10px;border-radius:14px;text-align:center;
+  background:linear-gradient(180deg,rgba(40,22,70,.97),rgba(14,8,28,.97));box-shadow:0 0 0 2px #c9973f,0 0 0 4px #2a1606,0 8px 30px rgba(0,0,0,.7);animation:pagein .25s ease-out}
+.tut-box b{display:block;font-size:18px;letter-spacing:.12em;color:#ffd36a;margin-bottom:6px}
+.tut-box p{margin:0 0 8px;font:600 14px/1.45 var(--body,serif);color:#efe8ff}.tut-box p em{font-style:normal;color:#ffd36a}
+.tut-box small{font-size:10px;letter-spacing:.12em;opacity:.6}
+.tut-skip{position:absolute;right:12px;top:calc(var(--sat,0px) + 120px);padding:6px 12px;border-radius:16px;border:1.5px solid #c9973f;background:rgba(20,10,30,.85);color:#fff3cf;font:800 12px var(--display);letter-spacing:.1em;cursor:pointer}
+.game:not(.indg) .stpill{pointer-events:auto;cursor:pointer}
+.game:not(.indg) .stpill::after{content:"▼";font-size:9px;color:#ffd36a;margin-left:4px;align-self:center}
+.stpill.farm em{color:#7dff9a}
+.ss{position:relative;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .47));min-height:min(100dvh,640px);box-sizing:border-box;padding:22px 16px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;
+  background:linear-gradient(180deg,rgba(10,6,20,.55),rgba(10,6,20,.92) 45%),var(--map) center top/cover no-repeat;border:2px solid #c9973f;border-radius:14px;box-shadow:0 0 0 3px #2a1606,0 0 30px rgba(170,90,255,.35);font-family:var(--display);color:#fff3cf;animation:pagein .25s ease-out}
+.ss-title{font-size:24px;letter-spacing:.14em;background:linear-gradient(180deg,#fff6dc,#f0cf86 55%,#c9973f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a0604)}
+.ss-x{position:absolute;right:10px;top:12px;width:34px;height:34px;border-radius:50%;border:2px solid #c9973f;background:#3a0a10;color:#ffe9d0;font:900 16px/1 sans-serif;cursor:pointer}
+.ss-ch{display:flex;align-items:center;gap:12px;width:100%;justify-content:space-between;padding:8px 10px;box-sizing:border-box;border-radius:30px;background:linear-gradient(180deg,rgba(40,22,70,.92),rgba(14,8,28,.92));box-shadow:0 0 0 2px #c9973f}
+.ss-ch div{display:grid;text-align:center}.ss-ch b{font-size:18px;letter-spacing:.1em}.ss-ch small{font-size:11px;color:#e8c27a;letter-spacing:.08em}
+.ss .d3-lb{width:36px;height:36px;border-radius:50%;border:0;padding:0;font:900 15px/1 sans-serif;color:#2a1606;cursor:pointer;background:radial-gradient(circle at 40% 35%,#fff0c0,#e8c27a 50%,#8a6424);box-shadow:0 2px 0 #4a2e0a}
+.ss .d3-lb:disabled{opacity:.35;cursor:default}
+.ss-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-height:46dvh;overflow-y:auto;padding:4px}
+.ss-st{position:relative;aspect-ratio:1;border-radius:10px;border:2px solid #6b4a1a;background:linear-gradient(180deg,#3a2a14,#1c140a);color:#fff3cf;font:800 13px var(--display);cursor:pointer;display:grid;place-items:center;padding:0}
+.ss-st.done{border-color:#c9973f}.ss-st.next{border-color:#7dff9a;box-shadow:0 0 10px rgba(125,255,154,.6)}
+.ss-st.lock{opacity:.45;cursor:default}.ss-st.cur{background:linear-gradient(180deg,#6a3a9a,#2a1446);box-shadow:0 0 0 2px #ffd36a,0 0 12px rgba(255,211,106,.8)}
+.ss-st.boss{border-color:#ff6a3a}.ss-st i{position:absolute;bottom:2px;left:0;right:0;font:900 8px sans-serif;font-style:normal;letter-spacing:.08em;color:#ff8a5a}
+.ss-st.mini i{color:#ffd36a;font-size:10px;bottom:1px}
+.ss-hint{margin:0;font:600 12px/1.4 var(--body,serif);color:#e8e2ff;text-align:center}.ss-hint em{font-style:normal;color:#7dff9a}
+.ss-go{margin-top:auto;padding:12px 26px;border-radius:12px;border:2px solid #fff0c0;font:900 16px var(--display);letter-spacing:.1em;color:#2a1606;cursor:pointer;background:linear-gradient(180deg,#ffe48a,#e0a63a 55%,#a8701c);box-shadow:0 3px 0 #5a3a0a,0 0 16px rgba(255,200,80,.5)}
 .game:not(.indg){--tabh:34px}
 /* Boss Rush kill streak banners */
 .killban{position:absolute;left:50%;top:29%;z-index:40;width:min(58vw,300px);translate:-50% 0;pointer-events:none;animation:kbIn .45s cubic-bezier(.2,1.5,.4,1) both;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
@@ -2998,6 +3031,12 @@ button.ex-slot{cursor:pointer}
 .dg3 .d3-name{left:8%;top:57%;width:84%;height:5%;font-weight:900;font-size:6cqw;letter-spacing:.1em;color:#fff3cf;text-shadow:0 0 2cqw rgba(170,90,255,.9),0 .5cqw .6cqw #000,0 0 3cqw #000}
 .dg3 .d3-info{left:10%;top:67.5%;width:80%;height:10.5%;font-weight:700;font-size:3.8cqw;line-height:1.35;color:#e8e2ff;white-space:normal}
 .dg3 .d3-info em,.dg3 .d3-sm em{font-style:normal;color:#ffd36a}.dg3 .d3-sm .no{color:#ff8a7a}
+.dg3 .d3-lv{left:18%;top:50%;width:64%;height:5.4%;gap:3cqw;font-weight:900;font-size:4.6cqw;letter-spacing:.08em;color:#fff3cf;border-radius:6cqw;
+  background:linear-gradient(180deg,rgba(40,22,70,.92),rgba(14,8,28,.92));box-shadow:0 0 0 .5cqw #c9973f,0 0 3cqw rgba(170,90,255,.6)}
+.dg3 .d3-lv em{font-style:normal;color:#ffd36a}.dg3 .d3-lv small{font-size:3.2cqw;opacity:.7}
+.dg3 .d3-lb{width:9cqw;height:9cqw;border-radius:50%;border:0;padding:0;font:900 4cqw/1 sans-serif;color:#2a1606;cursor:pointer;
+  background:radial-gradient(circle at 40% 35%,#fff0c0,#e8c27a 50%,#8a6424);box-shadow:0 .6cqw 0 #4a2e0a}
+.dg3 .d3-lb:disabled{opacity:.35;cursor:default}
 .dg3 .d3-sm{left:9%;top:81.6%;width:82%;height:3.8%;font-weight:800;font-size:3.6cqw;color:#cfe3ff;white-space:nowrap}
 .dg3 .d3-go{left:23.5%;top:89%;width:53%;height:5.5%;border-radius:2cqw;background:none;box-shadow:none;font-weight:900;font-size:5cqw;letter-spacing:.08em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)}
 </style>
@@ -3165,6 +3204,7 @@ button.ex-slot{cursor:pointer}
 <div class="xscreen pskscreen" id="pskscreen" hidden role="dialog" aria-modal="true" aria-label="Pet skills"><div class="pskw" id="pskBox"></div></div>
 <div class="xscreen bagscreen" id="bagscreen" hidden role="dialog" aria-modal="true" aria-label="Bag"><div class="bg3" id="bagBox"></div></div>
 <div class="xscreen newsscreen" id="newsscreen" hidden role="dialog" aria-modal="true" aria-label="News"><div class="nw uimg u-news_bg" id="nwBox"><div class="nw-body" id="nwBody"></div><button class="xbtn" id="nwX" aria-label="Close">✕</button></div></div>
+<div class="xscreen stselscreen" id="stselscreen" hidden role="dialog" aria-modal="true" aria-label="Select stage"><div class="ss" id="ssBox"></div></div>
 <div class="xscreen dgscreen" id="dgscreen" hidden role="dialog" aria-modal="true" aria-label="Dungeons"><div class="dg uimg u-dg_bg" id="dgBox"></div></div>
 <div class="xscreen awkscreen" id="awkscreen" hidden role="dialog" aria-modal="true" aria-label="Awakening"><div class="awk uimg u-awk2_bg" id="awkBox"></div></div>
 <div class="xscreen expscreen" id="expscreen" hidden role="dialog" aria-modal="true" aria-label="Expeditions"><div class="nw ex uimg u-exp_bg" id="expBox"></div></div>
@@ -3798,7 +3838,7 @@ function nextBattle(won,retry){
   if(won){ const p=posOf(battle), first=battle>=(P_.best||1); reward(p.st,p.ch,first); if(p.st===p.len&&first) giveChest(p.ch) }
   if(won){ const p=posOf(battle); FARM.win(p) } else if(retry==='lost') FARM.lost();
   const go=()=>{ if(!retry) battle++;
-    battle=FARM.pick(battle,retry); if(battle>totalStages()){ battle=totalStages(); if(!P_.allDone){ P_.allDone=1; toast('ALL 50 CHAPTERS CONQUERED!') } }
+    battle=P_.hold?P_.hold:FARM.pick(battle,retry); if(battle>totalStages()){ battle=totalStages(); if(!P_.allDone){ P_.allDone=1; toast('ALL 50 CHAPTERS CONQUERED!') } }
     const {ch:chapter,st:stage,len}=posOf(battle), CHD=chapterOf(chapter);
     const f=FIELDS.find(x=>x.id===stageFieldOf(chapter,stage))||FIELDS[0]; if(run&&current&&current.img!==f.img) fieldFade(); buildField(f);
     if(!P_.ult) P_.ult={c:0,auto:false,ch:0};
@@ -4544,16 +4584,65 @@ function microShake(){ if(!S.shake) return; const e=document.getElementById('sce
 const SLOWMO=.72;      // v52: the whole fight runs at 72% speed so every attack and skill can be seen
 function loop(now){ if(gameEl.hidden){loopOn=false;C.last=0;return}
   const dt=Math.min((now-(C.last||now))/1000,.05); C.last=now;
-  if(wrapEl.hidden && cscreen.hidden && petscreen.hidden && !xOpen()) combatStep(dt*SLOWMO*(window.__v61?vipSpeedNow():1));   // v52: slight slow motion   // pause the fight while a panel or page is open
+  if(wrapEl.hidden && cscreen.hidden && petscreen.hidden && !xOpen() && !tutEl) combatStep(dt*SLOWMO*(window.__v61?vipSpeedNow():1));   // v52: slight slow motion   // pause the fight while a panel or page is open
   requestAnimationFrame(loop)}
+/* v0.165 (Discord, Sisyphus: „we need some tutorials… would make it easier to navigate”): ghid scurt, o singură dată (P_.tut).
+   Atingi oriunde → pasul următor; SKIP îl închide. Lupta stă pe pauză cât e deschis. */
+const TUT=[
+  {t:'WELCOME, HERO!',d:'Your hero fights <em>by himself</em>. Watch him clear the waves – stronger gear and levels take you further.'},
+  {el:'stPill',t:'STAGES',d:'Tap the stage bar to <em>pick any stage you already beat</em> and farm it. CONTINUE takes you back to your best stage.'},
+  {el:'ultBtn',t:'ULTIMATE',d:'When the bar is full, tap <em>ULT</em> to call the dragon: DRAGON\'S INFERNO burns every monster.'},
+  {el:'tabChar',t:'CHARACTER',d:'Your <em>gear</em>, stats, <em>pets</em>, <em>drones</em> and bag. Better items equip themselves (AUTO in the bag).'},
+  {el:'tabDung',t:'DUNGEONS',d:'<em>Eternal Spire</em>, <em>Boss Rush</em> and the <em>Resource Dungeon</em> – pick a mine level to farm Pet Essence and Drone Gears.'},
+  {el:'spdChip',t:'SPEED',d:'Switch the fight between <em>×1</em> and <em>×2</em>.'},
+  {t:'AFK REWARDS',d:'Even when the game is closed your hero keeps fighting: come back for <em>gold, XP and items</em> (up to 6 h).'}];
+let tutI=-1, tutEl=null;
+function tutStart(force){ if(!force&&(P_.tut||DG)) return; if(!force&&(xOpen()||!wrapEl.hidden||switching)){ setTimeout(()=>tutStart(),2500); return }
+  tutI=0; tutEl=document.createElement('div'); tutEl.className='tut'; tutEl.setAttribute('role','dialog'); tutEl.setAttribute('aria-label','Tutorial');
+  document.body.appendChild(tutEl); tutEl.onclick=e=>{ if(e.target.closest('.tut-skip')) return tutEnd(); sfxClick(); tutI++; tutShow() }; tutShow() }
+function tutShow(){ while(tutI<TUT.length&&TUT[tutI].el){ const e=document.getElementById(TUT[tutI].el), r=e&&e.getBoundingClientRect(); if(r&&r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden') break; tutI++ }
+  if(tutI>=TUT.length) return tutEnd();
+  const T=TUT[tutI], e=T.el&&document.getElementById(T.el), r=e?e.getBoundingClientRect():null, H=innerHeight, W=innerWidth;
+  let hole='', hand='', box;
+  if(r){ const pad=8, cx=r.left+r.width/2, cy=r.top+r.height/2; let rr;
+    const hw=r.width/2+pad, hh=r.height/2+pad; rr=hh; hole=`<i class="tut-hole" style="left:${cx-hw}px;top:${cy-hh}px;width:${hw*2}px;height:${hh*2}px;border-radius:${Math.min(hw,hh)}px"></i>`;
+    const up=cy>H/2; hand=`<i class="tut-hand ${up?'up':''}" style="left:${cx-14}px;top:${up?cy-rr-46:cy+rr+6}px">👆</i>`;
+    box=up?`bottom:${H-(cy-rr)+56}px`:`top:${cy+rr+60}px` } else box=`top:${H*.32}px`;
+  tutEl.innerHTML=`${r?hole:'<i class="tut-dim"></i>'}${hand}<div class="tut-box" style="${box}"><b>${T.t}</b><p>${T.d}</p><small>${tutI+1} / ${TUT.length} · tap to continue</small></div><button class="tut-skip">SKIP ✕</button>` }
+function tutEnd(){ P_.tut=1; saveP(); if(tutEl){ tutEl.remove(); tutEl=null } tutI=-1 }
 function enterGame(){
   if(P_.chest){ P_.chests=(P_.chests||[]).concat([{type:'chapter',title:`Chapter ${P_.chest.ch} Chest`,ch:P_.chest.ch,t:P_.chest.r,tries:P_.chest.tries}]); P_.chest=null }
   if((P_.chests||[]).length) setTimeout(openAllChests,900);   // v55: boxes from old saves open by themselves (no boxes any more)
-  setTimeout(afkCheck,1300);
+  setTimeout(afkCheck,1300); setTimeout(tutStart,2600);
   gameEl.hidden=false; document.body.classList.add('ingame'); veil.classList.add('on'); applyMusic(); renderTop(false); petSync(); if(!petOn()&&(P_.wins||0)>=1) setTimeout(tryPetUnlock,1800); droneSync(); if(!droneOn()) setTimeout(tryDroneUnlock,2600);
   requestAnimationFrame(()=>{ battle=Math.max(0,P_.battle-1); switching=false; nextBattle(); if(!loopOn){loopOn=true;requestAnimationFrame(loop)} });
 }
 function leaveGame(){ gameEl.hidden=true; document.body.classList.remove('ingame'); C.state='idle'; }
+/* v0.165 (Discord, Sisyphus: „we need stage selection, for farming”): atingi bara 1-1 / 10 → SELECT STAGE.
+   Orice etapă deja trecută se poate juca din nou: eroul rămâne pe ea (FARM ↻) până apeși CONTINUE. Prima trecere = recompensa mare, farm = recompensa normală. */
+const stselscreen=document.getElementById('stselscreen'), ssBox=document.getElementById('ssBox'); let ssCh=0;
+function bestCh(){ return posOf(Math.max(1,P_.best||1)).ch }
+function openStageSel(){ if(DG||switching||gameEl.classList.contains('indg')) return; sfxClick(); ssCh=posOf(Math.max(1,battle)).ch; xShow(stselscreen); renderStageSel() }
+function renderStageSel(){ const mx=bestCh(), ch=Math.max(1,Math.min(mx,ssCh)), CHD=chapterOf(ch), len=chLen(ch), s0=chStart(ch), best=P_.best||1, cur=battle;
+  const f=FIELDS.find(x=>x.id===stageFieldOf(ch,1))||FIELDS[0];
+  ssBox.style.setProperty('--map',`url(${f.img})`);
+  ssBox.innerHTML=`<b class="ss-title">SELECT STAGE</b><button class="ss-x" id="ssX" aria-label="Close">✕</button>
+    <div class="ss-ch"><button class="d3-lb" id="ssPrev" aria-label="Previous chapter" ${ch<=1?'disabled':''}>◀</button>
+      <div><b>CHAPTER ${ch}</b><small>${CHD.title||'The Village'}</small></div>
+      <button class="d3-lb" id="ssNext" aria-label="Next chapter" ${ch>=mx?'disabled':''}>▶</button></div>
+    <div class="ss-grid">${Array.from({length:len},(_,i)=>{ const b=s0+i+1, st=i+1, rk=stageRank(ch,st), ok=b<=best;
+      return `<button class="ss-st ${b<best?'done':b===best?'next':'lock'} ${rk} ${b===cur?'cur':''}" data-b="${b}" ${ok?'':'disabled'} aria-label="Stage ${ch}-${st}">${ok?`${ch}-${st}`:'🔒'}${rk==='boss'?'<i>BOSS</i>':rk==='mini'?'<i>★</i>':''}</button>` }).join('')}</div>
+    <p class="ss-hint">Beaten stages can be replayed to <em>farm</em> gold, XP and items. The hero stays there until you press CONTINUE.</p>
+    <button class="ss-go" id="ssGo">CONTINUE ▶ ${posOf(best).ch}-${posOf(best).st}</button>`;
+  document.getElementById('ssX').onclick=()=>{ sfxClick(); xHide(stselscreen) };
+  document.getElementById('ssPrev').onclick=()=>{ sfxClick(); ssCh=ch-1; renderStageSel() };
+  document.getElementById('ssNext').onclick=()=>{ sfxClick(); ssCh=ch+1; renderStageSel() };
+  ssBox.querySelectorAll('.ss-st[data-b]').forEach(e=>e.onclick=()=>playStage(+e.dataset.b));
+  document.getElementById('ssGo').onclick=()=>playStage(P_.best||1) }
+function playStage(b){ if(DG||switching) return; sfxStart(); b=Math.max(1,Math.min(b,P_.best||1,totalStages()));
+  P_.hold=b<(P_.best||1)?b:0; if(P_.farm){ P_.farm.at=0; P_.farm.wins=0; P_.farm.lose=0 } xHide(stselscreen);
+  battle=b; nextBattle(false,true) }
+document.getElementById('stPill').onclick=openStageSel;
 document.getElementById('btnSkip').onclick=()=>{sfxClick();nextBattle()};
 document.getElementById('btnChap').onclick=()=>{ if(switching) return; sfxClick();
   const ch=posOf(Math.max(battle,1)).ch, next=Math.min(CH_MAX,ch+1);
@@ -4884,7 +4973,7 @@ const stageBar=document.getElementById('stagebar'), stNodes=document.getElementB
 let heat=.1;
 function renderStage(ch,st){
   const len=chLen(ch), rk=stageRank(ch,st), pl=document.getElementById('stPill');
-  if(pl){ const fm=FARM.on()&&chStart(ch)+st<P_.farm.at; pl.className='stpill '+rk+(fm?' farm':''); pl.innerHTML=`<b>${ch}-${st}</b><span>/ ${len}</span>${fm?`<em>FARMING ${Math.min(FARM.need,P_.farm.wins+1)}/${FARM.need}</em>`:rk==='boss'?'<em>BOSS</em>':rk==='mini'?'<em>GUARDIAN</em>':''}` }
+  if(pl){ const fm=FARM.on()&&chStart(ch)+st<P_.farm.at; let hd=false; try{ hd=!!P_.hold }catch(e){} pl.className='stpill '+rk+(fm||hd?' farm':''); pl.innerHTML=`<b>${ch}-${st}</b><span>/ ${len}</span>${hd?'<em>FARM ↻</em>':fm?`<em>FARMING ${Math.min(FARM.need,P_.farm.wins+1)}/${FARM.need}</em>`:rk==='boss'?'<em>BOSS</em>':rk==='mini'?'<em>GUARDIAN</em>':''}` }
   stageBar.classList.remove('dgmode'); stageBar.classList.add('story');
   heat=Math.min(1,st/len); if(rk!=='normal') heat=1; stageBar.style.setProperty('--heat',heat.toFixed(2));
   stageBar.classList.toggle('boss',rk==='boss');
@@ -5498,7 +5587,7 @@ if(P_.pe==null) P_.pe=0;
 petSync();
 
 /* ===================== v47: full-screen pages ===================== */
-const XS=['bagscreen','newsscreen','dgscreen','spirescreen','itemscreen','pskscreen','dgrscreen'].map(id=>document.getElementById(id));
+const XS=['stselscreen','bagscreen','newsscreen','dgscreen','spirescreen','itemscreen','pskscreen','dgrscreen'].map(id=>document.getElementById(id));
 function xOpen(){ for(const e of XS) if(!e.hidden) return true; return false }
 function xShow(e){ e.hidden=false; document.body.classList.add('charopen') }
 function xHide(e){ e.hidden=true; if(!xOpen()&&cscreen.hidden&&petscreen.hidden) document.body.classList.remove('charopen') }
@@ -5657,6 +5746,11 @@ function openPetSkills(){ const f=P_.pet.f, Y=[333,514,696,877,1059,1240].map(y=
 const dgscreen=document.getElementById('dgscreen'), dgBox=document.getElementById('dgBox'), spirescreen=document.getElementById('spirescreen'), spBox=document.getElementById('spBox');
 const DG_TRIES=3, RUSH_K=[.55,.14];
 let DG=null, dgTab='spire';
+/* v0.165 (Discord, Sisyphus: „resources dg gets harder as we get stronger”): Resource Dungeon pe NIVELURI FIXE –
+   MINE LV. 1…capitolul maxim atins; jucătorul alege nivelul (golemul + recompensele = capitolul acela), nu mai urcă singur cu progresul. */
+function resMax(){ return Math.max(1,storyCh()) }
+function resLv(){ const m=resMax(); let l=P_.resLv|0; if(l<1||l>m) l=m; return l }
+function dgCh(){ return DG&&DG.kind==='res'&&DG.ml?DG.ml:storyCh() }
 function dgDay(){ const t=todayKey(); if(!P_.dgd||P_.dgd.d!==t) P_.dgd={d:t,rush:0,res:0}; return P_.dgd }
 function storyCh(){ return posOf(Math.max(P_.best||1,P_.battle||1,battle||1)).ch }   // furthest chapter reached
 function dgPool(){ const ch=storyCh(), real=CHAPTERS.filter(c=>c.n<=ch); return real.length?real:[CHAPTERS[0]] }
@@ -5669,14 +5763,16 @@ function renderDungeons(){ const day=dgDay(), left=k=>Math.max(0,DG_TRIES-day[k]
       sm:`Best floor <em>${b}</em> / ${SPIRE_MAX}`,go:b>=SPIRE_MAX?'CONQUERED':`ENTER FLOOR ${Math.min(b+1,SPIRE_MAX)}`},
     rush:{map:'map_rush.jpg',t:'BOSS RUSH',d:`Bosses one after another. Your HP <em>carries over</em> between fights – how far can you go?`,
       sm:`Best <em>${P_.rush||0}</em>/${RUSH_MAX} · Start ${rushCp()+1} · Entries <span class="${left('rush')?'':'no'}">${left('rush')}/${DG_TRIES}</span>`,go:'ENTER'},
-    res:{map:'map_resdg.jpg',t:'RESOURCE DUNGEON',d:`Beat <em>5 waves</em> and the golem for gold, XP, Pet Essence and Drone Gears.`,
+    res:{map:'map_resdg.jpg',t:'RESOURCE DUNGEON',d:`Pick a <em>mine level</em>: low = easy farm, high = bigger rewards. Gold, XP, Pet Essence and Drone Gears.`,
       sm:`Best golem <em>Lv.${P_.resBest||0}</em> · Entries <span class="${left('res')?'':'no'}">${left('res')}/${DG_TRIES}</span>`,go:'ENTER'}}[dgTab];
   dgBox.className='dg3'; dgBox.style.setProperty('--map',`url(assets/${D.map})`);
   dgBox.innerHTML=`<b class="d3t d3-title">DUNGEONS</b><button class="hit3 d3-x" id="dgX" aria-label="Close"></button>
     ${T.map(([k,n],i)=>`<button class="hit3 d3t d3-tab ${dgTab===k?'on':''}" data-dg="${k}" style="left:${[4.5,36,68][i]}%" aria-pressed="${dgTab===k}">${n}</button>`).join('')}
     <b class="d3t d3-name">${D.t}</b>
     <div class="d3t d3-info"><span>${D.d}</span></div><div class="d3t d3-sm"><span>${D.sm}</span></div>
+    ${dgTab==='res'?`<div class="d3t d3-lv"><button class="d3-lb" data-rl="-1" aria-label="Lower mine level" ${resLv()<=1?'disabled':''}>◀</button><span>MINE LV. <em>${resLv()}</em><small> / ${resMax()}</small></span><button class="d3-lb" data-rl="1" aria-label="Higher mine level" ${resLv()>=resMax()?'disabled':''}>▶</button></div>`:''}
     <button class="hit3 d3t d3-go" id="dgEnter">${D.go}</button>`;
+  dgBox.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{ sfxClick(); P_.resLv=Math.max(1,Math.min(resMax(),resLv()+(+b.dataset.rl))); saveP(); renderDungeons() });
   dgBox.querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>{ sfxClick(); dgTab=b.dataset.dg; renderDungeons() });
   document.getElementById('dgX').onclick=()=>{ sfxClick(); xHide(dgscreen) };
   document.getElementById('dgEnter').onclick=()=>{ sfxStart();
@@ -5716,7 +5812,7 @@ function dgStart(kind){ if(kind==='spire'&&(P_.spire||0)>=SPIRE_MAX){ toast('You
   if(switching) return;
   if(kind!=='spire'){ dgDay()[kind]++; }
   if(kind==='rush'&&(P_.rush||0)>=RUSH_MAX){ toast('Boss Rush complete: all 500 stages!'); return }
-  DG={kind,n:kind==='rush'?rushCp():0,floor:(P_.spire||0)+1,hp:null,earn:{xp:0,gold:0,stones:0,es:0,pe:0,gems:0,dg:0,ac:0},rl:1,rd:0,rt:0}; saveP();
+  DG={kind,ml:kind==='res'?resLv():0,n:kind==='rush'?rushCp():0,floor:(P_.spire||0)+1,hp:null,earn:{xp:0,gold:0,stones:0,es:0,pe:0,gems:0,dg:0,ac:0},rl:1,rd:0,rt:0}; saveP();
   gameEl.classList.add('indg'); gameEl.classList.toggle('resdg',kind==='res'); resBarUI(); dgNext(true,true) }
 const SPIRE_MAX=500, RUSH_MAX=500;   // v53: Boss Rush ends at stage 500 (checkpoint every 10 stages)
 const RUSH_BOSSES=[{type:'lgolem',hp:5.2,atk:1.9,tag:'MOLTEN TITAN'},{type:'demon',hp:4.8,atk:2.1,tag:'MALZAREK, THE VOID LORD'},{type:'pirate',hp:5,atk:2,tag:'CAPTAIN DREADTIDE'}];
@@ -5736,18 +5832,18 @@ function dgSpec(){ if(DG.sp) return DG.sp; const pool=dgPool(), ch=storyCh(), K=
     return {field:'rush',k:BAL.rushK*kOf(i/10),list:[...mins,{...b,scale:1,rank:'boss'}],keepHp:DG.hp,label:`Boss Rush · Stage ${i+1}/${RUSH_MAX}`} }
   // v55 Resource Dungeon: ONE Treasure Golem with endless HP. Damage fills the bar at the top; every full bar he levels up
   // (much stronger, more loot). He also gets angrier every second, so the run always ends.
-  return {field:'resdg',k:BAL.resK*K,list:[{type:'cart',scale:1,hp:2.6,atk:.8,rank:'boss',inf:1,tag:'TREASURE GOLEM'}],label:`Treasure Mine · Golem Lv.${DG.rl||1}`} }
+  return {field:'resdg',k:BAL.resK*stageK(DG.ml||ch,1),list:[{type:'cart',scale:1,hp:2.6,atk:.8,rank:'boss',inf:1,tag:'TREASURE GOLEM'}],label:`Mine Lv.${DG.ml||ch} · Golem Lv.${DG.rl||1}`} }
 const RES_NEED=1.5, RES_ATK=1.6, RES_ENR=1.03;   // per level: bar size x1.32, golem damage x1.5 · per second: damage x1.03
 function resNeed(L){ return (DG&&DG.need0||1)*Math.pow(RES_NEED,L-1) }
 function resLvGift(L,ch){ const cs=incOf(ch-1), u=L, cc=1+.15*(ch-1), cp=1+.3*(ch-1);   // level L of the golem gives L "units"
   return {xp:Math.round(50*cs*u),gold:Math.round(22*cs*u),es:Math.round(2*cc*u),pe:Math.round(9*cp*u),dg:Math.round(6.5*cp*u),stones:L%3===0?Math.max(1,Math.round(Math.pow(1.3,ch-1))):0} }
 function resDmg(t,dmg){ const d=DG; if(!d||d.kind!=='res') return; d.rl=d.rl||1; d.rd=(d.rd||0)+dmg; let up=0;
-  while(d.rd>=resNeed(d.rl) && up<20){ d.rd-=resNeed(d.rl); addRes(resLvGift(d.rl,storyCh()),d.earn); d.rl++; up++ }
+  while(d.rd>=resNeed(d.rl) && up<20){ d.rd-=resNeed(d.rl); addRes(resLvGift(d.rl,dgCh()),d.earn); d.rl++; up++ }
   if(up){ t.sc=Math.min(1.35,1+.035*(d.rl-1)); t.atk=t.atk0*Math.pow(RES_ATK,d.rl-1)*Math.pow(RES_ENR,d.rt||0); if(t.T.skill) t.skillT=Math.min(t.skillT||0,0);
     if(d.rl>(P_.resBest||0)) P_.resBest=d.rl; saveP(); renderTop(true);
     popup('GOLEM LV.'+d.rl+'!','enemy',t.x+t.el.offsetWidth/2,topOf(t.el)+10); sfxStart(); shakeField(); t.el.classList.add('enr');
     const b=document.getElementById('resBar'); b.classList.remove('up'); void b.offsetWidth; b.classList.add('up');
-    document.getElementById('stTitle').textContent=`Treasure Mine · Golem Lv.${d.rl}` }
+    document.getElementById('stTitle').textContent=`Mine Lv.${d.ml||1} · Golem Lv.${d.rl}` }
   resBarUI() }
 function resStep(dt){ const d=DG; if(C.state!=='fight') return; d.rt=(d.rt||0)+dt; const g=C.gobs.find(x=>x.inf&&!x.dead); if(!g) return;
   g.atk=g.atk0*Math.pow(RES_ATK,(d.rl||1)-1)*Math.pow(RES_ENR,d.rt) }
@@ -5782,7 +5878,7 @@ function dgCleared(){ const d=DG, ch=storyCh(); if(d.sp){ dgEnd(true); return }
     if(d.n>=RUSH_MAX){ toast('BOSS RUSH COMPLETE: 500 STAGES!'); setTimeout(()=>{ if(DG===d) dgEnd(true) },900) }
     if(d.n%3===0) addRes(resGift(BOX_K,ch),d.earn); return }
   d.n++; if(d.n>=5) dgEnd(true) }
-function dgLoot(t){ const d=DG, ch=storyCh(), rank=t.rank||'normal'; if(d.sp) return;
+function dgLoot(t){ const d=DG, ch=dgCh(), rank=t.rank||'normal'; if(d.sp) return;
   const cs=d.kind==='spire'?incOf((d.floor-1)/10):d.kind==='rush'?incOf(Math.max(ch-1,d.n/10)):incOf(ch-1), mul=d.kind==='res'?(t.type==='cart'?6:2.2):d.kind==='rush'?(rank==='boss'?1.5:.6):1;
   const base={normal:[20,12],mini:[200,120],boss:[600,400],minion:[6,3]}[rank];
   const xp=Math.round(base[0]*cs*mul); let gold=Math.round(base[1]*cs*mul);
@@ -5806,7 +5902,7 @@ function dgLoot(t){ const d=DG, ch=storyCh(), rank=t.rank||'normal'; if(d.sp) re
 function dgEnd(ok,left){ const d=DG; if(!d) return; if(d.sp) return sysEnd(d,ok,left); DG=null; C.state='switch'; gameEl.classList.remove('indg','resdg'); document.getElementById('tele').classList.remove('on');
   const ch=storyCh();
   if(d.kind==='rush'){ if(d.n>(P_.rush||0)) P_.rush=d.n }
-  if(d.kind==='res'&&d.rd>0&&d.need0){ const f=Math.min(1,d.rd/resNeed(d.rl||1)), g=resLvGift(d.rl||1,ch), part={}; for(const k in g) part[k]=Math.floor(g[k]*f); addRes(part,d.earn) }   // v55: the unfinished bar still pays its share
+  if(d.kind==='res'&&d.rd>0&&d.need0){ const f=Math.min(1,d.rd/resNeed(d.rl||1)), g=resLvGift(d.rl||1,d.ml||ch), part={}; for(const k in g) part[k]=Math.floor(g[k]*f); addRes(part,d.earn) }   // v55: the unfinished bar still pays its share
   saveP(); renderTop(true);
   const E=d.earn, title={spire:'ETERNAL SPIRE',rush:'BOSS RUSH',res:'RESOURCE DUNGEON'}[d.kind];
   const head=d.kind==='spire'?`Highest floor: <b>${P_.spire||0}</b>`:d.kind==='rush'?`Bosses defeated: <b>${d.n}</b> · Best: <b>${P_.rush||0}</b>`:`Golem level reached: <b>${d.rl||1}</b> · Best: <b>${P_.resBest||1}</b>`;

@@ -8,7 +8,7 @@ self.addEventListener('fetch', e => {
   if (u.pathname.endsWith('/version.json') || u.search.indexOf('fresh=') >= 0) return;
   const base = self.registration.scope;
   let key = u.href.split('?')[0].split('#')[0];
-  if (e.request.mode === 'navigate' || key === base) key = base + 'index.html';
+  if (key === base) key = base + 'index.html';   // v0.165: frame.html (rama de PC) are cheia ei
   e.respondWith(caches.open('ea').then(c => c.match(key).then(r => r || fetch(e.request).then(n => {
     if (n.ok && n.type === 'basic') c.put(key, n.clone());
     return n;

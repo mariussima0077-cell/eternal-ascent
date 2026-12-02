@@ -20,3 +20,6 @@ Pe negru #000000 (efect de lumină, se pune cu blend screen). → `assets/ui/rf/
 
 ## #RF5 – DRAGON FIRE BEAM (4 cadre) – 1536x1024, 4 rânduri de 1536x256 – referință `art/ref/RF5_beam_ref.png`
 Pe negru. Raza orizontală a dragonului (rând); pe coloană se rotește 90° din cod; culoarea se schimbă cu `--drgf`. → `assets/ui/rf/fx_dbeam.webp`.
+
+## #RF6 – ICONIȚA BUTONULUI RUNE FORGE – 1024x1024, pe verde – referință `art/ref/RF6_icon_ref.png`
+Rotundă, ca CHARACTER / DUNGEONS / RANKING din bara de jos (fără text). → `assets/ui/rf/btn_rune.webp`.

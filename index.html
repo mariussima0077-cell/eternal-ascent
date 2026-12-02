@@ -251,7 +251,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.221.0';
+window.EA_VER='0.222.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -277,6 +277,7 @@ window.EA_VER='0.221.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5052,6 +5053,9 @@ function rfDot(){ const e=document.getElementById('rfDot'); if(e) e.hidden=!(rfI
 .rf-g.rfc4.rf-blast i,.rf-g.rfc4.rf-dragon i{--hue:hue-rotate(32deg) brightness(1.15)}
 .rf-g.rf-blast i::after,.rf-g.rf-dragon i::after{display:block;content:"";position:absolute;inset:-8%;border-radius:50%;clip-path:none;opacity:1;background:radial-gradient(circle,rgba(255,240,180,.0) 45%,rgba(255,200,80,.45) 60%,rgba(255,160,40,0) 72%);animation:rfaura 1s ease-in-out infinite alternate}
 @keyframes rfaura{to{transform:scale(1.12);opacity:.5}}
+/* v0.222 (#RF4): explozia BLAST = poza lui Marius, 8 cadre (assets/ui/rf/fx_blast.webp 2048x256), pe negru → blend screen */
+.rf-bx{position:absolute;z-index:3;background:url(assets/ui/rf/fx_blast.webp) 0 0/800% 100% no-repeat;mix-blend-mode:screen;animation:rfbx .52s steps(8) forwards;pointer-events:none}
+@keyframes rfbx{to{background-position:114.2857% 0}}
 /* v0.221 (#RF3): rama tablei = poza lui Marius (assets/ui/rf/rf_frame.webp 1254², interiorul 142-1111 × 140-1103 px) – iese în afara tablei; runele sunt tăiate în interior (overflow) */
 .rf-wrap{position:relative;width:min(76vw,330px,calc(100dvh - 300px));aspect-ratio:1;margin:12% 0 8%}
 .rf-wrap.rf-shk{animation:rfshk .32s}
@@ -5062,7 +5066,7 @@ function rfDot(){ const e=document.getElementById('rfDot'); if(e) e.hidden=!(rfI
 .rf{background:url(assets/ui/rf/rf_bg.webp) center/cover no-repeat,#140820}
 .rf::before{background:radial-gradient(ellipse at 50% 55%,rgba(8,3,14,.35),rgba(8,3,14,0) 70%)}
 `; document.head.appendChild(st) })();
-['rune_fire','rune_ice','rune_blood','rune_nature','rune_gold','rune_blast','rune_dragon','rf_bg','rf_frame'].forEach(n=>{ const i=new Image(); i.src=`assets/ui/rf/${n}.webp` });   // preîncărcate: fără flash
+['rune_fire','rune_ice','rune_blood','rune_nature','rune_gold','rune_blast','rune_dragon','rf_bg','rf_frame','fx_blast'].forEach(n=>{ const i=new Image(); i.src=`assets/ui/rf/${n}.webp` });   // preîncărcate: fără flash
 const rfEl=document.createElement('div'); rfEl.className='rf'; rfEl.id='rfscreen'; rfEl.hidden=true; document.body.appendChild(rfEl);
 try{ XS.push(rfEl) }catch(e){}
 let RF=null;
@@ -5203,7 +5207,7 @@ function rfCombo(n){ RF.bd.querySelectorAll('.rf-cmb').forEach(e=>e.remove()); c
 function rfBurst(x,y,c){ const C=RF_COL[c]; for(let i=0;i<5;i++){ const p=document.createElement('i'); p.className='rf-p'; const a=Math.random()*Math.PI*2, d=20+Math.random()*30;
   p.style.cssText=`left:${(x+.5)/RF_N*100}%;top:${(y+.5)/RF_N*100}%;--b:${C.b};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px`; RF.fx.appendChild(p); setTimeout(()=>p.remove(),600) } }
 function rfFx(f){ const cx=(f.x+.5)/RF_N*100, cy=(f.y+.5)/RF_N*100;
-  if(f.sp==='blast'){ const r=document.createElement('i'); r.className='rf-ring'; const s=(f.big?5:3)/RF_N*100; r.style.cssText=`left:${cx-s/2}%;top:${cy-s/2}%;width:${s}%;height:${s}%`; RF.fx.appendChild(r); setTimeout(()=>r.remove(),500) }
+  if(f.sp==='blast'){ const r=document.createElement('i'); r.className='rf-bx'; const s=(f.big?5.6:3.4)/RF_N*100; r.style.cssText=`left:${cx-s/2}%;top:${cy-s/2}%;width:${s}%;height:${s}%`; RF.fx.appendChild(r); setTimeout(()=>r.remove(),560) }   // v0.222: explozia #RF4 (8 cadre)
   else { const w=(f.big?3:1)/RF_N*100;
     const h=document.createElement('i'); h.className='rf-beam'; h.style.cssText=`left:0;top:${cy-w/2}%;width:100%;height:${w}%;--dir:90deg;--s0:scaleX(.1);--s1:scaleY(1.6)`; RF.fx.appendChild(h);
     const v=document.createElement('i'); v.className='rf-beam'; v.style.cssText=`top:0;left:${cx-w/2}%;height:100%;width:${w}%;--dir:180deg;--s0:scaleY(.1);--s1:scaleX(1.6)`; RF.fx.appendChild(v);

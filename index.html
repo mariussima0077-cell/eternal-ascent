@@ -239,7 +239,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.203.0';
+window.EA_VER='0.204.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -265,6 +265,7 @@ window.EA_VER='0.203.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2276,7 +2277,7 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
   background:var(--pbg,url(assets/map1.jpg)) center/cover no-repeat;filter:blur(22px) brightness(.38) saturate(1.2);opacity:.85}
 .panel-wrap::after,.xscreen::after,.petscreen::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   box-shadow:inset 0 0 0 2px rgba(232,194,122,.45),inset 0 0 0 6px rgba(10,5,12,.9),inset 0 0 0 7px rgba(232,194,122,.25),inset 0 0 90px rgba(0,0,0,.85)}
-.dgscreen{--pbg:url(assets/ui/dg_bg.webp)}.spirescreen{--pbg:url(assets/ui/spire_bg.webp)}.newsscreen{--pbg:url(assets/ui/news_bg.webp)}.itemscreen{--pbg:url(assets/ui/is_bg.webp)}
+.dgscreen{--pbg:url(assets/ui/dg_bg4.webp)}.spirescreen{--pbg:url(assets/ui/spire_bg.webp)}.newsscreen{--pbg:url(assets/ui/news_bg.webp)}.itemscreen{--pbg:url(assets/ui/is_bg.webp)}
 .pskscreen{--pbg:url(assets/ui/pet/psk_page.webp)}.bagscreen{--pbg:url(assets/ui/bag_bg.webp)}.petscreen{--pbg:url(assets/ui/pet_bg3.webp)}
 .xscreen{overflow-y:auto;overscroll-behavior:contain;padding:var(--sat) 0 var(--sab)}
 .itemscreen,.pskscreen{background:var(--pagebg)!important}
@@ -4384,7 +4385,7 @@ function fieldFade(){ const o=fieldBg.cloneNode(false); o.removeAttribute('id');
 const arena=document.getElementById('arena'), heroEl=document.getElementById('hero'), heroBody=document.getElementById('heroBody');
 const orbitEl=document.getElementById('orbit'), auraEl=document.getElementById('aura');
 const hpFill=document.getElementById('hpFill'), hpTxt=document.getElementById('hpTxt'), shFill=document.getElementById('shFill');
-orbitEl.style.backgroundImage=`url(${"assets/shield.webp"})`;
+/* v0.204: shield.webp vechi șters – domul nou e fx_shdome */
 /* v56: the hero has one sheet per look (HERO_SKINS, made from the user's GIFs by tools/heroskins.py):
    idle, walk and two basic-attack swings on a grid; every skin has its own ultimate sheet. The box says where the (bigger)
    picture sits around the hero cell, so the hero stands on the same spot whatever his look. */
@@ -4449,7 +4450,8 @@ const BAL={G:1.5, ex:1.0, m0:6, mr:12, nl0:45, nr:1.025, bossHp:.8, gk:.8, pc:5,
 function incOf(x){ return Math.pow(BAL.G,x) }                        // loot size at chapter progress x (x = chapter-1 + part of the chapter)
 function lvX(L){ return Math.max(0,(L-1)*(CH_MAX-1)/299) }           // where in the story level L is expected
 function kOf(x){ const L=1+x*299/(CH_MAX-1);                         // monster strength at story progress x
-  return incOf(x)*(1+.06*(L-1))*Math.pow(1.2,(L-1)/20)*(1+BAL.ex*x)*(1+(BAL.m0-1)*Math.min(1,x/BAL.mr))*(1+BAL.ar*arX(x))*(1+BAL.dw*dwX(x))*(1+BAL.gd*gdX(x))*(1+BAL.cp*cpX(x))*(1+BAL.gu*guX(x)) }   // v61: + new companions, guardians
+  return incOf(x)*(1+.06*(L-1))*Math.pow(1.2,(L-1)/20)*(1+BAL.ex*x)*(1+(BAL.m0-1)*Math.min(1,x/BAL.mr))*Math.min(SYS_CAP,(1+BAL.ar*arX(x))*(1+BAL.dw*dwX(x))*(1+BAL.gd*gdX(x))*(1+BAL.cp*cpX(x))*(1+BAL.gu*guX(x))) }   /* v0.204: sistemele vechi (artefacte, divine, guild, guardians) sunt scoase; FORGE (max +100) + Companion Gear le înlocuiesc până la cap. ~30 (măsurat ×3,4 × ~1,4), apoi se opresc – deci și monștrii se opresc la SYS_CAP */
+const SYS_CAP=4.8;   // v61: + new companions, guardians
 function arX(x){ return .28*Math.min(1,x/7)+.65*Math.max(0,x-7)/42 }   // v54: what artifacts + relics + resonance give a player on schedule (measured with the bot)
 function chLen(ch){ return Math.min(10*ch,CH_MAXST) }
 function totalStages(){ let s=0; for(let c=1;c<=CH_MAX;c++) s+=chLen(c); return s }
@@ -4704,8 +4706,10 @@ function startBattle(ch,st,sp){
   if(DG&&DG.kind==='gboss'){ C.hx=vw()*.3; px(heroEl,heroX()-cellW()*HERO_CX) }   // v60: room for the huge guild boss
   C.state='fight'; play('idle'); petBattleReset(); droneReset(); if(window.__v60){ dwReset(); C.ft=0; C.dmgSum=0 } C.dr=0; C.ccImm=0; heroEl.classList.remove('dragonguard');
 }
+/* monștrii care au poze noi (ceilalți devin goblin / orc / boss până vin pozele) – adaugă aici tipul când e gata */
+const MON_OK={goblin:1,orc:1,boss:1,crawler:1,troll:1,bogking:1,dwarf:1,cking:1,golem:1,scorp:1,magma:1,phoenix:1,sentinel:1,warden:1,archon:1,wolf:1,igolem:1,queen:1};
 function spawnEnemy(d,i,x0,front){ const k=C.k;
-    if(!{goblin:1,orc:1,boss:1,crawler:1,troll:1,bogking:1,dwarf:1,cking:1,golem:1,scorp:1,magma:1,phoenix:1,sentinel:1,warden:1,archon:1,wolf:1,igolem:1,queen:1}[d.type]){ const t=d.rank==='boss'?'boss':d.rank==='mini'?'orc':'goblin'; d={...d,type:t}; if(d.tag) d.tag=t==='boss'?'BLOODAXE WARLORD':t==='orc'?'ORC WARCHIEF':d.tag }   /* v0.129: monștrii vechi scoși – până vin cei noi, toate capitolele / dungeon-urile au goblin / orc / boss (capitolul 1) */
+    if(!MON_OK[d.type]){ const t=d.rank==='boss'?'boss':d.rank==='mini'?'orc':'goblin'; d={...d,type:t}; if(d.tag) d.tag=t==='boss'?'BLOODAXE WARLORD':t==='orc'?'ORC WARCHIEF':d.tag }   /* v0.129: monștrii vechi scoși – până vin cei noi, toate capitolele / dungeon-urile au goblin / orc / boss (capitolul 1) */
     const T=ENEMY[d.type], el=document.createElement('div'), bb=d.rank==='boss'||d.rank==='mini'; el.className='gob '+d.type+(bb?' bb':'');
     el.innerHTML=`<div class="shadow"></div><div class="gimg" style="background-image:url(${T.sheet});${T.grid?`inset:auto;left:${T.grid.box.x*100}%;top:${T.grid.box.y*100}%;width:${T.grid.box.w*100}%;height:${T.grid.box.h*100}%;background-size:${T.grid.cols*100}% ${T.grid.rows*100}%`:`background-size:${T.frames*100}% 100%`}"></div><div class="gbar"><div class="hb2 ${bb?'hbb':'hbm'}"><i class="hbf hp"></i>${bb?'<i class="hbf sh"></i>':''}</div><i hidden></i></div>${d.tag?`<div class="tag">${d.tag}</div>`:''}`;
     el.style.height=`calc(var(--cellh) * ${T.h*d.scale})`; el.style.zIndex=19-i; if(T.ar) el.style.aspectRatio=T.ar;
@@ -9313,7 +9317,7 @@ const EA_PIN={};
 function eaChSheets(ch){ const out=new Set(['assets/mon_goblin.webp','assets/mon_orc.webp','assets/mon_boss1.webp']);
   try{ const C_=chapterOf(ch); if(!C_) return [...out];
     const ts=[...(C_.normals||[C_.normal]),...(C_.minis||[C_.mini]).map(m=>m&&m.type),...(C_.bosses||[C_.boss]).map(m=>m&&m.type)];
-    ts.forEach(t=>{ const T=t&&ENEMY[t]; if(T&&T.sheet) out.add(T.sheet) }) }catch(e){}
+    ts.forEach(t=>{ const T=t&&MON_OK[t]&&ENEMY[t]; if(T&&T.sheet) out.add(T.sheet) }) }catch(e){}
   return [...out] }
 function eaWarm(ch){ const want=new Set([...eaChSheets(ch),...eaChSheets(ch+1)]);
   want.forEach(u=>{ if(EA_PIN[u]) return; const im=new Image(); im.src=u; EA_PIN[u]=im; if(im.decode) im.decode().catch(()=>{}) });

@@ -1,3 +1,9 @@
+## v0.204.0 (2 dec 2026) – scan complet + echilibru + curățenie
+- Marius: „fă un scan … ce mai lipsește” → QA pe telefon simulat (salvare nouă, nivel 150, cap. 7, Boss Rush): 0 erori JS, toate paginile merg.
+- **Echilibru**: `kOf` încă înmulțea monștrii cu sistemele scoase (artefacte, divine, guild, guardians: ×1,9 la cap. 8 … ×9,3 la cap. 50). Măsurat (`/home/claude/qa/bal.js`): FORGE (70 % din max) + Companion Gear dau eroului cam la fel până la cap. ~30 (FORGE ×1,4 cap. 2 → ×3,4 de la cap. 10), apoi se opresc → factorul sistemelor e acum plafonat la `SYS_CAP` = 4,8 (nimic nu se schimbă sub cap. ~30, după cap. 30 monștrii nu mai cresc din sistemele care nu există).
+- **Curățenie 404**: `MON_OK` (o singură listă cu monștrii care au poze noi – folosită de `spawnEnemy` și `eaChSheets`) → nu se mai cer foile lipsă ale cap. 7-8; scoase cererile `shield.webp` și `ui/dg_bg.webp` (→ `dg_bg4`). La un monstru nou: adaugă tipul în `MON_OK`.
+- 🖼 **LIPSESC (14 monștri, acum goblin/orc/boss în loc)**: cap. 7 lizard, stalker, maw (THE RESONANCE MAW), geode (THE HOLLOW GEODE); cap. 8 prowler, coral, levi (TIDAL LEVIATHAN), sover (ABYSSAL SOVEREIGN); Boss Rush lgolem (Molten Titan: #B1-#B4 gata, lipsește #B5 hit+death), demon (Malzarek), pirate (Dreadtide), minionii fwolf, clizard, vscorp.
+
 ## v0.203.0 (2 dec 2026) – RANKING online: STAGE + POWER
 - Marius: „ranking pentru stage și power, îți creezi tu singur pozele, vezi cum e făcut la Torque Empire”.
 - Butonul **RANKING** în bara de jos (lângă CHARACTER / DUNGEONS) → pagina pe tot ecranul cu 2 taburi **STAGE** (cea mai bună etapă terminată) și **POWER** (puterea eroului). Podium top 3 (insigna de clasă rk1-15 deasupra), lista 4-100 cu medalii, rândul tău jos („YOUR PLACE #x”), FIND ME / REFRESH. Fără net: „No connection”.

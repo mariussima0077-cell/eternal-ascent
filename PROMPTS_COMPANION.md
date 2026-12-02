@@ -73,3 +73,9 @@ Pus la mijloc pe 1024×1536 (721 lățime → banda 151…872); după primire se
 ```
 #CG6 COMPANION TRIAL MAP – Eternal Ascent. Vertical mobile game dungeon picture, glossy painted dark-fantasy RPG style, exactly the same style, colors and lighting as the attached reference map. Size 1024x1536. A moonlit sacred training arena for magical companions: a round ancient stone arena floor with a glowing blue paw-print rune circle in the middle, surrounded by tall stone pillars with glowing blue crystals and floating arcane gear rings (drone theme), a big full moon and starry night sky above, silver trees and waterfalls in the distance, magical blue and violet fireflies. The center and the lower half of the picture stay fairly open (the game puts text over the bottom). No characters, no animals, no creatures, no people, no text, no letters, no watermark.
 ```
+
+## ✅ #CG4-#CG6 (2 dec, v0.196.0)
+Trimise de Claude în 3 taburi ChatGPT, primite din prima, urcate prin GitHub Upload files → `art/companion/CG4_companion_page.png`, `CG5_dungeons_4tabs.png`, `CG6_companion_trial_map.png`.
+- `assets/ui/cg/cg_bg.webp` (746×1536, banda din mijloc) – aranjamentul identic cu BAG; linia aurie la ~42,7 % = sub ea lista.
+- `assets/ui/dg_bg4.webp` (721×1536) – fereastra transparentă luată din canalul alfa al lui `dg_bg3`; plăcile de tab la x 4,3 / 27,9 / 51 / 74,2 %, lățime 21,6 %, sus 12,8 %.
+- `assets/map_comp.jpg` – vitrina COMPANION TRIAL.

@@ -239,7 +239,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.195.0';
+window.EA_VER='0.196.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -265,6 +265,7 @@ window.EA_VER='0.195.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -3311,7 +3312,7 @@ button.ex-slot{cursor:pointer}
 .dg3{position:relative;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .4694));aspect-ratio:721/1536;margin:auto;container-type:inline-size;color:#fff}
 .dgscreen:has(.dg3){display:grid;place-items:center}
 .dg3::before{content:"";position:absolute;left:6%;top:21.4%;width:88%;height:42.2%;background:#0b0716 var(--map) center 40%/cover no-repeat;z-index:0}
-.dg3::after{content:"";position:absolute;inset:0;background:url(assets/ui/dg_bg3.webp) 0 0/100% 100% no-repeat;z-index:1;pointer-events:none}
+.dg3::after{content:"";position:absolute;inset:0;background:url(assets/ui/dg_bg4.webp) 0 0/100% 100% no-repeat;z-index:1;pointer-events:none}
 .dg3>*{z-index:2}
 .dg3 .d3t{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--display);text-shadow:0 .4cqw .4cqw #000}
 .dg3 .d3-title{left:17%;top:4.6%;width:66%;height:4.8%;font-weight:900;font-size:6.8cqw;letter-spacing:.12em;color:#fff3cf;text-shadow:0 0 2cqw rgba(170,90,255,.8),0 .5cqw .5cqw #000}
@@ -3336,6 +3337,7 @@ button.ex-slot{cursor:pointer}
 .cg-open i{width:66%;height:66%;margin-top:-14%;background:center/contain no-repeat;filter:drop-shadow(0 .4cqw .4cqw #000)}
 .cg-open b{position:absolute;bottom:7%;font:900 2.7cqw/1 var(--display);letter-spacing:.08em;color:#fff1c8;text-shadow:0 .3cqw .3cqw #000}
 .dn .cg-open{top:19%}
+.cg4{background-image:url(assets/ui/cg/cg_bg.webp)}   /* v0.196: #CG4 */
 .cg4 .cg-title{font-size:6.2cqw;letter-spacing:.08em}
 .cg4 .b4-f>i{display:block;width:78%;height:78%;background-size:contain;background-repeat:no-repeat;background-position:center;filter:brightness(.75) saturate(.8)}.cg4 .b4-f.on>i{filter:none}
 .cg4 .b4-f b{font-size:2.8cqw}
@@ -3348,18 +3350,18 @@ button.ex-slot{cursor:pointer}
 .cg-ti{display:inline-block;width:9cqw;height:9cqw;vertical-align:middle;margin-right:1.4cqw;background:center/contain no-repeat}
 .cg-bi{display:inline-block;width:1.5em;height:1.5em;vertical-align:middle;margin-right:.25em;background:center/contain no-repeat}
 .cg-dust{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.3em;margin-right:.2em;background:url(assets/ui/cg/cgi_dust.webp) center/contain no-repeat}
-.cg-board{position:absolute;left:7.5%;top:24.6%;width:85%;height:22.6%;display:flex;flex-direction:column;justify-content:space-between;padding:1cqw 1cqw .6cqw;box-sizing:border-box;
-  border-radius:2cqw;background:linear-gradient(180deg,rgba(60,32,100,.55),rgba(20,10,36,.55));box-shadow:inset 0 0 0 .35cqw rgba(217,169,74,.55)}
+.cg-board{position:absolute;left:7.5%;top:24.4%;width:85%;height:17.6%;display:flex;flex-direction:column;justify-content:space-between;padding:1cqw 1cqw .6cqw;box-sizing:border-box;
+  }
 .cg-row{display:flex;align-items:center;gap:2.2cqw}
 .cg-who{width:13cqw;font:900 3.2cqw/1 var(--display);letter-spacing:.06em;color:#ffd36a;text-shadow:0 .3cqw .3cqw #000;text-align:center}
 .cg-sl{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:.4cqw;border:0;padding:0;background:none;cursor:pointer}
-.cg-sl .ibox,.cg-sl .ibox.cg-empty{width:12cqw}.cg-sl small{font:800 2.3cqw/1 var(--display);color:#d8c9a0;letter-spacing:.05em}
-.cg-links{display:flex;gap:2.2cqw;padding-left:15.2cqw;height:2.4cqw;align-items:center}
+.cg-sl .ibox,.cg-sl .ibox.cg-empty{width:10.4cqw}.cg-sl small{font:800 2cqw/1 var(--display);color:#d8c9a0;letter-spacing:.05em}
+.cg-links{display:flex;gap:2.2cqw;padding-left:15.2cqw;height:1.4cqw;align-items:center}
 .cg-ln{flex:1;height:1.6cqw;display:block;background:radial-gradient(circle,#555 0 30%,transparent 32%) center/2.4cqw 100% repeat-x;opacity:.5}
 .cg-ln.on{opacity:1;background:radial-gradient(circle,var(--rc) 0 34%,transparent 36%) center/2.4cqw 100% repeat-x;filter:drop-shadow(0 0 1cqw var(--rc))}
-.cg-sum{display:flex;flex-wrap:wrap;justify-content:center;gap:.4cqw 2.4cqw;font:800 2.5cqw/1.25 var(--display);color:#e8e2ff;margin-top:.8cqw}
+.cg-sum{display:flex;flex-wrap:wrap;justify-content:center;gap:.2cqw 2.2cqw;font:800 2.3cqw/1.2 var(--display);color:#e8e2ff;margin-top:.4cqw}
 .cg-sum em{font-style:normal;color:#7dff9a}
-.cg4 .cg-grid{top:48.2%;height:35.8%}
+.cg4 .cg-grid{top:44.4%;height:39.6%}
 .cg4 .cg-grid.list{grid-template-columns:1fr}
 .ibox.cg-empty{width:100%;aspect-ratio:1;--rc:#3a2a55;opacity:.7}.ibox.cg-empty .ic{width:60%;aspect-ratio:1;opacity:.35;filter:grayscale(1)}.ibox.cg-empty b{font:900 6cqw/1 var(--display);color:#d9a94a}
 .ibox .ic[style]{width:72%;aspect-ratio:1}
@@ -3409,12 +3411,15 @@ button.ex-slot{cursor:pointer}
 @keyframes cgres{from{opacity:0}}@keyframes cgpop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
 /* DUNGEONS: 4 taburi (provizoriu din cod) */
 .dg3 .d3-tabcover{position:absolute;left:2.6%;top:12.4%;width:94.8%;height:7.6%;z-index:2;border-radius:1.6cqw;background:linear-gradient(180deg,#1d1030,#130a22);box-shadow:0 0 1cqw #0a0612}
-.dg3 .d3-tab4{width:21.4%;top:13.2%;height:6%;z-index:3;font-size:2.9cqw;letter-spacing:.03em;border-radius:1.6cqw;background:linear-gradient(180deg,#3b1f5c,#1d0f30);box-shadow:0 0 0 .45cqw #b98a3a,inset 0 0 1.6cqw rgba(170,90,255,.35)}
-.dg3 .d3-tab4.on{box-shadow:0 0 0 .6cqw #ffd36a,0 0 3cqw rgba(255,200,90,.9),inset 0 0 1.6cqw rgba(170,90,255,.5)}
+.dg3 .d3-tab4{width:21.6%;top:12.8%;height:6.1%;font-size:2.9cqw;letter-spacing:.03em}   /* v0.196: 4 plăci pe poza dg_bg4 (#CG5) */
 .dg3 .d3-cg{position:absolute;left:79%;top:23.4%;width:14cqw;height:14cqw;z-index:4;border:0;border-radius:50%;cursor:pointer;font:900 3cqw/1 var(--display);letter-spacing:.06em;color:#fff1c8;text-shadow:0 .3cqw .3cqw #000;
   background:radial-gradient(circle at 50% 40%,#3a2468,#120a24 70%);box-shadow:0 0 0 .7cqw #d9a94a,0 0 0 1.2cqw #4a2a0c,0 0 3cqw rgba(160,110,255,.5)}
 /* în COMPANION TRIAL eroul nu atacă: fără butonul ULT */
 .incomp #ultBtn,.incomp .ultbar{opacity:.35;pointer-events:none}
+/* v0.196 (Marius): în COMPANION TRIAL eroul NU apare – se bat doar petul și drona; bara de HP (viața echipei) stă deasupra petului */
+.incomp .knight>:not(.hbars){visibility:hidden}.incomp .knight .ragebar,.incomp .knight .hbu{display:none}
+.incomp .knight .hbars{transform:translateY(370%)}
+.incomp .ultwrap,.incomp .ultbtn,.incomp #ultBtn{visibility:hidden}
 .dg3 .d3-go{left:23.5%;top:89%;width:53%;height:5.5%;border-radius:2cqw;background:none;box-shadow:none;font-weight:900;font-size:5cqw;letter-spacing:.08em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)}
 </style>
 
@@ -6535,11 +6540,11 @@ function renderDungeons(){ const day=dgDay(), left=k=>Math.max(0,DG_TRIES-(day[k
       sm:`Best <em>${P_.rush||0}</em>/${RUSH_MAX} · Start ${rushCp()+1} · Entries <span class="${left('rush')?'':'no'}">${left('rush')}/${DG_TRIES}</span>`,go:'ENTER'},
     res:{map:'map_resdg.jpg',t:'RESOURCE DUNGEON',d:`Pick a <em>mine level</em>: low = easy farm, high = bigger rewards. Gold, XP, Pet Essence and Drone Gears.`,
       sm:`Best golem <em>Lv.${P_.resBest||0}</em> · Entries <span class="${left('res')?'':'no'}">${left('res')}/${DG_TRIES}</span>`,go:'ENTER'},
-    comp:{map:'map3.jpg',t:'COMPANION TRIAL',d:`Only your <em>pet</em> and <em>drone</em> fight. Win <em>Companion Gear</em> and <em>Soul Orbs</em>. Higher level = more drops.`,
+    comp:{map:'map_comp.jpg',t:'COMPANION TRIAL',d:`Only your <em>pet</em> and <em>drone</em> fight. Win <em>Companion Gear</em> and <em>Soul Orbs</em>. Higher level = more drops.`,
       sm:cgOn()?`Best <em>Lv.${P_.cgBest||0}</em> · Entries <span class="${left('comp')?'':'no'}">${left('comp')}/${DG_TRIES}</span>`:'Unlock the <em>pet</em> and the <em>drone</em> first',go:cgOn()?'ENTER':'🔒 LOCKED'}}[dgTab];
   dgBox.className='dg3'; dgBox.style.setProperty('--map',`url(assets/${D.map})`);
   dgBox.innerHTML=`<b class="d3t d3-title">DUNGEONS</b><button class="hit3 d3-x" id="dgX" aria-label="Close"></button>
-    <i class="d3-tabcover"></i>${T.map(([k,n],i)=>`<button class="hit3 d3t d3-tab d3-tab4 ${dgTab===k?'on':''}" data-dg="${k}" style="left:${[3.2,27.3,51.4,75.5][i]}%" aria-pressed="${dgTab===k}">${n}</button>`).join('')}
+    ${T.map(([k,n],i)=>`<button class="hit3 d3t d3-tab d3-tab4 ${dgTab===k?'on':''}" data-dg="${k}" style="left:${[4.3,27.9,51,74.2][i]}%" aria-pressed="${dgTab===k}">${n}</button>`).join('')}
     <b class="d3t d3-name">${D.t}</b>
     <div class="d3t d3-info"><span>${D.d}</span></div><div class="d3t d3-sm"><span>${D.sm}</span></div>
     ${dgTab==='res'?`<div class="d3t d3-lv"><button class="d3-lb" data-rl="-1" aria-label="Lower mine level" ${resLv()<=1?'disabled':''}>◀</button><span>MINE LV. <em>${resLv()}</em><small> / ${resMax()}</small></span><button class="d3-lb" data-rl="1" aria-label="Higher mine level" ${resLv()>=resMax()?'disabled':''}>▶</button></div>`:''}
@@ -9012,7 +9017,7 @@ for(const n of ['renderDivine','renderArena','renderGuild','renderExp','openExpR
 /* ===================== v52: LOADING SCREEN =====================
    Every picture of the game is downloaded and decoded while this page is up; the bar shows the real progress.
    At 100% the battle starts by itself. Music starts with the first tap (phones only allow sound after a touch). */
-const EA_ASSETS=["assets/ui/cp_bg.webp","assets/ui/cp_stamp.webp","assets/ui/st_on.webp","assets/ui/st_knob.webp","assets/ui/st_sel.webp","assets/ui/st_bar.webp","assets/ui/st_bg.webp","assets/ui/rank/rk1.webp","assets/ui/rank/rk2.webp","assets/ui/rank/rk3.webp","assets/ui/rank/rk4.webp","assets/ui/rank/rk5.webp","assets/ui/rank/rk6.webp","assets/ui/rank/rk7.webp","assets/ui/rank/rk8.webp","assets/ui/rank/rk9.webp","assets/ui/rank/rk10.webp","assets/ui/rank/rk11.webp","assets/ui/rank/rk12.webp","assets/ui/rank/rk13.webp","assets/ui/rank/rk14.webp","assets/ui/rank/rk15.webp","assets/ui/pf_bg2.webp","assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp", "assets/mon_wolf.webp", "assets/mon_igolem.webp", "assets/mon_queen.webp"];
+const EA_ASSETS=["assets/ui/cg/cg_bg.webp","assets/ui/dg_bg4.webp","assets/ui/cp_bg.webp","assets/ui/cp_stamp.webp","assets/ui/st_on.webp","assets/ui/st_knob.webp","assets/ui/st_sel.webp","assets/ui/st_bar.webp","assets/ui/st_bg.webp","assets/ui/rank/rk1.webp","assets/ui/rank/rk2.webp","assets/ui/rank/rk3.webp","assets/ui/rank/rk4.webp","assets/ui/rank/rk5.webp","assets/ui/rank/rk6.webp","assets/ui/rank/rk7.webp","assets/ui/rank/rk8.webp","assets/ui/rank/rk9.webp","assets/ui/rank/rk10.webp","assets/ui/rank/rk11.webp","assets/ui/rank/rk12.webp","assets/ui/rank/rk13.webp","assets/ui/rank/rk14.webp","assets/ui/rank/rk15.webp","assets/ui/pf_bg2.webp","assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp", "assets/mon_wolf.webp", "assets/mon_igolem.webp", "assets/mon_queen.webp"];
 /* v0.182 (cercetarea despre animații, 2 dec): foile monștrilor ocupă ~600 MB decodate (3840 px lățime fiecare).
    La pornire decodăm doar monștrii capitolului curent + ai capitolului 1; restul se încarcă după intrare, pe rând, fără decodare.
    La fiecare luptă nouă, capitolul curent și următorul sunt decodați dinainte și ținuți în memorie (EA_PIN), ca monstrul nou să apară fără sacadare. */

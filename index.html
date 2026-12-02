@@ -226,7 +226,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.168.0';
+window.EA_VER='0.169.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -252,6 +252,7 @@ window.EA_VER='0.168.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -3885,7 +3886,7 @@ orbitEl.style.backgroundImage=`url(${"assets/shield.webp"})`;
 /* v56: the hero has one sheet per look (HERO_SKINS, made from the user's GIFs by tools/heroskins.py):
    idle, walk and two basic-attack swings on a grid; every skin has its own ultimate sheet. The box says where the (bigger)
    picture sits around the hero cell, so the hero stands on the same spot whatever his look. */
-const HERO_SKINS=[{"sheet": "assets/hero_f1.webp", "cols": 8, "rows": 9, "bsk": [40, 41, 42, 43, 44, 45, 46, 47], "hurt": [48, 49], "ko": [50, 51, 52, 53, 54, 55], "box": {"w": 1.392, "h": 1.3, "x": -0.1037, "y": -0.2567}, "drawnIdle": true, "idle": [0, 1, 2, 3, 4, 5, 6, 7], "idleD": 0.1, "walk": [8, 9, 10, 11, 12, 13, 14, 15], "walkD": 0.06, "atk": [{"f": [56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71], "hit": 7, "d": 0.038, "ds": [0.045, 0.032, 0.032, 0.035, 0.06, 0.045, 0.024, 0.024, 0.06, 0.03, 0.03, 0.034, 0.034, 0.034, 0.034, 0.04]}, {"f": [24, 25, 26, 27, 28, 29, 30, 31], "hit": 2, "hits": [2, 5], "d": 0.052}, {"f": [32, 33, 34, 35, 36, 37, 38, 39], "hit": 1, "hits": [1, 3, 6], "d": 0.056}], "ult": {"sheet": "assets/hero_f1_ult.webp", "frames": 24, "cols": 8, "rows": 3, "fd": 0.05, "hit": 19, "box": {"w": 1.392, "h": 1.3, "x": -0.1037, "y": -0.2567}}}, {"sheet": "assets/hs1.webp", "cols": 8, "rows": 4, "box": {"w": 0.9692, "h": 0.9267, "x": 0.0401, "y": 0.0594}, "idle": [0, 1, 2, 3, 4, 5, 6, 7], "idleD": 0.2, "walk": [8, 9, 10, 11, 12, 13, 14, 15], "walkD": 0.1, "atk": [{"f": [16, 17, 18, 19, 20, 21, 22, 23], "hit": 2, "d": 0.055}, {"f": [24, 25, 26, 27, 28, 29, 30, 31], "hit": 1, "d": 0.055}], "ult": {"sheet": "assets/hu1.webp", "frames": 16, "cols": 4, "rows": 4, "fd": 0.12, "hit": 9, "box": {"w": 1.0154, "h": 1.0517, "x": -0.0209, "y": -0.0297}}}, {"sheet": "assets/hs2.webp", "cols": 8, "rows": 5, "box": {"w": 0.8192, "h": 0.9569, "x": 0.0507, "y": 0.0655}, "idle": [0, 1, 2, 3, 4, 5, 6, 7, 8], "idleD": 0.18, "walk": [9, 10, 11, 12, 13, 14, 15, 16, 17], "walkD": 0.1, "atk": [{"f": [18, 19, 20, 21, 22, 23, 24, 25], "hit": 6, "d": 0.055}, {"f": [26, 27, 28, 29, 30, 31, 32, 33], "hit": 3, "d": 0.055}], "ult": {"sheet": "assets/hu2.webp", "frames": 16, "cols": 4, "rows": 4, "fd": 0.12, "hit": 13, "box": {"w": 0.8385, "h": 0.9095, "x": 0.032, "y": 0.0597}}}, {"sheet": "assets/hs3.webp", "cols": 6, "rows": 4, "box": {"w": 0.9981, "h": 0.8815, "x": -0.0237, "y": 0.0945}, "idle": [0, 1, 2, 3, 4, 5, 6, 7], "idleD": 0.16, "walk": [0, 1, 2, 3, 4, 5, 6, 7], "walkD": 0.1, "atk": [{"f": [8, 9, 10, 11, 12, 13, 14, 15], "hit": 4, "d": 0.055}, {"f": [16, 17, 18, 19, 20, 21, 22, 23], "hit": 3, "d": 0.055}], "ult": {"sheet": "assets/hu3.webp", "frames": 16, "cols": 4, "rows": 4, "fd": 0.12, "hit": 11, "box": {"w": 1.4654, "h": 1.1724, "x": -0.2989, "y": -0.0845}}}];
+const HERO_SKINS=[{"sheet": "assets/hero_f1.webp", "cols": 8, "rows": 9, "bsk": [40, 41, 42, 43, 44, 45, 46, 47], "hurt": [48, 49], "ko": [50, 51, 52, 53, 54, 55], "box": {"w": 1.392, "h": 1.3, "x": -0.1037, "y": -0.2567}, "drawnIdle": true, "idle": [0, 1, 2, 3, 4, 5, 6, 7], "idleD": 0.1, "walk": [8, 9, 10, 11, 12, 13, 14, 15], "walkD": 0.06, "atk": [{"f": [56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71], "hit": 7, "d": 0.038, "ds": [0.045, 0.032, 0.032, 0.035, 0.06, 0.045, 0.024, 0.024, 0.06, 0.03, 0.03, 0.034, 0.034, 0.034, 0.034, 0.04]}, {"f": [24, 25, 26, 27, 28, 29, 30, 31], "hit": 2, "hits": [2, 5], "d": 0.052}, {"f": [32, 33, 34, 35, 36, 37, 38, 39], "hit": 1, "hits": [1, 3, 6], "d": 0.056}], "ult": {"sheet": "assets/hero_f1_ult.webp", "frames": 24, "cols": 8, "rows": 3, "fd": 0.05, "ds": [0.06, 0.05, 0.05, 0.05, 0.05, 0.05, 0.055, 0.09, 0.07, 0.035, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.035, 0.045, 0.045, 0.12, 0.06, 0.05, 0.05, 0.07], "hit": 19, "box": {"w": 1.392, "h": 1.3, "x": -0.1037, "y": -0.2567}}}, {"sheet": "assets/hs1.webp", "cols": 8, "rows": 4, "box": {"w": 0.9692, "h": 0.9267, "x": 0.0401, "y": 0.0594}, "idle": [0, 1, 2, 3, 4, 5, 6, 7], "idleD": 0.2, "walk": [8, 9, 10, 11, 12, 13, 14, 15], "walkD": 0.1, "atk": [{"f": [16, 17, 18, 19, 20, 21, 22, 23], "hit": 2, "d": 0.055}, {"f": [24, 25, 26, 27, 28, 29, 30, 31], "hit": 1, "d": 0.055}], "ult": {"sheet": "assets/hu1.webp", "frames": 16, "cols": 4, "rows": 4, "fd": 0.12, "hit": 9, "box": {"w": 1.0154, "h": 1.0517, "x": -0.0209, "y": -0.0297}}}, {"sheet": "assets/hs2.webp", "cols": 8, "rows": 5, "box": {"w": 0.8192, "h": 0.9569, "x": 0.0507, "y": 0.0655}, "idle": [0, 1, 2, 3, 4, 5, 6, 7, 8], "idleD": 0.18, "walk": [9, 10, 11, 12, 13, 14, 15, 16, 17], "walkD": 0.1, "atk": [{"f": [18, 19, 20, 21, 22, 23, 24, 25], "hit": 6, "d": 0.055}, {"f": [26, 27, 28, 29, 30, 31, 32, 33], "hit": 3, "d": 0.055}], "ult": {"sheet": "assets/hu2.webp", "frames": 16, "cols": 4, "rows": 4, "fd": 0.12, "hit": 13, "box": {"w": 0.8385, "h": 0.9095, "x": 0.032, "y": 0.0597}}}, {"sheet": "assets/hs3.webp", "cols": 6, "rows": 4, "box": {"w": 0.9981, "h": 0.8815, "x": -0.0237, "y": 0.0945}, "idle": [0, 1, 2, 3, 4, 5, 6, 7], "idleD": 0.16, "walk": [0, 1, 2, 3, 4, 5, 6, 7], "walkD": 0.1, "atk": [{"f": [8, 9, 10, 11, 12, 13, 14, 15], "hit": 4, "d": 0.055}, {"f": [16, 17, 18, 19, 20, 21, 22, 23], "hit": 3, "d": 0.055}], "ult": {"sheet": "assets/hu3.webp", "frames": 16, "cols": 4, "rows": 4, "fd": 0.12, "hit": 11, "box": {"w": 1.4654, "h": 1.1724, "x": -0.2989, "y": -0.0845}}}];
 function gridPos(i,cols,rows){ return `${(i%cols)*100/Math.max(1,cols-1)}% ${Math.floor(i/cols)*100/Math.max(1,rows-1)}%` }
 let SKIN=HERO_SKINS[0], SKIN_I=-1;
 const ANIM={idle:{f:[0],d:.2,loop:true},attack:{f:[0],d:.052,hit:1},cast:{f:[0],d:.13},hurt:{f:[0],d:.055}};
@@ -5068,7 +5069,7 @@ function renderUlt(){ const n=ultStacks(), part=n>=ULT.max?100:P_.ult.c%100;
   const a=document.getElementById('ultAuto'); a.classList.toggle('on',!!P_.ult.auto); a.setAttribute('aria-pressed',!!P_.ult.auto) }
 function castUlt(){ const n=1; if((C.skc||0)<100||C.state!=='fight'||C.ultT>0||C.bsT>0||C.stun>0) return;   // v0.142: skillul DRAGONFIRE WRATH (bara invizibilă C.skc)
   if(C.silence>0) return;
-  C.skc=0; C.ultN=n; C.ultE=0; C.ultCut=ULT.cut; C.ultT=ULT.cut+ULT.frames*ULT.fd+.35; C.ultI=-1; C.ultHit=false; saveP(); renderUlt();
+  C.skc=0; C.ultN=n; C.ultE=0; C.ultCut=ULT.cut; C.ultT=ULT.cut+ultLen(0)+.35; C.ultI=-1; C.ultHit=false; saveP(); renderUlt();
   heroBody.style.visibility='hidden'; ultEl.style.display='block'; ultEl.style.backgroundPosition='0 0'; heroEl.classList.add('ulting');
   const cut=document.getElementById('ultCut'); document.getElementById('ultCutX').textContent=n>1?'×'+n+' POWER':'';
   document.getElementById('ultCutN').textContent=ULT_NAMES[P_.awk||0]||'DRAGONFIRE WRATH'; document.getElementById('ultFire').classList.add('on');
@@ -5101,7 +5102,7 @@ function burnOn(t){ if(t.dead||!t.el) return; const h=C.hero; t.burnT=BURN.dur;
       if(++k%Math.round(1/BURN.fd)===0){ t.burnT-=1; if(C.state==='fight') hitEnemy(t,Math.max(1,Math.round(h.atk*BURN.tick*rnd(.95,1.05))),false,false) } },BURN.fd*1000) } }
 function ultVolley(){ const h=C.hero, n=C.ultN, list=alive().slice(), per=3+n;
   let delay=0; list.forEach(t=>{ if(!t.dead) delay=Math.max(delay,ultFxOn(t)) });
-  const rest=Math.max(.3,(ULT.frames-ULT.hitFrame)*ULT.fd/SLOWMO), gap=rest*1000*.8/per;
+  const rest=Math.max(.3,ultLen(ULT.hitFrame)/SLOWMO), gap=rest*1000*.8/per;
   sfxRage(); bigShake();
   for(let w=0;w<per;w++) setTimeout(()=>{ if(C.state!=='fight') return;
     list.forEach(t=>{ if(t.dead) return;
@@ -5110,11 +5111,14 @@ function ultVolley(){ const h=C.hero, n=C.ultN, list=alive().slice(), per=3+n;
       const crit=Math.random()<h.crit+(C.bers>0?C.bsk.crit:0); hitEnemy(t,Math.round(h.atk*SKILL.mult*n/per*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true) });
     if(Math.random()<.6) sfxHit(true) },delay+w*gap);
 }
+/* v0.169: DRAGONFIRE WRATH cu timp pe fiecare cadru (ULT.ds): dragonul ținut la vârf, saltul rapid, impactul ținut */
+function ultLen(from){ return ULT.ds?ULT.ds.slice(from).reduce((a,b)=>a+b,0):(ULT.frames-from)*ULT.fd }
+function ultFrame(e){ if(!ULT.ds) return Math.min(ULT.frames-1,Math.floor(e/ULT.fd)); let t=0; for(let k=0;k<ULT.frames;k++){ t+=ULT.ds[k]; if(e<t) return k } return ULT.frames-1 }
 function ultStep(dt){ C.ultT-=dt;
   if(C.ultCut>0){ C.ultCut-=dt; if(C.ultCut<=0) document.getElementById('ultFire').classList.add('on'); return }   // waiting for the cut-in to finish
-  C.ultE+=dt; const i=Math.min(ULT.frames-1,Math.floor(C.ultE/ULT.fd));   // elapsed time only moves forward
+  C.ultE+=dt; const i=ultFrame(C.ultE);   // elapsed time only moves forward
   if(i!==C.ultI){ C.ultI=i; ultEl.style.backgroundPosition=gridPos(i,ULT.cols||ULT.frames,ULT.rows||1) }   // holds the last frame while swords are still flying
-  if(!C.ultHit && i>=ULT.hitFrame){ C.ultHit=true; ultVolley() }
+  if(!C.ultHit && i>=ULT.hitFrame){ C.ultHit=true; C.hstop=Math.max(C.hstop||0,.09); ultVolley() }   // v0.169: hit-stop când sabia lovește pământul
   if(C.ultT<=0){ C.ultT=0; ultEl.style.display='none'; heroBody.style.visibility=''; heroEl.classList.remove('ulting'); document.getElementById('ultFire').classList.remove('on');
     C.hero.cd=Math.min(C.hero.cd,.2); play('idle') } }   // v0.142: fără RAGE după skill
 /* v0.142: ULTIMATE DRAGON'S INFERNO (bara vizibilă). Eroul nu se oprește; focul cade pe toți monștrii, apoi BURN. */
@@ -5175,7 +5179,7 @@ renderUlt();
 /* ===== PASSIVE: Bloodfire Berserk =====
    Once per battle, when HP falls to 30% or less: a cut-in, then 5 fast strikes on the front enemies,
    a heal and a shield, then Berserk mode (more ATK, faster swings, lifesteal). Grows with level and class. */
-const BSK={at:.30,frames:16,fd:.07,act:8,actD:.075,cut:0,strikes:[2,3,4,5,6],strikeMult:.8,healF:7,shieldF:15,   // v0.110 (#U3): întâi activarea (8 cadre, rândul 6 din hero_f1.webp), apoi cele 16 cadre de lovituri
+const BSK={at:.30,frames:16,fd:.07,act:8,actD:.075,actDs:[.07,.07,.07,.08,.14,.08,.08,.07],cut:0,strikes:[2,3,4,5,6],strikeMult:.8,healF:7,shieldF:15,   // v0.110 (#U3): întâi activarea (8 cadre, rândul 6 din hero_f1.webp), apoi cele 16 cadre de lovituri
 
   box:{w:1.4180,h:1.0367,x:-0.1140,y:-0.0200}};
 function skillBerserk(lv=P_.level,cls=P_.cls){ const a=AWS?AWS[P_.awk||0]:{bN:5,bM:.8,bH:.25,bS:.2,bD:8,bA:.4,bL:.1,bI:false};
@@ -5190,7 +5194,7 @@ function checkBerserk(){ const h=C.hero; if(!h||C.bsUsed||h.hp<=0||C.state!=='fi
   if(h.hp<=h.maxHp*BSK.at){ C.bsUsed=true; C.bsPend=true } }
 function startBerserk(){ const h=C.hero; C.bsk=skillBerserk();
   C.stun=0; heroEl.classList.remove('stunned','frozen'); document.getElementById('stun').hidden=true;
-  C.bsCut=BSK.cut; C.bsE=0; C.bsI=-1; C.bsK=-1; C.bsDone={}; C.bsAct=SKIN.bsk?BSK.act*BSK.actD:0; C.bsT=BSK.cut+C.bsAct+.1;   // v0.142: doar activarea, apoi modul Berserk
+  C.bsCut=BSK.cut; C.bsE=0; C.bsI=-1; C.bsK=-1; C.bsDone={}; C.bsAct=SKIN.bsk?BSK.actDs.reduce((a,b)=>a+b,0):0; C.bsT=BSK.cut+C.bsAct+.1;   // v0.142: doar activarea, apoi modul Berserk
   C.bsBody=true; play('idle');   // v0.133: oprește atacul început, ca să nu se amestece cu berserk
   { const a1=SKIN.atk[1], a2=SKIN.atk[2];   // v0.133: după activare: DOUBLE + TRIPLE la rând = 5 tăieturi, fiecare lovitură pe tăietura ei
     if(a1&&a2&&a1.hits&&a2.hits){ C.bsL=a1.f.concat(a2.f); C.bsS=a1.hits.concat(a2.hits.map(x=>x+a1.f.length)) } else { C.bsL=SKIN.atk[0].f.concat(SKIN.atk[1]?SKIN.atk[1].f:[]); C.bsS=[2,3,4,5,6] }
@@ -5205,9 +5209,11 @@ function bskLeech(dmg){ const a=bskHeal(dmg*C.bsk.ls); if(a>0 && Math.random()<.
 function bskStep(dt){ const h=C.hero; C.bsT-=dt;
   if(C.bsCut>0){ C.bsCut-=dt; return }
   C.bsE+=dt;
-  if(C.bsE<C.bsAct){ const k=Math.min(BSK.act-1,Math.floor(C.bsE/BSK.actD)); if(k!==C.bsK){ C.bsK=k; setFrame(SKIN.bsk[k]) } return }   // #U3 activarea
+  if(C.bsE<C.bsAct){ let k=0, t=BSK.actDs[0]; while(k<BSK.act-1 && C.bsE>=t){ k++; t+=BSK.actDs[k] }   // v0.169: urletul (cadrul 5) ținut mai mult
+    if(k!==C.bsK){ C.bsK=k; setFrame(SKIN.bsk[k]) } return }   // #U3 activarea
+  if(!C.bsk.n) C.bsT=0;   // v0.169: fără lovituri după activare – nu mai apar cadrele vechi ale double/triple înainte de atacul nou
   const i=Math.min(BSK.frames-1,Math.floor((C.bsE-C.bsAct)/BSK.fd));
-  if(i!==C.bsI){ C.bsI=i; if(C.bsBody){ setFrame(C.bsL[i%C.bsL.length]) } else bskEl.style.backgroundPosition=`${i*100/(BSK.frames-1)}% 0`;
+  if(C.bsT>0 && i!==C.bsI){ C.bsI=i; if(C.bsBody){ setFrame(C.bsL[i%C.bsL.length]) } else bskEl.style.backgroundPosition=`${i*100/(BSK.frames-1)}% 0`;
     C.bsS.forEach((f,k)=>{ if(i>=f && !C.bsDone['s'+k]){ C.bsDone['s'+k]=1; bskStrike(); sfxSwing() } });
     if(i>=BSK.healF && !C.bsDone.h){ C.bsDone.h=1; const a=bskHeal(h.maxHp*C.bsk.heal); popup('+'+fmt(a),'heal',heroX(),arena.clientHeight-heroEl.offsetTop+6); sfxShield() }
     if(i>=BSK.shieldF && !C.bsDone.sh){ C.bsDone.sh=1; const v=Math.round(h.maxHp*C.bsk.shield); h.shield=Math.max(h.shield,v); h.shieldMax=Math.max(h.shieldMax,h.shield); shieldColor(); updateBars();
@@ -5975,7 +5981,7 @@ const FORM_SKIN=[0,0,1,2,3];        // which hero sheets each state uses
 const ULT_SETS=FORM_SKIN.map(k=>HERO_SKINS[k].ult);
 if(P_.awk==null) P_.awk=0; if(P_.ac==null) P_.ac=0; P_.awk=Math.min(P_.awk,AWK_MAX);
 const awS=()=>AWS[P_.awk||0];
-function applyUltSkin(){ const f=P_.awk||0, U=ULT_SETS[f], b=U.box; ULT.frames=U.frames; ULT.fd=U.fd; ULT.hitFrame=U.hit; ULT.cols=U.cols; ULT.rows=U.rows;
+function applyUltSkin(){ const f=P_.awk||0, U=ULT_SETS[f], b=U.box; ULT.frames=U.frames; ULT.fd=U.fd; ULT.ds=U.ds||null; ULT.hitFrame=U.hit; ULT.cols=U.cols; ULT.rows=U.rows;
   ultEl.style.cssText=`width:${b.w*100}%;height:${b.h*100}%;left:${b.x*100}%;top:${b.y*100}%;display:none;transform-origin:${(HERO_CX-b.x)/b.w*100}% ${(.97-b.y)/b.h*100}%;background-image:url(${U.sheet});background-size:${U.cols*100}% ${U.rows*100}%`;
   ultEl.classList.toggle('awkult',false);   // v56: the new sheets are already transparent
   applySkin(FORM_SKIN[f]);

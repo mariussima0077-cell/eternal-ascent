@@ -1402,7 +1402,15 @@ body.calm .ann-title,body.calm .ann-open{animation:none!important}
 .drg-cols{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}.drg-c{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0}
 .drg-c i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--dc) 30%,#000 100%);box-shadow:0 0 0 2px #6a5a3a}.drg-c.on i{box-shadow:0 0 0 3px #ffd36a,0 0 12px var(--dc)}.drg-c.lock i{filter:grayscale(1) brightness(.5)}
 .drg-c small{font:800 9.5px var(--display);color:#cfc4e8}.drg-feed{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 10px;border-radius:12px;background:rgba(20,10,36,.7);box-shadow:inset 0 0 0 1.5px rgba(217,169,74,.5);font:800 13px var(--display);color:#efe6ff}
-.drg-feed b.short{color:#ff8a7a}.drg-feed .cg-b{flex:none;width:96px;min-height:40px;font-size:14px}.drg-em{display:inline-block;width:18px;height:18px;vertical-align:-4px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3b0,#ff7a1a 45%,#7a1a00 100%);box-shadow:0 0 8px #ff7a1a}
+.drg-feed b.short{color:#ff8a7a}.drg-feed .cg-b{flex:none;width:96px;min-height:40px;font-size:14px}.drg-em{display:inline-block;width:22px;height:22px;vertical-align:-6px;background:url(assets/ui/sp/sp_ember.webp) center/contain no-repeat}
+.drg-emb{display:inline-block;width:40px;height:40px;vertical-align:-10px;margin-right:6px;background:url(assets/ui/sp/sp_drgemb.webp) center/contain no-repeat}
+.cg-open.sp2{top:calc(17.6% + 16cqw)}.dn .cg-open.sp2{top:calc(19% + 16cqw)}
+.sp-p{text-align:left;font:600 13px/1.45 var(--display);color:#d9d0ee}.sp-p em{font-style:normal;color:#ffd36a}.sp-h{display:flex;align-items:center;gap:12px}.sp-h b{display:block;font:900 22px var(--display);color:#fff3cf;letter-spacing:.08em}.sp-h small{display:block;color:#a99cc8;font-weight:800}
+.sp-por{width:64px;height:64px;flex:none;background:url(assets/ui/sp/sp_lumi.webp) center/contain no-repeat}.sp-badge{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font:900 10.5px var(--display)!important;letter-spacing:.1em;color:#bfe4ff!important}.sp-badge::before{content:'';width:18px;height:18px;background:url(assets/ui/sp/sp_support.webp) center/contain no-repeat}
+.sp-show{margin:10px auto 4px;width:min(60vw,220px);aspect-ratio:233/200;border-radius:14px;background:radial-gradient(circle at 50% 55%,rgba(90,140,255,.35),transparent 70%),#0d0716;box-shadow:inset 0 0 0 2px #d9a94a}.sp-owl{display:block;width:100%;height:100%;background:url(assets/sp_lumi.webp) 0 0/1600% 100% no-repeat;animation:spowl 1.1s steps(7) infinite}
+@keyframes spowl{to{background-position:46.667% 0}}.sp-st{text-align:center;font-weight:900;margin:6px 0}.sp-st.on{color:#7dff9a}
+.sp-sk{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:12px;background:rgba(20,10,36,.7);box-shadow:inset 0 0 0 1.5px rgba(217,169,74,.5)}.sp-sk b{color:#ffd36a;font:900 14px var(--display)}.sp-sk p,.sp-tx{margin:2px 0 0}
+.sp-ic{width:46px;height:46px;flex:none;background:center/contain no-repeat}.sp-ic.big{width:64px;height:64px}.sp-ic.star{background-image:url(assets/ui/sp/sp_star.webp)}.sp-ic.blade{background-image:url(assets/ui/sp/sp_blade.webp)}
 .ultfx{position:absolute;background-repeat:no-repeat;pointer-events:none;z-index:3;filter:var(--charf);
   -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 62%,rgba(0,0,0,.6) 80%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 62%,rgba(0,0,0,.6) 80%,transparent 100%)}
 .arena .knight.raging .body{filter:var(--charf) drop-shadow(0 0 6px rgba(255,90,20,.95)) saturate(1.3) brightness(1.08)}
@@ -5544,7 +5552,7 @@ function drgFeed(){ const d=drgInit(); if(d.lv>=DRG_MAX) return 0; let n=0;
 function openDragon(){ drgInit();
   const d=P_.drg, C_=drgCol(), cost=drgCost(d.lv), nxt=DRG_COL.find(c=>c.lv>d.lv), F=DRAGON_FX;
   openPanel(`<div class="drg-p">
-    <h2>THE DRAGON</h2>
+    <h2><i class="drg-emb"></i>THE DRAGON</h2>
     <div class="drg-show" style="--dc:${C_.c}"><i class="drg-img" style="background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat;background-position:${gridPos(11,F.cols,F.rows)};filter:${C_.f}"></i></div>
     <div class="drg-lv"><b>Lv.${d.lv}</b><span>/ ${DRG_MAX}</span><em style="color:${C_.c}">${C_.n} Dragon</em></div>
     <p class="drg-tx">Dragon's Inferno deals <em>+${Math.round((drgMul()-1)*100)}%</em> damage. Every level <em>+3%</em>.${nxt?` At <em>Lv.${nxt.lv}</em> it turns <b style="color:${nxt.c}">${nxt.n}</b>.`:''}</p>
@@ -6322,7 +6330,7 @@ function renderPets(){ const pt=P_.pet, f=pt.f, F=PET_FORMS[f], cap=petCap(), vi
   const bh=27*V.h/1.08, bw=bh*(1536/728)*(V.fw/V.fh);
   psBox.classList.add('ps3');
   psBox.innerHTML=`
-    <b class="p3t p3-title">PETS</b><button class="hit3 p3-x" id="psX" aria-label="Close"></button><button class="cg-open" id="psCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button>
+    <b class="p3t p3-title">PETS</b><button class="hit3 p3-x" id="psX" aria-label="Close"></button><button class="cg-open" id="psCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button><button class="cg-open sp2" id="psLumi" aria-label="Lumi, support pet"><i style="background-image:url(assets/ui/sp/sp_lumi.webp)"></i><b>LUMI</b></button>
     <b class="p3t p3-name">${V.n.toUpperCase()}</b><b class="p3t p3-stars">${'★'.repeat(V.stars)}</b>
     <div class="p3-big ${view>f?'locked':''}" style="height:${bh.toFixed(2)}%;width:${bw.toFixed(2)}%;top:${(42.6-bh*(1-V.foot)).toFixed(2)}%">${petSprite(view,true)}</div>
     ${view>f?`<div class="p3-lock">🔒<br>EVOLVES AT LV.${V.lv}</div>`:''}
@@ -6345,6 +6353,7 @@ function renderPets(){ const pt=P_.pet, f=pt.f, F=PET_FORMS[f], cap=petCap(), vi
   q('psL').onclick=()=>{ sfxClick(); petView=(view+3)%4; renderPets() }; q('psR').onclick=()=>{ sfxClick(); petView=(view+1)%4; renderPets() };
   q('psSk').onclick=()=>{ sfxClick(); openPetSkills() };
   q('psCg').onclick=()=>{ sfxClick(); closePets(); openCG() };
+  q('psLumi').onclick=()=>{ sfxClick(); openLumi() };
   psBox.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{ sfxClick(); petView=+b.dataset.ev; renderPets() });
   const up=n=>{ let k=0; while(canPetUp()&&(n===0||k<n)){ P_.pe-=petLvCost(P_.pet.lv); P_.pet.lv++; k++ }
     if(k){ saveP(); sfxShield(); renderPowerChip(); toast(k>1?`Pet +${k} levels · Lv.${P_.pet.lv}`:`Pet Lv.${P_.pet.lv}`); if(C.hero) refreshHeroStats() } renderPets() };
@@ -7007,6 +7016,13 @@ function lumiStep(dt){ if(!lumiOn()||!C.hero||(typeof away==='function'&&away('p
   const w=lumiW.offsetWidth, tx=heroX()-cellW()*.62; L.x=L.x==null?tx:L.x+(tx-L.x)*Math.min(1,dt*4); L.b+=dt;
   lumiW.style.transform=`translate3d(${(L.x-w*.5).toFixed(1)}px,${(Math.sin(L.b*2.6)*6).toFixed(1)}px,0)` }
 
+function openLumi(){ const on=lumiOn(), lv=P_.pet?P_.pet.lv|0:0;
+  openPanel(`<div class="sp-p"><div class="sp-h"><i class="sp-por"></i><div><b>LUMI</b><small>the Star Owl</small><em class="sp-badge">SUPPORT PET</em></div></div>
+    <div class="sp-show"><i class="sp-owl"></i></div>
+    <p class="sp-st ${on?'on':''}">${on?'✓ Fights with you':`🔒 Unlocks at <em>Pet Lv.${LUMI.unlock}</em> (now Lv.${lv})`}</p>
+    <div class="sp-sk"><i class="sp-ic star"></i><div><b>STAR ORB</b><p>Every ${LUMI.cd}s Lumi throws a star from behind the hero: <em>${Math.round(LUMI.mult*100)}%</em> of your pet's damage${petOn()?` (<em>${pctS(petAtkPct()*LUMI.mult)}</em> ATK)`:''}. Grows with your pet's level and with <em>PET DMG</em> from Companion Gear.</p></div></div></div>`,'spp') }
+function openBlade(){ openPanel(`<div class="sp-p"><div class="sp-h"><i class="sp-ic blade big"></i><div><b>BLADE DASH</b><small>Drone skill · all forms</small></div></div>
+    <p class="sp-tx">Every <em>${BLADE.cd}s</em> your drone dashes to the first enemy, cuts it for <em>${Math.round(BLADE.mult*100)}%</em> of the drone's damage${droneOn()?` (<em>${pctS(droneAtkPct()*BLADE.mult)}</em> ATK)`:''} and flies back. Grows with the drone's level and with <em>DRONE DMG</em> from Companion Gear.</p></div>`,'spp') }
 function tryDroneUnlock(){ if(droneOn()||gameEl.hidden||posOf(Math.max(P_.best||1,1)).ch<2) return;
   if(!wrapEl.hidden||C.lock||!cscreen.hidden||switching||!petOn()){ setTimeout(tryDroneUnlock,1700); return } droneUnlock() }
 function droneUnlock(){ if(droneOn()) return; P_.drone={lv:1,f:0}; P_.dg=(P_.dg||0)+DRONE_STARTER; saveP(); droneReset(); renderPowerChip(); sfxStart();
@@ -7026,7 +7042,7 @@ function renderDrones(){ const d=P_.drone, f=d.f, F=DRONE_FORMS[f], view=droneVi
   const atCap=d.lv>=cap, atMax=d.lv>=DRONE_MAX&&f>=3, evo=f<3?DRONE_EVO[f]:null, cost=droneLvCost(d.lv), canUp=canDroneUp(), canEvo=canDroneEvo();
   const PH=V.ph*1.25, bh=PH/15.36, bw=PH*V.fw/V.fh/7.36, prev=f?DRONE_FORMS[f-1].cap:0, pct=atMax?100:Math.min(100,(d.lv-prev)/Math.max(1,cap-prev)*100);
   dnBox.classList.add('dn3');   /* v0.175 (#D17): pagina DRONES nouă PE TOT ECRANUL – assets/ui/drone_bg3.webp (736x1536) */
-  dnBox.innerHTML=`<button class="cg-open" id="dnCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button><b class="dn-t dn-title">DRONE</b><button class="hit3" id="dnX" style="left:88.7%;top:3.4%;width:9.5%;height:4.6%;border-radius:50%" aria-label="Close"></button>
+  dnBox.innerHTML=`<button class="cg-open" id="dnCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button><button class="cg-open sp2" id="dnBlade" aria-label="Blade Dash"><i style="background-image:url(assets/ui/sp/sp_blade.webp)"></i><b>BLADE</b></button><b class="dn-t dn-title">DRONE</b><button class="hit3" id="dnX" style="left:88.7%;top:3.4%;width:9.5%;height:4.6%;border-radius:50%" aria-label="Close"></button>
     <b class="dn-t dn-name">${V.n.toUpperCase()}</b><b class="dn-t dn-stars">${'★'.repeat(V.stars)}</b>
     <div class="dn-big ${view>f?'locked':''}" style="width:${bw.toFixed(2)}%;height:${bh.toFixed(2)}%;left:${(50-bw/2).toFixed(2)}%;top:${((520-PH/2)/15.36).toFixed(2)}%">${droneSprite(view)}</div>
     ${view>f?`<div class="dn-lock">🔒<br>UPGRADES AT LV.${V.lv}</div>`:''}
@@ -7047,6 +7063,7 @@ function renderDrones(){ const d=P_.drone, f=d.f, F=DRONE_FORMS[f], view=droneVi
   const q=id=>document.getElementById(id);
   q('dnX').onclick=()=>{ sfxClick(); xHide(dronescreen); if(!cscreen.hidden) renderChar() };
   q('dnCg').onclick=()=>{ sfxClick(); xHide(dronescreen); openCG() };
+  q('dnBlade').onclick=()=>{ sfxClick(); openBlade() };
   q('dnL').onclick=()=>{ sfxClick(); droneView=(view+3)%4; renderDrones() }; q('dnR').onclick=()=>{ sfxClick(); droneView=(view+1)%4; renderDrones() };
   dnBox.querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>{ sfxClick(); const i=+b.dataset.dv; droneView=i===f?null:i; renderDrones() });
   const skills=()=>{ sfxClick(); openPanel(`<h2>DRONE SKILLS</h2><div class="dsk-list">${DRONE_SK.map((s,i)=>`<div class="dsk ${P_.drone.f>=i?'':'lock'}"><i class="dn-ic">${DSK_ICON[s.ic]}</i><div><b>${s.n}</b> <small>${P_.drone.f>=i?'ACTIVE':'Unlocks at Lv.'+s.lv}</small><p>${s.t()}</p></div></div>`).join('')}</div>`,'dskp') };

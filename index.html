@@ -251,7 +251,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.227.0';
+window.EA_VER='0.228.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -277,6 +277,8 @@ window.EA_VER='0.227.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
+
 
 
 
@@ -4963,12 +4965,12 @@ function tutEnd(){ P_[tutK||'tut']=1; tutL=null; tutK='tut'; saveP(); if(tutEl){
    2 speciale schimbate între ele = combo mare. Lanțurile cresc multiplicatorul (COMBO ×n), combo ≥4 = +2 s.
    Încercări: 3 pe zi + 1 la fiecare boss bătut (max 5). Recompense: Relic Dust (pentru relicve, pasul 2), gold, Promotion Stones,
    Pet Essence / Drone Parts (dacă sunt deblocate), Dragon Embers la scor mare. Save: P_.rf, P_.rdust. Ranking = pasul 3. */
-const RF_N=7, RF_C=5, RF_TIME=60, RF_MAXT=5, RF_DAILY=3;
+const RF_N=7, RF_C=5, RF_TIME=60, RF_MAXT=5, RF_DAILY=3, RF_BOSS=2;   // v0.228: max +2 tries / day from bosses (Discord, Sisyphus)
 const RF_COL=[{n:'fire',a:'#ffb070',b:'#ff3a1a',d:'#7a0d00'},{n:'ice',a:'#d8fbff',b:'#36c8ff',d:'#063a6b'},{n:'blood',a:'#ffb0d8',b:'#d0206a',d:'#4a0420'},
   {n:'nature',a:'#d6ffb0',b:'#3fcf4a',d:'#0b4a12'},{n:'gold',a:'#fff6c0',b:'#ffc21a',d:'#6b4300'}];
 function rfInit(){ const d=dayNum(); if(!P_.rf||typeof P_.rf!=='object') P_.rf={d:-1,t:0,best:0,plays:0};
-  if(P_.rf.d!==d){ P_.rf.d=d; P_.rf.t=Math.max(P_.rf.t|0,RF_DAILY); P_.rf.bd=0 } P_.rdust=P_.rdust|0; return P_.rf }
-function rfBoss(){ const r=rfInit(); if(r.t<RF_MAXT){ r.t++; rfDot() } }
+  if(P_.rf.d!==d){ P_.rf.d=d; P_.rf.t=Math.max(P_.rf.t|0,RF_DAILY); P_.rf.bd=0; P_.rf.bb=0 } P_.rf.bb=P_.rf.bb|0; P_.rdust=P_.rdust|0; return P_.rf }
+function rfBoss(){ const r=rfInit(); if(r.bb>=RF_BOSS||r.t>=RF_MAXT) return; r.t++; r.bb++; saveP(); rfDot(); try{ toast(`+1 RUNE FORGE TRY (${r.bb}/${RF_BOSS} today)`) }catch(e){} }
 function rfDot(){ const e=document.getElementById('rfDot'); if(e) e.hidden=!(rfInit().t>0) }
 (function(){ const st=document.createElement('style'); st.textContent=`
 #tabRune{border-radius:50%!important;box-shadow:0 0 0 2px var(--cgold),0 3px 8px rgba(0,0,0,.7);background:radial-gradient(circle at 50% 42%,#ffd27a 0 9%,#ff6a1a 10% 18%,transparent 19%),conic-gradient(from 45deg,#36c8ff 0 25%,#3fcf4a 0 50%,#d0206a 0 75%,#ffc21a 0)!important;-webkit-mask:none}
@@ -5096,7 +5098,7 @@ function rfMenu(){ const r=rfInit();
     <p>Swap two special runes together for a <em>huge</em> combo. 60 seconds, free score.</p>
     <p style="opacity:.8">Rewards: <em>Relic Dust</em>, gold, Promotion Stones${petOn()?', Pet Essence':''}${droneOn()?', Drone Parts':''} and Dragon Embers.</p>
     <div class="rf-rw"><div>TRIES<b>${r.t} / ${RF_MAXT}</b></div><div>BEST<b>${fmt(r.best|0)}</b></div><div>TODAY<b>${fmt(r.bd|0)}</b></div><div>RELIC DUST<b>${fmt(P_.rdust|0)}</b></div></div>
-    <p style="font-size:11px;opacity:.7">+${RF_DAILY} tries every day, +1 for every boss you beat (max ${RF_MAXT}).</p>
+    <p style="font-size:11px;opacity:.7">+${RF_DAILY} tries every day. +1 for every boss or mini boss you beat (max +${RF_BOSS} a day, today ${r.bb}/${RF_BOSS}). Max ${RF_MAXT} tries.</p>
     <button class="rf-btn ${r.t>0?'':'rf-off'}" id="rfPlay">${r.t>0?'PLAY':'NO TRIES LEFT'}</button><button class="rf-btn rf-dk" id="rfRel">RELICS · ${rlInit().inv.length}</button></div>`;
   rfEl.querySelector('#rfX').onclick=()=>{ sfxClick(); rfClose() };
   rfEl.querySelector('#rfPlay').onclick=()=>{ if(rfInit().t<=0) return; sfxClick(); rfStart() };
@@ -5872,7 +5874,7 @@ function drgColOk(i){ return drgLv()>=DRG_COL[i].lv }
 function drgCol(){ const d=drgInit(); let i=d.col|0; if(!drgColOk(i)) i=0; return DRG_COL[i] }
 function drgApply(){ document.documentElement.style.setProperty('--drgf',drgCol().f) }
 /* v0.217 (Discord, Sisyphus: „bosses don't really drop the embers”): mini boșii (★, Spire Warden) dau și ei 1 ember; popup-ul apare imediat */
-function drgDrop(t){ const rk=t.rank||''; if(rk==='boss') try{ rfBoss() }catch(e){} if(rk!=='boss'&&rk!=='mini') return; if(t.inf) return; const n=rk==='boss'?1+Math.floor(Math.random()*3):1; P_.dem=(P_.dem|0)+n;
+function drgDrop(t){ const rk=t.rank||''; if(rk!=='boss'&&rk!=='mini') return; if(t.inf) return; try{ rfBoss() }catch(e){} /* v0.228: mini bosses also give a Rune Forge try */ const n=rk==='boss'?1+Math.floor(Math.random()*3):1; P_.dem=(P_.dem|0)+n;
   const x=t.x+(t.el?t.el.offsetWidth/2:0), y=arena.clientHeight-(t.el?t.el.offsetTop:0)-50; popup(`+${n} DRAGON EMBER${n>1?'S':''}`,'drop r3',x,y); drgDots(); if(!P_.tutDrg) setTimeout(drgTut,2500) }
 function drgFeed(){ const d=drgInit(); if(d.lv>=DRG_MAX) return 0; let n=0;
   while(d.lv<DRG_MAX&&P_.dem>=drgCost(d.lv)){ P_.dem-=drgCost(d.lv); d.lv++; n++; const k=DRG_COL.findIndex(c=>c.lv===d.lv); if(k>0) d.col=k }

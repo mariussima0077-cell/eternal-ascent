@@ -1,3 +1,9 @@
+## v0.215.0 (2 dec 2026) – PUNCT ROȘU + GHID PENTRU DRAGON (Discord, Sisyphus: „red dot when we have enough food and a tutorial abt the dragon”)
+- Hrana dragonului = DRAGON EMBERS (`P_.dem`), 1-3 de la fiecare boss (poveste + dungeons). FEED costă 5 + 2 × nivel.
+- Punct roșu `!` pe butonul CHARACTER (`#charDot`) și pe iconița dragonului din pagina eroului (`#drgDot`, frate cu butonul, pentru că butoanele au `clip-path`) când FEED e posibil (`drgAlert()`), actualizat la drop, la FEED și la deschiderea paginii.
+- Ghid DRAGON în 3 pași (`DRG_TUT`, o singură dată, `P_.tutDrg`): după primul ember sau la pornire pentru cine are deja embers / dragon Lv.2+; așteaptă să se termine ghidul principal și să ieși din dungeon. Ghidul a devenit general (`tutL`, `tutK`, `tutOpen()`).
+- Testat pe 360 px: ghidul 1/3-3/3, punctele apar și dispar după FEED, 0 erori JS.
+- 🖼 Nu lipsesc poze (folosește tut_box / tut_hand existente).
 ## v0.214.0 (2 dec 2026) – ECRANUL DIN DUNGEONS REPARAT (Discord, Sisyphus: „ecranul din resource dg e tot ciudat”)
 - Cauza: la curățenie s-au șters `rb_frame.webp` / `rb_fill.webp` → în Resource Dungeon „LV. 8”, „x8”, „45%” pluteau fără ramă peste hartă, iar placa cu titlul era ascunsă.
 - Acum TOATE dungeon-urile au același HUD: placa de etapă sus (Resource: „Treasure Mine · Lv.X”), sub ea (doar Resource) bara golemului pe pozele ui199 (`bar` / `fill`) cu „GOLEM LV.X” și procentul, LEAVE la aceeași poziție (în Resource puțin mai jos, sub bară), COMBO mai jos.

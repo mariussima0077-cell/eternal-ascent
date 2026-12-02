@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.214.0';
+window.EA_VER='0.215.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.214.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2699,7 +2700,7 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .fdmg.blk{--h:12px;filter:hue-rotate(170deg) saturate(1.3) drop-shadow(0 1px 1px #000)}
 /* ===== v59: EXPEDITIONS + EXPEDITION GEAR (same pieces as the existing pages: News frame, Resource result frame, Bag header/middle/bottom, item frames) ===== */
 .tdot{position:absolute;right:4%;top:4%;z-index:3;width:17px;height:17px;border-radius:50%;background:#d4161e;color:#fff;font:900 11px/17px var(--display);text-align:center;box-shadow:0 0 0 2px #2a0b0c;font-style:normal}
-.tdot[hidden]{display:none}
+.tdot[hidden]{display:none} #csSk .nbadge{position:absolute;z-index:6;pointer-events:none;left:calc(18.36% + 4.6cqw);top:-7.6cqw;width:15px;height:15px;border-radius:50%;background:#d4161e;color:#fff;font:900 10px/15px var(--display);text-align:center;font-style:normal;box-shadow:0 0 0 2px #2a0b0c,0 0 6px #ff3030;animation:drgdot 1s ease-in-out infinite alternate} #csSk .nbadge[hidden]{display:none} @keyframes drgdot{to{transform:scale(1.15)}}
 .dg-exp{position:absolute;z-index:2;height:4.1%;border:0;padding:0 1.2% 0 1.6%;cursor:pointer;background:url(assets/ui/dg_tab.webp) 0 0/100% 100% no-repeat;display:flex;align-items:center;gap:.6cqw;border-radius:2cqw;
   color:#f3ead0;font:700 2.75cqw/1.05 var(--body);letter-spacing:-.01em;text-shadow:0 .3cqw .4cqw #000}
 .dg-exp:active{transform:scale(.96)}
@@ -3692,7 +3693,7 @@ button.ex-slot{cursor:pointer}
   <div class="ultcut bskcut txt" id="bskCut" hidden><b>BLOODFIRE BERSERK</b></div>
   <div class="ultcut txt" id="ultCut" hidden><b id="ultCutN">DRAGONFIRE WRATH</b><span id="ultCutX"></span></div>
   <div class="bar" id="bar">
-    <button id="tabChar" class="uimg u-btn_char" aria-label="Character"></button>
+    <button id="tabChar" class="uimg u-btn_char" aria-label="Character"><b class="tdot" id="charDot" hidden>!</b></button>
     <button id="tabDung" class="uimg u-btn_dung" aria-label="Dungeons"><b class="tdot" id="dungDot" hidden>!</b></button>
     <button id="tabRank" aria-label="Ranking"></button>
     <button id="tabArena" class="uimg u-btn_arena" aria-label="Arena"><b class="tdot" id="arDot" hidden>!</b></button>
@@ -5221,10 +5222,11 @@ const TUT=[
   {el:'spdChip',t:'SPEED',d:'Switch the fight between <em>×1</em> and <em>×2</em>.'},
   {t:'AFK REWARDS',d:'Even when the game is closed your hero keeps fighting: come back for <em>gold, XP and items</em> (up to 6 h).'}];
 let tutI=-1, tutEl=null;
-function tutStart(force){ if(!force&&(P_.tut||DG)) return; if(!force&&(xOpen()||!wrapEl.hidden||switching)){ setTimeout(()=>tutStart(),2500); return }
-  tutI=0; tutEl=document.createElement('div'); tutEl.className='tut'; tutEl.setAttribute('role','dialog'); tutEl.setAttribute('aria-label','Tutorial');
+let tutL=null, tutK='tut'; function tutStart(force){ if(!force&&(P_.tut||DG)) return; if(tutEl) return; if(!force&&(xOpen()||!wrapEl.hidden||switching)){ setTimeout(()=>tutStart(),2500); return }
+  tutL=TUT; tutK='tut'; tutOpen() }
+function tutOpen(){ tutI=0; tutEl=document.createElement('div'); tutEl.className='tut'; tutEl.setAttribute('role','dialog'); tutEl.setAttribute('aria-label','Tutorial');
   document.body.appendChild(tutEl); tutEl.onclick=e=>{ if(e.target.closest('.tut-skip')) return tutEnd(); sfxClick(); tutI++; tutShow() }; tutShow() }
-function tutShow(){ while(tutI<TUT.length&&TUT[tutI].el){ const e=document.getElementById(TUT[tutI].el), r=e&&e.getBoundingClientRect(); if(r&&r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden') break; tutI++ }
+function tutShow(){ const TUT=tutL||[]; while(tutI<TUT.length&&TUT[tutI].el){ const e=document.getElementById(TUT[tutI].el), r=e&&e.getBoundingClientRect(); if(r&&r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden') break; tutI++ }
   if(tutI>=TUT.length) return tutEnd();
   const T=TUT[tutI], e=T.el&&document.getElementById(T.el), r=e?e.getBoundingClientRect():null, H=innerHeight, W=innerWidth;
   let hole='', hand='', box;
@@ -5233,11 +5235,22 @@ function tutShow(){ while(tutI<TUT.length&&TUT[tutI].el){ const e=document.getEl
     const up=cy>H/2; hand=`<i class="tut-hand ${up?'up':''}" style="left:${cx-17}px;top:${up?cy-rr-74:cy+rr+4}px"></i>`;
     box=up?`bottom:${H-(cy-rr)+80}px`:`top:${cy+rr+78}px` } else box=`top:${H*.32}px`;
   tutEl.innerHTML=`${r?hole:'<i class="tut-dim"></i>'}${hand}<div class="tut-box" style="${box}"><span class="tut-n">${tutI+1} / ${TUT.length}</span><div class="tut-in"><b>${T.t}</b><p>${T.d}</p><small>tap to continue</small></div></div><button class="tut-skip">SKIP</button>` }
-function tutEnd(){ P_.tut=1; saveP(); if(tutEl){ tutEl.remove(); tutEl=null } tutI=-1 }
+function tutEnd(){ P_[tutK||'tut']=1; tutL=null; tutK='tut'; saveP(); if(tutEl){ tutEl.remove(); tutEl=null } tutI=-1 }
+/* v0.215 (Discord, Sisyphus 2 dec: „red dot when we have enough food and a tutorial abt the dragon”): ghid DRAGON o singură dată (P_.tutDrg),
+   după primul Dragon Ember (sau la pornire pentru cine are deja embers / dragon Lv.2+). Punct roșu pe CHARACTER și pe iconița dragonului când FEED e posibil. */
+const DRG_TUT=[
+  {t:'YOUR DRAGON',d:'Bosses (story and dungeons) drop <em>1-3 Dragon Embers</em>. Embers are the <em>food</em> of your dragon.'},
+  {el:'tabChar',t:'FEED THE DRAGON',d:'Open <em>CHARACTER</em> and tap the <em>dragon skill</em> (first round icon), then press <em>FEED</em>.'},
+  {t:'STRONGER FIRE',d:'Every dragon level gives <em>+3% dragon fire</em>. Every 10 levels the dragon gets a <em>new color</em>. A <em>red dot</em> means you can feed him!'}];
+function drgTut(){ if(P_.tutDrg||!P_.tut) return; if(tutEl||DG||xOpen()||!wrapEl.hidden||switching){ setTimeout(drgTut,3000); return }
+  tutL=DRG_TUT; tutK='tutDrg'; tutOpen() }
+function drgAlert(){ const d=drgInit(); return d.lv<DRG_MAX&&(P_.dem|0)>=drgCost(d.lv) }
+function drgDots(){ const a=drgAlert(), c=document.getElementById('charDot'); if(c) c.hidden=!a;
+  const b=document.getElementById('drgDot'); if(b) b.hidden=!a }
 function enterGame(){
   if(P_.chest){ P_.chests=(P_.chests||[]).concat([{type:'chapter',title:`Chapter ${P_.chest.ch} Chest`,ch:P_.chest.ch,t:P_.chest.r,tries:P_.chest.tries}]); P_.chest=null }
   if((P_.chests||[]).length) setTimeout(openAllChests,900);   // v55: boxes from old saves open by themselves (no boxes any more)
-  setTimeout(afkCheck,1300); setTimeout(tutStart,2600);
+  setTimeout(afkCheck,1300); setTimeout(tutStart,2600); setTimeout(()=>{ drgDots(); if((P_.dem|0)>0||drgLv()>1) drgTut() },7000);
   gameEl.hidden=false; document.body.classList.add('ingame'); veil.classList.add('on'); applyMusic(); renderTop(false); petSync(); if(!petOn()&&(P_.wins||0)>=1) setTimeout(tryPetUnlock,1800); droneSync(); if(!droneOn()) setTimeout(tryDroneUnlock,2600);
   requestAnimationFrame(()=>{ battle=Math.max(0,P_.battle-1); switching=false; nextBattle(); if(!loopOn){loopOn=true;requestAnimationFrame(loop)} });
 }
@@ -5739,10 +5752,10 @@ function drgColOk(i){ return drgLv()>=DRG_COL[i].lv }
 function drgCol(){ const d=drgInit(); let i=d.col|0; if(!drgColOk(i)) i=0; return DRG_COL[i] }
 function drgApply(){ document.documentElement.style.setProperty('--drgf',drgCol().f) }
 function drgDrop(t){ if((t.rank||'')!=='boss') return; const n=1+Math.floor(Math.random()*3); P_.dem=(P_.dem|0)+n;
-  const x=t.x+(t.el?t.el.offsetWidth/2:0), y=arena.clientHeight-(t.el?t.el.offsetTop:0)-50; setTimeout(()=>popup(`+${n} DRAGON EMBER${n>1?'S':''}`,'drop r3',x,y),900) }
+  const x=t.x+(t.el?t.el.offsetWidth/2:0), y=arena.clientHeight-(t.el?t.el.offsetTop:0)-50; setTimeout(()=>popup(`+${n} DRAGON EMBER${n>1?'S':''}`,'drop r3',x,y),900); drgDots(); if(!P_.tutDrg) setTimeout(drgTut,2500) }
 function drgFeed(){ const d=drgInit(); if(d.lv>=DRG_MAX) return 0; let n=0;
   while(d.lv<DRG_MAX&&P_.dem>=drgCost(d.lv)){ P_.dem-=drgCost(d.lv); d.lv++; n++; const k=DRG_COL.findIndex(c=>c.lv===d.lv); if(k>0) d.col=k }
-  if(n){ saveP(); drgApply() } return n }
+  if(n){ saveP(); drgApply() } drgDots(); return n }
 function openDragon(){ drgInit();
   const d=P_.drg, C_=drgCol(), cost=drgCost(d.lv), nxt=DRG_COL.find(c=>c.lv>d.lv), F=DRAGON_FX;
   openPanel(`<div class="drg-p">
@@ -6205,9 +6218,9 @@ function hpExtra(st){
   const rows=[['hp','HP',fmt(st.maxHp)],['atk','ATK',fmt(st.atk)],['def','DEF',fmt(st.def)],['crit','CRIT',pct(st.crit)],['x2','CRIT DMG',pct(st.critDmg)],['x3','SPEED',(1/st.aspd).toFixed(2)+'/s']];
   document.getElementById('csStats').innerHTML=[0,3,1,4,2,5].map(k=>{ const r=rows[k]; return `<div class="hp-st"><i class="hs-ic" style="background-image:url(assets/ui/hero/hs_${HS_IC[r[0]]}.webp)"></i><span>${r[1]}</span><b>${r[2]}</b></div>` }).join('');
   const sk=document.getElementById('csSk'); if(!sk.children.length){
-    sk.innerHTML=[['sk_dinf',"Dragon's Inferno",'ult'],['sk_ult','Dragonfire Wrath',''],['sk_berserk','Bloodfire Berserk',''],['sk_shield','Indomitable Shield','']].map(([ic,n,c],i)=>`<button class="uimg u-${ic} ${c}" style="left:${[18.36,39.65,60.6,81.8][i]}%" aria-label="${n}"></button>`).join('');
+    sk.innerHTML=[['sk_dinf',"Dragon's Inferno",'ult'],['sk_ult','Dragonfire Wrath',''],['sk_berserk','Bloodfire Berserk',''],['sk_shield','Indomitable Shield','']].map(([ic,n,c],i)=>`<button class="uimg u-${ic} ${c}" style="left:${[18.36,39.65,60.6,81.8][i]}%" aria-label="${n}"></button>`).join('')+'<b class="nbadge" id="drgDot" hidden>!</b>';
     sk.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{ sfxClick(); if(i===0) openDragon(); else openPanel(skillsSheet()) }) }   // v0.197: dragonul → pagina DRAGON
-  hpHero() }
+  drgDots(); hpHero() }
 function hpHero(){ const S=HERO_SKINS[FORM_SKIN[0]], e=document.getElementById('csHero'), fr=S.idle||[0];
   e.style.backgroundImage=`url(${S.sheet})`; e.style.backgroundSize=`${S.cols*100}% ${S.rows*100}%`;
   e.style.backgroundPosition=gridPos(fr[hpF%fr.length],S.cols,S.rows) }

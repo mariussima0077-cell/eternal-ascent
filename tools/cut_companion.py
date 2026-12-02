@@ -28,8 +28,8 @@ def key(a):
     out = np.dstack([r, g2, b, al * 255]).clip(0, 255).astype(np.uint8)
     return out
 
-def cut(src, cols, rows, names, size, pad=.04):
-    im = np.array(Image.open(os.path.join(R, 'art', 'companion', src)).convert('RGB'))
+def cut(src, cols, rows, names, size, pad=.04, d='companion', out=None):
+    im = np.array(Image.open(os.path.join(R, 'art', d, src)).convert('RGB'))
     H, W = im.shape[:2]
     cw, ch = W / cols, H / rows
     for i, n in enumerate(names):
@@ -43,9 +43,12 @@ def cut(src, cols, rows, names, size, pad=.04):
         crop = crop.resize((max(1, round(crop.width * sc)), max(1, round(crop.height * sc))), Image.LANCZOS)
         o = Image.new('RGBA', (size, size), (0, 0, 0, 0))
         o.paste(crop, ((size - crop.width) // 2, (size - crop.height) // 2), crop)
-        o.save(os.path.join(OUT, n + '.webp'), quality=90, method=6)
+        os.makedirs(out or OUT, exist_ok=True); o.save(os.path.join(out or OUT, n + '.webp'), quality=90, method=6)
         print(n, o.size)
 
 cut('CG1_slot_icons.png', 3, 2, ['cg_collar', 'cg_claws', 'cg_talis', 'cg_core', 'cg_cannon', 'cg_chip'], 192)
 cut('CG2_soul_orbs.png', 4, 2, ['orb_atkPct', 'orb_hpPct', 'orb_defPct', 'orb_crit', 'orb_critDmg', 'orb_petDmg', 'orb_droneDmg', 'orb_spd'], 128)
 cut('CG3_feature_icons.png', 3, 2, ['cgi_gear', 'cgi_dust', 'cgi_forge', 'cgi_synth', 'cgi_auto', 'cgi_bond'], 160)
+
+# v0.197: #SP5 – iconițele dragonului, ale lui Lumi și BLADE DASH → assets/ui/sp/
+cut('SP5_icons.png', 3, 2, ['sp_ember', 'sp_blade', 'sp_star', 'sp_lumi', 'sp_drgemb', 'sp_support'], 160, d='sp', out=os.path.join(R, 'assets', 'ui', 'sp'))

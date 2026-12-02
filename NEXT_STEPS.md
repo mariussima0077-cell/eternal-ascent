@@ -192,3 +192,10 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - 2 dec, **v0.196.0: pozele #CG4-#CG6 în joc + eroul ascuns în COMPANION TRIAL**. Fundalul nou al paginii COMPANION GEAR (`cg_bg.webp`, lista sub linia aurie), DUNGEONS cu 4 plăci de tab pe poză (`dg_bg4.webp`, gata taburile din cod), vitrina COMPANION TRIAL (`map_comp.jpg`). Marius: „eroul nu trebuie să apară în bătălie” → în `.incomp` eroul e invizibil (doar bara de HP = viața echipei, mutată deasupra petului), fără butonul ULT; se bat doar petul și drona.
   - 🖼 Mai sunt din cod: fereastra unui obiect Companion, fereastra SINTEZEI, panoul FORGE.
   - ⏳ Urmează: pet de suport (atacă de la distanță), dronă care atacă de aproape, culoarea dragonului pe niveluri.
+
+- 2 dec, **v0.197.0: LUMI (pet de suport), BLADE DASH (drona de aproape), DRAGONUL CREȘTE** – făcute pe ramura `preview-companions`, arătate lui Marius (filmuleț + poze), el: „totul îmi place … bagă pe live”. Prompturile #SP1-#SP5 și #DM1 în `PROMPTS_SUPPORT.md` (trimise de Claude în ChatGPT, pozele urcate prin GitHub Upload files).
+  - **Lumi, the Star Owl**: deblocat la Pet Lv.50, plutește în spatele eroului, la 2,6 s aruncă STAR ORB (55 % din damage-ul petului, sursa 'pet'). Butonul rotund **LUMI** pe pagina PETS (stânga sus) → fereastra lui Lumi.
+  - **BLADE DASH**: la 7 s drona zboară la primul monstru, taie (2,2× damage-ul dronei), se întoarce. Butonul **BLADE** pe pagina DRONE.
+  - **Dragonul**: Dragon Lv.1-60 (`P_.drg`), Dragon Embers (`P_.dem`) din boși, +3 % foc pe nivel, 7 culori (Crimson, Azure, Amethyst, Emerald, Golden, Abyssal, Celestial) la Lv.1/10/…/60 – filtru CSS pe dragon, jet, flăcări, burn. Pagina THE DRAGON = cercul DRAGON'S INFERNO de pe pagina eroului.
+  - Iconițe #SP5 → `assets/ui/sp/` (ember, blade, star, lumi, emblema dragonului, insigna SUPPORT).
+  - ⏳ Idei pentru mai târziu: tichetele pentru rune / artefacte (nume propriu), Ascent Tower, fereastra obiectului Companion / Sinteza / Forge pe poze.

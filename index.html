@@ -251,7 +251,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.230.0';
+window.EA_VER='0.231.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -277,6 +277,7 @@ window.EA_VER='0.230.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5066,6 +5067,7 @@ function rfDot(){ const e=document.getElementById('rfDot'); if(e) e.hidden=!(rfI
 .rf-card,.rl-pg{background:none!important;box-shadow:none!important;border:solid transparent;border-width:68px 30px 46px;border-image:url(assets/ui/rf/rf_win.webp) 215 100 150 100 fill stretch;padding:4px 10px 8px!important;filter:drop-shadow(0 10px 24px rgba(0,0,0,.75))}
 .rf-card h2,.rl-pg h2{margin:-55px 0 22px!important;font-size:24px!important;line-height:34px!important}
 .rf-card .rf-x,.rl-pg .rf-x{top:-60px!important;right:-2px!important;width:30px;height:30px;font-size:14px}
+.rf-card .rf-q{right:auto!important;left:-2px!important}
 .rl-pg{overflow:visible!important;max-height:none!important;margin:64px 0 24px;flex:none}
 .rf:has(.rl-pg){justify-content:flex-start;overflow-y:auto;scrollbar-width:none}
 /* v0.224 (#RF6): butonul RUNE FORGE = poza lui Marius */
@@ -5091,10 +5093,18 @@ function rfDot(){ const e=document.getElementById('rfDot'); if(e) e.hidden=!(rfI
 const rfEl=document.createElement('div'); rfEl.className='rf'; rfEl.id='rfscreen'; rfEl.hidden=true; document.body.appendChild(rfEl);
 try{ XS.push(rfEl) }catch(e){}
 let RF=null;
-function openRune(){ rfInit(); xShow(rfEl); rfMenu() }
+/* v0.231 (Discord: „a lil tutorial on the rune forge explaining its purpose, i still don't know what is the relic dust”): ghid RUNE FORGE o dată (P_.tutRf) + butonul ? îl arată iar */
+const RF_TUT=[
+  {t:'RUNE FORGE',d:'A mini-game: swap two runes to line up <em>3 or more</em>. 4 in a row = <em>BLAST</em>, 5 = <em>DRAGON</em>. Chains = <em>COMBOS</em>. You have <em>20 moves</em>.'},
+  {el:'rfPlay',t:'WHY PLAY?',d:'Every round gives <em>Relic Dust</em> (more score = more dust) plus <em>gold</em>, <em>Promotion Stones</em>, pet / drone resources and <em>Dragon Embers</em>.'},
+  {el:'rfRel',t:'RELIC DUST → RELICS',d:'Spend Relic Dust at the <em>Relic Altar</em>: <em>50 dust = 1 relic</em>. Relics give <em>permanent bonuses</em> to your hero, pet and drone.'},
+  {el:'rfRk',t:'RANKING',d:'Your best round goes to the Rune Forge ranking – <em>today</em> and <em>all time</em>. Just for glory!'},
+  {t:'TRIES',d:'<em>3 tries</em> every day, plus extra tries from beating <em>bosses</em> (max 5 stored). A red dot on the button means you can play.'}];
+function rfTut(force){ if(!force&&P_.tutRf) return; if(tutEl) return; tutL=RF_TUT; tutK='tutRf'; tutOpen() }
+function openRune(){ rfInit(); xShow(rfEl); rfMenu(); setTimeout(()=>rfTut(),350) }
 function rfClose(){ if(RF&&RF.on) return; RF=null; xHide(rfEl); rfDot() }
 function rfMenu(){ const r=rfInit();
-  rfEl.innerHTML=`<div class="rf-card"><button class="rf-x" id="rfX" aria-label="Close" style="right:8px;top:8px">✕</button><h2>RUNE FORGE</h2>
+  rfEl.innerHTML=`<div class="rf-card"><button class="rf-x" id="rfX" aria-label="Close" style="right:8px;top:8px">✕</button><button class="rf-x rf-q" id="rfQ" aria-label="How it works">?</button><h2>RUNE FORGE</h2>
     <p>Swap two runes to line up <em>3 or more</em>. Chains build <em>COMBOS</em>!</p>
     <div class="rf-leg"><span><i class="rf-g rfc0 rf-blast"><i style="--a:${RF_COL[0].a};--b:${RF_COL[0].b};--d:${RF_COL[0].d}"></i></i>4 = BLAST</span><span><i class="rf-g rfc0 rf-dragon"><i style="--a:${RF_COL[0].a};--b:${RF_COL[0].b};--d:${RF_COL[0].d}"></i></i>5 = DRAGON</span></div>
     <p>Swap two special runes together for a <em>huge</em> combo. <em>20 moves</em>, free score – a combo ×4 gives +1 move.</p>
@@ -5103,6 +5113,7 @@ function rfMenu(){ const r=rfInit();
     <p style="font-size:11px;opacity:.7">+${RF_DAILY} tries every day. +1 for every boss or mini boss you beat (max +${RF_BOSS} a day, today ${r.bb}/${RF_BOSS}). Max ${RF_MAXT} tries.</p>
     <button class="rf-btn ${r.t>0?'':'rf-off'}" id="rfPlay">${r.t>0?'PLAY':'NO TRIES LEFT'}</button><button class="rf-btn rf-dk" id="rfRel">RELICS · ${rlInit().inv.length}</button><button class="rf-btn rf-dk" id="rfRk">RANKING</button></div>`;
   rfEl.querySelector('#rfX').onclick=()=>{ sfxClick(); rfClose() };
+  rfEl.querySelector('#rfQ').onclick=()=>{ sfxClick(); rfTut(true) };
   rfEl.querySelector('#rfPlay').onclick=()=>{ if(rfInit().t<=0) return; sfxClick(); rfStart() };
   rfEl.querySelector('#rfRel').onclick=()=>{ sfxClick(); rlPage() };
   rfEl.querySelector('#rfRk').onclick=()=>{ sfxClick(); rfRank('runed') } }
@@ -5356,7 +5367,7 @@ function openRelics(){ rlInit(); xShow(rfEl); rlPage() }
 function rlPage(){ const R=rlInit(), dust=P_.rdust|0;
   const inv=[...R.inv].sort((a,b)=>b.g-a.g||a.o.localeCompare(b.o)||a.e-b.e);
   rfEl.innerHTML=`<div class="rl-pg"><button class="rf-x" id="rlX" aria-label="Back" style="right:8px;top:8px;position:absolute">✕</button><h2>RELICS</h2>
-    <div class="rl-dust">RELIC DUST <b>${fmt(dust)}</b></div>
+    <div class="rl-dust">RELIC DUST <b>${fmt(dust)}</b><br><small style="font:600 11px var(--body,serif);color:#c9a96a">Earned by playing RUNE FORGE · 50 dust = 1 relic</small></div>
     <div class="rl-sl">${Object.entries(RL_O).map(([o,O])=>`<div class="rl-grp"><span>${O.n}</span><div>${O.slots.map(k=>`<span data-s="${k}" data-o="${o}">${rlIcon(rlById(R.eq[k]))}</span>`).join('')}</div></div>`).join('')}</div>
     <div class="rl-h">BONUSES</div><div class="rl-bon">${rlBonusHtml()}</div>
     <div class="rl-h">SETS (same element)</div><div class="rl-bon rl-set">${rlSetHtml()}</div>

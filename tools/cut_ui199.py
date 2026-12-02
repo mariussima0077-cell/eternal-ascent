@@ -34,3 +34,10 @@ lab,n=ndimage.label(b[...,3]>40); objs=sorted([(int((lab==i+1).sum()),s) for i,s
 objs.sort(key=lambda o:o[1][1].start)
 for nm,(s,sl_) in zip(['close','ring'],objs):
     c=b[sl_]; Image.fromarray(c).resize((160,round(160*c.shape[0]/c.shape[1])),Image.LANCZOS).save(os.path.join(OUT,nm+'.webp'),quality=90,method=6); print(nm,c.shape)
+# #UI7 → lock / check / bolt / eqb (iconițe mici). Bifa verde: cheia doar din margini (flood-fill), interiorul rămâne
+b=key(np.array(Image.open(A('art','ui199','UI7_icons.png')).convert('RGB')))
+lab,n=ndimage.label(b[...,3]>40); objs=sorted([(int((lab==i+1).sum()),s) for i,s in enumerate(ndimage.find_objects(lab))],key=lambda o:-o[0])[:4]
+objs.sort(key=lambda o:o[1][1].start)
+for nm,(s,sl_) in zip(['lock','check','bolt','eqb'],objs):
+    c=b[sl_]; m=max(c.shape[:2]); sq=np.zeros((m,m,4),np.uint8); y=(m-c.shape[0])//2; x=(m-c.shape[1])//2; sq[y:y+c.shape[0],x:x+c.shape[1]]=c
+    Image.fromarray(sq).resize((96,96),Image.LANCZOS).save(os.path.join(OUT,nm+'.webp'),quality=90,method=6); print(nm,c.shape)

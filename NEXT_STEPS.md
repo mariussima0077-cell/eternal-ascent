@@ -1,3 +1,7 @@
+## v0.202.0 (2 dec 2026) – simbolurile din cod → iconițe pe poze (#UI7)
+- Lacăt, bifă, fulger și insigna EQUIPPED (ChatGPT, trimise de Claude) înlocuiesc 🔒 ✓ ⚡ și „E” pe paginile care se pot deschide; fereastra obiectului are iconițe pe poze la Type / Rarity / Chapter / Power. QA din nou: 0 erori.
+- Mai e din cod: textele (normal), barele HP din luptă, insignele de pe paginile vechi ascunse (Arena, Events, Pass, VIP – nu se pot deschide).
+
 ## v0.199.0 (2 dec 2026) – verificare completă + ultimele bucăți din cod pe poze
 - QA automat (Playwright, telefon 360 px): salvare nouă + salvare avansată; toate paginile (Hero, Skills, Stats, Settings, Bag, Item, Compare, Forge, Salvage, Pets, Pet Skills, Lumi, Drone, Blade, Companion Gear: pop / sinteză / auto merge / orbs / bonds / rates, Dungeons 4 taburi, Dragon + feed, Drop Rates) + lupte în story și în toate 4 dungeon-urile (Spire, Boss Rush, Resource, Companion Trial) la viteză mare → **0 erori JS, 0 erori în consolă**.
 - #UI5 + #UI6 (ChatGPT, trimise de Claude) → `assets/ui/ui199/`: rânduri, cutii, bara de nivel, socluri, taburi, butonul rotund ✕ (peste tot) și inelul butoanelor GEAR / LUMI / BLADE. Prompturi: `PROMPTS_UI199.md`.

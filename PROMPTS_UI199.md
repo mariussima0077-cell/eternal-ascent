@@ -15,3 +15,9 @@ Ce mai era desenat din cod: rândurile cu socluri / orbs / bonds (Companion Gear
 ## ✅ Rezultat (2 dec, v0.199.0)
 Ambele primite din prima (`art/ui199/`), tăiate cu `tools/cut_ui199.py` → `assets/ui/ui199/`: `row, bar, fill, box, socket, tab_dark, tab_gold, close, ring` (.webp).
 În joc (blocurile CSS „v0.199”): rândurile Soul Orbs / socluri / FEED dragon = `row` (9-slice), bond-urile + cutiile Lumi/Blade + sloturile sintezei = `box`, bara de nivel = `bar` + `fill`, cercurile de culoare ale dragonului = `socket`, taburile de grad din sinteză = `tab_dark` / `tab_gold`, toate butoanele rotunde ✕ (`.xbtn`, `.cg-px`) = `close`, butoanele rotunde GEAR / LUMI / BLADE = `ring`.
+
+## #UI7 – SMALL ICONS – 1536x1024 – referință `art/ref/UI7_icons_ref.jpg` (+ pagina jocului pentru stil)
+```
+#UI7 SMALL ICONS – Eternal Ascent. Generate an image. Mobile game UI icons, glossy painted dark-fantasy RPG style, the same style as the attached game page (polished gold, red gems, deep purple). Size 1536x1024, flat pure green #00FF00 background, follow the attached sketch: 4 separate icons in one row, each about 300x300 px, centered, lots of green space between them, simple bold readable shapes with a dark outline: 1 PADLOCK – a closed ornate gold padlock with a small red gem. 2 CHECK – a bold glossy green check mark with a thin gold edge. 3 LIGHTNING – a bold golden lightning bolt with a soft glow. 4 EQUIPPED BADGE – a small round gold medallion with a red gem center and a tiny laurel. No text, no letters, no numbers, crisp clean edges, high detail, no watermark.
+```
+✅ v0.202.0: primit din prima → `assets/ui/ui199/lock, check, bolt, eqb` (96×96). Înlocuiesc simbolurile 🔒 ✓ ⚡ și insigna „E”: Companion Gear (lacăt, echipat), butonul LOCK, Pet Skills, Lumi, Pets (bifele EVOLVE, forma curentă = medalionul, formele viitoare = soclul), Drone, Compare (POWER), fereastra obiectului (Type = iconița slotului, Rarity = rama, Chapter = cartea, Power = fulgerul).

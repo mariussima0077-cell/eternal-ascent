@@ -49,3 +49,18 @@ Animation, facing LEFT: 1 ready stance · 2 grips the hammer with both hands, ma
 Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell, same size in all frames, feet on the same ground line near the bottom of each cell. Do NOT draw the cell lines.
 Animation, facing LEFT: 1 hit – flinches back, small burst of rock chips and sparks on the chest · 2 back in his stance · 3 big hit – staggers backward, the hammer slipping · 4 drops to one knee, the hammer falling, magma cracks flickering · 5 falls backward to the RIGHT · 6 crashes to the ground, rocks breaking off, dust and embers · 7 lying broken in pieces, the magma glow fading to dark red · 8 a pile of cold dark rocks and cracked crystals with the hammer beside it, the glow almost gone. No text, no ground line, no shadow, no other objects.
 ```
+
+
+## #B6 – MALZAREK, THE VOID LORD CONCEPT (trimis de Claude 2 dec) – referință `art/ref/B6_demon_concept_ref.jpg`
+În joc: VOID BEAM la ~9 s (lovitură grea, eroul SILENCED 4 s, ultimate −30 %).
+```
+#B6 – MALZAREK, THE VOID LORD CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 1 boss and the young knight hero in the reference. A huge Boss Rush boss, MALZAREK, THE VOID LORD: a tall demon lord in dark black and gold spiked armor with glowing violet runes, big curved horns, long white-violet hair, a cruel face with glowing purple eyes, large torn purple-black bat wings, a flowing dark cape, one clawed hand holding a swirling orb of purple void energy (idea from the old pixel demon in the reference, redrawn in the new style, more epic). No green anywhere on it.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle, the void orb glowing, 2 walking forward, wings half open, 3 casting a beam of purple void energy forward from the orb (VOID BEAM); plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
+```
+
+## #B11 – CAPTAIN DREADTIDE CONCEPT (trimis de Claude 2 dec) – referință `art/ref/B11_pirate_concept_ref.jpg`
+În joc: PHANTOM SHIP la ~8 s (corabia fantomă trece prin erou, îi ia scutul, eroul ORBIT 4 s).
+```
+#B11 – CAPTAIN DREADTIDE CONCEPT – Eternal Ascent. Character concept sheet for a 2D mobile RPG, glossy painted dark-fantasy style, chibi-heroic proportions, exactly the same art style, line quality and shading as the new chapter 1 boss and the young knight hero in the reference. A huge Boss Rush boss, CAPTAIN DREADTIDE: a big undead ghost pirate captain, a black tricorn hat with a skull emblem, a long pale-blue ghostly beard, glowing cyan eyes, dark rotten captain's coat with gold trim and skull decorations, a heavy cutlass blade glowing with cyan ghost fire, spectral cyan flames and sea mist swirling around him (idea from the old pixel ghost pirate in the reference, redrawn in the new style, more epic). Ghost fire cyan and blue, NO green anywhere on it.
+Size 1536x1024, flat pure green #00FF00 background. Show 3 full-body poses side by side, all facing LEFT: 1 standing idle with the cutlass, 2 walking forward, coat and mist flowing, 3 raising the cutlass to summon a ghostly cyan wave (PHANTOM SHIP); plus a small face close-up in the top-left corner. Same size in all poses, every pose fully inside the image, feet on the same ground line. No text, no ground, no shadow, no other objects.
+```

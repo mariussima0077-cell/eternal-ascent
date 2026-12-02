@@ -6831,7 +6831,7 @@ function dgStart(kind){ if(kind==='spire'&&(P_.spire||0)>=SPIRE_MAX){ toast('You
   gameEl.classList.add('indg'); gameEl.classList.toggle('resdg',kind==='res'); gameEl.classList.toggle('incomp',kind==='comp'); resBarUI(); dgNext(true,true) }
 const SPIRE_MAX=500, RUSH_MAX=500;   // v53: Boss Rush ends at stage 500 (checkpoint every 10 stages)
 const RUSH_BOSSES=[{type:'lgolem',hp:5.2,atk:1.9,tag:'MOLTEN TITAN'},{type:'demon',hp:4.8,atk:2.1,tag:'MALZAREK, THE VOID LORD'},{type:'pirate',hp:5,atk:2,tag:'CAPTAIN DREADTIDE'}];
-const RUSH_MIN=['fwolf','clizard','vscorp'];
+const RUSH_MIN=['wolf','lizard','scorp'];   // v0.206: minionii = monștrii mici noi deja făcuți (lup cap. 6, șopârla cap. 7, scorpionul cap. 4), ca la Spire
 function dgSpec(){ if(DG.sp) return DG.sp; if(DG.kind==='comp') return cgSpec(); const pool=dgPool(), ch=storyCh(), K=stageK(ch,1);
   if(DG.kind==='spire'){ const f=DG.floor, k=BAL.spireK*kOf((f-1)/10), H=j=>hash(f*7919+j);       // v53: 500 floors = the 50 chapters, 10 floors per chapter
     const all=CHAPTERS, C_=all[(f-1)%all.length];

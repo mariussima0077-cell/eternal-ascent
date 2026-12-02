@@ -239,7 +239,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.193.0';
+window.EA_VER='0.194.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -265,6 +265,7 @@ window.EA_VER='0.193.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -1886,6 +1887,10 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
   background:linear-gradient(180deg,rgba(30,22,50,.92),rgba(12,10,26,.94));font:600 13px var(--body);color:#e9e1d4}
 .is-enh b{font:800 12px var(--display);color:#ffcf6a;letter-spacing:.04em}
 .is-enh em{font-style:normal;color:#8ff09a}
+.is-forge{display:flex;align-items:center;gap:10px;margin:8px auto 0;width:min(92vw,420px);box-sizing:border-box;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#2a1748,#140b26);box-shadow:0 0 0 2px #d9a94a,0 4px 14px rgba(0,0,0,.6);font:700 12px/1.35 var(--display);color:#e8e2ff}
+.is-forge>div{flex:1;display:flex;flex-direction:column;gap:2px}.is-forge b{font:900 13px var(--display);color:#ffd36a;letter-spacing:.04em}.is-forge b small{color:#a99cc8}
+.is-forge em{font-style:normal;color:#7dff9a}.is-forge i{font-style:normal}.is-forge i.short{color:#ff8a7a}.is-forge>div>small{font-size:10.5px;color:#a99cc8}
+.is-forge .cg-b{flex:none;width:86px;min-height:44px;font-size:14px}
 .is-enh .short{color:#ff7a6a}
 .is-swap b{font:800 11px var(--display);letter-spacing:.12em;color:#c9b48c}
 .is-swap .swaprow{margin-top:4px}
@@ -3323,6 +3328,87 @@ button.ex-slot{cursor:pointer}
 .dg3 .d3-lb[data-rl="-1"]{left:4.4%}.dg3 .d3-lb[data-rl="1"]{left:81.4%}
 .dg3 .d3-lb:disabled{opacity:.35;cursor:default;filter:grayscale(1)}
 .dg3 .d3-sm{left:9%;top:81.6%;width:82%;height:3.8%;font-weight:800;font-size:3.6cqw;color:#cfe3ff;white-space:nowrap}
+
+/* v0.194: COMPANION GEAR (provizoriu din cod, pe fundalul BAG) + COMPANION TRIAL */
+.cg-open{position:absolute;left:82%;top:17.6%;width:14cqw;height:14cqw;z-index:6;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 40%,#3a2468,#120a24 70%);box-shadow:0 0 0 .7cqw #d9a94a,0 0 0 1.2cqw #4a2a0c,0 1cqw 2.4cqw rgba(0,0,0,.7),0 0 3cqw rgba(160,110,255,.5)}
+.cg-open i{width:66%;height:66%;margin-top:-14%;background:center/contain no-repeat;filter:drop-shadow(0 .4cqw .4cqw #000)}
+.cg-open b{position:absolute;bottom:7%;font:900 2.7cqw/1 var(--display);letter-spacing:.08em;color:#fff1c8;text-shadow:0 .3cqw .3cqw #000}
+.dn .cg-open{top:19%}
+.cg4 .cg-title{font-size:6.2cqw;letter-spacing:.08em}
+.cg4 .b4-f>i{display:block;width:78%;height:78%;background-size:contain;background-repeat:no-repeat;background-position:center;filter:brightness(.75) saturate(.8)}
+.cg4 .b4-f b{font-size:2.8cqw}
+.cg-orb{display:inline-block;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 6%,var(--oc,#9a7cff) 22%,color-mix(in srgb,var(--oc,#9a7cff) 45%,#000) 70%,#000 100%);
+  box-shadow:0 0 0 .35cqw var(--rc,#c9973f),0 0 1.6cqw var(--oc,#9a7cff)}
+.cg-orb.f{width:62%;--oc:#b07cff;--rc:#d9a94a}.cg-orb.off{opacity:.25;--oc:#777;--rc:#555;box-shadow:inset 0 0 0 .3cqw #777}
+.u-ic_orb{background:radial-gradient(circle at 35% 30%,#fff 0 6%,#b07cff 22%,#3a2068 70%,#000 100%)!important;border-radius:50%}
+.cg-board{position:absolute;left:7.5%;top:24.6%;width:85%;height:22.6%;display:flex;flex-direction:column;justify-content:space-between;padding:1cqw 1cqw .6cqw;box-sizing:border-box;
+  border-radius:2cqw;background:linear-gradient(180deg,rgba(60,32,100,.55),rgba(20,10,36,.55));box-shadow:inset 0 0 0 .35cqw rgba(217,169,74,.55)}
+.cg-row{display:flex;align-items:center;gap:2.2cqw}
+.cg-who{width:13cqw;font:900 3.2cqw/1 var(--display);letter-spacing:.06em;color:#ffd36a;text-shadow:0 .3cqw .3cqw #000;text-align:center}
+.cg-sl{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:.4cqw;border:0;padding:0;background:none;cursor:pointer}
+.cg-sl .ibox,.cg-sl .ibox.cg-empty{width:12cqw}.cg-sl small{font:800 2.3cqw/1 var(--display);color:#d8c9a0;letter-spacing:.05em}
+.cg-links{display:flex;gap:2.2cqw;padding-left:15.2cqw;height:2.4cqw;align-items:center}
+.cg-ln{flex:1;height:1.6cqw;display:block;background:radial-gradient(circle,#555 0 30%,transparent 32%) center/2.4cqw 100% repeat-x;opacity:.5}
+.cg-ln.on{opacity:1;background:radial-gradient(circle,var(--rc) 0 34%,transparent 36%) center/2.4cqw 100% repeat-x;filter:drop-shadow(0 0 1cqw var(--rc))}
+.cg-sum{display:flex;flex-wrap:wrap;justify-content:center;gap:.4cqw 2.4cqw;font:800 2.5cqw/1.25 var(--display);color:#e8e2ff;margin-top:.8cqw}
+.cg-sum em{font-style:normal;color:#7dff9a}
+.cg4 .cg-grid{top:48.2%;height:35.8%}
+.cg4 .cg-grid.list{grid-template-columns:1fr}
+.ibox.cg-empty{width:100%;aspect-ratio:1;--rc:#3a2a55;opacity:.7}.ibox.cg-empty .ic{width:60%;aspect-ratio:1;opacity:.35;filter:grayscale(1)}.ibox.cg-empty b{font:900 6cqw/1 var(--display);color:#d9a94a}
+.ibox .ic[style]{width:72%;aspect-ratio:1}
+.ibox .ifr[style]{display:block}
+.cg-lk{position:absolute;left:4%;top:2%;font-size:2.6cqw}
+.ibox.big .cg-eqm,.ibox.big .cg-lk{display:none}
+.cg-eqm{position:absolute;right:6%;top:4%;width:3.6cqw;height:3.6cqw;border-radius:50%;display:grid;place-items:center;font:900 2.3cqw/1 sans-serif;color:#1d1200;background:#ffd36a}
+.cg-ob{display:flex;align-items:center;gap:2.4cqw;padding:1.2cqw 2cqw;border-radius:1.6cqw;background:rgba(30,16,52,.7);box-shadow:inset 0 0 0 .3cqw rgba(217,169,74,.4);font:800 3.2cqw/1.2 var(--display);color:#efe6ff}
+.cg-ob .cg-orb{width:7cqw;flex:none}.cg-ob b{min-width:20cqw}
+.cg-bond{display:flex;flex-direction:column;gap:2cqw}
+.cg-br{padding:2cqw;border-radius:1.6cqw;background:rgba(30,16,52,.7);box-shadow:inset 0 0 0 .3cqw rgba(217,169,74,.35);display:flex;flex-direction:column;gap:.8cqw;font:700 3cqw/1.3 var(--display);color:#d9d0ee}
+.cg-br.on{box-shadow:inset 0 0 0 .4cqw #ffd36a,0 0 2cqw rgba(255,200,90,.35)}.cg-br b{color:#ffd36a;letter-spacing:.06em}.cg-br em{font-style:normal;font-weight:900}.cg-br small{font-size:2.5cqw;opacity:.85}
+.cg-note,.cg-hint{font:600 2.8cqw/1.35 var(--display);color:#cfc4e8;text-align:center;margin:0}.cg-note em,.cg-hint em{font-style:normal;color:#ffd36a}
+.cg-pop{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(4,2,10,.72);backdrop-filter:blur(2px)}
+.cg-pin{position:relative;width:86%;max-height:86%;overflow-y:auto;box-sizing:border-box;padding:4cqw 4cqw 3.4cqw;border-radius:3cqw;display:flex;flex-direction:column;gap:2.4cqw;
+  background:linear-gradient(180deg,#2a1748,#120a22);box-shadow:0 0 0 .6cqw #d9a94a,0 0 0 1.2cqw #3a2208,0 0 5cqw color-mix(in srgb,var(--rc) 55%,transparent)}
+.cg-px{position:absolute;right:2.4cqw;top:2.4cqw;width:8cqw;height:8cqw;border-radius:50%;border:0;background:#7a1a14;color:#ffe9d0;font:900 4cqw/1 sans-serif;box-shadow:0 0 0 .4cqw #d9a94a;cursor:pointer}
+.cg-ph{display:flex;align-items:center;gap:3cqw}.cg-ph .ibox.big{width:20cqw}.cg-ph b{display:block;font:900 5cqw/1.1 var(--display)}.cg-ph small{font:800 2.8cqw var(--display);color:#bfb2dc;letter-spacing:.08em}
+.cg-lvb{display:flex;align-items:center;gap:2cqw;font:800 3.2cqw var(--display);color:#efe6ff}.cg-lvb b{color:#ffd36a}
+.cg-lvb i{flex:1;height:2.2cqw;border-radius:2cqw;background:#0a0614;box-shadow:inset 0 0 0 .3cqw #5a4a2a;overflow:hidden}.cg-lvb u{display:block;height:100%;background:linear-gradient(90deg,#c08a2a,#ffe08a)}
+.cg-main{margin:0;font:800 3.8cqw/1.3 var(--display);color:#efe6ff}.cg-main b{color:#7dff9a}.cg-main em{font-style:normal;font-size:3cqw}.cg-main em.g{color:#7dff9a}.cg-main em.r{color:#ff8a7a}
+.cg-main small{display:block;font-size:2.6cqw;color:#a99cc8}
+.cg-socks{display:flex;flex-direction:column;gap:1.2cqw}.cg-socks>small{font:900 2.6cqw var(--display);letter-spacing:.12em;color:#d9a94a}
+.cg-sk{display:flex;align-items:center;gap:2.4cqw;padding:1cqw 2cqw;border:0;border-radius:1.6cqw;background:rgba(10,6,20,.6);box-shadow:inset 0 0 0 .3cqw rgba(217,169,74,.35);cursor:pointer;font:800 3cqw var(--display);color:#cfc4e8;text-align:left}
+.cg-sk .cg-orb{width:6cqw;flex:none}.cg-sk.on{color:#fff}
+.cg-opick{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;max-height:36cqw;overflow-y:auto;padding:1cqw;border-radius:1.6cqw;background:rgba(0,0,0,.35)}
+.cg-opick button{display:flex;align-items:center;gap:1.4cqw;border:0;padding:1cqw;border-radius:1.4cqw;background:rgba(40,22,70,.8);cursor:pointer;font:800 2.5cqw var(--display);text-align:left}
+.cg-opick .cg-orb{width:5cqw;flex:none}.cg-opick p{grid-column:1/-1;text-align:center;font:600 3cqw var(--display);color:#bfb2dc}
+.cg-btns{display:flex;gap:2cqw}
+.cg-b{flex:1;min-height:10cqw;border:0;border-radius:2cqw;cursor:pointer;font:900 3.2cqw/1.1 var(--display);letter-spacing:.04em;color:#ffe4a8;
+  background:linear-gradient(180deg,#4a2c12,#1e1108);box-shadow:0 0 0 .4cqw #c9973f,0 .6cqw 1cqw rgba(0,0,0,.6)}
+.cg-b small{display:block;font-size:2.3cqw;font-weight:800;opacity:.9}
+.cg-b.gold{color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6);background:linear-gradient(180deg,#ffe08a,#d79b2c 55%,#a8681a);box-shadow:0 0 0 .4cqw #fff0b8,0 .6cqw 1cqw rgba(0,0,0,.6)}
+.cg-b.off,.cg-b:disabled{opacity:.5;cursor:default}
+.cg-st{font:900 6cqw/1 var(--display);letter-spacing:.14em;color:#fff3cf;text-align:center;text-shadow:0 0 2cqw rgba(170,90,255,.8)}
+.cg-gt{display:flex;gap:1.2cqw}
+.cg-gt button{flex:1;border:0;border-radius:1.4cqw;padding:1.2cqw 0;cursor:pointer;font:900 2.4cqw/1.1 var(--display);color:var(--rc);background:rgba(10,6,20,.7);box-shadow:inset 0 0 0 .3cqw color-mix(in srgb,var(--rc) 50%,transparent)}
+.cg-gt button small{display:block;color:#efe6ff;font-size:2.6cqw}.cg-gt button.on{background:color-mix(in srgb,var(--rc) 28%,#120a22);box-shadow:inset 0 0 0 .5cqw var(--rc)}
+.cg-trio{display:flex;align-items:center;justify-content:center;gap:1.4cqw}.cg-trio>i{font:900 5cqw var(--display);color:#d9a94a;font-style:normal}
+.cg-tb{width:15cqw;border:0;padding:0;background:none;cursor:pointer}.cg-tb .ibox,.cg-trio>.ibox{width:15cqw}.cg-trio .q b{color:#ffd36a}
+.cg-sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.8cqw;max-height:48cqw;overflow-y:auto;padding:1cqw}
+.cg-sgrid .pick{border:0;padding:0;background:none;cursor:pointer;aspect-ratio:1}.cg-sgrid .pick .ibox{width:100%}
+.cg-sgrid .pick.sel{outline:.7cqw solid #7dff9a;outline-offset:.3cqw;border-radius:14%}.cg-sgrid .empty{grid-column:1/-1;text-align:center;font:italic 600 3cqw var(--display);color:#bfb2dc}
+.cg-res{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;border-radius:3cqw;background:rgba(8,4,16,.94);cursor:pointer;animation:cgres .5s ease-out}
+.cg-res .ibox.big{width:30cqw;animation:cgpop .6s cubic-bezier(.2,1.6,.4,1)}.cg-res b{font:900 7cqw var(--display);letter-spacing:.1em;color:#d9d0ee}
+.cg-res.up b{color:#ffd36a;text-shadow:0 0 3cqw rgba(255,200,90,.9)}.cg-res span{font:900 4.4cqw var(--display)}.cg-res small{font:800 3cqw var(--display);color:#7dff9a;text-align:center;padding:0 6cqw}.cg-res em{font:600 2.6cqw var(--display);color:#a99cc8;font-style:normal}
+@keyframes cgres{from{opacity:0}}@keyframes cgpop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+/* DUNGEONS: 4 taburi (provizoriu din cod) */
+.dg3 .d3-tabcover{position:absolute;left:2.6%;top:12.4%;width:94.8%;height:7.6%;z-index:2;border-radius:1.6cqw;background:linear-gradient(180deg,#1d1030,#130a22);box-shadow:0 0 1cqw #0a0612}
+.dg3 .d3-tab4{width:21.4%;top:13.2%;height:6%;z-index:3;font-size:2.9cqw;letter-spacing:.03em;border-radius:1.6cqw;background:linear-gradient(180deg,#3b1f5c,#1d0f30);box-shadow:0 0 0 .45cqw #b98a3a,inset 0 0 1.6cqw rgba(170,90,255,.35)}
+.dg3 .d3-tab4.on{box-shadow:0 0 0 .6cqw #ffd36a,0 0 3cqw rgba(255,200,90,.9),inset 0 0 1.6cqw rgba(170,90,255,.5)}
+.dg3 .d3-cg{position:absolute;left:79%;top:23.4%;width:14cqw;height:14cqw;z-index:4;border:0;border-radius:50%;cursor:pointer;font:900 3cqw/1 var(--display);letter-spacing:.06em;color:#fff1c8;text-shadow:0 .3cqw .3cqw #000;
+  background:radial-gradient(circle at 50% 40%,#3a2468,#120a24 70%);box-shadow:0 0 0 .7cqw #d9a94a,0 0 0 1.2cqw #4a2a0c,0 0 3cqw rgba(160,110,255,.5)}
+/* în COMPANION TRIAL eroul nu atacă: fără butonul ULT */
+.incomp #ultBtn,.incomp .ultbar{opacity:.35;pointer-events:none}
 .dg3 .d3-go{left:23.5%;top:89%;width:53%;height:5.5%;border-radius:2cqw;background:none;box-shadow:none;font-weight:900;font-size:5cqw;letter-spacing:.08em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)}
 </style>
 
@@ -3490,6 +3576,7 @@ button.ex-slot{cursor:pointer}
 <div class="xscreen bagscreen" id="bagscreen" hidden role="dialog" aria-modal="true" aria-label="Bag"><div class="bg3" id="bagBox"></div></div>
 <div class="xscreen newsscreen" id="newsscreen" hidden role="dialog" aria-modal="true" aria-label="News"><div class="nw uimg u-news_bg" id="nwBox"><div class="nw-body" id="nwBody"></div><button class="xbtn" id="nwX" aria-label="Close">✕</button></div></div>
 <div class="xscreen stselscreen" id="stselscreen" hidden role="dialog" aria-modal="true" aria-label="Select stage"><div class="ss" id="ssBox"></div></div>
+<div class="xscreen bagscreen cgscreen" id="cgscreen" hidden role="dialog" aria-modal="true" aria-label="Companion gear"><div class="bg4 cg4" id="cgBox"></div></div>
 <div class="xscreen dgscreen" id="dgscreen" hidden role="dialog" aria-modal="true" aria-label="Dungeons"><div class="dg uimg u-dg_bg" id="dgBox"></div></div>
 <div class="xscreen awkscreen" id="awkscreen" hidden role="dialog" aria-modal="true" aria-label="Awakening"><div class="awk uimg u-awk2_bg" id="awkBox"></div></div>
 <div class="xscreen expscreen" id="expscreen" hidden role="dialog" aria-modal="true" aria-label="Expeditions"><div class="nw ex uimg u-exp_bg" id="expBox"></div></div>
@@ -4430,7 +4517,7 @@ const SHIELD_AT=.10;   // v0.142: scutul vine o dată, sub 10 % HP
 function skillShield(lv=P_.level,cls=P_.cls){ const gs=gearTotals().shield||0;
   return {pct:Math.min(.75,.35+.001*(lv-1)+.01*(cls-1)+gs),cdMin:0,cdMax:0} }
 function heroStats(lv=P_.level,cls=P_.cls,gear=true){const k=1+.06*(lv-1), m=Math.pow(1.2,cls-1);
-  const g=gear?gearTotals():{}, ab=gear&&window.__arOK?arBonus():{}, sb=gear&&window.__v60?sysBonus():{}, v=x=>(g[x]||0)+(ab[x]||0)+(/^(atk|hp|def)Pct$/.test(x)?0:(sb[x]||0));   // v60: + divine weapons, guild (their ATK/HP/DEF % multiply, see below)   // v54: + artifacts, relics, resonance
+  const g=gear?cgAdd(gearTotals()):{}, ab=gear&&window.__arOK?arBonus():{}, sb=gear&&window.__v60?sysBonus():{}, v=x=>(g[x]||0)+(ab[x]||0)+(/^(atk|hp|def)Pct$/.test(x)?0:(sb[x]||0));   // v60: + divine weapons, guild (their ATK/HP/DEF % multiply, see below)   // v54: + artifacts, relics, resonance
   const st={maxHp:Math.round((220+v('hp'))*k*m*(1+v('hpPct'))),atk:Math.round((14+v('atk'))*k*m*(1+v('atkPct'))),
     def:Math.round((4+v('def'))*k*m*(1+v('defPct'))),spd:Math.round(100+v('spd')),
     crit:Math.min(.75,.10+.01*(cls-1)+v('crit')),critDmg:1.5+.002*(lv-1)+.08*(cls-1)+v('critDmg'),res:Math.min(.7,.02*(cls-1)+v('res')),dbl:Math.min(.4,.15+.001*(lv-1)+v('dbl')),tpl:Math.min(.2,.05+.0005*(lv-1)+v('tpl')),dblDmg:v('dblDmg'),tplDmg:v('tplDmg'),normDmg:v('normDmg')};   /* v0.65: Double / Triple Attack chance + Normal ATK DMG, Double / Triple Combo DMG */
@@ -4531,7 +4618,8 @@ function heroHit(mul){ const t=alive()[0]; if(!t) return; const h=C.hero; mul=mu
   const crit=Math.random()<h.crit+(C.bers>0?C.bsk.crit:0), dmg=Math.round(h.atk*(C.rage>0?1.3:1)*(crit?h.critDmg:1)*mul*rnd(.9,1.1));
   chargeUlt(ULT.perHit); if(crit) C.hstop=Math.max(C.hstop||0,.085); hitEnemy(t,dmg,crit); if(crit) critProc(t); if(C.bers>0) bskLeech(dmg) }
 function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
-  if((src==='pet'||src==='drone')&&window.__arOK){ dmg=Math.round(dmg*(1+compBonus()[src])) }   // v55: artifacts, relics, collection
+  if((src==='pet'||src==='drone')&&window.__arOK){ dmg=Math.round(dmg*(1+compBonus()[src])) }
+  if(src==='pet'||src==='drone'){ const cb=cgTotals()[src+'Dmg']; if(cb) dmg=Math.round(dmg*(1+cb)) }   // v0.194: Companion Gear (PET DMG / DRONE DMG)   // v55: artifacts, relics, collection
   if(t.vuln&&t.vuln.t>0) dmg=Math.round(dmg*(1+t.vuln.v));
   if(t.armor>0) dmg=Math.max(1,Math.round(dmg*.4));
   if(t.shieldHp>0){ const a=Math.min(t.shieldHp,dmg); t.shieldHp-=a; dmg-=a; if(t.shieldHp<=0){ t.el.classList.remove('barrier','gemshell'); popup('BARRIER BROKEN','block',t.x+t.el.offsetWidth/2,topOf(t.el)+6) } if(dmg<=0){ popup('-'+a,'block',t.x+t.el.offsetWidth/2,topOf(t.el)-10); return } }
@@ -4834,8 +4922,8 @@ function combatStep(dt){
   if(C.bers>0){ C.bers-=dt; if(C.bers<=0){ C.bers=0; heroEl.classList.remove('berserk') } }
   if(C.ultT>0){ ultStep(dt); return }
   if(C.bsT>0){ bskStep(dt); return }
-  if(C.bsPend && C.state==='fight'){ C.bsPend=false; startBerserk(); return }
-  if(C.state==='fight' && alive().length){ C.skc=Math.min(100,(C.skc||0)+dt*SKILL.perSec);   // v0.142: skillul vine singur la câteva secunde, ultimate-ul (dragonul) când bara e plină
+  if(C.bsPend && C.state==='fight' && !compMode()){ C.bsPend=false; startBerserk(); return }
+  if(C.state==='fight' && alive().length && !compMode()){ C.skc=Math.min(100,(C.skc||0)+dt*SKILL.perSec);   // v0.142: skillul vine singur la câteva secunde, ultimate-ul (dragonul) când bara e plină
     if(ultStacks()>=1 && !stunned && alive()[0].x<=slotX(0,alive()[0])+8) castDragon();   // dragonul vine doar când monstrul e în fața eroului
     else if(C.skc>=100 && !stunned && !(C.silence>0) && !(C.anim&&C.anim.name==='attack')) { castUlt(); if(C.ultT>0) return } }
   const busy=stunned || (C.anim && C.anim.name!=='idle');
@@ -4920,7 +5008,7 @@ function combatStep(dt){
   });
   // hero attacks the front goblin when it is in reach
   h.cd-=dt;
-  if(C.state==='fight' && front && !walking && front.x<=slotX(0,front)+4 && h.cd<=0 && !busy){
+  if(C.state==='fight' && front && !walking && front.x<=slotX(0,front)+4 && h.cd<=0 && !busy && !compMode()){   // v0.194: în COMPANION TRIAL eroul nu atacă
     h.cd=h.aspd*(C.scorch>0?1.4:1)*(C.rage>0?.7:1)/(C.bers>0?1+C.bsk.aspd:1); C.atkN=(C.atkN||0)+1;
     /* v0.64: Double Attack (2 hits) / Triple Attack (3 hits, the last one ×1.5) – chance from hero stats (h.dbl, h.tpl) */
     const kind=0; ANIM.attack=ATK[0]||ANIM.attack;   // v0.142 (Marius): fără DOUBLE / TRIPLE – doar atacul simplu
@@ -4952,7 +5040,7 @@ const TUT=[
   {el:'stPill',t:'STAGES',d:'Tap the stage bar to <em>pick any stage you already beat</em> and farm it. CONTINUE takes you back to your best stage.'},
   {el:'ultBtn',t:'ULTIMATE',d:'When the bar is full, tap <em>ULT</em> to call the dragon: DRAGON\'S INFERNO burns every monster.'},
   {el:'tabChar',t:'CHARACTER',d:'Your <em>gear</em>, stats, <em>pets</em>, <em>drones</em> and bag. Better items equip themselves (AUTO in the bag).'},
-  {el:'tabDung',t:'DUNGEONS',d:'<em>Eternal Spire</em>, <em>Boss Rush</em> and the <em>Resource Dungeon</em> – pick a mine level to farm Pet Essence and Drone Gears.'},
+  {el:'tabDung',t:'DUNGEONS',d:'<em>Eternal Spire</em>, <em>Boss Rush</em>, the <em>Resource Dungeon</em> and the <em>Companion Trial</em> (only your pet and drone fight – gear for them).'},
   {el:'spdChip',t:'SPEED',d:'Switch the fight between <em>×1</em> and <em>×2</em>.'},
   {t:'AFK REWARDS',d:'Even when the game is closed your hero keeps fighting: come back for <em>gold, XP and items</em> (up to 6 h).'}];
 let tutI=-1, tutEl=null;
@@ -5091,7 +5179,14 @@ function rollItem_old(slot,r,ch){
 function slotE(){ return 0 }   // v0.99: Enhance scos (Marius) – P_.se rămâne în salvare
 function slotE_old(s){ return (P_.se&&P_.se[s])||0 }
 function enhLv(it){ return it&&it.r>=R_LEG?slotE(it.s):0 }
-function itemStats(it){ const o={}, e=enhLv(it), em=1+.08*e, es=1+.04*e;
+/* v0.194: FORGE (Marius: „enhance pe slot, cu bani + resursă din salvage”) – nivelul stă pe SLOT (P_.sf), rămâne când schimbi itemul.
+   +3 % la statistica principală și +1,5 % la cele bonus pe nivel, la toate raritățile. Cost: gold + Forge Dust (din SALVAGE OLD). Max = 10 × capitolul atins (max 100). */
+const FORGE_MAX=100;
+function slotF(s){ return (P_.sf&&P_.sf[s])|0 }
+function forgeCap(){ return Math.min(FORGE_MAX,10*storyCh()) }
+function forgeCost(s){ const n=slotF(s); return {gold:rnd2(goldCost(Math.max(1,P_.level))*(.25+.025*n)),fd:4+2*n} }
+function forgeUp(s){ const c=forgeCost(s); if(slotF(s)>=forgeCap()||P_.gold<c.gold||(P_.fd|0)<c.fd) return false; P_.gold-=c.gold; P_.fd=(P_.fd|0)-c.fd; P_.sf=P_.sf||{}; P_.sf[s]=slotF(s)+1; _gt=null; saveP(); renderTop(true); renderPowerChip(); if(C.hero) refreshHeroStats(); return true }
+function itemStats(it){ const o={}, e=slotF(it.s), em=1+.03*e, es=1+.015*e;
   it.m.forEach(([k,v])=>o[k]=(o[k]||0)+v*em); it.sub.forEach(([k,v])=>o[k]=(o[k]||0)+v*es); return o }
 let _gt=null;
 function gearTotals(){ if(_gt) return _gt; const o={};
@@ -5101,7 +5196,7 @@ function gearChanged(){ _gt=null; saveP(); renderPowerChip(); if(!cscreen.hidden
 function powerWith(eq){ const keep=P_.eq; P_.eq=eq; _gt=null; const p=heroPower(heroStats()); P_.eq=keep; _gt=null; return p }
 function fmtStat(k,v){ return STAT[k][1] ? (v*100).toFixed(v<.1?1:0).replace(/\.0$/,'')+'%' : fmt(Math.round(v)) }
 function statLine(k,v){ return `${STAT[k][0]} +${fmtStat(k,v)}` }
-function iconHtml(it,extra=''){ return `<span class="ibox r${it.r} ${extra}" style="--rc:${RAR[it.r].c}"><i class="ic uimg u-it_${it.s}"></i><i class="ifr uimg u-fr_${frameOf(it.r)}"></i>${isEquipped(it)&&enhLv(it)?`<b class="enh">+${enhLv(it)}</b>`:''}<i class="ich">${it.r===LTD?'LTD':'Ch.'+it.ch}</i></span>` }
+function iconHtml(it,extra=''){ return `<span class="ibox r${it.r} ${extra}" style="--rc:${RAR[it.r].c}"><i class="ic uimg u-it_${it.s}"></i><i class="ifr uimg u-fr_${frameOf(it.r)}"></i>${isEquipped(it)&&slotF(it.s)?`<b class="enh">+${slotF(it.s)}</b>`:''}<i class="ich">${it.r===LTD?'LTD':'Ch.'+it.ch}</i></span>` }
 function itemCard(it){ const s=itemStats(it);
   return `<div class="icard" style="--rc:${RAR[it.r].c}">${iconHtml(it)}<div class="iinfo"><div class="iname">${it.name}${isEquipped(it)&&enhLv(it)?` +${enhLv(it)}`:''}</div>
     <div class="irar">${RAR[it.r].n} ${SLOT_NAME[it.s]} · Ch.${it.ch} · Power ${fmt(itemPow(it))}</div>
@@ -5126,7 +5221,7 @@ const PITY_N=10;
 /* v0.159: un item nou intră în BAG: ▲ dacă e mai bun, AUTO EQUIP (dacă e pornit), BAG plin → întâi vinde itemele slabe, apoi gold */
 function gearIn(it,x,y){
   if((P_.bag||[]).length>=BAG_MAX) sellWeak(true);
-  if((P_.bag||[]).length>=BAG_MAX){ const g=salvageValue(it); P_.gold+=g.gold; if(x!=null) popup(`${RAR[it.r].n} → +${fmt(g.gold)} gold`,'stone',x,y); return false }
+  if((P_.bag||[]).length>=BAG_MAX){ const g=salvageValue(it); P_.gold+=g.gold; P_.fd=(P_.fd|0)+g.fd; if(x!=null) popup(`${RAR[it.r].n} → +${fmt(g.gold)} gold`,'stone',x,y); return false }
   P_.bag.push(it); const up=deltaFor(it)>0;
   if(up&&P_.aeq!==false){ equip(it.id); if(x!=null) popup('EQUIPPED ▲','drop r'+it.r,x,y) }
   else if(x!=null) popup(it.name+(up?' ▲':''),'drop r'+it.r,x,y);
@@ -5134,9 +5229,9 @@ function gearIn(it,x,y){
   return true }
 /* v0.159: itemele din BAG mai slabe decât ce porți pe același slot (după puterea itemului) → gold */
 function weakItems(){ return (P_.bag||[]).filter(it=>{ const e=P_.eq&&P_.eq[it.s]; return e&&itemPow(it)<=itemPow(e) }) }
-function sellWeak(quiet){ const L=weakItems(); let g=0; L.forEach(it=>{ g+=salvageValue(it).gold }); if(!L.length) return {n:0,g:0};
+function sellWeak(quiet){ const L=weakItems(); let g=0, fd=0; L.forEach(it=>{ const v=salvageValue(it); g+=v.gold; fd+=v.fd }); if(!L.length) return {n:0,g:0}; P_.fd=(P_.fd|0)+fd;
   const set=new Set(L); P_.bag=P_.bag.filter(x=>!set.has(x)); P_.gold+=g; saveP(); renderTop(true);
-  if(!quiet) toast(`Sold ${L.length} old item${L.length>1?'s':''}: +${fmt(g)} gold`); return {n:L.length,g} }
+  if(!quiet) toast(`Salvaged ${L.length} old item${L.length>1?'s':''}: +${fmt(g)} gold · +${fmt(fd)} Forge Dust`); return {n:L.length,g,fd} }
 const BAG_MAX=120;
 /* small banner under the stage bar when a Legendary or better item drops */
 const DN=[]; let dnBusy=false;
@@ -5150,7 +5245,7 @@ function dnNext(){ const it=DN.shift(); if(!it){ dnBusy=false; return } dnBusy=t
 function beam(x,r){ const b=document.createElement('div'); b.className='beam'; b.style.left=x+'px'; b.style.setProperty('--rc',RAR[r].c); arena.appendChild(b); setTimeout(()=>b.remove(),1300) }
 
 /* salvage + enhance */
-function salvageValue(it){ return {es:0,gold:Math.round([5,20,60,150,400,900,2000,800][it.r]*incOf(it.ch-1))} }
+function salvageValue(it){ return {es:0,gold:Math.round([5,20,60,150,400,900,2000,800][it.r]*incOf(it.ch-1)),fd:Math.round([1,3,8,20,50,120,300,80][it.r]*(1+.25*((it.ch||1)-1)))} }
 function enhCost(it){ const e=slotE(it.s); return {gold:rnd2(400*BAL.ec*Math.pow(1.35,e)*incOf(it.ch-1)), es:Math.round(5*(e+1)*({4:1.5,5:2,6:2.5,7:1.5}[it.r]||1))} }
 function enhChance(it){ const e=slotE(it.s); return e<10?1:Math.max(.25,1-(e-9)*.13) }
 function allItems(){ return [...Object.values(P_.eq||{}).filter(Boolean),...(P_.bag||[])] }
@@ -5506,7 +5601,7 @@ function dragonStream(getMouth){ const D=DSTREAM, el=document.createElement('div
     k++; place(); el.style.backgroundPosition=gridPos(f,D.cols,D.rows); setTimeout(step,D.fd*1000) };
   step();
   return { end(){ ending=true } } }
-function castDragon(){ if(ultStacks()<1||C.state!=='fight') return; P_.ult.c=0; saveP(); renderUlt();
+function castDragon(){ if(ultStacks()<1||C.state!=='fight'||compMode()) return; P_.ult.c=0; saveP(); renderUlt();
   const list0=alive().slice(); if(!list0.length) return;
   popup(DRAGON.name+'!','rage',heroX()+40,arena.clientHeight-heroEl.offsetTop+24); sfxRage();
   camPunch(1.14,2.2,.3); dragonFly(()=>dragonFire()) }   /* v0.189: zoom + încetinitor cât vine dragonul, eliberat la foc */
@@ -5655,7 +5750,7 @@ document.getElementById('tbAvatar').onclick=()=>{sfxClick(); const pw=heroPower(
   document.getElementById('pf2Set').onclick=()=>{ closePanel(); openSettings() };
 };
 function resetProgress(){
-  Object.assign(P_,{name:P_.name,level:1,xp:0,gems:100,gold:0,battle:1,best:1,wins:0,stones:0,cls:1,bag:[],eq:{},es:0,pe:0,pet:null,se:{},spire:0,rush:0,dgd:null,arts:{},rels:{},ash:0,rsd:0,resBest:0,afkT:0,exp:{},dw:{},ar:null,gd:{},dve:0,arc:0,gc:0}); if(typeof sysInit==='function'){ sysInit(); dwSync() } if(typeof expInit==='function'){ expInit(); EXP_AWAY.pet=EXP_AWAY.drone=false } DG=null; gameEl.classList.remove('indg','resdg'); if(typeof petSync==='function') petSync(); P_.ult={c:0,auto:P_.ult?P_.ult.auto:false,ch:1}; P_.chests=[]; P_.login={n:0,last:''}; if(typeof renderUlt==='function') renderUlt(); _gt=null; renderPowerChip(); saveP(); renderTop(false);
+  Object.assign(P_,{name:P_.name,level:1,xp:0,gems:100,gold:0,battle:1,best:1,wins:0,stones:0,cls:1,bag:[],eq:{},es:0,pe:0,pet:null,se:{},spire:0,rush:0,dgd:null,arts:{},rels:{},ash:0,rsd:0,resBest:0,cg:null,cgLv:0,cgBest:0,sf:{},fd:0,afkT:0,exp:{},dw:{},ar:null,gd:{},dve:0,arc:0,gc:0}); if(typeof sysInit==='function'){ sysInit(); dwSync() } if(typeof expInit==='function'){ expInit(); EXP_AWAY.pet=EXP_AWAY.drone=false } DG=null; gameEl.classList.remove('indg','resdg'); if(typeof petSync==='function') petSync(); P_.ult={c:0,auto:P_.ult?P_.ult.auto:false,ch:1}; P_.chests=[]; P_.login={n:0,last:''}; if(typeof renderUlt==='function') renderUlt(); _gt=null; renderPowerChip(); saveP(); renderTop(false);
   closePanel(); battle=0; switching=false; nextBattle(); toast('Progress reset. Back to Stage 1-1');
 }
 renderTop(false);
@@ -5999,7 +6094,7 @@ if(P_.pe==null) P_.pe=0;
 petSync();
 
 /* ===================== v47: full-screen pages ===================== */
-const XS=['stselscreen','bagscreen','newsscreen','dgscreen','spirescreen','itemscreen','pskscreen','dgrscreen','cmpscreen'].map(id=>document.getElementById(id));
+const XS=['stselscreen','bagscreen','newsscreen','dgscreen','spirescreen','itemscreen','pskscreen','dgrscreen','cmpscreen','cgscreen'].map(id=>document.getElementById(id));
 function xOpen(){ for(const e of XS) if(!e.hidden) return true; return false }
 function xShow(e){ e.hidden=false; document.body.classList.add('charopen') }
 function xHide(e){ e.hidden=true; if(!xOpen()&&cscreen.hidden&&petscreen.hidden) document.body.classList.remove('charopen') }
@@ -6019,7 +6114,7 @@ function closeItemSheet(){ xHide(itemscreen); sfxClick(); refreshScreens() }
 function openItemSheet(it){ if(!it) return; isArm=false; xShow(itemscreen); renderItemSheet(it); itemscreen.scrollTop=0 }
 function renderItemSheet(it){
   const eqd=isEquipped(it), d=eqd?0:deltaFor(it), v=salvageValue(it), st=itemStats(it), e=enhLv(it), leg=false, R_=RAR[it.r];   // v0.99: fără Enhance
-  const val=k=>it.sub.filter(x=>x[0]===k).reduce((a,x)=>a+x[1],0)*(1+.04*e);
+  const val=k=>it.sub.filter(x=>x[0]===k).reduce((a,x)=>a+x[1],0)*(1+.015*slotF(it.s));
   const rows=it.sub.map(([k])=>`<div class="r">${SICON(k)}<span>${STAT[k][0]} <em>+${fmtStat(k,val(k))}</em></span></div>`).join('')||'<div class="none">No bonus stats</div>';
   const pw=eqd?`<span>Power: <em>equipped</em></span>`:`<span>Power: <em class="${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${fmt(Math.abs(d))}</em></span>`;
   const right=true?'':eqd?(leg?`<button class="hit3 is-btn r" id="isR" ${slotE(it.s)>=ENH_MAX?'disabled':''}>ENHANCE<small>${slotE(it.s)>=ENH_MAX?'MAX +'+ENH_MAX:'+'+slotE(it.s)+' → +'+(slotE(it.s)+1)}</small></button>`
@@ -6045,6 +6140,11 @@ function renderItemSheet(it){
         <span><span class="${P_.gold>=c.gold?'':'short'}">${fmt(c.gold)} gold</span> · <span class="${(P_.es||0)>=c.es?'':'short'}">${c.es} ✦</span>${ch<1?` · ${Math.round(ch*100)}%`:''}</span></div>` }
     else if(!eqd && sl) ex+=`<div class="is-enh"><b>SLOT +${sl}</b><span>Your ${SLOT_NAME[it.s]} slot is +${sl}. The stats above include it.</span></div>` }
   else if(slotE(it.s)) ex+=`<div class="is-enh"><b>SLOT +${slotE(it.s)}</b><span>The slot's + works on Legendary and higher.</span></div>`;
+  if(eqd){ const f=slotF(it.s), cap=forgeCap(), c=forgeCost(it.s), [k]=it.m[0], b=itemStats(it); P_.sf=P_.sf||{}; P_.sf[it.s]=f+1; const n=itemStats(it); P_.sf[it.s]=f; if(!f) delete P_.sf[it.s];   // v0.194: FORGE pe slot
+    ex+=`<div class="is-forge"><div><b>${SLOT_NAME[it.s].toUpperCase()} SLOT FORGE <em>+${f}</em><small> / ${cap}</small></b>
+      ${f<cap?`<span>${STAT[k][0]} ${fmtStat(k,b[k])} → <em>${fmtStat(k,n[k])}</em></span><span><i class="${P_.gold>=c.gold?'':'short'}">${fmt(c.gold)} gold</i> · <i class="${(P_.fd|0)>=c.fd?'':'short'}">${fmt(c.fd)} / ${fmt(P_.fd|0)} Forge Dust</i></span>`:`<span>${f>=FORGE_MAX?'MAX':`Max +${cap} for now: reach the next chapter for more`}</span>`}
+      <small>Stays on the slot when you change the item. Forge Dust: <em>SALVAGE OLD</em> in the bag.</small></div>
+      ${f<cap?`<button class="cg-b gold" id="isForge">FORGE</button>`:''}</div>` }
   const others=P_.bag.filter(x=>x.s===it.s && x!==it).map(x=>({x,d:deltaFor(x)})).sort((a,b)=>b.d-a.d).slice(0,12);
   if(eqd && others.length) ex+=`<div class="is-swap"><b>SWAP WITH</b><div class="swaprow">${others.map(({x,d})=>`<button class="pick" data-sw="${x.id}" aria-label="${x.name}">${iconHtml(x)}${d>0?'<em class="up">▲</em>':''}</button>`).join('')}</div></div>`;
   isExtra.innerHTML=ex;
@@ -6057,6 +6157,7 @@ function renderItemSheet(it){
     if(!isArm){ isArm=true; const b=q('isR'); b.classList.add('arm'); b.innerHTML='TAP AGAIN<small>to salvage</small>'; return }
     xHide(itemscreen); salvage([it]); refreshScreens() };
   isExtra.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{ sfxClick(); openItemSheet(P_.bag.find(x=>x.id===+b.dataset.sw)) });
+  { const fb=document.getElementById('isForge'); if(fb) fb.onclick=()=>{ const c=forgeCost(it.s); if(P_.gold<c.gold||(P_.fd|0)<c.fd){ toast('Not enough gold or Forge Dust (SALVAGE OLD in the bag)'); return } if(forgeUp(it.s)){ sfxShield(); toast(`${SLOT_NAME[it.s]} slot +${slotF(it.s)}`); renderItemSheet(it); if(!cscreen.hidden) renderChar() } } }
 }
 
 /* ---------- v0.192 (Discord, Sisyphus #suggestions): COMPARE înainte de EQUIP ----------
@@ -6116,7 +6217,7 @@ function renderBag(){
     <button class="hit3 b4t b4-auto" id="bgAuto" aria-label="Auto equip">AUTO EQUIP</button>
     ${keys.map((k,i)=>`<button class="b4-f ${bagFilter===k?'on':''}" data-bf="${k}" aria-label="${i?SLOT_NAME[k]:'All'}" aria-pressed="${bagFilter===k}" style="left:${FX[i]}%">${i?`<i class="uimg u-it_${k}"></i>`:'<b>ALL</b>'}</button>`).join('')}
     <div class="b4-grid">${list.map(it=>`<button class="pick" data-bi="${it.id}" aria-label="${it.name}, ${RAR[it.r].n}">${iconHtml(it)}${deltaFor(it)>0?'<em class="up">▲</em>':''}</button>`).join('')||'<p class="empty">Nothing here yet. Monsters drop items in battle.</p>'}</div>
-    <button class="hit3 b4t b4-sell" id="bgSell">SELL OLD</button>
+    <button class="hit3 b4t b4-sell" id="bgSell">SALVAGE OLD</button>
     <button class="hit3 b4t b4-aeq ${P_.aeq!==false?'on':''}" id="bgAeq" aria-pressed="${P_.aeq!==false}">AUTO: ${P_.aeq!==false?'ON':'OFF'}</button>
     <button class="hit3 b4t b4-odds" id="bgOdds">DROP RATES %</button>
     <button class="hit3 b4t b4-close" id="bgClose" aria-label="Close">CLOSE</button>`;
@@ -6126,7 +6227,7 @@ function renderBag(){
   q('bgOdds').onclick=()=>{ sfxClick(); openOdds() };
   q('bgAeq').onclick=()=>{ sfxClick(); P_.aeq=P_.aeq===false; saveP(); if(P_.aeq) autoEquip(); renderBag() };
   { let arm=false; q('bgSell').onclick=()=>{ sfxClick(); const n=weakItems().length; if(!n){ toast('No old items: everything in the bag is better than what you wear'); return }
-    if(!arm){ arm=true; q('bgSell').textContent=`SELL ${n}?`; q('bgSell').classList.add('arm'); return } sellWeak(); renderBag() } }
+    if(!arm){ arm=true; q('bgSell').textContent=`SALVAGE ${n}?`; q('bgSell').classList.add('arm'); return } sellWeak(); renderBag() } }
   bagBox.querySelectorAll('[data-bf]').forEach(b=>b.onclick=()=>{ bagFilter=b.dataset.bf; sfxClick(); renderBag() });
   bagBox.querySelectorAll('[data-bi]').forEach(b=>b.onclick=()=>{ sfxClick(); openItemSheet(P_.bag.find(x=>x.id===+b.dataset.bi)) });
 }
@@ -6154,7 +6255,7 @@ function renderPets(){ const pt=P_.pet, f=pt.f, F=PET_FORMS[f], cap=petCap(), vi
   const bh=27*V.h/1.08, bw=bh*(1536/728)*(V.fw/V.fh);
   psBox.classList.add('ps3');
   psBox.innerHTML=`
-    <b class="p3t p3-title">PETS</b><button class="hit3 p3-x" id="psX" aria-label="Close"></button>
+    <b class="p3t p3-title">PETS</b><button class="hit3 p3-x" id="psX" aria-label="Close"></button><button class="cg-open" id="psCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/pet/psk_claw.webp)"></i><b>GEAR</b></button>
     <b class="p3t p3-name">${V.n.toUpperCase()}</b><b class="p3t p3-stars">${'★'.repeat(V.stars)}</b>
     <div class="p3-big ${view>f?'locked':''}" style="height:${bh.toFixed(2)}%;width:${bw.toFixed(2)}%;top:${(42.6-bh*(1-V.foot)).toFixed(2)}%">${petSprite(view,true)}</div>
     ${view>f?`<div class="p3-lock">🔒<br>EVOLVES AT LV.${V.lv}</div>`:''}
@@ -6176,6 +6277,7 @@ function renderPets(){ const pt=P_.pet, f=pt.f, F=PET_FORMS[f], cap=petCap(), vi
   q('psX').onclick=closePets;
   q('psL').onclick=()=>{ sfxClick(); petView=(view+3)%4; renderPets() }; q('psR').onclick=()=>{ sfxClick(); petView=(view+1)%4; renderPets() };
   q('psSk').onclick=()=>{ sfxClick(); openPetSkills() };
+  q('psCg').onclick=()=>{ sfxClick(); closePets(); openCG() };
   psBox.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{ sfxClick(); petView=+b.dataset.ev; renderPets() });
   const up=n=>{ let k=0; while(canPetUp()&&(n===0||k<n)){ P_.pe-=petLvCost(P_.pet.lv); P_.pet.lv++; k++ }
     if(k){ saveP(); sfxShield(); renderPowerChip(); toast(k>1?`Pet +${k} levels · Lv.${P_.pet.lv}`:`Pet Lv.${P_.pet.lv}`); if(C.hero) refreshHeroStats() } renderPets() };
@@ -6200,6 +6302,210 @@ function openPetSkills(){ const f=P_.pet.f, Y=[333,514,696,877,1059,1240].map(y=
   document.getElementById('pskX').onclick=()=>{ sfxClick(); xHide(pskscreen) };
   xShow(pskscreen) }
 
+BAL.cgK=1;   // v0.194: tăria monștrilor din COMPANION TRIAL (× stageK)
+/* ===================== v0.194: COMPANION GEAR + COMPANION TRIAL (Marius, 2 dec) =====================
+   Echipament pentru PET și DRONĂ: 3 sloturi fiecare, 6 grade (Normal → Ascended), nivel 1-100 la TOATE gradele.
+   - Nivelul crește hrănind COPII (același slot + același grad): fiecare copie = +20 niveluri (+ jumătate din nivelul ei).
+   - SINTEZA: 3 obiecte de ACELAȘI GRAD (orice formă) la Lv.100 → un obiect random: șansă de grad mai mare, altfel același grad. Fără pity.
+   - Din COMPANION TRIAL cad doar gradele deja obținute (la început doar Normal); un grad nou obținut din sinteză începe să cadă și el,
+     mai rar, până la Mythic. Ascended = doar din sinteză.
+   - SOUL ORBS (cu grade) intră în locașurile obiectelor = sub-stats. Locașuri după grad 1,1,2,2,3,4. La sinteză / hrănire orb-urile se întorc în sac.
+   - BOND: perechile Collar↔Core, Claws↔Cannon, Talisman↔Chip dau bonus după gradul mai mic din pereche.
+   - LOCK (nu intră în sinteză / hrănire), AUTO MERGE (doar Normal și Rare).
+   În COMPANION TRIAL atacă doar petul și drona; eroul doar stă (monștrii îl lovesc pe el, viața lui = viața echipei). */
+const CG_SLOTS=[
+  {k:'collar',n:'Collar',o:'pet',st:'hpPct',ic:'assets/ui/pet/psk_barrier.webp'},
+  {k:'claws',n:'Claws',o:'pet',st:'petDmg',ic:'assets/ui/pet/psk_claw.webp'},
+  {k:'talis',n:'Talisman',o:'pet',st:'defPct',ic:'assets/ui/pet/psk_star.webp'},
+  {k:'core',n:'Core',o:'drone',st:'atkPct',ic:'assets/ui/drone/dsk_beam.webp'},
+  {k:'cannon',n:'Cannon',o:'drone',st:'droneDmg',ic:'assets/ui/drone/dsk_bolt.webp'},
+  {k:'chip',n:'Chip',o:'drone',st:'critDmg',ic:'assets/ui/drone/dsk_lens.webp'}];
+const CG_S=Object.fromEntries(CG_SLOTS.map(s=>[s.k,s]));
+const CG_G=6, CG_DROPMAX=4, CG_LVMAX=100, CG_MAX=200, ORB_MAX=200;   // 6 grade: Normal, Rare, Epic, Legendary, Mythic, Ascended (RAR 0-5)
+const CG_UP=[.80,.60,.40,.25,.10];          // șansa ca sinteza să urce un grad (din gradul g)
+const CG_SOCK=[1,1,2,2,3,4];                // locașuri de orb după grad
+const CG_DW=[100,30,10,3,1];                // greutatea fiecărui grad la drop (doar gradele deblocate)
+const CG_STAT={hpPct:['HP',1,[.02,.035,.055,.08,.11,.15]],atkPct:['ATK',1,[.02,.035,.055,.08,.11,.15]],defPct:['DEF',1,[.03,.05,.08,.12,.16,.22]],
+  crit:['CRIT RATE',1,[.004,.007,.011,.016,.022,.03]],critDmg:['CRIT DMG',1,[.04,.07,.11,.16,.22,.30]],
+  petDmg:['PET DMG',1,[.06,.1,.16,.24,.33,.45]],droneDmg:['DRONE DMG',1,[.06,.1,.16,.24,.33,.45]],spd:['SPEED',0,[1,2,3,4,6,8]]};
+const ORB_T=['atkPct','hpPct','defPct','crit','critDmg','petDmg','droneDmg','spd'];
+const ORB_V={atkPct:[.01,.018,.028,.04,.055,.075],hpPct:[.01,.018,.028,.04,.055,.075],defPct:[.015,.025,.04,.06,.08,.11],crit:[.004,.007,.011,.016,.022,.03],
+  critDmg:[.02,.035,.055,.08,.11,.15],petDmg:[.03,.05,.08,.12,.16,.22],droneDmg:[.03,.05,.08,.12,.16,.22],spd:[1,2,3,4,6,8]};
+const ORB_C={atkPct:'#ff6a4a',hpPct:'#4fe07a',defPct:'#c9a46a',crit:'#ffd84a',critDmg:'#ff4fb0',petDmg:'#6fc8ff',droneDmg:'#b07cff',spd:'#4ff0e0'};
+const CG_BOND=[{a:'collar',b:'core',st:'hpPct',v:[.01,.02,.035,.05,.07,.10]},{a:'claws',b:'cannon',st:'atkPct',v:[.01,.02,.035,.05,.07,.10]},{a:'talis',b:'chip',st:'crit',v:[.005,.01,.015,.02,.03,.04]}];
+function cgInit(){ if(!P_.cg||!Array.isArray(P_.cg.items)) P_.cg={items:[],eq:{},top:0,orbs:[],nid:1}; const c=P_.cg; c.eq=c.eq||{}; c.orbs=c.orbs||[]; c.top=c.top|0; c.nid=c.nid||1; return c }
+const cgOn=()=>petOn()&&droneOn();
+const compMode=()=>!!(DG&&DG.kind==='comp');
+function cgFmt(k,v){ const S=CG_STAT[k]; return S[1]?(v*100).toFixed(v<.1?1:0).replace(/\.0$/,'')+'%':fmt(Math.round(v)) }
+function cgMainV(it){ return CG_STAT[CG_S[it.s].st][2][it.g]*(1+.02*(it.lv-1)) }
+function cgItemStats(it){ const o={}, S=CG_S[it.s]; o[S.st]=cgMainV(it); (it.so||[]).forEach(x=>{ if(x) o[x.t]=(o[x.t]||0)+ORB_V[x.t][x.g] }); return o }
+function cgEqItem(s){ const c=cgInit(), id=c.eq[s]; return id?c.items.find(x=>x.id===id)||null:null }
+function cgIsEq(it){ return !!it&&cgInit().eq[it.s]===it.id }
+var _cgt=null;   // var: heroStats() poate rula înainte de acest bloc
+function cgTotals(){ if(!window.__cgReady) return {}; if(_cgt) return _cgt; const o={}; if(typeof P_==='undefined'||!P_.cg) return _cgt=o;
+  CG_SLOTS.forEach(S=>{ const it=cgEqItem(S.k); if(!it) return; const s=cgItemStats(it); for(const k in s) o[k]=(o[k]||0)+s[k] });
+  CG_BOND.forEach(B=>{ const a=cgEqItem(B.a), b=cgEqItem(B.b); if(a&&b) o[B.st]=(o[B.st]||0)+B.v[Math.min(a.g,b.g)] });
+  return _cgt=o }
+function cgAdd(g){ const t=cgTotals(), o={...g}; ['atkPct','hpPct','defPct','crit','critDmg','spd'].forEach(k=>{ if(t[k]) o[k]=(o[k]||0)+t[k] }); return o }
+function cgChanged(){ _cgt=null; _gt=null; saveP(); renderPowerChip(); if(C.hero) refreshHeroStats() }
+function cgNew(s,g){ const c=cgInit(); return {id:c.nid++,s,g,lv:1,so:Array(CG_SOCK[g]).fill(null),lk:0} }
+function cgName(it){ return `${RAR[it.g].n} ${CG_S[it.s].n}` }
+/* un obiect nou intră în sac: slot gol → se echipează singur; sac plin → gold */
+function cgGain(it){ const c=cgInit();
+  if(c.items.length>=CG_MAX){ cgAutoMerge(true) }
+  if(c.items.length>=CG_MAX){ P_.gold+=Math.round(200*Math.pow(3,it.g)); return false }
+  c.items.push(it); if(!c.eq[it.s]){ c.eq[it.s]=it.id; _cgt=null; _gt=null } if(it.g>c.top) c.top=it.g; return true }
+function orbGain(o){ const c=cgInit(); if(c.orbs.length>=ORB_MAX){ P_.gold+=Math.round(150*Math.pow(3,o.g)); return false } o.id=c.nid++; c.orbs.push(o); return true }
+function cgRollG(){ const c=cgInit(), mx=Math.min(c.top,CG_DROPMAX); return wpick(CG_DW.slice(0,mx+1)) }
+function cgOrbFree(it){ const c=cgInit(); (it.so||[]).forEach(x=>{ if(x){ x.id=c.nid++; c.orbs.push(x) } }); it.so=(it.so||[]).map(()=>null) }
+function cgRemove(list){ const c=cgInit(), set=new Set(list.map(x=>x.id)); list.forEach(cgOrbFree);
+  c.items=c.items.filter(x=>!set.has(x.id)); for(const k in c.eq) if(set.has(c.eq[k])) delete c.eq[k] }
+/* hrănire: copiile = același slot + același grad, neechipate, neblocate */
+function cgCopies(it){ return cgInit().items.filter(x=>x!==it&&x.s===it.s&&x.g===it.g&&!x.lk&&!cgIsEq(x)).sort((a,b)=>a.lv-b.lv) }
+const cgFeedLv=x=>20+Math.floor((x.lv-1)/2);
+function cgFeed(it,quiet){ if(it.lv>=CG_LVMAX) return 0; const L=cgCopies(it), used=[]; for(const x of L){ if(it.lv>=CG_LVMAX) break; it.lv=Math.min(CG_LVMAX,it.lv+cgFeedLv(x)); used.push(x) }
+  if(used.length){ cgRemove(used); if(cgIsEq(it)) _cgt=null } return used.length }
+/* sinteza: 3 obiecte de același grad la Lv.100 → random (slot random, grad +1 cu șansa CG_UP, altfel același) */
+function cgSynthOk(it){ return it&&it.lv>=CG_LVMAX&&!it.lk&&!cgIsEq(it)&&it.g<CG_G-1 }
+function cgSynth(L){ if(L.length!==3||!L.every(cgSynthOk)||!L.every(x=>x.g===L[0].g)) return null; const g=L[0].g, c=cgInit();
+  cgRemove(L); const up=Math.random()<CG_UP[g], it=cgNew(pick(CG_SLOTS).k,up?g+1:g); const was=c.top; cgGain(it); return {it,up,newTop:it.g>was} }
+/* AUTO MERGE: doar Normal + Rare – hrănește copiile, apoi sintetizează câte 3 obiecte de Lv.100 */
+function cgAutoMerge(quiet){ const c=cgInit(); let fed=0, syn=0, up=0, guard=0, ch=true;
+  while(ch&&guard++<300){ ch=false;
+    for(let g=0;g<=1;g++) for(const S of CG_SLOTS){
+      const grp=c.items.filter(x=>x.s===S.k&&x.g===g&&!x.lk).sort((a,b)=>(cgIsEq(b)-cgIsEq(a))||b.lv-a.lv);
+      for(const t of grp){ if(!c.items.includes(t)||t.lv>=CG_LVMAX) continue; const n=cgFeed(t,true); if(n){ fed+=n; ch=true } } }
+    for(let g=0;g<=1;g++){ const R=c.items.filter(x=>x.g===g&&cgSynthOk(x));
+      while(R.length>=3){ const r=cgSynth(R.splice(0,3)); if(!r) break; syn++; if(r.up) up++; ch=true } } }
+  if(fed||syn){ _cgt=null; _gt=null; saveP() }
+  if(!quiet) toast(fed||syn?`Auto merge: ${fed} copies fed · ${syn} synthesis${syn>1?'es':''} (${up} upgraded)`:'Nothing to merge (Normal + Rare only)');
+  return {fed,syn,up} }
+function cgPowNum(it){ return cgMainV(it) }   // același slot = aceeași statistică principală → se compară direct
+function cgBetter(it){ const e=cgEqItem(it.s); return !cgIsEq(it)&&(!e||cgMainV(it)>cgMainV(e)) }
+
+/* ---------- COMPANION TRIAL (al 4-lea dungeon) ---------- */
+function cgLvMax(){ return Math.max(1,storyCh()) }
+function cgLv(){ const m=cgLvMax(); let l=P_.cgLv|0; if(l<1||l>m) l=m; return l }
+const CG_WAVES=5;
+function cgSpec(){ const lv=DG.ml||1, real=CHAPTERS.filter(c=>c.n<=Math.max(1,lv)), pool=real.length?real:[CHAPTERS[0]], n=DG.n, H=j=>Math.random();
+  const C_=pick(pool), N=C_.normals||[C_.normal], k=stageK(lv,1)*BAL.cgK, last=n>=CG_WAVES-1;
+  const cnt=Math.min(6,3+Math.floor(n/2)), list=Array.from({length:last?2:cnt},(_,j)=>({type:pick(N),scale:.94+H(j)*.1,hp:.34,atk:.5}));
+  if(last) list.push({...C_.boss,scale:1,rank:'boss',hp:C_.boss.hp*.34,atk:C_.boss.atk*.5});
+  return {field:C_.fields[0],k,list,label:`Trial Lv.${lv} · Wave ${n+1}/${CG_WAVES}`} }
+function cgLoot(t){ const d=DG, lv=d.ml||1, rank=t.rank||'normal', x=t.x+t.el.offsetWidth/2, y=arena.clientHeight-t.el.offsetTop-30, cs=incOf(lv-1);
+  const base={normal:[10,6],mini:[100,60],boss:[300,200],minion:[3,2]}[rank]||[10,6], xp=Math.round(base[0]*cs), gold=Math.round(base[1]*cs*goldMul());
+  P_.xp+=xp; P_.gold+=gold; const E=d.earn; E.xp+=xp; E.gold+=gold;
+  const pi=Math.min(.6,.25+.03*(lv-1)), po=Math.min(.4,.1+.02*(lv-1));
+  let ni=rank==='boss'?1+Math.floor(lv/3):rank==='mini'?1:Math.random()<pi?1:0, no=rank==='boss'?1+Math.floor(lv/4):rank==='mini'?1:Math.random()<po?1:0;
+  let k=0;
+  for(let i=0;i<ni;i++){ const it=cgNew(pick(CG_SLOTS).k,cgRollG()); if(cgGain(it)){ E.cgi=(E.cgi||0)+1; E[CG_S[it.s].o==='pet'?'cgp':'cgd']=(E[CG_S[it.s].o==='pet'?'cgp':'cgd']||0)+1 }
+    setTimeout(()=>{ beam(x,it.g); popup(cgName(it),'drop r'+it.g,x,y) },500+(k++)*300) }
+  for(let i=0;i<no;i++){ const o={t:pick(ORB_T),g:cgRollG()}; if(orbGain(o)) E.orb=(E.orb||0)+1;
+    setTimeout(()=>popup(`${RAR[o.g].n} ${CG_STAT[o.t][0]} ORB`,'drop r'+o.g,x,y-18),500+(k++)*300) }
+  _cgt=null; _gt=null; saveP(); renderTop(true) }
+
+/* ---------- pagina COMPANION GEAR (provizorie din cod, pe fundalul BAG; pozele vin după) ---------- */
+const cgscreen=document.getElementById('cgscreen'), cgBox=document.getElementById('cgBox');
+let cgFilter='all', cgPop=null, cgSyn=null;
+function openCG(f){ if(!cgOn()){ toast('Unlock the pet and the drone first'); return } cgInit(); if(f) cgFilter=f; cgPop=null; cgSyn=null; xShow(cgscreen); renderCG() }
+const cgIc=(it,ex='')=>`<span class="ibox r${it.g} ${ex}" style="--rc:${RAR[it.g].c}"><i class="ic" style="background:url(${CG_S[it.s].ic}) center/contain no-repeat"></i><i class="ifr" style="background:url(assets/ui/fr_${frameOf(it.g)}.webp) center/100% 100% no-repeat"></i><i class="ich">${it.lv>=CG_LVMAX?'MAX':'Lv.'+it.lv}</i>${it.lk?'<b class="cg-lk">🔒</b>':''}${cgIsEq(it)?'<b class="cg-eqm">E</b>':''}</span>`;
+const orbIc=(o,ex='')=>`<i class="cg-orb ${ex}" style="--oc:${ORB_C[o.t]};--rc:${RAR[o.g].c}"></i>`;
+function cgSlotBox(S){ const it=cgEqItem(S.k);
+  return `<button class="cg-sl" data-cs="${S.k}" aria-label="${S.n}${it?', '+cgName(it):', empty'}">${it?cgIc(it):`<span class="ibox cg-empty"><i class="ic" style="background:url(${S.ic}) center/contain no-repeat"></i></span>`}<small>${S.n.toUpperCase()}</small></button>` }
+function renderCG(){ const c=cgInit(), T=cgTotals();
+  const keys=['all',...CG_SLOTS.map(s=>s.k),'orbs','bond'], FX=[8.85,19.1,29.35,39.6,49.85,60.1,70.35,80.6,90.85];
+  let list='';
+  if(cgFilter==='orbs'){ const L=[...c.orbs].sort((a,b)=>b.g-a.g||ORB_T.indexOf(a.t)-ORB_T.indexOf(b.t));
+    list=L.map(o=>`<div class="cg-ob">${orbIc(o)}<b style="color:${RAR[o.g].c}">${RAR[o.g].n}</b><span>${CG_STAT[o.t][0]} +${cgFmt(o.t,ORB_V[o.t][o.g])}</span></div>`).join('')||'<p class="empty">No Soul Orbs yet. They drop in the Companion Trial.</p>' }
+  else if(cgFilter==='bond'){ list=`<div class="cg-bond">${CG_BOND.map(B=>{ const a=cgEqItem(B.a), b=cgEqItem(B.b), on=a&&b, g=on?Math.min(a.g,b.g):-1;
+      return `<div class="cg-br ${on?'on':''}"><b>${CG_S[B.a].n.toUpperCase()} + ${CG_S[B.b].n.toUpperCase()}</b><span>${on?`<em style="color:${RAR[g].c}">${RAR[g].n}</em> bond: ${CG_STAT[B.st][0]} +${cgFmt(B.st,B.v[g])}`:'Equip both to activate'}</span><small>${B.v.map((v,i)=>`<i style="color:${RAR[i].c}">${cgFmt(B.st,v)}</i>`).join(' · ')}</small></div>` }).join('')}
+      <p class="cg-note">The bond grade is the <em>lower</em> grade of the pair.</p></div>` }
+  else { const L=c.items.filter(x=>cgFilter==='all'||x.s===cgFilter).sort((a,b)=>b.g-a.g||b.lv-a.lv||a.s.localeCompare(b.s));
+    list=L.map(it=>`<button class="pick" data-ci="${it.id}" aria-label="${cgName(it)}, level ${it.lv}">${cgIc(it)}${cgBetter(it)?'<em class="up">▲</em>':''}</button>`).join('')||'<p class="empty">No companion gear yet. Clear the Companion Trial in DUNGEONS.</p>' }
+  const sum=['hpPct','atkPct','defPct','crit','critDmg','petDmg','droneDmg','spd'].filter(k=>T[k]).map(k=>`<span>${CG_STAT[k][0]} <em>+${cgFmt(k,T[k])}</em></span>`).join('');
+  cgBox.className='bg4 cg4';
+  cgBox.innerHTML=`<b class="b4t b4-title cg-title">COMPANION GEAR</b><button class="hit3 b4-x" id="cgX" aria-label="Close"></button>
+    <b class="b4t b4-cnt ${c.items.length>=CG_MAX?'full':''}">${c.items.length} / ${CG_MAX}</b>
+    <button class="hit3 b4t b4-auto" id="cgSynB" aria-label="Synthesis">SYNTHESIS</button>
+    ${keys.map((k,i)=>`<button class="b4-f ${cgFilter===k?'on':''}" data-cf="${k}" aria-pressed="${cgFilter===k}" aria-label="${i===0?'All':k==='orbs'?'Soul orbs':k==='bond'?'Bonds':CG_S[k].n}" style="left:${FX[i]}%">${i===0?'<b>ALL</b>':k==='orbs'?'<i class="cg-orb f"></i>':k==='bond'?'<b>BOND</b>':`<i style="background-image:url(${CG_S[k].ic})"></i>`}</button>`).join('')}
+    <div class="cg-board">
+      <div class="cg-row"><b class="cg-who">PET</b>${CG_SLOTS.slice(0,3).map(cgSlotBox).join('')}</div>
+      <div class="cg-links">${CG_BOND.map(B=>{ const a=cgEqItem(B.a), b=cgEqItem(B.b), g=a&&b?Math.min(a.g,b.g):-1; return `<i class="cg-ln ${g>=0?'on':''}" style="${g>=0?`--rc:${RAR[g].c}`:''}" title="Bond"></i>` }).join('')}</div>
+      <div class="cg-row"><b class="cg-who">DRONE</b>${CG_SLOTS.slice(3).map(cgSlotBox).join('')}</div>
+      <div class="cg-sum">${sum||'<span>Equip gear to power up your hero, pet and drone</span>'}</div>
+    </div>
+    <div class="b4-grid cg-grid ${cgFilter==='orbs'||cgFilter==='bond'?'list':''}">${list}</div>
+    <button class="hit3 b4t b4-sell" id="cgAuto">AUTO MERGE</button>
+    <button class="hit3 b4t b4-aeq on" id="cgTrial">TRIAL ▶</button>
+    <button class="hit3 b4t b4-odds" id="cgRates">RATES %</button>
+    <button class="hit3 b4t b4-close" id="cgClose" aria-label="Close">CLOSE</button>
+    ${cgPop?cgPopHtml():''}${cgSyn?cgSynHtml():''}`;
+  fitText(cgBox.querySelector('.cg-title'),6.4);
+  const q=id=>document.getElementById(id), close=()=>{ sfxClick(); cgPop=null; cgSyn=null; xHide(cgscreen) };
+  q('cgX').onclick=close; q('cgClose').onclick=close;
+  q('cgAuto').onclick=()=>{ sfxClick(); const r=cgAutoMerge(); if(r.fed||r.syn){ cgChanged(); sfxShield() } renderCG() };
+  q('cgTrial').onclick=()=>{ sfxClick(); cgPop=null; cgSyn=null; xHide(cgscreen); openDungeons('comp') };
+  q('cgRates').onclick=()=>{ sfxClick(); cgRates() };
+  q('cgSynB').onclick=()=>{ sfxClick(); cgSyn={g:Math.max(0,...cgInit().items.filter(cgSynthOk).map(x=>x.g),0),sel:[]}; const R=cgInit().items.filter(cgSynthOk); if(R.length) cgSyn.g=R.reduce((m,x)=>{ const n=R.filter(y=>y.g===x.g).length; return n>=3&&x.g>m?x.g:m },R[0].g); renderCG() };
+  cgBox.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{ sfxClick(); cgFilter=b.dataset.cf; renderCG() });
+  cgBox.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{ sfxClick(); cgPop={id:+b.dataset.ci}; renderCG() });
+  cgBox.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{ sfxClick(); const it=cgEqItem(b.dataset.cs); if(it){ cgPop={id:it.id}; renderCG() } else { cgFilter=b.dataset.cs; renderCG() } });
+  if(cgPop) cgPopBind(); if(cgSyn) cgSynBind() }
+/* fereastra unui obiect: EQUIP, LEVEL UP (copii), LOCK, orb-urile */
+function cgPopHtml(){ const c=cgInit(), it=c.items.find(x=>x.id===cgPop.id); if(!it){ cgPop=null; return '' } const S=CG_S[it.s], cps=cgCopies(it), eq=cgIsEq(it), e=cgEqItem(it.s);
+  let need=0, lv=it.lv; for(const x of cps){ if(lv>=CG_LVMAX) break; lv=Math.min(CG_LVMAX,lv+cgFeedLv(x)); need++ }
+  const cmp=!eq&&e?(cgMainV(it)>cgMainV(e)?`<em class="g">▲ +${cgFmt(S.st,cgMainV(it)-cgMainV(e))}</em>`:`<em class="r">▼ ${cgFmt(S.st,cgMainV(it)-cgMainV(e))}</em>`):'';
+  return `<div class="cg-pop" role="dialog" aria-label="${cgName(it)}"><div class="cg-pin" style="--rc:${RAR[it.g].c}">
+    <button class="cg-px" id="cgpX" aria-label="Close">✕</button>
+    <div class="cg-ph">${cgIc(it,'big')}<div><b style="color:${RAR[it.g].c}">${cgName(it)}</b><small>${S.o.toUpperCase()} GEAR${eq?' · EQUIPPED':''}</small></div></div>
+    <div class="cg-lvb"><span>Lv.<b>${it.lv}</b> / ${CG_LVMAX}</span><i><u style="width:${it.lv}%"></u></i></div>
+    <p class="cg-main">${CG_STAT[S.st][0]} <b>+${cgFmt(S.st,cgMainV(it))}</b> ${cmp}${it.lv<CG_LVMAX?`<small>Lv.100: +${cgFmt(S.st,CG_STAT[S.st][2][it.g]*(1+.02*99))}</small>`:''}</p>
+    <div class="cg-socks"><small>SOUL ORBS</small>${it.so.map((o,i)=>o?`<button class="cg-sk on" data-so="${i}" aria-label="Remove orb">${orbIc(o)}<span>${CG_STAT[o.t][0]} +${cgFmt(o.t,ORB_V[o.t][o.g])}</span></button>`:`<button class="cg-sk" data-so="${i}" aria-label="Add orb"><i class="cg-orb off"></i><span>EMPTY · tap to add</span></button>`).join('')}</div>
+    ${cgPop.pick!=null?`<div class="cg-opick">${c.orbs.length?[...c.orbs].sort((a,b)=>b.g-a.g).map(o=>`<button data-op="${o.id}">${orbIc(o)}<span style="color:${RAR[o.g].c}">${CG_STAT[o.t][0]} +${cgFmt(o.t,ORB_V[o.t][o.g])}</span></button>`).join(''):'<p>No free orbs</p>'}</div>`:''}
+    <div class="cg-btns">
+      <button class="cg-b gold" id="cgpEq">${eq?'UNEQUIP':'EQUIP'}</button>
+      <button class="cg-b ${need?'gold':'off'}" id="cgpUp" ${need?'':'disabled'}>${it.lv>=CG_LVMAX?'MAX LEVEL':need?`LEVEL UP <small>${need} cop${need>1?'ies':'y'} → Lv.${lv}</small>`:'NO COPIES'}</button>
+      <button class="cg-b" id="cgpLk">${it.lk?'🔓 UNLOCK':'🔒 LOCK'}</button></div>
+    <p class="cg-hint">Copies = same <em>${S.n}</em>, same <em>${RAR[it.g].n}</em> grade. At Lv.100 use it in <em>SYNTHESIS</em>.</p>
+  </div></div>` }
+function cgPopBind(){ const c=cgInit(), it=c.items.find(x=>x.id===cgPop.id); if(!it) return; const q=id=>document.getElementById(id);
+  q('cgpX').onclick=()=>{ sfxClick(); cgPop=null; renderCG() };
+  cgBox.querySelector('.cg-pop').onclick=e=>{ if(e.target.classList.contains('cg-pop')){ cgPop=null; renderCG() } };
+  q('cgpEq').onclick=()=>{ sfxClick(); if(cgIsEq(it)) delete c.eq[it.s]; else c.eq[it.s]=it.id; cgChanged(); renderCG() };
+  q('cgpUp').onclick=()=>{ const n=cgFeed(it); if(n){ sfxShield(); cgChanged(); toast(`${cgName(it)} Lv.${it.lv}`) } renderCG() };
+  q('cgpLk').onclick=()=>{ sfxClick(); it.lk=it.lk?0:1; saveP(); renderCG() };
+  cgBox.querySelectorAll('[data-so]').forEach(b=>b.onclick=()=>{ sfxClick(); const i=+b.dataset.so, o=it.so[i];
+    if(o){ o.id=c.nid++; c.orbs.push(o); it.so[i]=null; cgPop.pick=null; if(cgIsEq(it)) cgChanged(); else saveP() } else cgPop.pick=cgPop.pick===i?null:i; renderCG() });
+  cgBox.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{ sfxShield(); const o=c.orbs.find(x=>x.id===+b.dataset.op); if(!o||cgPop.pick==null) return;
+    c.orbs=c.orbs.filter(x=>x!==o); it.so[cgPop.pick]={t:o.t,g:o.g}; cgPop.pick=null; if(cgIsEq(it)) cgChanged(); else saveP(); renderCG() }) }
+/* fereastra SINTEZEI */
+function cgSynHtml(){ const c=cgInit(), g=cgSyn.g, R=c.items.filter(x=>x.g===g&&cgSynthOk(x)), sel=cgSyn.sel.filter(id=>R.some(x=>x.id===id)); cgSyn.sel=sel;
+  const cnt=gg=>c.items.filter(x=>x.g===gg&&cgSynthOk(x)).length;
+  return `<div class="cg-pop" role="dialog" aria-label="Synthesis"><div class="cg-pin syn" style="--rc:${RAR[g].c}">
+    <button class="cg-px" id="cgsX" aria-label="Close">✕</button><b class="cg-st">SYNTHESIS</b>
+    <p class="cg-hint">Put <em>3 items of the same grade</em> at <em>Lv.100</em> (any type). You get a random item: <em>${Math.round((CG_UP[g]||0)*100)}%</em> ${RAR[g+1]?`<b style="color:${RAR[g+1].c}">${RAR[g+1].n}</b>`:''}, otherwise <b style="color:${RAR[g].c}">${RAR[g].n}</b> again. Orbs go back to your bag.</p>
+    <div class="cg-gt">${Array.from({length:CG_G-1},(_,i)=>`<button class="${i===g?'on':''}" data-sg="${i}" style="--rc:${RAR[i].c}">${RAR[i].n}<small>${cnt(i)}</small></button>`).join('')}</div>
+    <div class="cg-trio">${[0,1,2].map(i=>{ const it=sel[i]&&c.items.find(x=>x.id===sel[i]); return `<button class="cg-tb" data-ts="${i}">${it?cgIc(it):'<span class="ibox cg-empty"><b>+</b></span>'}</button>` }).join('<i>+</i>')}<i>=</i><span class="ibox cg-empty q"><b>?</b></span></div>
+    <div class="cg-sgrid">${R.map(it=>`<button class="pick ${sel.includes(it.id)?'sel':''}" data-sp="${it.id}">${cgIc(it)}</button>`).join('')||`<p class="empty">No ${RAR[g].n} items at Lv.100 (unequipped, unlocked).</p>`}</div>
+    <div class="cg-btns"><button class="cg-b ${sel.length===3?'gold':'off'}" id="cgsGo" ${sel.length===3?'':'disabled'}>SYNTHESIZE</button><button class="cg-b" id="cgsAuto">AUTO FILL</button></div>
+    ${cgSyn.res?`<div class="cg-res ${cgSyn.res.up?'up':''}" id="cgsRes">${cgIc(cgSyn.res.it,'big')}<b>${cgSyn.res.up?'UPGRADED!':'SAME GRADE'}</b><span style="color:${RAR[cgSyn.res.it.g].c}">${cgName(cgSyn.res.it)}</span>${cgSyn.res.newTop&&cgSyn.res.it.g<=CG_DROPMAX?`<small>${RAR[cgSyn.res.it.g].n} gear and orbs now drop in the Companion Trial!</small>`:''}<em>tap to continue</em></div>`:''}
+  </div></div>` }
+function cgSynBind(){ const c=cgInit(), q=id=>document.getElementById(id);
+  q('cgsX').onclick=()=>{ sfxClick(); cgSyn=null; renderCG() };
+  cgBox.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{ sfxClick(); cgSyn={g:+b.dataset.sg,sel:[]}; renderCG() });
+  cgBox.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{ sfxClick(); const id=+b.dataset.sp, s=cgSyn.sel; if(s.includes(id)) cgSyn.sel=s.filter(x=>x!==id); else if(s.length<3) s.push(id); renderCG() });
+  cgBox.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{ sfxClick(); cgSyn.sel.splice(+b.dataset.ts,1); renderCG() });
+  q('cgsAuto').onclick=()=>{ sfxClick(); const R=c.items.filter(x=>x.g===cgSyn.g&&cgSynthOk(x)).sort((a,b)=>a.s.localeCompare(b.s)); cgSyn.sel=R.slice(0,3).map(x=>x.id); renderCG() };
+  q('cgsGo').onclick=()=>{ const L=cgSyn.sel.map(id=>c.items.find(x=>x.id===id)); const r=cgSynth(L); if(!r) return; sfxStart(); cgChanged(); cgSyn.sel=[]; cgSyn.res=r; renderCG() };
+  const rs=q('cgsRes'); if(rs) rs.onclick=()=>{ sfxClick(); cgSyn.res=null; renderCG() } }
+window.__cgReady=1;
+function cgRates(){ const c=cgInit(), mx=Math.min(c.top,CG_DROPMAX), w=CG_DW.slice(0,mx+1), t=w.reduce((a,b)=>a+b,0);
+  openPanel(`<h2>COMPANION GEAR</h2>
+    <div class="odd-r"><h4>Drop grades in the Companion Trial</h4><p>Only grades you already own can drop. Get a new grade from <b>SYNTHESIS</b> and it starts dropping too (rarer). ${RAR[CG_G-1].n} only from synthesis.</p>
+      <p>${w.map((p,i)=>`<b style="color:${RAR[i].c}">${RAR[i].n}</b> ${pctTxt(Math.round(p/t*1000)/10)}`).join(' · ')}</p></div>
+    <div class="odd-r"><h4>Synthesis (3 items, same grade, Lv.100)</h4><p>${CG_UP.map((p,i)=>`<b style="color:${RAR[i].c}">${RAR[i].n}</b> → <b style="color:${RAR[i+1].c}">${RAR[i+1].n}</b> ${Math.round(p*100)}%`).join('<br>')}</p><p>No pity. The result type (Collar, Claws, Core…) is random.</p></div>
+    <div class="odd-r"><h4>Level up</h4><p>Feed copies (same type + same grade): each copy gives <b>+20</b> levels (+ half of its own level). Max <b>Lv.100</b> for every grade. Orb slots: ${CG_SOCK.map((n,i)=>`<b style="color:${RAR[i].c}">${n}</b>`).join(' · ')}.</p></div>`,'odds') }
+
 /* ===================== DUNGEONS ===================== */
 const dgscreen=document.getElementById('dgscreen'), dgBox=document.getElementById('dgBox'), spirescreen=document.getElementById('spirescreen'), spBox=document.getElementById('spBox');
 const DG_TRIES=3, RUSH_K=[.55,.14];
@@ -6208,33 +6514,38 @@ let DG=null, dgTab='spire';
    MINE LV. 1…capitolul maxim atins; jucătorul alege nivelul (golemul + recompensele = capitolul acela), nu mai urcă singur cu progresul. */
 function resMax(){ return Math.max(1,storyCh()) }
 function resLv(){ const m=resMax(); let l=P_.resLv|0; if(l<1||l>m) l=m; return l }
-function dgCh(){ return DG&&DG.kind==='res'&&DG.ml?DG.ml:storyCh() }
-function dgDay(){ const t=todayKey(); if(!P_.dgd||P_.dgd.d!==t) P_.dgd={d:t,rush:0,res:0}; return P_.dgd }
+function dgCh(){ return DG&&(DG.kind==='res'||DG.kind==='comp')&&DG.ml?DG.ml:storyCh() }
+function dgDay(){ const t=todayKey(); if(!P_.dgd||P_.dgd.d!==t) P_.dgd={d:t,rush:0,res:0,comp:0}; P_.dgd.comp=P_.dgd.comp|0; return P_.dgd }
 function storyCh(){ return posOf(Math.max(P_.best||1,P_.battle||1,battle||1)).ch }   // furthest chapter reached
 function dgPool(){ const ch=storyCh(), real=CHAPTERS.filter(c=>c.n<=ch); return real.length?real:[CHAPTERS[0]] }
 const fieldImg=id=>FIELDS.find(f=>f.id===id).img;
 function openDungeons(tab){ if(tab) dgTab=tab; xShow(dgscreen); renderDungeons() }
 /* v0.132 (#R6): pagina DUNGEONS nouă pe tot ecranul – assets/ui/dg_bg3.webp (721x1536); vitrina = harta dungeon-ului ales */
-function renderDungeons(){ const day=dgDay(), left=k=>Math.max(0,DG_TRIES-day[k]);
-  const b=P_.spire||0, T=[['spire','ETERNAL SPIRE'],['rush','BOSS RUSH'],['res','RESOURCE']];
+function renderDungeons(){ const day=dgDay(), left=k=>Math.max(0,DG_TRIES-(day[k]|0));
+  const b=P_.spire||0, T=[['spire','ETERNAL SPIRE'],['rush','BOSS RUSH'],['res','RESOURCE'],['comp','COMPANION']];   // v0.194: al 4-lea tab (provizoriu din cod, până vine poza cu 4 plăci)
   const D={spire:{map:'map_spire.jpg',t:'THE ETERNAL SPIRE',d:`Climb an endless tower: every floor is a little harder than the last. Big rewards every <em>10 floors</em>.`,
       sm:`Best floor <em>${b}</em> / ${SPIRE_MAX}`,go:b>=SPIRE_MAX?'CONQUERED':`ENTER FLOOR ${Math.min(b+1,SPIRE_MAX)}`},
     rush:{map:'map_rush.jpg',t:'BOSS RUSH',d:`Bosses one after another. Your HP <em>carries over</em> between fights – how far can you go?`,
       sm:`Best <em>${P_.rush||0}</em>/${RUSH_MAX} · Start ${rushCp()+1} · Entries <span class="${left('rush')?'':'no'}">${left('rush')}/${DG_TRIES}</span>`,go:'ENTER'},
     res:{map:'map_resdg.jpg',t:'RESOURCE DUNGEON',d:`Pick a <em>mine level</em>: low = easy farm, high = bigger rewards. Gold, XP, Pet Essence and Drone Gears.`,
-      sm:`Best golem <em>Lv.${P_.resBest||0}</em> · Entries <span class="${left('res')?'':'no'}">${left('res')}/${DG_TRIES}</span>`,go:'ENTER'}}[dgTab];
+      sm:`Best golem <em>Lv.${P_.resBest||0}</em> · Entries <span class="${left('res')?'':'no'}">${left('res')}/${DG_TRIES}</span>`,go:'ENTER'},
+    comp:{map:'map3.jpg',t:'COMPANION TRIAL',d:`Only your <em>pet</em> and <em>drone</em> fight. Win <em>Companion Gear</em> and <em>Soul Orbs</em>. Higher level = more drops.`,
+      sm:cgOn()?`Best <em>Lv.${P_.cgBest||0}</em> · Entries <span class="${left('comp')?'':'no'}">${left('comp')}/${DG_TRIES}</span>`:'Unlock the <em>pet</em> and the <em>drone</em> first',go:cgOn()?'ENTER':'🔒 LOCKED'}}[dgTab];
   dgBox.className='dg3'; dgBox.style.setProperty('--map',`url(assets/${D.map})`);
   dgBox.innerHTML=`<b class="d3t d3-title">DUNGEONS</b><button class="hit3 d3-x" id="dgX" aria-label="Close"></button>
-    ${T.map(([k,n],i)=>`<button class="hit3 d3t d3-tab ${dgTab===k?'on':''}" data-dg="${k}" style="left:${[4.5,36,68][i]}%" aria-pressed="${dgTab===k}">${n}</button>`).join('')}
+    <i class="d3-tabcover"></i>${T.map(([k,n],i)=>`<button class="hit3 d3t d3-tab d3-tab4 ${dgTab===k?'on':''}" data-dg="${k}" style="left:${[3.2,27.3,51.4,75.5][i]}%" aria-pressed="${dgTab===k}">${n}</button>`).join('')}
     <b class="d3t d3-name">${D.t}</b>
     <div class="d3t d3-info"><span>${D.d}</span></div><div class="d3t d3-sm"><span>${D.sm}</span></div>
     ${dgTab==='res'?`<div class="d3t d3-lv"><button class="d3-lb" data-rl="-1" aria-label="Lower mine level" ${resLv()<=1?'disabled':''}>◀</button><span>MINE LV. <em>${resLv()}</em><small> / ${resMax()}</small></span><button class="d3-lb" data-rl="1" aria-label="Higher mine level" ${resLv()>=resMax()?'disabled':''}>▶</button></div>`:''}
+    ${dgTab==='comp'&&cgOn()?`<div class="d3t d3-lv"><button class="d3-lb" data-cl="-1" data-rl="-1" aria-label="Lower trial level" ${cgLv()<=1?'disabled':''}>◀</button><span>TRIAL LV. <em>${cgLv()}</em><small> / ${cgLvMax()}</small></span><button class="d3-lb" data-cl="1" data-rl="1" aria-label="Higher trial level" ${cgLv()>=cgLvMax()?'disabled':''}>▶</button></div><button class="d3-cg" id="dgCg">GEAR</button>`:''}
     <button class="hit3 d3t d3-go" id="dgEnter">${D.go}</button>`;
-  dgBox.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{ sfxClick(); P_.resLv=Math.max(1,Math.min(resMax(),resLv()+(+b.dataset.rl))); saveP(); renderDungeons() });
+  dgBox.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{ sfxClick(); if(b.dataset.cl) P_.cgLv=Math.max(1,Math.min(cgLvMax(),cgLv()+(+b.dataset.cl))); else P_.resLv=Math.max(1,Math.min(resMax(),resLv()+(+b.dataset.rl))); saveP(); renderDungeons() });
+  { const g=document.getElementById('dgCg'); if(g) g.onclick=()=>{ sfxClick(); xHide(dgscreen); openCG() } }
   dgBox.querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>{ sfxClick(); dgTab=b.dataset.dg; renderDungeons() });
   document.getElementById('dgX').onclick=()=>{ sfxClick(); xHide(dgscreen) };
   document.getElementById('dgEnter').onclick=()=>{ sfxStart();
     if(dgTab==='spire'&&b>=SPIRE_MAX) return;
+    if(dgTab==='comp'&&!cgOn()){ toast('Unlock the pet and the drone first'); return }
     if(dgTab!=='spire'&&left(dgTab)<=0){ toast('No entries left today. Come back tomorrow!'); return }
     dgStart(dgTab) };
 }
@@ -6270,12 +6581,12 @@ function dgStart(kind){ if(kind==='spire'&&(P_.spire||0)>=SPIRE_MAX){ toast('You
   if(switching) return;
   if(kind!=='spire'){ dgDay()[kind]++; }
   if(kind==='rush'&&(P_.rush||0)>=RUSH_MAX){ toast('Boss Rush complete: all 500 stages!'); return }
-  DG={kind,ml:kind==='res'?resLv():0,n:kind==='rush'?rushCp():0,floor:(P_.spire||0)+1,hp:null,earn:{xp:0,gold:0,stones:0,es:0,pe:0,gems:0,dg:0,ac:0},rl:1,rd:0,rt:0}; saveP();
-  gameEl.classList.add('indg'); gameEl.classList.toggle('resdg',kind==='res'); resBarUI(); dgNext(true,true) }
+  DG={kind,ml:kind==='res'?resLv():kind==='comp'?cgLv():0,n:kind==='rush'?rushCp():0,floor:(P_.spire||0)+1,hp:null,earn:{xp:0,gold:0,stones:0,es:0,pe:0,gems:0,dg:0,ac:0},rl:1,rd:0,rt:0}; saveP();
+  gameEl.classList.add('indg'); gameEl.classList.toggle('resdg',kind==='res'); gameEl.classList.toggle('incomp',kind==='comp'); resBarUI(); dgNext(true,true) }
 const SPIRE_MAX=500, RUSH_MAX=500;   // v53: Boss Rush ends at stage 500 (checkpoint every 10 stages)
 const RUSH_BOSSES=[{type:'lgolem',hp:5.2,atk:1.9,tag:'MOLTEN TITAN'},{type:'demon',hp:4.8,atk:2.1,tag:'MALZAREK, THE VOID LORD'},{type:'pirate',hp:5,atk:2,tag:'CAPTAIN DREADTIDE'}];
 const RUSH_MIN=['fwolf','clizard','vscorp'];
-function dgSpec(){ if(DG.sp) return DG.sp; const pool=dgPool(), ch=storyCh(), K=stageK(ch,1);
+function dgSpec(){ if(DG.sp) return DG.sp; if(DG.kind==='comp') return cgSpec(); const pool=dgPool(), ch=storyCh(), K=stageK(ch,1);
   if(DG.kind==='spire'){ const f=DG.floor, k=BAL.spireK*kOf((f-1)/10), H=j=>hash(f*7919+j);       // v53: 500 floors = the 50 chapters, 10 floors per chapter
     const all=CHAPTERS, C_=all[(f-1)%all.length];
     /* v0.154: boss-ii Spire-ului – SPIRE WARDEN la 10 etaje, SPIRE ARCHON (mega boss) la 50 */
@@ -6340,7 +6651,7 @@ function dgCleared(){ const d=DG, ch=storyCh(); if(d.sp){ dgEnd(true); return }
     if(d.n>=RUSH_MAX){ toast('BOSS RUSH COMPLETE: 500 STAGES!'); setTimeout(()=>{ if(DG===d) dgEnd(true) },900) }
     if(d.n%3===0) addRes(resGift(BOX_K,ch),d.earn); return }
   d.n++; if(d.n>=5) dgEnd(true) }
-function dgLoot(t){ const d=DG, ch=dgCh(), rank=t.rank||'normal'; if(d.sp) return;
+function dgLoot(t){ const d=DG, ch=dgCh(), rank=t.rank||'normal'; if(d.sp) return; if(d.kind==='comp') return cgLoot(t);
   const cs=d.kind==='spire'?incOf((d.floor-1)/10):d.kind==='rush'?incOf(Math.max(ch-1,d.n/10)):incOf(ch-1), mul=d.kind==='res'?(t.type==='cart'?6:2.2):d.kind==='rush'?(rank==='boss'?1.5:.6):1;
   const base={normal:[20,12],mini:[200,120],boss:[600,400],minion:[6,3]}[rank];
   const xp=Math.round(base[0]*cs*mul); let gold=Math.round(base[1]*cs*mul);
@@ -6361,12 +6672,13 @@ function dgLoot(t){ const d=DG, ch=dgCh(), rank=t.rank||'normal'; if(d.sp) retur
   const E=d.earn; E.xp+=xp; E.gold+=gold; E.stones+=stones; E.es+=es; E.pe+=pe; E.dg=(E.dg||0)+dg; E.ac=(E.ac||0)+ac; saveP(); renderTop(true);
   const x=t.x+t.el.offsetWidth/2, y=arena.clientHeight-t.el.offsetTop-t.el.offsetHeight*.55;
   dropItems(t,d.kind==='spire'?(1+Math.floor((d.floor-1)/10)):ch,false) }
-function dgEnd(ok,left){ const d=DG; if(!d) return; if(d.sp) return sysEnd(d,ok,left); DG=null; C.state='switch'; gameEl.classList.remove('indg','resdg'); document.getElementById('tele').classList.remove('on');
+function dgEnd(ok,left){ const d=DG; if(!d) return; if(d.sp) return sysEnd(d,ok,left); DG=null; C.state='switch'; gameEl.classList.remove('indg','resdg','incomp'); document.getElementById('tele').classList.remove('on');
   const ch=storyCh();
+  if(d.kind==='comp'&&d.n>0&&(d.ml||1)>(P_.cgBest||0)&&d.n>=CG_WAVES) P_.cgBest=d.ml||1;
   if(d.kind==='rush'){ if(d.n>(P_.rush||0)) P_.rush=d.n }
   if(d.kind==='res'&&d.rd>0&&d.need0){ const f=Math.min(1,d.rd/resNeed(d.rl||1)), g=resLvGift(d.rl||1,d.ml||ch), part={}; for(const k in g) part[k]=Math.floor(g[k]*f); addRes(part,d.earn) }   // v55: the unfinished bar still pays its share
   saveP(); renderTop(true);
-  const E=d.earn, title={spire:'ETERNAL SPIRE',rush:'BOSS RUSH',res:'RESOURCE DUNGEON'}[d.kind];
+  const E=d.earn, title={spire:'ETERNAL SPIRE',rush:'BOSS RUSH',res:'RESOURCE DUNGEON',comp:'COMPANION TRIAL'}[d.kind];
   const head=d.kind==='spire'?`Highest floor: <b>${P_.spire||0}</b>`:d.kind==='rush'?`Bosses defeated: <b>${d.n}</b> · Best: <b>${P_.rush||0}</b>`:`Golem level reached: <b>${d.rl||1}</b> · Best: <b>${P_.resBest||1}</b>`;
   if(d.kind==='res'){ openResResult(d,left); switching=false; nextBattle(false,true); return }   // v56: the user's result page
   openDgResult(d,ok,left,title); switching=false; nextBattle(false,true) }
@@ -6376,14 +6688,14 @@ function floorBanner(f){ const o=document.querySelector('.flb'); if(o) o.remove(
 /* v0.136 (#S1): fereastra de rezultat nouă (poza lui Marius). R = dreptunghi în pixelii pozei originale 1254 */
 function openDgResult(d,ok,left,title){ const E=d.earn, P=(x0,y0,x1,y1)=>`left:${((x0-59)/11.36).toFixed(2)}%;top:${((y0-6)/12.32).toFixed(2)}%;width:${((x1-x0)/11.36).toFixed(2)}%;height:${((y1-y0)/12.32).toFixed(2)}%`;
   const st=left?['left','YOU LEFT THE DUNGEON']:ok?['ok',d.kind==='spire'&&(P_.spire||0)>=SPIRE_MAX?'SPIRE CONQUERED!':'CLEARED!']:['bad','DEFEATED'];
-  const head=d.kind==='spire'?`Highest floor <b>${P_.spire||0}</b> / ${SPIRE_MAX}`:`Bosses defeated <b>${d.n}</b> · Best <b>${P_.rush||0}</b>`;
-  const R=[['xp','XP',E.xp],['gold','GOLD',E.gold],['stone','PROMOTION',E.stones],['pet','ESSENCE',E.pe],['gear','GEARS',E.dg]], CX=[155,348,540,733,926];
+  const head=d.kind==='comp'?`Trial Lv.<b>${d.ml||1}</b> · Waves cleared <b>${d.n}</b> / ${CG_WAVES}`:d.kind==='spire'?`Highest floor <b>${P_.spire||0}</b> / ${SPIRE_MAX}`:`Bosses defeated <b>${d.n}</b> · Best <b>${P_.rush||0}</b>`;
+  const R=d.kind==='comp'?[['xp','XP',E.xp],['gold','GOLD',E.gold],['pet','PET GEAR',E.cgp||0],['gear','DRONE GEAR',E.cgd||0],['orb','ORBS',E.orb||0]]:[['xp','XP',E.xp],['gold','GOLD',E.gold],['stone','PROMOTION',E.stones],['pet','ESSENCE',E.pe],['gear','GEARS',E.dg]], CX=[155,348,540,733,926];
   const any=R.some(x=>x[2]);
   dgrBox.innerHTML=`<b class="dr-t" style="${P(400,140,852,212)}"><span>${title}</span></b>
     <b class="dr-s ${st[0]}" style="${P(225,250,1030,355)}">${st[1]}</b>
     <p class="dr-h" style="${P(200,400,1055,470)}"><span>${head}</span></p>
     ${R.map(([k,n,v],i)=>`<div class="dr-c ${v?'':'off'}" style="${P(CX[i]+8,528,CX[i]+168,745)}"><i class="uimg u-ic_${k}"></i><b>${v?'+'+fmt(v):'–'}</b><span>${n}</span></div>`).join('')}
-    <p class="dr-x" style="${P(175,808,1080,942)}">${d.items?`<span><em>+${d.items}</em> item${d.items>1?'s':''} added to your bag</span>`:any?'Rewards added to your resources.':'No rewards this time – climb higher!'}</p>
+    <p class="dr-x" style="${P(175,808,1080,942)}">${d.kind==='comp'?(E.cgi||E.orb?`<span>Open <em>COMPANION GEAR</em> (Pet or Drone page) to equip, level up and synthesize</span>`:'No gear this time – try a lower level'):d.items?`<span><em>+${d.items}</em> item${d.items>1?'s':''} added to your bag</span>`:any?'Rewards added to your resources.':'No rewards this time – climb higher!'}</p>
     <button class="dr-go" id="dgrOk" style="${P(410,1000,858,1095)}">CONTINUE</button>`;
   document.getElementById('dgrOk').onclick=()=>{ sfxClick(); xHide(dgrscreen) };
   xShow(dgrscreen); fitText(dgrBox.querySelector('.dr-t'),5.4); fitText(dgrBox.querySelector('.dr-s'),6.6) }
@@ -6595,7 +6907,7 @@ function renderDrones(){ const d=P_.drone, f=d.f, F=DRONE_FORMS[f], view=droneVi
   const atCap=d.lv>=cap, atMax=d.lv>=DRONE_MAX&&f>=3, evo=f<3?DRONE_EVO[f]:null, cost=droneLvCost(d.lv), canUp=canDroneUp(), canEvo=canDroneEvo();
   const PH=V.ph*1.25, bh=PH/15.36, bw=PH*V.fw/V.fh/7.36, prev=f?DRONE_FORMS[f-1].cap:0, pct=atMax?100:Math.min(100,(d.lv-prev)/Math.max(1,cap-prev)*100);
   dnBox.classList.add('dn3');   /* v0.175 (#D17): pagina DRONES nouă PE TOT ECRANUL – assets/ui/drone_bg3.webp (736x1536) */
-  dnBox.innerHTML=`<b class="dn-t dn-title">DRONE</b><button class="hit3" id="dnX" style="left:88.7%;top:3.4%;width:9.5%;height:4.6%;border-radius:50%" aria-label="Close"></button>
+  dnBox.innerHTML=`<button class="cg-open" id="dnCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/drone/dsk_bolt.webp)"></i><b>GEAR</b></button><b class="dn-t dn-title">DRONE</b><button class="hit3" id="dnX" style="left:88.7%;top:3.4%;width:9.5%;height:4.6%;border-radius:50%" aria-label="Close"></button>
     <b class="dn-t dn-name">${V.n.toUpperCase()}</b><b class="dn-t dn-stars">${'★'.repeat(V.stars)}</b>
     <div class="dn-big ${view>f?'locked':''}" style="width:${bw.toFixed(2)}%;height:${bh.toFixed(2)}%;left:${(50-bw/2).toFixed(2)}%;top:${((520-PH/2)/15.36).toFixed(2)}%">${droneSprite(view)}</div>
     ${view>f?`<div class="dn-lock">🔒<br>UPGRADES AT LV.${V.lv}</div>`:''}
@@ -6615,6 +6927,7 @@ function renderDrones(){ const d=P_.drone, f=d.f, F=DRONE_FORMS[f], view=droneVi
   fitText(dnBox.querySelector('.dn-name'),5);
   const q=id=>document.getElementById(id);
   q('dnX').onclick=()=>{ sfxClick(); xHide(dronescreen); if(!cscreen.hidden) renderChar() };
+  q('dnCg').onclick=()=>{ sfxClick(); xHide(dronescreen); openCG() };
   q('dnL').onclick=()=>{ sfxClick(); droneView=(view+3)%4; renderDrones() }; q('dnR').onclick=()=>{ sfxClick(); droneView=(view+1)%4; renderDrones() };
   dnBox.querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>{ sfxClick(); const i=+b.dataset.dv; droneView=i===f?null:i; renderDrones() });
   const skills=()=>{ sfxClick(); openPanel(`<h2>DRONE SKILLS</h2><div class="dsk-list">${DRONE_SK.map((s,i)=>`<div class="dsk ${P_.drone.f>=i?'':'lock'}"><i class="dn-ic">${DSK_ICON[s.ic]}</i><div><b>${s.n}</b> <small>${P_.drone.f>=i?'ACTIVE':'Unlocks at Lv.'+s.lv}</small><p>${s.t()}</p></div></div>`).join('')}</div>`,'dskp') };

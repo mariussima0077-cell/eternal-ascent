@@ -225,6 +225,18 @@ body.lowfx .spk{box-shadow:none}
 .htrail{position:absolute;z-index:61;pointer-events:none;background-repeat:no-repeat;filter:brightness(1.3) saturate(1.6) sepia(.35) hue-rotate(-25deg);will-change:opacity}
 body.lowfx .htrail{filter:none}
 .fdmg{--h:19px}.fdmg.crit{--h:25px}.fdmg.pet,.fdmg.drone{--h:16px}.fdmg.dot{--h:13px}.fdmg.in{--h:16px}.fdmg.blk{--h:15px}
+/* v0.213 (Discord, Sisyphus: „ecranul din resource dg e ciudat”): același HUD în TOATE dungeon-urile – placa de etapă sus (titlul), sub ea bara golemului (doar Resource), LEAVE la aceeași poziție; nimic nu mai plutește fără ramă */
+.game.indg.resdg{--tabh:calc(var(--tabw) * .2109)}
+.game.indg.resdg .stagebar{display:block!important}
+.game.indg .resbar{aspect-ratio:auto;width:min(60vw,232px);height:clamp(20px,6vw,24px);top:calc(var(--top) + var(--tabh) - 2px);container-type:normal;
+  background:url(assets/ui/ui199/bar.webp) center/100% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+.game.indg .resbar .rb-fill{left:2.6%;top:20%;width:94.8%;height:60%;border-radius:99px;background:url(assets/ui/ui199/fill.webp) left center/auto 100% repeat-x,linear-gradient(90deg,#ff9a2a,#ffd35a);filter:drop-shadow(0 0 4px rgba(255,150,40,.7))}
+.game.indg .resbar .rb-lv,.game.indg .resbar .rb-pct{top:50%;height:auto;width:auto;display:block;transform:translateY(-50%);font:900 clamp(10px,3.1vw,12px)/1 var(--display);letter-spacing:.06em;color:#fff6dc;text-shadow:0 1px 2px #000,0 0 4px #000}
+.game.indg .resbar .rb-lv{left:6%}.game.indg .resbar .rb-pct{left:auto;right:6%;place-items:unset}
+.game.indg .resbar .rb-x{display:none}
+.game.indg.resdg .skip.leave{top:calc(var(--top) + var(--tabh) + 30px)}
+.game.indg .gob.golem.inf .tag{top:calc(20% - 16px)}
+.game.indg .combo{top:calc(var(--top) + var(--tabh) + 150px)}
 </style></head><body>
 <!-- EA-UPDATER: banner UPDATE la pornire (pus în index.html de tools/build.py) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -240,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.213.0';
+window.EA_VER='0.214.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -266,6 +278,7 @@ window.EA_VER='0.213.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -6890,7 +6903,7 @@ function dgSpec(){ if(DG.sp) return DG.sp; if(DG.kind==='comp') return cgSpec();
     return {field:'rush',k:BAL.rushK*kOf(i/10),list:[...mins,{...b,scale:1,rank:'boss'}],keepHp:DG.hp,label:`Boss Rush · Stage ${i+1}/${RUSH_MAX}`} }
   // v55 Resource Dungeon: ONE Treasure Golem with endless HP. Damage fills the bar at the top; every full bar he levels up
   // (much stronger, more loot). He also gets angrier every second, so the run always ends.
-  return {field:'resdg',k:BAL.resK*stageK(DG.ml||ch,1),list:[{type:'cart',scale:1,hp:2.6,atk:.8,rank:'boss',inf:1,tag:'TREASURE GOLEM'}],label:`Mine Lv.${DG.ml||ch} · Golem Lv.${DG.rl||1}`} }
+  return {field:'resdg',k:BAL.resK*stageK(DG.ml||ch,1),list:[{type:'golem',scale:1.35,hp:2.6,atk:.8,rank:'boss',inf:1,tag:'TREASURE GOLEM'}],label:`Treasure Mine · Lv.${DG.ml||ch}`} }   /* v0.213: golemul de cristal (cap. 4) până vine TREASURE GOLEM cu căruța */
 const RES_NEED=1.5, RES_ATK=1.6, RES_ENR=1.03;   // per level: bar size x1.32, golem damage x1.5 · per second: damage x1.03
 function resNeed(L){ return (DG&&DG.need0||1)*Math.pow(RES_NEED,L-1) }
 function resLvGift(L,ch){ const cs=incOf(ch-1), u=L, cc=1+.15*(ch-1), cp=1+.3*(ch-1);   // level L of the golem gives L "units"
@@ -6901,18 +6914,19 @@ function resDmg(t,dmg){ const d=DG; if(!d||d.kind!=='res') return; d.rl=d.rl||1;
     if(d.rl>(P_.resBest||0)) P_.resBest=d.rl; saveP(); renderTop(true);
     popup('GOLEM LV.'+d.rl+'!','enemy',t.x+t.el.offsetWidth/2,topOf(t.el)+10); sfxStart(); shakeField(); t.el.classList.add('enr');
     const b=document.getElementById('resBar'); b.classList.remove('up'); void b.offsetWidth; b.classList.add('up');
-    document.getElementById('stTitle').textContent=`Mine Lv.${d.ml||1} · Golem Lv.${d.rl}` }
+    }
   resBarUI() }
 function resStep(dt){ const d=DG; if(C.state!=='fight') return; d.rt=(d.rt||0)+dt; const g=C.gobs.find(x=>x.inf&&!x.dead); if(!g) return;
   g.atk=g.atk0*Math.pow(RES_ATK,(d.rl||1)-1)*Math.pow(RES_ENR,d.rt) }
 function resBarUI(){ const d=DG; if(!d||d.kind!=='res') return; const p=Math.max(0,Math.min(1,(d.rd||0)/resNeed(d.rl||1)));
   const b=document.getElementById('resBar'); b.style.setProperty('--p',p.toFixed(3)); b.setAttribute('aria-valuenow',Math.floor(p*100));
-  document.getElementById('rbLv').textContent='LV. '+(d.rl||1); document.getElementById('rbPct').textContent=Math.floor(p*100)+'%';
+  document.getElementById('rbLv').textContent='GOLEM LV.'+(d.rl||1); document.getElementById('rbPct').textContent=Math.floor(p*100)+'%';
   document.getElementById('rbX').textContent='x'+(d.rl||1) }
 /* v0.175: numele monștrilor (ex. ISOLDE, THE FROST QUEEN) nu mai ies din ecran */
 setInterval(()=>{ if(gameEl.hidden) return; const A=arena.getBoundingClientRect();
   document.querySelectorAll('.gob .tag').forEach(t=>{ const cur=+t.dataset.sh||0, r=t.getBoundingClientRect(); if(!r.width) return; const L=r.left-cur, R=r.right-cur; let sh=0;
-    if(R>A.right-4) sh=A.right-4-R; if(L+sh<A.left+4) sh=A.left+4-L; if(Math.abs(sh-cur)>.5){ t.style.translate=sh+'px 0'; t.dataset.sh=sh } }) },250);
+    if(R>A.right-4) sh=A.right-4-R; if(L+sh<A.left+4) sh=A.left+4-L; if(Math.abs(sh-cur)>.5){ t.style.translate=sh+'px 0'; t.dataset.sh=sh }
+    const G=t.closest('.gob'); if(G){ const gr=G.getBoundingClientRect(); t.style.visibility=(gr.left+gr.width*.4>Math.min(A.right,innerWidth))?'hidden':'' } }) },250);   /* v0.213: numele bossului nu mai plutește singur cât timp bossul e încă în afara ecranului */
 function killBanner(n){ if(n<2) return;   /* v0.152 (#K1): bannerele noi ale lui Marius */ const k=n>=5?'penta':['','','double','triple','quad'][n];
   document.querySelectorAll('.killban').forEach(e=>e.remove());
   const d=document.createElement('div'); d.className='killban k-'+k; d.innerHTML=`<img alt="${k.toUpperCase()} KILL" src="${UI['kill_'+k]}">`;
@@ -6941,7 +6955,7 @@ function dgCleared(){ const d=DG, ch=storyCh(); if(d.sp){ dgEnd(true); return }
     if(d.n%3===0) addRes(resGift(BOX_K,ch),d.earn); return }
   d.n++; if(d.n>=5) dgEnd(true) }
 function dgLoot(t){ const d=DG, ch=dgCh(), rank=t.rank||'normal'; if(d.sp) return; if(d.kind==='comp') return cgLoot(t);
-  const cs=d.kind==='spire'?incOf((d.floor-1)/10):d.kind==='rush'?incOf(Math.max(ch-1,d.n/10)):incOf(ch-1), mul=d.kind==='res'?(t.type==='cart'?6:2.2):d.kind==='rush'?(rank==='boss'?1.5:.6):1;
+  const cs=d.kind==='spire'?incOf((d.floor-1)/10):d.kind==='rush'?incOf(Math.max(ch-1,d.n/10)):incOf(ch-1), mul=d.kind==='res'?(t.inf?6:2.2):d.kind==='rush'?(rank==='boss'?1.5:.6):1;
   const base={normal:[20,12],mini:[200,120],boss:[600,400],minion:[6,3]}[rank];
   const xp=Math.round(base[0]*cs*mul); let gold=Math.round(base[1]*cs*mul);
   let stones=rank==='boss'?3+Math.floor(Math.random()*3):rank==='mini'?1+Math.floor(Math.random()*2):(rank==='normal'&&Math.random()<.03?1:0), es=0, pe=0;

@@ -1,3 +1,10 @@
+## v0.214.0 (2 dec 2026) – ECRANUL DIN DUNGEONS REPARAT (Discord, Sisyphus: „ecranul din resource dg e tot ciudat”)
+- Cauza: la curățenie s-au șters `rb_frame.webp` / `rb_fill.webp` → în Resource Dungeon „LV. 8”, „x8”, „45%” pluteau fără ramă peste hartă, iar placa cu titlul era ascunsă.
+- Acum TOATE dungeon-urile au același HUD: placa de etapă sus (Resource: „Treasure Mine · Lv.X”), sub ea (doar Resource) bara golemului pe pozele ui199 (`bar` / `fill`) cu „GOLEM LV.X” și procentul, LEAVE la aceeași poziție (în Resource puțin mai jos, sub bară), COMBO mai jos.
+- Bossul din Resource = golemul de cristal (cap. 4, `golem`, scale 1.35) cu numele TREASURE GOLEM, în loc de BLOODAXE WARLORD. Recompensa ×6 merge după `t.inf`, nu după tipul `cart`.
+- Numele monștrilor (ex. CAPTAIN DREADTIDE) nu mai plutesc singure cât timp bossul e încă în afara ecranului.
+- Testat pe 360 px în Resource, Spire, Boss Rush, Companion: 0 erori JS.
+- 🖼 Mai lipsește: TREASURE GOLEM cu căruța (`cart`) – opțional.
 ## v0.213.0 (2 dec 2026) – SALVAGE OLD nu mai lasă iteme (Discord, Sisyphus)
 - `weakItems()` folosea doar puterea itemului (`itemPow`), iar AUTO EQUIP / ▲ folosesc puterea reală a eroului (`powerWith`) → rămâneau iteme „nici mai bune, nici vechi”. Acum „vechi” = cu el puterea eroului nu crește (aceeași regulă ca AUTO EQUIP). Contează și pentru auto-salvage când BAG e plin.
 - Test: 60 iteme cap. 4 → AUTO EQUIP + SALVAGE OLD → 0 rămase, 0 erori.

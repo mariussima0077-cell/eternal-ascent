@@ -1,3 +1,7 @@
+## v0.219.0 (2 dec 2026) – RUNE FORGE: runele = pozele lui Marius (#RF1)
+- `art/rf/RF1_runes.png` tăiat cu `tools/cut_runes.py` → `assets/ui/rf/rune_fire|ice|blood|nature|gold|blast|dragon.webp` (256x256). NATURE e verde → flood fill doar de la margine.
+- BLAST / DRAGON păstrează culoarea runei (hue-rotate pe poza lor) + aură pulsantă, ca să se vadă cu ce se potrivesc. Pozele preîncărcate (fără flash).
+- 🖼 Lipsesc: #RF2 fundal (prompt trimis), #RF3 rama tablei, #RF4 efecte, #RF5 iconița butonului, #RF6 ferestrele.
 ## v0.218.0 (2 dec 2026) – RUNE FORGE, pasul 1: mini-jocul match-3 (Marius: „relic cu un mini joc gen candy crush”, „combo șmecher”, rewards gold / promotion stones / resurse)
 - Buton nou în bara de jos: RUNE FORGE (`#tabRune`, iconiță PROVIZORIE din cod, punct roșu când ai încercări). Ecran `#rfscreen` (în `XS`).
 - Tabla 7×7, 5 rune (fire, ice, blood, nature, gold – forme diferite), 60 s, scor liber. Swipe sau tap-tap. 4 la rând = BLAST (3×3), 5 = DRAGON (rând + coloană, culoarea dragonului `--drgf`), 2 speciale schimbate = mega (5×5 sau 3 rânduri + 3 coloane). Lanțuri = COMBO ×n (NICE / GREAT / AWESOME / INFERNO…), combo ≥4 = +2 s. Hint după 5 s, SHUFFLE dacă nu mai sunt mutări. Sunete WebAudio, vibrație la combo ≥3.

@@ -251,7 +251,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.224.0';
+window.EA_VER='0.225.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -277,6 +277,7 @@ window.EA_VER='0.224.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -4496,7 +4497,7 @@ const SHIELD_AT=.10;   // v0.142: scutul vine o dată, sub 10 % HP
 function skillShield(lv=P_.level,cls=P_.cls){ const gs=gearTotals().shield||0;
   return {pct:Math.min(.75,.35+.001*(lv-1)+.01*(cls-1)+gs),cdMin:0,cdMax:0} }
 function heroStats(lv=P_.level,cls=P_.cls,gear=true){const k=1+.06*(lv-1), m=Math.pow(1.2,cls-1);
-  const g=gear?cgAdd(gearTotals()):{}, ab=gear&&window.__arOK?arBonus():{}, sb=gear&&window.__v60?sysBonus():{}, v=x=>(g[x]||0)+(ab[x]||0)+(/^(atk|hp|def)Pct$/.test(x)?0:(sb[x]||0));   // v60: + divine weapons, guild (their ATK/HP/DEF % multiply, see below)   // v54: + artifacts, relics, resonance
+  const g=gear?rlAdd(cgAdd(gearTotals())):{}, ab=gear&&window.__arOK?arBonus():{}, sb=gear&&window.__v60?sysBonus():{}, v=x=>(g[x]||0)+(ab[x]||0)+(/^(atk|hp|def)Pct$/.test(x)?0:(sb[x]||0));   // v60: + divine weapons, guild (their ATK/HP/DEF % multiply, see below)   // v54: + artifacts, relics, resonance
   const st={maxHp:Math.round((220+v('hp'))*k*m*(1+v('hpPct'))),atk:Math.round((14+v('atk'))*k*m*(1+v('atkPct'))),
     def:Math.round((4+v('def'))*k*m*(1+v('defPct'))),spd:Math.round(100+v('spd')),
     crit:Math.min(.75,.10+.01*(cls-1)+v('crit')),critDmg:1.5+.002*(lv-1)+.08*(cls-1)+v('critDmg'),res:Math.min(.7,.02*(cls-1)+v('res')),dbl:Math.min(.4,.15+.001*(lv-1)+v('dbl')),tpl:Math.min(.2,.05+.0005*(lv-1)+v('tpl')),dblDmg:v('dblDmg'),tplDmg:v('tplDmg'),normDmg:v('normDmg')};   /* v0.65: Double / Triple Attack chance + Normal ATK DMG, Double / Triple Combo DMG */
@@ -4600,7 +4601,7 @@ function heroHit(mul){ const t=alive()[0]; if(!t) return; const h=C.hero; mul=mu
   chargeUlt(ULT.perHit); if(crit) C.hstop=Math.max(C.hstop||0,.085); hitEnemy(t,dmg,crit); if(crit) critProc(t); if(C.bers>0) bskLeech(dmg) }
 function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
   if((src==='pet'||src==='drone')&&window.__arOK){ dmg=Math.round(dmg*(1+compBonus()[src])) }
-  if(src==='pet'||src==='drone'){ const cb=cgTotals()[src+'Dmg']; if(cb) dmg=Math.round(dmg*(1+cb)) }   // v0.194: Companion Gear (PET DMG / DRONE DMG)   // v55: artifacts, relics, collection
+  if(src==='pet'||src==='drone'){ const cb=cgTotals()[src+'Dmg']; if(cb) dmg=Math.round(dmg*(1+cb)); const rb=rlTotals()[src+'Dmg']; if(rb) dmg=Math.round(dmg*(1+rb)) }   // v0.225: + RELICS   // v0.194: Companion Gear (PET DMG / DRONE DMG)   // v55: artifacts, relics, collection
   if(t.vuln&&t.vuln.t>0) dmg=Math.round(dmg*(1+t.vuln.v));
   if(t.armor>0) dmg=Math.max(1,Math.round(dmg*.4));
   if(t.shieldHp>0){ const a=Math.min(t.shieldHp,dmg); t.shieldHp-=a; dmg-=a; if(t.shieldHp<=0){ t.el.classList.remove('barrier','gemshell'); popup('BARRIER BROKEN','block',t.x+t.el.offsetWidth/2,topOf(t.el)+6) } if(dmg<=0){ popup('-'+a,'block',t.x+t.el.offsetWidth/2,topOf(t.el)-10); return } }
@@ -5088,9 +5089,10 @@ function rfMenu(){ const r=rfInit();
     <p style="opacity:.8">Rewards: <em>Relic Dust</em>, gold, Promotion Stones${petOn()?', Pet Essence':''}${droneOn()?', Drone Parts':''} and Dragon Embers.</p>
     <div class="rf-rw"><div>TRIES<b>${r.t} / ${RF_MAXT}</b></div><div>BEST<b>${fmt(r.best|0)}</b></div><div>TODAY<b>${fmt(r.bd|0)}</b></div><div>RELIC DUST<b>${fmt(P_.rdust|0)}</b></div></div>
     <p style="font-size:11px;opacity:.7">+${RF_DAILY} tries every day, +1 for every boss you beat (max ${RF_MAXT}).</p>
-    <button class="rf-btn ${r.t>0?'':'rf-off'}" id="rfPlay">${r.t>0?'PLAY':'NO TRIES LEFT'}</button></div>`;
+    <button class="rf-btn ${r.t>0?'':'rf-off'}" id="rfPlay">${r.t>0?'PLAY':'NO TRIES LEFT'}</button><button class="rf-btn rf-dk" id="rfRel">RELICS · ${rlInit().inv.length}</button></div>`;
   rfEl.querySelector('#rfX').onclick=()=>{ sfxClick(); rfClose() };
-  rfEl.querySelector('#rfPlay').onclick=()=>{ if(rfInit().t<=0) return; sfxClick(); rfStart() } }
+  rfEl.querySelector('#rfPlay').onclick=()=>{ if(rfInit().t<=0) return; sfxClick(); rfStart() };
+  rfEl.querySelector('#rfRel').onclick=()=>{ sfxClick(); rlPage() } }
 
 /* ---------- sounds (WebAudio, no files) ---------- */
 function rfTone(f,dur=.12,type='triangle',vol=.16,slide=1.6){ if(!A.ctx||!S.sfx) return; const c=A.ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();
@@ -5231,12 +5233,159 @@ function rfResult(){ const sc=RF.score, r=rfInit(), nb=sc>(r.best|0); r.best=Mat
   const row=(n,v)=>v?`<div>${n}<b>+${fmt(v)}</b></div>`:'';
   rfEl.innerHTML=`<div class="rf-card"><h2>RUNE FORGE</h2><div class="rf-lbl">SCORE</div><div class="rf-big">${fmt(sc)}</div>${nb?'<span class="rf-nb">NEW BEST!</span>':`<p>Best: <em>${fmt(r.best)}</em></p>`}
     <div class="rf-rw">${row('RELIC DUST',rw.dust)}${row('GOLD',rw.gold)}${row('PROMO STONES',rw.stones)}${row('PET ESSENCE',rw.pe)}${row('DRONE PARTS',rw.dg)}${row('DRAGON EMBERS',rw.dem)}</div>
-    <p style="font-size:11px;opacity:.75">Relics (made from Relic Dust) and the Rune Forge ranking are coming next.</p>
+    <p style="font-size:11px;opacity:.75">Summon relics with Relic Dust at the altar (RELICS). The Rune Forge ranking is coming next.</p>
     <button class="rf-btn ${r.t>0?'':'rf-off'}" id="rfAgain">${r.t>0?`PLAY AGAIN (${r.t})`:'NO TRIES LEFT'}</button><button class="rf-btn rf-dk" id="rfBack">CLOSE</button></div>`;
   rfTone(523,.15,'triangle',.12,1); setTimeout(()=>rfTone(659,.15,'triangle',.12,1),140); setTimeout(()=>rfTone(784,.3,'triangle',.14,1.01),280);
   RF=null;
   rfEl.querySelector('#rfAgain').onclick=()=>{ if(rfInit().t<=0) return; sfxClick(); rfStart() };
   rfEl.querySelector('#rfBack').onclick=()=>{ sfxClick(); rfClose() } }
+
+/* ===== v0.225 RELICS (Rune Forge pasul 2 – Marius: „relicvele bonus la tot”)
+   6 locuri: 2 erou, 2 pet, 2 dronă. Relicva = proprietar (hero / pet / drone) + element (fire, ice, blood, nature, gold – aceleași ca runele) + grad 0-5.
+   Altarul: 50 Relic Dust = 1 relicvă (×10 = 450). Gradele Normal → Ascended; Ascended doar din MERGE (3 relicve cu același proprietar și grad → 1 de grad mai mare).
+   SET: 2 / 4 relicve echipate cu același element dau bonus în plus. Iconițele = runele lui Marius (#RF1) în rama culorii gradului (provizoriu, până la poze #RL).
+   Save: P_.rlx {inv:[{id,o,e,g}], eq:{h1,h2,p1,p2,d1,d2}, n}. Datele sunt `var` (heroStats poate fi chemat înainte de blocul ăsta). */
+var RL_E=['fire','ice','blood','nature','gold'], RL_EN=['FIRE','ICE','BLOOD','NATURE','GOLD'];
+var RL_O={hero:{n:'HERO',slots:['h1','h2']},pet:{n:'PET',slots:['p1','p2']},drone:{n:'DRONE',slots:['d1','d2']}};
+var RL_NAME={hero:['Ember Heart','Frost Sigil','Blood Chalice','Warden Bark','Sun Idol'],pet:['Flame Fang','Frost Fang','Blood Fang','Thorn Fang','Gold Fang'],drone:['Flame Core','Frost Core','Blood Core','Verdant Core','Gold Core']};
+var RL_HERO_ST=['atkPct','hpPct','critDmg','defPct','crit'];
+var RL_V={atkPct:[.02,.035,.055,.08,.11,.15],hpPct:[.02,.035,.055,.08,.11,.15],defPct:[.03,.05,.08,.12,.16,.22],critDmg:[.05,.08,.12,.18,.25,.35],crit:[.005,.009,.014,.02,.028,.038],
+  petDmg:[.05,.09,.14,.21,.3,.42],droneDmg:[.05,.09,.14,.21,.3,.42]};
+var RL_SN={atkPct:'ATK',hpPct:'HP',defPct:'DEF',critDmg:'CRIT DMG',crit:'CRIT RATE',petDmg:'PET DMG',droneDmg:'DRONE DMG',dragonDmg:'DRAGON FIRE',goldPct:'GOLD'};
+var RL_SET=[{2:{atkPct:.04},4:{atkPct:.10,dragonDmg:.25}},{2:{hpPct:.05},4:{hpPct:.12,defPct:.10}},{2:{critDmg:.08},4:{critDmg:.20,crit:.02}},
+  {2:{petDmg:.06,droneDmg:.06},4:{petDmg:.15,droneDmg:.15}},{2:{goldPct:.08},4:{goldPct:.20,atkPct:.04}}];
+var RL_ODDS=[.60,.28,.09,.025,.005], RL_COST=50, RL_COST10=450, RL_MAXINV=120, RL_GN=6;
+var _rlt=null;
+function rlInit(){ if(!P_.rlx||typeof P_.rlx!=='object') P_.rlx={inv:[],eq:{},n:1}; const R=P_.rlx; R.inv=R.inv||[]; R.eq=R.eq||{}; R.n=R.n||1; return R }
+function rlStat(r){ return r.o==='hero'?RL_HERO_ST[r.e]:r.o==='pet'?'petDmg':'droneDmg' }
+function rlVal(r){ return RL_V[rlStat(r)][r.g] }
+function rlById(id){ return rlInit().inv.find(x=>x.id===id) }
+function rlEquipped(){ const R=rlInit(); return Object.values(R.eq).map(rlById).filter(Boolean) }
+function rlIsEq(r){ return Object.values(rlInit().eq).includes(r.id) }
+function rlSets(){ const c=[0,0,0,0,0]; rlEquipped().forEach(r=>c[r.e]++); return c }
+function rlTotals(){ if(!RL_V) return {}; if(_rlt) return _rlt; const o={}; if(typeof P_==='undefined'||!P_||!P_.rlx) return _rlt=o;
+  rlEquipped().forEach(r=>{ const k=rlStat(r); o[k]=(o[k]||0)+rlVal(r) });
+  rlSets().forEach((n,e)=>[2,4].forEach(t=>{ if(n>=t) for(const k in RL_SET[e][t]) o[k]=(o[k]||0)+RL_SET[e][t][k] }));
+  return _rlt=o }
+function rlAdd(g){ const t=rlTotals(), o={...g}; ['atkPct','hpPct','defPct','crit','critDmg'].forEach(k=>{ if(t[k]) o[k]=(o[k]||0)+t[k] }); return o }
+function rlChanged(){ _rlt=null; try{ _gt=null }catch(e){} saveP(); try{ renderPowerChip() }catch(e){} try{ if(C.hero) refreshHeroStats() }catch(e){} }
+function rlRoll(){ let x=Math.random(), g=0; for(;g<RL_ODDS.length-1;g++){ if(x<RL_ODDS[g]) break; x-=RL_ODDS[g] }
+  const os=['hero','pet','drone']; return {o:os[Math.random()*3|0],e:Math.random()*5|0,g} }
+function rlNew(r){ const R=rlInit(); const it={id:R.n++,o:r.o,e:r.e,g:r.g}; R.inv.push(it); return it }
+const rlPct=v=>(Math.round(v*1000)/10).toString().replace(/\.0$/,'')+'%';
+(function(){ const st=document.createElement('style'); st.textContent=`
+.rl-ic{position:relative;display:inline-block;width:56px;height:56px;border-radius:12px;flex:none;background:radial-gradient(circle,#2a1238,#0d0614 75%);box-shadow:inset 0 0 0 2px var(--rc),0 0 10px -2px var(--rc)}
+.rl-ic>i{position:absolute;inset:10%;background:var(--img) center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
+.rl-ic>b{position:absolute;right:-3px;bottom:-3px;font:900 9px/1 var(--display);padding:2px 4px;border-radius:5px;color:#fff;background:#2a0b3a;box-shadow:0 0 0 1px var(--rc)}
+.rl-ic>u{position:absolute;left:-3px;top:-3px;text-decoration:none;font:900 9px/1 var(--display);padding:2px 4px;border-radius:5px;color:#1a0800;background:#8ff09a}
+.rl-ic.g4>i,.rl-ic.g5>i{animation:rfpulse 1s ease-in-out infinite alternate}
+.rl-ic.empty{box-shadow:inset 0 0 0 2px rgba(201,138,58,.45);background:rgba(0,0,0,.35)}.rl-ic.empty>i{opacity:.25;filter:grayscale(1)}
+.rl-pg{position:relative;width:min(94vw,420px);max-height:100%;overflow:auto;padding:14px 12px 16px;border-radius:16px;background:linear-gradient(180deg,rgba(40,16,56,.97),rgba(14,6,22,.98));box-shadow:0 0 0 2px #c98a3a,0 0 0 5px #2a1208;scrollbar-width:none}
+.rl-pg::-webkit-scrollbar{display:none}
+.rl-pg h2{margin:0 0 2px;text-align:center;font:900 26px/1.1 var(--display);letter-spacing:.08em;background:linear-gradient(180deg,#fff6dc,#f0cf86 50%,#b98a3a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rl-dust{text-align:center;font:800 13px/1.4 var(--display);color:#e8d8b8}.rl-dust b{color:#ffd36a}
+.rl-sl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 6px}
+.rl-grp{text-align:center;padding:6px 2px;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid rgba(201,138,58,.35)}
+.rl-grp>span{display:block;font:900 10px/1 var(--display);letter-spacing:.14em;color:#c9a96a;margin-bottom:5px}
+.rl-grp>div{display:flex;justify-content:center;gap:5px}.rl-grp .rl-ic{width:48px;height:48px;cursor:pointer}
+.rl-h{font:900 12px/1 var(--display);letter-spacing:.14em;color:#c9a96a;margin:12px 0 6px;display:flex;justify-content:space-between;align-items:center}
+.rl-bon{display:flex;flex-wrap:wrap;gap:5px}.rl-bon span{font:800 11px/1 var(--display);padding:5px 7px;border-radius:7px;background:rgba(0,0,0,.35);border:1px solid rgba(201,138,58,.4);color:#e8d8b8}.rl-bon span b{color:#8ff09a}
+.rl-set span.on{border-color:#ffc21a;color:#fff3c8}.rl-set span.off{opacity:.45}
+.rl-alt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.rl-alt .rf-btn{margin:0;font-size:15px;padding:11px 0}
+.rl-inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:7px;justify-items:center}
+.rl-inv .rl-ic{cursor:pointer}
+.rl-mini{display:flex;gap:6px}.rl-mini button{border:0;border-radius:8px;padding:6px 9px;cursor:pointer;font:900 10px/1 var(--display);letter-spacing:.08em;color:#ffe9b0;background:linear-gradient(180deg,#4a2060,#22082e);box-shadow:0 2px 0 #0a0210}
+.rl-pop{position:fixed;inset:0;z-index:1600;display:grid;place-items:center;background:rgba(4,2,10,.7)}
+.rl-det{width:min(86vw,340px);padding:16px;border-radius:14px;text-align:center;background:linear-gradient(180deg,rgba(44,18,60,.98),rgba(14,6,22,.99));box-shadow:0 0 0 2px var(--rc),0 0 30px -4px var(--rc);animation:pagein .2s ease-out}
+.rl-det .rl-ic{width:96px;height:96px}
+.rl-det h3{margin:8px 0 2px;font:900 20px/1.1 var(--display);color:var(--rc)}
+.rl-det p{margin:4px 0;font:700 13px/1.4 var(--body,serif);color:#e8d8b8}.rl-det p em{color:#ffd36a;font-style:normal;font-weight:800}
+.rl-det .rf-btn{font-size:15px;padding:11px 0}
+.rl-sum{position:fixed;inset:0;z-index:1700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,rgba(60,20,80,.92),rgba(4,2,10,.96))}
+.rl-sumg{display:grid;grid-template-columns:repeat(5,60px);gap:10px}
+.rl-sumg .rl-ic{width:60px;height:60px;opacity:0;animation:rlflip .45s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes rlflip{0%{opacity:0;transform:rotateY(90deg) scale(.4)}100%{opacity:1;transform:none}}
+.rl-sumg .rl-ic.big{box-shadow:inset 0 0 0 2px var(--rc),0 0 22px 4px var(--rc)}
+.rl-sum h2{margin:0;font:900 28px/1 var(--display);letter-spacing:.1em;color:#fff3c8;text-shadow:0 0 14px #ff8a2a}
+`; document.head.appendChild(st) })();
+function rlIcon(r,cls='',extra=''){ if(!r) return `<span class="rl-ic empty ${cls}" style="--rc:#6b4a20;--img:url(assets/ui/rf/rune_fire.webp)"><i></i>${extra}</span>`;
+  return `<span class="rl-ic g${r.g} ${cls}" style="--rc:${RAR[r.g].c};--img:url(assets/ui/rf/rune_${RL_E[r.e]}.webp)"><i></i><b>${RL_O[r.o].n[0]}</b>${rlIsEq(r)?'<u>E</u>':''}${extra}</span>` }
+function rlBonusHtml(){ const t=rlTotals(); const ks=Object.keys(RL_SN).filter(k=>t[k]);
+  return ks.length?ks.map(k=>`<span>${RL_SN[k]} <b>+${rlPct(t[k])}</b></span>`).join(''):'<span style="opacity:.6">Equip relics to get bonuses</span>' }
+function rlSetHtml(){ const c=rlSets(); return RL_E.map((e,i)=>{ const S=RL_SET[i], f=o=>Object.entries(o).map(([k,v])=>`${RL_SN[k]} +${rlPct(v)}`).join(', ');
+  return `<span class="${c[i]>=2?'on':'off'}">${RL_EN[i]} ${c[i]}/4 · 2: ${f(S[2])} · 4: ${f(S[4])}</span>` }).join('') }
+function openRelics(){ rlInit(); xShow(rfEl); rlPage() }
+function rlPage(){ const R=rlInit(), dust=P_.rdust|0;
+  const inv=[...R.inv].sort((a,b)=>b.g-a.g||a.o.localeCompare(b.o)||a.e-b.e);
+  rfEl.innerHTML=`<div class="rl-pg"><button class="rf-x" id="rlX" aria-label="Back" style="right:8px;top:8px;position:absolute">✕</button><h2>RELICS</h2>
+    <div class="rl-dust">RELIC DUST <b>${fmt(dust)}</b></div>
+    <div class="rl-sl">${Object.entries(RL_O).map(([o,O])=>`<div class="rl-grp"><span>${O.n}</span><div>${O.slots.map(k=>`<span data-s="${k}" data-o="${o}">${rlIcon(rlById(R.eq[k]))}</span>`).join('')}</div></div>`).join('')}</div>
+    <div class="rl-h">BONUSES</div><div class="rl-bon">${rlBonusHtml()}</div>
+    <div class="rl-h">SETS (same element)</div><div class="rl-bon rl-set">${rlSetHtml()}</div>
+    <div class="rl-h">RELIC ALTAR</div>
+    <div class="rl-alt"><button class="rf-btn ${dust>=RL_COST?'':'rf-off'}" id="rlS1">SUMMON ×1 · ${RL_COST}</button><button class="rf-btn ${dust>=RL_COST10?'':'rf-off'}" id="rlS10">SUMMON ×10 · ${RL_COST10}</button></div>
+    <p style="margin:6px 0 0;text-align:center;font:600 11px/1.4 var(--body,serif);color:#c9a96a">Normal 60% · Rare 28% · Epic 9% · Legendary 2.5% · Mythic 0.5% · Ascended only by MERGE</p>
+    <div class="rl-h">BAG ${R.inv.length}/${RL_MAXINV}<span class="rl-mini"><button id="rlAE">AUTO EQUIP</button><button id="rlAM">AUTO MERGE</button></span></div>
+    <div class="rl-inv">${inv.length?inv.map(r=>`<span data-id="${r.id}">${rlIcon(r)}</span>`).join(''):'<p style="grid-column:1/-1;opacity:.6;font:600 12px var(--body,serif)">No relics yet – play RUNE FORGE for Relic Dust, then summon at the altar.</p>'}</div>
+    <button class="rf-btn rf-dk" id="rlBack" style="margin-top:14px">BACK</button></div>`;
+  const q=s=>rfEl.querySelector(s);
+  q('#rlX').onclick=q('#rlBack').onclick=()=>{ sfxClick(); rfMenu() };
+  q('#rlS1').onclick=()=>rlSummon(1); q('#rlS10').onclick=()=>rlSummon(10);
+  q('#rlAE').onclick=()=>{ sfxClick(); rlAutoEquip() }; q('#rlAM').onclick=()=>{ sfxClick(); rlAutoMerge() };
+  rfEl.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{ sfxClick(); rlPick(e.dataset.s,e.dataset.o) });
+  rfEl.querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>{ sfxClick(); rlDetail(+e.dataset.id) }) }
+function rlPop(html,rc='#c98a3a'){ const p=document.createElement('div'); p.className='rl-pop'; p.innerHTML=`<div class="rl-det" style="--rc:${rc}">${html}</div>`;
+  p.onclick=e=>{ if(e.target===p) p.remove() }; document.body.appendChild(p); return p }
+function rlDesc(r){ return `<p><em>+${rlPct(rlVal(r))} ${RL_SN[rlStat(r)]}</em> for your ${RL_O[r.o].n.toLowerCase()}</p><p style="font-size:12px;opacity:.8">${RL_EN[r.e]} set · ${RAR[r.g].n}</p>` }
+function rlDetail(id){ const r=rlById(id); if(!r) return; const R=rlInit(), eq=rlIsEq(r);
+  const same=R.inv.filter(x=>x.o===r.o&&x.g===r.g&&!rlIsEq(x)), canM=r.g<RL_GN-1&&!eq&&same.length>=3;
+  const sv=rlSalv(r);
+  const p=rlPop(`${rlIcon(r)}<h3>${RL_NAME[r.o][r.e]}</h3>${rlDesc(r)}
+    ${eq?'<button class="rf-btn rf-dk" data-a="un">UNEQUIP</button>':'<button class="rf-btn" data-a="eq">EQUIP</button>'}
+    ${r.g<RL_GN-1?`<button class="rf-btn ${canM?'':'rf-off'}" data-a="mg">MERGE 3 → ${RAR[r.g+1].n.toUpperCase()} (${same.length}/3)</button>`:''}
+    ${eq?'':`<button class="rf-btn rf-dk" data-a="sv">SALVAGE · +${sv} DUST</button>`}`,RAR[r.g].c);
+  p.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; sfxClick(); p.remove();
+    if(a==='eq'){ const sl=RL_O[r.o].slots, free=sl.find(k=>!R.eq[k]); if(free) { R.eq[free]=r.id; rlChanged(); rlPage() } else rlPick(sl[0],r.o,r.id) }
+    if(a==='un'){ for(const k in R.eq) if(R.eq[k]===r.id) delete R.eq[k]; rlChanged(); rlPage() }
+    if(a==='mg') rlMerge(r);
+    if(a==='sv'){ R.inv=R.inv.filter(x=>x.id!==r.id); P_.rdust=(P_.rdust|0)+sv; saveP(); toast(`+${sv} Relic Dust`); rlPage() } }) }
+function rlSalv(r){ return [10,25,60,150,350,800][r.g] }
+function rlPick(slot,o,forceId){ const R=rlInit();
+  if(forceId){ R.eq[slot]=forceId; rlChanged(); rlPage(); return }
+  const list=R.inv.filter(x=>x.o===o&&!rlIsEq(x)).sort((a,b)=>b.g-a.g||a.e-b.e), cur=rlById(R.eq[slot]);
+  const p=rlPop(`<h3 style="color:#ffd36a">${RL_O[o].n} SLOT</h3>${cur?`<p>Now: <em>${RL_NAME[cur.o][cur.e]}</em> (+${rlPct(rlVal(cur))} ${RL_SN[rlStat(cur)]})</p>`:''}
+    <div class="rl-inv" style="margin:10px 0;max-height:40vh;overflow:auto">${list.length?list.map(r=>`<span data-p="${r.id}">${rlIcon(r)}</span>`).join(''):`<p style="grid-column:1/-1;opacity:.7">No free ${RL_O[o].n.toLowerCase()} relics.</p>`}</div>
+    ${cur?'<button class="rf-btn rf-dk" data-a="un">UNEQUIP</button>':''}<button class="rf-btn rf-dk" data-a="x">CLOSE</button>`);
+  p.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ sfxClick(); R.eq[slot]=+b.dataset.p; p.remove(); rlChanged(); rlPage() });
+  const u=p.querySelector('[data-a="un"]'); if(u) u.onclick=()=>{ sfxClick(); delete R.eq[slot]; p.remove(); rlChanged(); rlPage() };
+  p.querySelector('[data-a="x"]').onclick=()=>{ sfxClick(); p.remove() } }
+function rlScore(r){ return r.g*10+(r.o==='hero'?1:0) }
+function rlAutoEquip(){ const R=rlInit(); let n=0;
+  for(const [o,O] of Object.entries(RL_O)){ const pool=R.inv.filter(x=>x.o===o).sort((a,b)=>b.g-a.g||a.e-b.e);
+    // keep pairs of the same element when grades tie (set bonus)
+    const top=pool.slice(0,2); O.slots.forEach((k,i)=>{ const want=top[i]?top[i].id:undefined; if(R.eq[k]!==want){ n++; if(want) R.eq[k]=want; else delete R.eq[k] } }) }
+  rlChanged(); rlPage(); toast(n?'Best relics equipped':'Already wearing the best relics') }
+function rlMerge(r){ const R=rlInit(); const same=R.inv.filter(x=>x.o===r.o&&x.g===r.g&&!rlIsEq(x)); if(same.length<3||r.g>=RL_GN-1) return;
+  const use=[r,...same.filter(x=>x.id!==r.id).slice(0,2)], ids=new Set(use.map(x=>x.id));
+  R.inv=R.inv.filter(x=>!ids.has(x.id)); const it=rlNew({o:r.o,e:r.e,g:r.g+1}); saveP();
+  rlReveal([it],'MERGED!') }
+function rlAutoMerge(){ const R=rlInit(); const out=[]; let again=true;
+  while(again){ again=false; for(const o of Object.keys(RL_O)) for(let g=0;g<RL_GN-2;g++){   // auto merge up to Mythic (Ascended merge only by hand)
+    const free=R.inv.filter(x=>x.o===o&&x.g===g&&!rlIsEq(x)); while(free.length>=3){ const use=free.splice(0,3), ids=new Set(use.map(x=>x.id)); R.inv=R.inv.filter(x=>!ids.has(x.id));
+      const cnt=[0,0,0,0,0]; use.forEach(x=>cnt[x.e]++); const e=cnt.indexOf(Math.max(...cnt)); out.push(rlNew({o,e,g:g+1})); again=true } } }
+  saveP(); if(!out.length){ toast('Nothing to merge (3 free relics of the same type and grade)'); return } rlReveal(out.filter(x=>!out.some(y=>y!==x&&y.g>x.g&&y.o===x.o&&false)),'AUTO MERGE') }
+function rlSummon(n){ const cost=n===10?RL_COST10:RL_COST; if((P_.rdust|0)<cost){ toast('Not enough Relic Dust – play RUNE FORGE'); return }
+  const R=rlInit(); if(R.inv.length+n>RL_MAXINV){ toast('Relic bag is full – salvage or merge first'); return }
+  P_.rdust-=cost; const got=[]; for(let i=0;i<n;i++) got.push(rlNew(rlRoll())); saveP(); sfxClick(); rlReveal(got,'SUMMON') }
+function rlReveal(list,title){ const p=document.createElement('div'); p.className='rl-sum';
+  p.innerHTML=`<h2>${title}</h2><div class="rl-sumg" style="grid-template-columns:repeat(${Math.min(5,list.length)},60px)">${list.map((r,i)=>rlIcon(r,r.g>=2?'big':'').replace('class="rl-ic',`style="animation-delay:${i*.12}s" class="rl-ic`)).join('')}</div>
+    <p style="margin:0;font:700 12px/1.4 var(--body,serif);color:#e8d8b8;text-align:center;max-width:320px">${list.length===1?`${RL_NAME[list[0].o][list[0].e]} · ${RAR[list[0].g].n} · +${rlPct(rlVal(list[0]))} ${RL_SN[rlStat(list[0])]}`:list.filter(r=>r.g>=2).length?`Best: ${RAR[Math.max(...list.map(r=>r.g))].n}!`:''}</p>
+    <button class="rf-btn" style="width:min(80vw,300px)">OK</button>`;
+  document.body.appendChild(p); const best=Math.max(...list.map(r=>r.g));
+  list.forEach((r,i)=>setTimeout(()=>{ try{ rfTone(500+r.g*120,.12,'triangle',.1,1.4) }catch(e){} },i*120));
+  if(best>=3) setTimeout(()=>{ try{ rfBoom(.5,1200) }catch(e){} },list.length*120);
+  p.querySelector('button').onclick=()=>{ sfxClick(); p.remove(); rlPage() } }
 
 /* v0.215 (Discord, Sisyphus 2 dec: „red dot when we have enough food and a tutorial abt the dragon”): ghid DRAGON o singură dată (P_.tutDrg),
    după primul Dragon Ember (sau la pornire pentru cine are deja embers / dragon Lv.2+). Punct roșu pe CHARACTER și pe iconița dragonului când FEED e posibil. */
@@ -5708,7 +5857,7 @@ const DRG_COL=[
   {n:'Celestial',lv:60,f:'hue-rotate(175deg) saturate(.55) brightness(1.55)',c:'#bff6ff'}];
 function drgInit(){ if(!P_.drg||typeof P_.drg!=='object') P_.drg={lv:1,col:0}; P_.dem=P_.dem|0; return P_.drg }
 const drgLv=()=>drgInit().lv;
-const drgMul=()=>1+.03*(drgLv()-1);
+const drgMul=()=>(1+.03*(drgLv()-1))*(1+(rlTotals().dragonDmg||0));   // v0.225: + RELICS (set FIRE 4)
 const drgCost=lv=>5+2*lv;
 function drgColOk(i){ return drgLv()>=DRG_COL[i].lv }
 function drgCol(){ const d=drgInit(); let i=d.col|0; if(!drgColOk(i)) i=0; return DRG_COL[i] }
@@ -7695,7 +7844,7 @@ function dwOn(){ return false }   // v0.99: Divine Weapons scoase (Marius)
 function dwBonus(){ return {} }
 
 function sysBonus(){ const a=dwBonus(), g=gdBonus(); for(const k in g) if(k!=='gold') a[k]=(a[k]||0)+g[k]; return a }
-function goldMul(){ return 1+(gdBonus().gold||0) }
+function goldMul(){ return 1+(gdBonus().gold||0)+(rlTotals().goldPct||0) }   // v0.225: + RELICS (set GOLD)
 function dwCd(w){ const s=dwSt(w.id); return w.cd-(w.id==='spear'&&s>=4?2:w.id==='bow'&&s>=5?2:w.id==='hammer'&&s>=5?3:0) }
 function dwMult(w){ const o=dwOwn(w.id); return 1+SYS_BAL.dw.skLv*((o?o.lv:1)-1) }
 function dwDmgPct(w){ const s=dwSt(w.id); let d=DW_BASE[w.id]*dwMult(w);

@@ -1,3 +1,10 @@
+## v0.225.0 (2 dec 2026) – RELICS (Rune Forge pasul 2, Marius: „relicvele bonus la tot”)
+- Din RUNE FORGE → butonul RELICS. 6 locuri: 2 HERO, 2 PET, 2 DRONE. Relicva = proprietar + element (fire / ice / blood / nature / gold, ca runele) + grad 0-5 (Normal → Ascended).
+- Stat principal: HERO fire ATK % / ice HP % / blood CRIT DMG / nature DEF % / gold CRIT RATE; PET = PET DMG; DRONE = DRONE DMG (`RL_V`).
+- SET (același element, oricare loc): 2 / 4 bucăți – FIRE ATK (+ DRAGON FIRE la 4), ICE HP (+DEF), BLOOD CRIT DMG (+CRIT), NATURE PET+DRONE DMG, GOLD GOLD % (+ATK) (`RL_SET`).
+- Altar: 50 dust ×1, 450 ×10. Șanse 60 / 28 / 9 / 2.5 / 0.5 %, Ascended doar din MERGE (3 libere, același proprietar și grad → +1 grad). AUTO MERGE (până la Mythic), AUTO EQUIP, SALVAGE (dust înapoi), sac max 120.
+- Legat în: `heroStats` (`rlAdd`), `hitEnemy` (PET / DRONE DMG), `drgMul` (DRAGON FIRE), `goldMul` (GOLD). Save `P_.rlx`.
+- Iconițe PROVIZORII: runele #RF1 în rama culorii gradului + literă H/P/D. 🖼 Lipsesc: pozele relicvelor (15: 3 proprietari × 5 elemente), fundal pagina RELICS, altarul. Urmează: pasul 3 – ranking Rune Forge.
 ## v0.224.0 (2 dec 2026) – RUNE FORGE: butonul din bara de jos = poza lui Marius (#RF6) → `assets/ui/rf/btn_rune.webp`. Urmează #RF7 fereastra (start / rezultat).
 ## v0.223.0 (2 dec 2026) – RUNE FORGE: raza DRAGON = poza lui Marius (#RF5) → `assets/ui/rf/fx_dbeam.webp` (4 cadre, rând + coloană rotită, culoarea dragonului). Urmează #RF6 iconița butonului (prompt trimis), #RF7 ferestrele.
 ## v0.222.0 (2 dec 2026) – RUNE FORGE: explozia BLAST = poza lui Marius (#RF4) → `assets/ui/rf/fx_blast.webp` (8 cadre, blend screen, .52 s). Urmează #RF5 raza dragonului, #RF6 iconița butonului.

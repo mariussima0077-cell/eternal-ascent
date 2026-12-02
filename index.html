@@ -1388,6 +1388,9 @@ body.calm .ann-title,body.calm .ann-open{animation:none!important}
 .bskcut.go::before{animation-duration:1s!important}.bskcut.go i{animation-duration:1s!important}.bskcut.go b{animation-duration:1s!important}
 /* ultimate */
 .knight .burnico{position:absolute;left:50%;top:-24%;width:18px;height:18px;margin-left:-9px;background:url(assets/ui/st_burn.webp) center/contain no-repeat;filter:drop-shadow(0 1px 2px #000)}
+.lumiw{position:absolute;left:0;bottom:calc(var(--ground) + var(--cellh) * .98);z-index:60;pointer-events:none;will-change:transform;display:none}.game.haslumi .lumiw{display:block}
+.lumiw .limg{position:absolute;inset:0;background:url(assets/sp_lumi.webp) 0 0/1600% 100% no-repeat}
+.starorb{position:absolute;z-index:63;pointer-events:none;background:url(assets/fx_star.webp) 0 0/400% 200% no-repeat;mix-blend-mode:screen}
 .bladefx{position:absolute;z-index:63;pointer-events:none;background:url(assets/fx_blade.webp) 0 0/400% 200% no-repeat;mix-blend-mode:screen}
 .burnfx{position:absolute;left:-15%;width:130%;bottom:2%;height:115%;z-index:5;pointer-events:none;background-repeat:no-repeat;opacity:.9}
 /* v0.197: culoarea dragonului (pe niveluri) – dragonul, jetul de foc, flăcările de pe monștri */
@@ -4256,7 +4259,7 @@ const PET_DX=.26;
 function runIn(){ C.run={ph:'in',t:0,x0:-cellW()*.6,x1:C.hx}; C.hx=C.run.x0; if(C.pt) C.pt.x=C.hx+cellW()*PET_DX; if(C.dr_) C.dr_.x=C.hx-cellW()*.92 }
 function runStep(dt){ const R_=C.run; R_.t+=dt; const T=RUN[R_.ph], k=Math.min(1,R_.t/T), e=R_.ph==='out'?k*k:1-(1-k)*(1-k);
   C.hx=R_.x0+(R_.x1-R_.x0)*e; C.walkT=(C.walkT||0)+dt; setFrame(WALK[Math.floor(C.walkT/SKIN.walkD)%WALK.length]); heroBody.style.transform='';
-  px(heroEl,heroX()-cellW()*HERO_CX); petStep(dt); droneStep(dt);
+  px(heroEl,heroX()-cellW()*HERO_CX); petStep(dt); droneStep(dt); lumiStep(dt);
   if(k>=1){ const d=R_.done; C.run=null; C.walkT=0; play('idle'); if(d) d() } }
 function fieldFade(){ const o=fieldBg.cloneNode(false); o.removeAttribute('id'); o.style.transition='opacity .7s ease'; o.style.zIndex=(parseInt(getComputedStyle(fieldBg).zIndex)||0)+1;
   fieldBg.parentNode.insertBefore(o,fieldBg.nextSibling); requestAnimationFrame(()=>requestAnimationFrame(()=>o.style.opacity='0')); setTimeout(()=>o.remove(),800) }
@@ -4935,6 +4938,7 @@ function combatStep(dt){
   poisonStep(dt);
   petStep(dt);
   droneStep(dt);
+  lumiStep(dt);
   if(C.dr>0){ C.dr-=dt; if(C.dr<=0) heroEl.classList.remove('dragonguard') } if(C.ccImm>0) C.ccImm-=dt;
   if(C.melt>0){ C.melt-=dt; if(C.melt<=0) heroEl.classList.remove('melted') }
   if(C.scorch>0){ C.scorch-=dt; if(C.scorch<=0) heroEl.classList.remove('scorched') }
@@ -5522,8 +5526,8 @@ const DRG_COL=[
   {n:'Azure',lv:10,f:'hue-rotate(195deg) saturate(1.2)',c:'#3fa8ff'},
   {n:'Amethyst',lv:20,f:'hue-rotate(255deg) saturate(1.3)',c:'#b06bff'},
   {n:'Emerald',lv:30,f:'hue-rotate(100deg) saturate(1.25)',c:'#3fe07a'},
-  {n:'Golden',lv:40,f:'hue-rotate(28deg) saturate(1.5) brightness(1.15)',c:'#ffc83a'},
-  {n:'Abyssal',lv:50,f:'hue-rotate(280deg) saturate(1.7) brightness(.8) contrast(1.2)',c:'#8a3cff'},
+  {n:'Golden',lv:40,f:'grayscale(1) sepia(1) saturate(3.2) hue-rotate(5deg) brightness(1.25)',c:'#ffc83a'},
+  {n:'Abyssal',lv:50,f:'hue-rotate(225deg) saturate(1.6) brightness(.62) contrast(1.45)',c:'#3a4cff'},
   {n:'Celestial',lv:60,f:'hue-rotate(175deg) saturate(.55) brightness(1.55)',c:'#bff6ff'}];
 function drgInit(){ if(!P_.drg||typeof P_.drg!=='object') P_.drg={lv:1,col:0}; P_.dem=P_.dem|0; return P_.drg }
 const drgLv=()=>drgInit().lv;
@@ -6971,6 +6975,38 @@ function droneStep(dt){ if(!droneOn()||away('drone')||!C.hero||!C.dr_) return; c
   if(D.dash){ if(C.state!=='fight') D.dash=null; else if(bladeTick(D,dt)) return }
   D.x=D.x==null?tx:D.x+(tx-D.x)*Math.min(1,dt*4); D.b=(D.b||0)+dt;
   droneEl.style.transform=`translate3d(${(D.x-w*.5).toFixed(1)}px,${(Math.sin(D.b*2.2)*5).toFixed(1)}px,0)` }
+/* ===================== v0.197: PET DE SUPORT „LUMI, THE STAR OWL” (Marius: „pet de support dar să atace de la distanță”) =====================
+   Al doilea pet: stă în SPATELE eroului, plutește și aruncă STAR ORB (#SP2 idle, #SP3 atac, #SP4 steaua) de la distanță.
+   Se deblochează când petul principal ajunge la Lv.50. Damage = 55 % din damage-ul petului principal (urcă odată cu el) + PET DMG din Companion Gear. */
+const LUMI={sheet:'assets/sp_lumi.webp',nf:16,idle:8,atk:8,throwF:3,ar:233/200,h:.5,cd:2.6,mult:.55,unlock:50,
+  star:'assets/fx_star.webp',fly:.42};
+const lumiOn=()=>petOn()&&(P_.pet.lv|0)>=LUMI.unlock;
+const lumiW=document.createElement('div'); lumiW.className='lumiw'; lumiW.setAttribute('aria-hidden','true'); lumiW.innerHTML='<div class="limg"></div>';
+arena.appendChild(lumiW); const lumiImg=lumiW.firstChild;
+function lumiSync(){ const on=lumiOn()&&!(typeof away==='function'&&away('pet')); gameEl.classList.toggle('haslumi',on);
+  const h=arena.clientHeight?parseFloat(getComputedStyle(arena).getPropertyValue('--cellh'))||heroEl.offsetHeight:heroEl.offsetHeight;
+  lumiW.style.height=(heroEl.offsetHeight*LUMI.h).toFixed(1)+'px'; lumiW.style.width=(heroEl.offsetHeight*LUMI.h*LUMI.ar).toFixed(1)+'px';
+  if(!C.lu) C.lu={t:0,i:0,ai:null,at:0,cd:1.6,x:null,b:0} }
+const lumiPos=i=>lumiImg.style.backgroundPosition=`${(i/(LUMI.nf-1)*100).toFixed(3)}% 0`;
+function lumiStar(){ const live=alive().filter(onStage); if(!live.length||!C.hero) return; const t=live[0];
+  const r=lumiW.getBoundingClientRect(), a=arena.getBoundingClientRect(), z=CAM.z||1, sx=(r.left-a.left)/z+lumiW.offsetWidth*.86, sy=(r.top-a.top)/z+lumiW.offsetHeight*.45;
+  const tx=t.x+(t.knock||0)+t.el.offsetWidth*.45, ty=t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45, s=Math.max(26,lumiW.offsetHeight*.55);
+  const el=document.createElement('div'); el.className='starorb'; el.style.cssText=`width:${(s*.75).toFixed(1)}px;height:${s.toFixed(1)}px;left:${(sx-s*.375).toFixed(1)}px;top:${(sy-s/2).toFixed(1)}px`;
+  arena.appendChild(el); let k=0; const spin=setInterval(()=>{ el.style.backgroundPosition=gridPos(k++%4,4,2) },55);
+  el.animate([{transform:'translate(0,0)'},{transform:`translate(${(tx-sx).toFixed(1)}px,${(ty-sy).toFixed(1)}px)`}],{duration:LUMI.fly*1000,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'}).onfinish=()=>{ clearInterval(spin); el.remove();
+    if(t.dead||C.state!=='fight'||!C.hero) return; const h=C.hero, crit=Math.random()<h.crit;
+    const f=document.createElement('div'), fs=t.el.offsetHeight*.9; f.className='starorb hit'; f.style.cssText=`width:${(fs*.75).toFixed(1)}px;height:${fs.toFixed(1)}px;left:${(tx-fs*.375).toFixed(1)}px;top:${(ty-fs/2).toFixed(1)}px`;
+    arena.appendChild(f); let j=4; const st=()=>{ if(j>7){ f.remove(); return } f.style.backgroundPosition=gridPos(j++,4,2); setTimeout(st,55) }; st();
+    hitEnemy(t,Math.max(1,Math.round(h.atk*petAtkPct()*LUMI.mult*(crit?h.critDmg:1)*rnd(.92,1.08))),crit,false,'pet') } }
+function lumiStep(dt){ if(!lumiOn()||!C.hero||(typeof away==='function'&&away('pet'))){ if(gameEl.classList.contains('haslumi')) gameEl.classList.remove('haslumi'); return }
+  if(!gameEl.classList.contains('haslumi')||!C.lu) lumiSync(); const L=C.lu, lh=heroEl.offsetHeight*LUMI.h;
+  if(Math.abs(lumiW.offsetHeight-lh)>1){ lumiW.style.height=lh.toFixed(1)+'px'; lumiW.style.width=(lh*LUMI.ar).toFixed(1)+'px' }
+  if(L.ai!=null){ L.at+=dt; if(L.at>=.07){ L.at=0; L.ai++; if(L.ai===LUMI.throwF&&!L.thrown){ L.thrown=true; if(C.state==='fight') lumiStar() } if(L.ai>=LUMI.atk){ L.ai=null; L.i=0 } } if(L.ai!=null) lumiPos(LUMI.idle+L.ai) }
+  if(L.ai==null){ L.t+=dt; if(L.t>=.1){ L.t=0; L.i=(L.i+1)%LUMI.idle; lumiPos(L.i) } }
+  if(C.state==='fight'){ L.cd-=dt; const front=alive()[0]; if(L.cd<=0&&L.ai==null&&front&&onStage(front)){ L.cd=LUMI.cd; L.ai=0; L.at=0; L.thrown=false; lumiPos(LUMI.idle) } }
+  const w=lumiW.offsetWidth, tx=heroX()-cellW()*.62; L.x=L.x==null?tx:L.x+(tx-L.x)*Math.min(1,dt*4); L.b+=dt;
+  lumiW.style.transform=`translate3d(${(L.x-w*.5).toFixed(1)}px,${(Math.sin(L.b*2.6)*6).toFixed(1)}px,0)` }
+
 function tryDroneUnlock(){ if(droneOn()||gameEl.hidden||posOf(Math.max(P_.best||1,1)).ch<2) return;
   if(!wrapEl.hidden||C.lock||!cscreen.hidden||switching||!petOn()){ setTimeout(tryDroneUnlock,1700); return } droneUnlock() }
 function droneUnlock(){ if(droneOn()) return; P_.drone={lv:1,f:0}; P_.dg=(P_.dg||0)+DRONE_STARTER; saveP(); droneReset(); renderPowerChip(); sfxStart();

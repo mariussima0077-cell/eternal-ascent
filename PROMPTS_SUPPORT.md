@@ -50,3 +50,11 @@ Frames 1-4: the flying STAR ORB – a small bright five-pointed star inside a so
 Frames 5-8: the IMPACT on an enemy – 5 a bright starburst flash, 6 a bigger ring of blue-white light with small stars, 7 sparkles spreading out, 8 fading sparkles.
 Only the effect – no owl, no character, no monster. No text, no letters, no watermark.
 ```
+
+✅ #SP2-#SP4 primite din prima → `tools/cut_lumi.py` → `assets/sp_lumi.webp` (16 cadre 233×200: idle 0-7, atac 8-15, aruncă la cadrul 4) + `assets/fx_star.webp` (4×2: zborul 0-3, impactul 4-7). #DM1 → `assets/fx_blade.webp` (4×2, negru → transparent).
+
+## Stadiul pe ramura `preview-companions` (2 dec, NU e pe main – așteaptă OK-ul lui Marius)
+- **Lumi** (`LUMI`, `lumiStep`, `lumiStar`): se deblochează la Pet Lv.50; plutește în spatele eroului, sus; la 2,6 s aruncă STAR ORB (55 % din damage-ul petului, sursa 'pet' → primește și PET DMG din Companion Gear). Încă fără pagină proprie (apare singur în luptă).
+- **BLADE DASH** (`BLADE`, `bladeStart`, `bladeTick`, `bladeFx`): la 7 s drona zboară la primul monstru, taie (2,2× damage-ul dronei), se întoarce. Toate formele.
+- **Dragonul** (`DRG_COL`, `openDragon`, `drgFeed`, `drgDrop`): Dragon Lv.1-60 hrănit cu Dragon Embers din boși; +3 % foc pe nivel; 7 culori la Lv.1/10/20/30/40/50/60 (filtru CSS pe dragon, jet, flăcări, burn); pagina se deschide din cercul DRAGON'S INFERNO de pe pagina eroului; culoarea se poate alege dintre cele deblocate.
+- Previzualizări trimise lui Marius: `preview_lupta.mp4`, `preview_dragon_culori.png`, `preview_dragon_pagina.png`.

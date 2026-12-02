@@ -16,8 +16,11 @@ bg = np.isin(lab, list(bd)); near = ndimage.binary_dilation(bg, iterations=3) & 
 a = np.where(bg, 0, 255).astype(np.float32); e = near & (green > 30); a[e] = np.clip(255 - (green[e] - 30) * 3, 0, 255)
 o = im.copy(); o[..., 1] = np.where(near & (green > 0), np.maximum(r, b), g)
 rgba = np.dstack([np.clip(o, 0, 255).astype(np.uint8), a.astype(np.uint8)])
+# fără verde în relicvă (toate în afară de NATURE): cheie de verde completă – scoate și aura verde rămasă în flăcări / sclipiri
+ka = np.clip(255 - (green - 40) * 4, 0, 255); ko = im.copy(); ko[..., 1] = np.where(green > 0, np.maximum(r, b), g)
+rgbk = np.dstack([np.clip(ko, 0, 255).astype(np.uint8), ka.astype(np.uint8)])
 for i, el in enumerate(['fire', 'ice', 'blood', 'nature', 'gold']):
-    x0, y0 = (i % 3) * cw, (i // 3) * ch; cell = rgba[y0:y0 + ch, x0:x0 + cw]
+    x0, y0 = (i % 3) * cw, (i // 3) * ch; cell = (rgba if el == 'nature' else rgbk)[y0:y0 + ch, x0:x0 + cw]
     ys, xs = np.where(cell[..., 3] > 30); c = Image.fromarray(cell[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
     s = max(c.size); sq = Image.new('RGBA', (s, s), (0, 0, 0, 0)); sq.paste(c, ((s - c.size[0]) // 2, (s - c.size[1]) // 2))
     sq.resize((256, 256), Image.LANCZOS).save(f'assets/ui/rl/rl_{owner}_{el}.webp', quality=90)

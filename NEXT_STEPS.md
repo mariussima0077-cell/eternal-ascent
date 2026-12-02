@@ -1,9 +1,17 @@
+<<<<<<< HEAD
 ## v0.228.0 (2 dec 2026) – RUNE FORGE: încercările din boși (Discord, Sisyphus: „the bosses aren't giving tries” + „limit the number of tries daily”)
 - Cauza: `rfBoss` era apelat doar pentru `rank:'boss'` (boss de capitol) – mini boșii (★ la 10 stage-uri) nu dădeau nimic.
 - Acum: boss SAU mini boss = +1 încercare (Treasure Golem nu), cu toast „+1 RUNE FORGE TRY (n/2 today)”.
 - Limită zilnică: 3 gratuite la reset + max **+2 pe zi din boși** (`RF_BOSS`, contor `P_.rf.bb`), max 5 deodată. Textul din fereastră arată „today n/2”.
 - Testat pe 360 px: mini/boss/golem, plafonul de 2, ziua nouă, max 5, fereastra – 0 erori JS.
 - 🖼 Nu lipsesc poze. Urmează: pozele relicvelor #RL2 PET, #RL3 DRONE, apoi ranking Rune Forge.
+=======
+## v0.228.0 (2 dec 2026) – RELICS cu toate pozele lui Marius + RANKING RUNE FORGE (pasul 3)
+- #RL2 pet (fangs) și #RL3 dronă (cores) → `assets/ui/rl/rl_<owner>_<element>.webp` (`tools/cut_relics.py`: NATURE flood fill, restul cheie completă de verde). #RL4 altarul → `assets/ui/rl/rl_altar.webp` (banner în RELICS + fundal la SUMMON).
+- RANKING în Rune Forge (buton RANKING): TODAY (cea mai bună rundă azi, zi UTC) + ALL TIME, fără recompense. Jocul trimite `rf` / `rfd` în `lbMine`; serverul `server/ea.js` din repo-ul Torque Empire: coloane `rf, rfd, rfday`, `top by rune / runed`, boții au și scoruri Rune Forge.
+- Reparat: cărțile de la SUMMON apăreau goale (2 atribute style).
+- Testat pe 360 px, 0 erori; serverul testat local (node:sqlite). Rune Forge + Relics = COMPLET (toate pozele). Fișa lui Ember actualizată.
+>>>>>>> 310ce17 (v0.228.0: Relics – pozele pet/drona/altar (#RL2-4) + ranking Rune Forge (TODAY / ALL TIME))
 ## v0.227.0 (2 dec 2026) – RELICS: relicvele eroului = pozele lui Marius (#RL1) → `assets/ui/rl/rl_hero_*.webp` (`tools/cut_relics.py`, `RL_IMG`). Urmează #RL2 PET (prompt trimis), #RL3 DRONE.
 ## v0.226.0 (2 dec 2026) – RUNE FORGE: ferestrele (start, rezultat, RELICS) pe poza lui Marius (#RF7) → `assets/ui/rf/rf_win.webp`, nine-slice 215/100/150/100. Toate pozele #RF1–#RF7 sunt în joc. 🖼 Lipsesc: pozele relicvelor (#RL…). Urmează: ranking Rune Forge.
 ## v0.225.0 (2 dec 2026) – RELICS (Rune Forge pasul 2, Marius: „relicvele bonus la tot”)

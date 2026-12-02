@@ -251,7 +251,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.229.0';
+window.EA_VER='0.230.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -277,6 +277,7 @@ window.EA_VER='0.229.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -4966,7 +4967,7 @@ function tutEnd(){ P_[tutK||'tut']=1; tutL=null; tutK='tut'; saveP(); if(tutEl){
    2 speciale schimbate între ele = combo mare. Lanțurile cresc multiplicatorul (COMBO ×n), combo ≥4 = +2 s.
    Încercări: 3 pe zi + 1 la fiecare boss bătut (max 5). Recompense: Relic Dust (pentru relicve, pasul 2), gold, Promotion Stones,
    Pet Essence / Drone Parts (dacă sunt deblocate), Dragon Embers la scor mare. Save: P_.rf, P_.rdust. Ranking = pasul 3. */
-const RF_N=7, RF_C=5, RF_TIME=60, RF_MAXT=5, RF_DAILY=3, RF_BOSS=2;   // v0.228: max +2 tries / day from bosses (Discord, Sisyphus)
+const RF_N=7, RF_C=5, RF_TIME=60, RF_MOVES=20, RF_MAXT=5, RF_DAILY=3, RF_BOSS=2;   // v0.228: max +2 tries / day from bosses (Discord, Sisyphus)
 const RF_COL=[{n:'fire',a:'#ffb070',b:'#ff3a1a',d:'#7a0d00'},{n:'ice',a:'#d8fbff',b:'#36c8ff',d:'#063a6b'},{n:'blood',a:'#ffb0d8',b:'#d0206a',d:'#4a0420'},
   {n:'nature',a:'#d6ffb0',b:'#3fcf4a',d:'#0b4a12'},{n:'gold',a:'#fff6c0',b:'#ffc21a',d:'#6b4300'}];
 function rfInit(){ const d=dayNum(); if(!P_.rf||typeof P_.rf!=='object') P_.rf={d:-1,t:0,best:0,plays:0};
@@ -5096,7 +5097,7 @@ function rfMenu(){ const r=rfInit();
   rfEl.innerHTML=`<div class="rf-card"><button class="rf-x" id="rfX" aria-label="Close" style="right:8px;top:8px">✕</button><h2>RUNE FORGE</h2>
     <p>Swap two runes to line up <em>3 or more</em>. Chains build <em>COMBOS</em>!</p>
     <div class="rf-leg"><span><i class="rf-g rfc0 rf-blast"><i style="--a:${RF_COL[0].a};--b:${RF_COL[0].b};--d:${RF_COL[0].d}"></i></i>4 = BLAST</span><span><i class="rf-g rfc0 rf-dragon"><i style="--a:${RF_COL[0].a};--b:${RF_COL[0].b};--d:${RF_COL[0].d}"></i></i>5 = DRAGON</span></div>
-    <p>Swap two special runes together for a <em>huge</em> combo. 60 seconds, free score.</p>
+    <p>Swap two special runes together for a <em>huge</em> combo. <em>20 moves</em>, free score – a combo ×4 gives +1 move.</p>
     <p style="opacity:.8">Rewards: <em>Relic Dust</em>, gold, Promotion Stones${petOn()?', Pet Essence':''}${droneOn()?', Drone Parts':''} and Dragon Embers.</p>
     <div class="rf-rw"><div>TRIES<b>${r.t} / ${RF_MAXT}</b></div><div>BEST<b>${fmt(r.best|0)}</b></div><div>TODAY<b>${fmt(r.bd|0)}</b></div><div>RELIC DUST<b>${fmt(P_.rdust|0)}</b></div></div>
     <p style="font-size:11px;opacity:.7">+${RF_DAILY} tries every day. +1 for every boss or mini boss you beat (max +${RF_BOSS} a day, today ${r.bb}/${RF_BOSS}). Max ${RF_MAXT} tries.</p>
@@ -5139,10 +5140,10 @@ const rfPopS=k=>rfTone(440*Math.pow(2,Math.min(k,14)/12),.1,'triangle',.14,1.5);
 const rfWait=ms=>new Promise(r=>setTimeout(r,ms));
 function rfStart(){ const r=rfInit(); if(r.t<=0) return; r.t--; r.plays=(r.plays|0)+1; saveP(); rfDot();
   rfEl.innerHTML=`<div class="rf-top"><div><div class="rf-lbl">SCORE</div><div class="rf-sc" id="rfSc">0</div></div><div class="rf-lbl" id="rfMul" style="text-align:center"></div>
-    <div class="rf-tm" id="rfTm"><div class="rf-lbl">TIME</div><b id="rfT">${RF_TIME}</b></div></div>
+    <div class="rf-tm" id="rfTm"><div class="rf-lbl">MOVES</div><b id="rfT">${RF_MOVES}</b></div></div>
     <div class="rf-tbar"><i id="rfTb" style="width:100%"></i></div><div class="rf-wrap" id="rfWrap"><div class="rf-bd" id="rfBd"><div class="rf-fx" id="rfFx"></div></div><i class="rf-frame"></i></div>`;
   const bd=rfEl.querySelector('#rfBd');
-  RF={wrap:rfEl.querySelector('#rfWrap'),on:true,busy:false,score:0,t0:performance.now(),dur:RF_TIME*1000,extra:0,g:[],bd,fx:rfEl.querySelector('#rfFx'),sel:null,idle:performance.now(),ended:false};
+  RF={wrap:rfEl.querySelector('#rfWrap'),on:true,busy:false,score:0,moves:RF_MOVES,g:[],bd,fx:rfEl.querySelector('#rfFx'),sel:null,idle:performance.now(),ended:false};
   for(let y=0;y<RF_N;y++){ RF.g[y]=[]; for(let x=0;x<RF_N;x++){ let c; do c=Math.random()*RF_C|0; while((x>1&&RF.g[y][x-1].c===c&&RF.g[y][x-2].c===c)||(y>1&&RF.g[y-1][x].c===c&&RF.g[y-2][x].c===c));
     RF.g[y][x]=rfMake(c,x,y-RF_N-1) } }
   if(!rfHasMove()) return rfStart2();
@@ -5154,15 +5155,15 @@ function rfMake(c,x,y,sp){ const el=document.createElement('div'); const C=RF_CO
   RF.bd.appendChild(el); const g={c,sp:sp||null,el}; rfPos(g,x,y); return g }
 function rfPos(g,x,y){ g.el.style.transform=`translate(${x*100}%,${y*100}%)` }
 function rfSetSp(g,sp){ g.sp=sp; g.el.classList.remove('rf-blast','rf-dragon'); if(sp) g.el.classList.add('rf-'+sp) }
-function rfTick(){ if(!RF||!RF.on) return; const now=performance.now(), left=Math.max(0,RF.dur+RF.extra-(now-RF.t0)), s=Math.ceil(left/1000);
-  const T=rfEl.querySelector('#rfT'); if(T&&T.textContent!==String(s)){ T.textContent=s; if(s<=10&&s>0) rfTone(1200,.05,'square',.05,1) }
-  const tm=rfEl.querySelector('#rfTm'); if(tm) tm.classList.toggle('rf-low',s<=10);
-  const tb=rfEl.querySelector('#rfTb'); if(tb) tb.style.width=Math.min(100,left/RF.dur*100)+'%';
-  if(left<=0&&!RF.ended){ RF.ended=true; rfEndWhenIdle(); }
+/* v0.230 (Marius: „în loc de timp poți pune 20 de mutări?”): fără cronometru – 20 de mutări; doar mutările bune consumă; combo ×4+ = +1 mutare */
+function rfMovesUI(){ const s=RF.moves, T=rfEl.querySelector('#rfT'); if(T) T.textContent=s;
+  const tm=rfEl.querySelector('#rfTm'); if(tm) tm.classList.toggle('rf-low',s<=5);
+  const tb=rfEl.querySelector('#rfTb'); if(tb) tb.style.width=Math.min(100,s/RF_MOVES*100)+'%' }
+function rfTick(){ if(!RF||!RF.on) return; const now=performance.now();
   if(!RF.busy&&!RF.ended&&now-RF.idle>5000){ RF.idle=now; rfHint() }
   requestAnimationFrame(rfTick) }
 async function rfEndWhenIdle(){ while(RF&&RF.busy) await rfWait(80); if(!RF) return; RF.on=false; rfSelect(null);
-  const c=document.createElement('div'); c.className='rf-cmb'; c.innerHTML="<b>TIME'S UP!</b>"; RF.bd.appendChild(c); rfBoom(.5,600); await rfWait(1100); rfResult() }
+  const c=document.createElement('div'); c.className='rf-cmb'; c.innerHTML="<b>NO MOVES LEFT!</b>"; RF.bd.appendChild(c); rfBoom(.5,600); await rfWait(1100); rfResult() }
 function rfInput(){ const bd=RF.bd; let st=null;
   const cell=e=>{ const r=bd.getBoundingClientRect(), s=r.width/RF_N; return {x:Math.floor((e.clientX-r.left)/s),y:Math.floor((e.clientY-r.top)/s),s,px:e.clientX,py:e.clientY} };
   bd.onpointerdown=e=>{ if(!RF||!RF.on||RF.busy) return; const c=cell(e); if(c.x<0||c.y<0||c.x>=RF_N||c.y>=RF_N) return; st=c; bd.setPointerCapture&&bd.setPointerCapture(e.pointerId) };
@@ -5177,10 +5178,11 @@ const rfIn=(x,y)=>x>=0&&y>=0&&x<RF_N&&y<RF_N;
 async function rfTry(a,b){ if(!rfIn(b.x,b.y)||RF.busy||!RF.on) return; RF.busy=true; RF.idle=performance.now();
   const A_=RF.g[a.y][a.x], B_=RF.g[b.y][b.x];
   rfSwap(a,b); rfTone(520,.06,'sine',.08,1.3); await rfWait(180);
-  if(A_.sp&&B_.sp){ await rfResolve({x:b.x,y:b.y,mega:[a,b]}); RF.busy=false; return }
+  if(A_.sp&&B_.sp){ RF.moves--; rfMovesUI(); await rfResolve({x:b.x,y:b.y,mega:[a,b]}); RF.busy=false; if(RF.moves<=0&&!RF.ended){ RF.ended=true; rfEndWhenIdle() } return }
   const m=rfFind();
   if(!m.cells.size){ rfSwap(a,b); rfTone(220,.12,'sawtooth',.05,.7); await rfWait(190); RF.busy=false; return }
-  await rfResolve({x:b.x,y:b.y,from:a}); RF.busy=false }
+  RF.moves--; rfMovesUI(); if(RF.moves<=5&&RF.moves>0) rfTone(1200,.05,'square',.05,1);
+  await rfResolve({x:b.x,y:b.y,from:a}); RF.busy=false; if(RF.moves<=0&&!RF.ended){ RF.ended=true; rfEndWhenIdle() } }
 function rfSwap(a,b){ const t=RF.g[a.y][a.x]; RF.g[a.y][a.x]=RF.g[b.y][b.x]; RF.g[b.y][b.x]=t; rfPos(RF.g[a.y][a.x],a.x,a.y); rfPos(RF.g[b.y][b.x],b.x,b.y) }
 /* runs of 3+ → cells to clear + specials to create */
 function rfFind(){ const cells=new Set(), runs=[]; const G=RF.g, k=(x,y)=>y*RF_N+x;
@@ -5224,7 +5226,7 @@ async function rfResolve(sw){ let combo=0;
     if(fxs.length){ RF.wrap.classList.remove('rf-shk'); void RF.wrap.offsetWidth; RF.wrap.classList.add('rf-shk'); rfBoom(fxs.some(f=>f.sp==='dragon')?.6:.35, fxs.some(f=>f.big)?1400:900) }
     rfPopS(combo*2+Math.min(4,clear.size/4));
     if(combo>=2) rfCombo(combo);
-    if(combo>=4){ RF.extra+=2000; rfPts('+2s',3,-.4,true) }
+    if(combo===4){ RF.moves++; rfMovesUI(); rfPts('+1 MOVE',3,-.4,true) }
     for(const i of clear){ const g=G[ky(i)][kx(i)]; if(!g) continue; g.el.classList.add('rf-pop'); rfBurst(kx(i),ky(i),g.c); setTimeout(()=>g.el.remove(),280); G[ky(i)][kx(i)]=null }
     for(const m of make){ const g=G[ky(m.i)][kx(m.i)]; rfSetSp(g,m.sp); rfTone(m.sp==='dragon'?880:660,.25,'sine',.12,2) }
     await rfWait(fxs.length?300:230);
@@ -5255,17 +5257,17 @@ function rfFx(f){ const cx=(f.x+.5)/RF_N*100, cy=(f.y+.5)/RF_N*100;
     const v=document.createElement('i'); v.className='rf-db'; v.style.cssText=`left:${cx-50}%;top:${50-H/2}%;width:100%;height:${H}%;rotate:90deg`; RF.fx.appendChild(v);
     setTimeout(()=>{ h.remove(); v.remove() },620) } }
 /* ---------- rewards ---------- */
-function rfRewards(sc){ const ch=Math.max(1,posOf(Math.max(P_.best||1,1)).ch), u=sc/2500;
-  const rw={dust:Math.min(60,Math.floor(sc/120)), gold:Math.round(400*incOf(ch-1)*u*goldMul()), stones:Math.round(Math.min(4,u)*3*Math.pow(1.3,ch-1))};
-  if(petOn()) rw.pe=Math.min(30,Math.floor(sc/700)); if(droneOn()) rw.dg=Math.min(30,Math.floor(sc/700));
-  rw.dem=sc>=9000?2:sc>=4500?1:0; return rw }
+function rfRewards(sc){ const ch=Math.max(1,posOf(Math.max(P_.best||1,1)).ch), u=sc/1700;   // v0.230: scaled for 20 moves
+  const rw={dust:Math.min(60,Math.floor(sc/80)), gold:Math.round(400*incOf(ch-1)*u*goldMul()), stones:Math.round(Math.min(4,u)*3*Math.pow(1.3,ch-1))};
+  if(petOn()) rw.pe=Math.min(30,Math.floor(sc/480)); if(droneOn()) rw.dg=Math.min(30,Math.floor(sc/480));
+  rw.dem=sc>=6000?2:sc>=3000?1:0; return rw }
 function rfResult(){ const sc=RF.score, r=rfInit(), nb=sc>(r.best|0); r.best=Math.max(r.best|0,sc); r.bd=Math.max(r.bd|0,sc);
   const rw=rfRewards(sc); P_.rdust=(P_.rdust|0)+rw.dust; P_.gold+=rw.gold; P_.stones=(P_.stones||0)+rw.stones; if(rw.pe) P_.pe=(P_.pe||0)+rw.pe; if(rw.dg) P_.dg=(P_.dg||0)+rw.dg; if(rw.dem) P_.dem=(P_.dem|0)+rw.dem;
   saveP(); renderTop(true); try{ drgDots() }catch(e){} rfDot(); setTimeout(()=>{ try{ lbSub(true) }catch(e){} },300);   // v0.228: scorul merge în ranking
   const row=(n,v)=>v?`<div>${n}<b>+${fmt(v)}</b></div>`:'';
   rfEl.innerHTML=`<div class="rf-card"><h2>RUNE FORGE</h2><div class="rf-lbl">SCORE</div><div class="rf-big">${fmt(sc)}</div>${nb?'<span class="rf-nb">NEW BEST!</span>':`<p>Best: <em>${fmt(r.best)}</em></p>`}
     <div class="rf-rw">${row('RELIC DUST',rw.dust)}${row('GOLD',rw.gold)}${row('PROMO STONES',rw.stones)}${row('PET ESSENCE',rw.pe)}${row('DRONE PARTS',rw.dg)}${row('DRAGON EMBERS',rw.dem)}</div>
-    <p style="font-size:11px;opacity:.75">Summon relics with Relic Dust at the altar (RELICS). The Rune Forge ranking is coming next.</p>
+    <p style="font-size:11px;opacity:.75">Summon relics with Relic Dust at the altar (RELICS). Your best score goes to the RANKING.</p>
     <button class="rf-btn ${r.t>0?'':'rf-off'}" id="rfAgain">${r.t>0?`PLAY AGAIN (${r.t})`:'NO TRIES LEFT'}</button><button class="rf-btn rf-dk" id="rfBack">CLOSE</button></div>`;
   rfTone(523,.15,'triangle',.12,1); setTimeout(()=>rfTone(659,.15,'triangle',.12,1),140); setTimeout(()=>rfTone(784,.3,'triangle',.14,1.01),280);
   RF=null;

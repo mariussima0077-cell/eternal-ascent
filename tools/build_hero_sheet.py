@@ -3,7 +3,7 @@
 import sys
 from PIL import Image
 form = sys.argv[1] if len(sys.argv) > 1 else 'f1'
-rows = ['idle', 'run', 'atk1', 'double', 'triple', 'bsk', 'ko']   # rând 5 = BLOODFIRE BERSERK activare (#U3), rând 6 = lovit + KO (#11)
+rows = ['idle', 'run', 'atk1', 'double', 'triple', 'bsk', 'ko', 'atkA1', 'atkA2']   # rândurile 7-8 = atacul de bază în 16 cadre (#A1, #A2, v0.166); rând 5 = BLOODFIRE BERSERK activare (#U3), rând 6 = lovit + KO (#11)
 CW, CH = 480, 400
 sheet = Image.new('RGBA', (CW * 8, CH * len(rows)), (0, 0, 0, 0))
 for r, name in enumerate(rows):

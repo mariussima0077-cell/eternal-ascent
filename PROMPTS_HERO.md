@@ -906,3 +906,6 @@ No text, no numbers, no extra objects, no ground shadow.
 5. **Smear**: tăietura de foc din cadrele lui ține deja loc de smear – în #A1/#A2 1-2 cadre cu dâră, nu mai multe.
 6. Screen shake doar la crit / ultimate / boss, nu la fiecare lovitură.
 ⏳ De confirmat cu Marius ce aplicăm (regula Torque: la ultimate fără efecte adăugate din cod).
+
+✅ #A2 primit 2 dec (`art/A2_atk_part2.png` → grila făcută verde, `cut_free.py … 2 1.343 0 grid` → `art/hero/f1_atkA2/`). Aliniere: `tools/align_atk16.py` (O SINGURĂ DATĂ după tăiere: A1 +12 px pe idle, A2 de la −33 la −8 px = se întoarce lin în stance).
+✅✅ **v0.167.0: ATACUL DE BAZĂ ÎN 16 CADRE în joc.** `hero_f1.webp` are acum **9 rânduri** (7 = A1, 8 = A2; `tools/build_hero_sheet.py`), `atk[0].f` = 56-71, `hit` 7, `ds` = timpul fiecărui cadru (pregătirea ținută la cadrul 5, tăietura .024, impactul ținut .06, revenirea ~.034) – total ~.62 s de joc. Dacă cooldown-ul (viteza de atac) e mai scurt, animația se joacă mai repede (`ak`, `fdur`, `animLen`). **HIT-STOP**: `C.hstop` .055 s (crit .085) – bucla nu mai rulează lupta cât ține. **Knockback** mai mare de la erou (13 / crit 20 px) cu întoarcere lină (`exp(-14·dt)`). Împingerea din cod a eroului .06→.03 (pasul e desenat). AFK: `background-size:800% 900%`. Rândul 2 (atacul vechi de 8 cadre) a rămas în planșă, nefolosit.

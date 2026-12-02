@@ -56,10 +56,12 @@ IMPORTANT: no text, no letters, no icons. Clean straight edges, high detail, no 
 
 ✅ #PC1 primit (`art/res/PC1_frame.png`). Verdele scos, rama recompusă la 9:19,5 (1179×2554 → `assets/ui/pc_frame.webp` 560×1213): cele 4 colțuri (300 px) + piatra din mijloc sus/jos neatinse, laturile simple întinse. **v0.171.0:** `frame.html` folosește rama ca strat peste joc (`.frame::after`), jocul în interior (`padding` 8,2 % din lățime). **Toate elementele făcute din cod în v0.165 au acum pozele lui Marius.**
 
-## #PF1 – FEREASTRA PROFILE (TRIMIS 2 dec) – referința `art/ref/PF1_profile_ref.jpg` (`tools/make_ref_pf1.py`)
+## #PF1 – FEREASTRA PROFILE (✅ primit 2 dec) – referința `art/ref/PF1_profile_ref.jpg` (`tools/make_ref_pf1.py`)
 Discord (Sisyphus): apăsând pe avatar apărea pagina veche, goală (poza `profile_bg` ștearsă în v0.129). **v0.180.0:** PROFILE refăcut din cod în aceeași temă (avatar, numele cu RENAME ✎ – numele se poate schimba, Level / Power / Best stage, MUSIC, SETTINGS, TITLE SCREEN, RESET PROGRESS). Poza #PF1 îl înlocuiește.
 ```
 #PF1 PROFILE WINDOW – Eternal Ascent. Mobile game UI popup window, 1024x1536, follow the attached layout sketch exactly (same plates, same positions). Pure flat green #00FF00 background AROUND the window (outside it), the window itself fully opaque.
 Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone and dark metal frame with gold trim, small red gems and glowing purple runes, exactly the same style as the other pages of this game (matching a chibi knight hero in black-gold armor with a red cape). Inside the window: an ornate title plate at the top with a small round red X button on its right; under it a big ornate ROUND gold portrait frame whose inside is pure green #00FF00 (the hero face is added by code); a wide rounded name plate with a small round gold button at its right end; a row of 3 small plates; one wide empty row plate; two wide dark buttons with gold rims; one wide dark-red button with a gold rim at the bottom.
 IMPORTANT: ALL plates and buttons EMPTY – no text, no numbers, no letters, no icons; the inside of the round portrait frame is pure green. Clean edges, high detail, no watermark.
 ```
+
+✅ #PF1 primit (`art/res/PF1_profile.png`, verdele scos, și gaura portretului e transparentă → `assets/ui/pf_bg.webp` 923×1500). **v0.181.0:** PROFILE pe poză (blocul CSS „v0.181 (#PF1)”): titlul, X pe butonul roșu, fața eroului (`av_hero`) în spatele ramei rotunde, numele + ✎ pe butonul auriu, Level / Power / Best stage în cele 3 plăci, MUSIC, SETTINGS, TITLE SCREEN, RESET PROGRESS (roșu, două atingeri).

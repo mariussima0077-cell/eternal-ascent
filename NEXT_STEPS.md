@@ -73,7 +73,7 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 
 - 2 dec, **v0.179.0: lupta merge și cu paginile deschise** (Marius: „jocul să ruleze dacă deschid altă pagină / meniu”) – `loop()`: `combatStep` rulează mereu, doar tutorialul îl oprește (înainte: pauză la CHARACTER, PETS, BAG, DUNGEONS, ferestre). Testat: cu CHARACTER + BAG deschise eroul a trecut de la 1-1 la 1-4, gold/XP cresc.
 
-- 2 dec, **v0.180.0: PROFILE refăcut** (Discord, Sisyphus: apăsând pe avatar apărea pagina veche goală – `profile_bg` ștearsă) – fereastră nouă din cod în aceeași temă + **numele se poate schimba** (RENAME ✎, max 14, fără < >). ⏳ #PF1 poza ferestrei TRIMIS (`PROMPTS_UI165.md`). ⚠ SETTINGS e încă pagina veche (fundal estompat) – de refăcut după.
+- 2 dec, **v0.180.0: PROFILE refăcut** (Discord, Sisyphus: apăsând pe avatar apărea pagina veche goală – `profile_bg` ștearsă) – fereastră nouă din cod în aceeași temă + **numele se poate schimba** (RENAME ✎, max 14, fără < >). ✅✅ v0.181.0: fereastra pe poza #PF1 (`PROMPTS_UI165.md`). ⚠ SETTINGS e încă pagina veche (fundal estompat) – de refăcut după.
 
 ## 🔍 VERIFICAREA REWORK-ULUI (1 dec, Marius: „vezi dacă am omis ceva”)
 Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBILE care n-au fost schimbate deloc de la mutarea din artefact (commit `90e79e7`). Ce e încă VECHI:

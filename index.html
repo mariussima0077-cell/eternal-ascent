@@ -228,7 +228,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.180.0';
+window.EA_VER='0.181.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -254,6 +254,7 @@ window.EA_VER='0.180.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2016,31 +2017,30 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .dn3 .dn-sk .dn-ic svg,.dn3 .dn-sk .dn-ic img,.dn3 .dn-sk .dn-ic i{border-radius:.8cqw}
 .dn3 .dn-sk b{left:20%;font-size:3.2cqw}.dn3 .dn-sk small{left:20%;font-size:2.4cqw}
 .dn3 .dn-gear{left:7%;top:91%;width:86%;height:4.8%}
-/* v0.180: PROFILUL nou (aceeași temă: plăci mov-negre, ramă aurie, gemuri roșii) */
-.panel.prof>.pf2{position:relative;margin:auto;width:min(92vw,360px)!important;max-width:calc(100vw - 24px);box-sizing:border-box;padding:22px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;
-  border-radius:16px;background:linear-gradient(180deg,#2a1640,#120a20 60%,#0b0614)!important;box-shadow:0 0 0 2px #c9973f,0 0 0 4px #2a1606,0 0 0 6px #8a6424,0 0 30px rgba(170,90,255,.35),0 10px 40px rgba(0,0,0,.8);font-family:var(--display);color:#fff3cf}
-.pf2::before,.pf2::after{content:"";position:absolute;left:50%;width:16px;height:16px;transform:translateX(-50%) rotate(45deg);background:radial-gradient(circle at 40% 40%,#ff6a5a,#b0101c 60%,#4a0408);border:2px solid #e8c27a}
-.pf2::before{top:-11px}.pf2::after{bottom:-11px}
-.pf2-title{font-size:22px;letter-spacing:.16em;background:linear-gradient(180deg,#fff6dc,#f0cf86 55%,#c9973f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a0604)}
-.pf2-x{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:2px solid #e8c27a;background:radial-gradient(circle at 40% 35%,#c8202c,#6a0a10);color:#fff3cf;font:900 15px/1 sans-serif;cursor:pointer}
-.pf2-av{width:96px;height:96px;border-radius:50%;padding:4px;background:linear-gradient(160deg,#fff0c0,#c9973f 40%,#6b4510 70%,#e8c27a);box-shadow:0 0 18px rgba(255,170,60,.45)}
-.pf2-av i{display:block;width:100%;height:100%;border-radius:50%;background:#120a20 url(assets/ui/av_hero.webp) 50% 60%/112% no-repeat}
-.pf2-namebox{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px 6px 14px;box-sizing:border-box;border-radius:24px;background:linear-gradient(180deg,rgba(40,22,70,.95),rgba(14,8,28,.95));box-shadow:0 0 0 2px #c9973f}
-.pf2-name{flex:1;min-width:0;border:0;outline:0;background:none;color:#fff3cf;font:900 20px var(--display);letter-spacing:.06em;text-align:center}
-.pf2-ed{width:34px;height:34px;flex:none;border-radius:50%;border:0;cursor:pointer;font:900 16px/1 sans-serif;color:#2a1606;background:radial-gradient(circle at 40% 35%,#fff0c0,#e8c27a 50%,#8a6424);box-shadow:0 2px 0 #4a2e0a}
-.pf2-hint{margin-top:-6px;font:600 11px var(--body,serif);color:#cbbcff;opacity:.8}
-.pf2-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
-.pf2-stats div{display:grid;justify-items:center;padding:8px 4px;border-radius:10px;background:rgba(10,6,20,.7);box-shadow:inset 0 0 0 1.5px #6b4a1a}
-.pf2-stats small{font-size:9px;letter-spacing:.12em;color:#e8c27a}.pf2-stats b{font-size:17px;color:#fff3cf}
-.pf2-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 14px;box-sizing:border-box;border-radius:12px;background:rgba(10,6,20,.7);box-shadow:inset 0 0 0 1.5px #6b4a1a;font-size:15px;letter-spacing:.12em}
-.pf2-sw{width:52px;height:28px;border-radius:14px;border:2px solid #c9973f;background:#2a1606;padding:0;cursor:pointer;position:relative}
-.pf2-sw i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff0c0,#e8c27a 50%,#8a6424);transition:left .2s}
-.pf2-sw[aria-checked="true"]{background:#5a2a8a}.pf2-sw[aria-checked="true"] i{left:26px}
-.pf2 .pf2-btn{position:relative;left:auto;top:auto;height:auto;width:100%;padding:12px;border-radius:12px;border:2px solid #c9973f;cursor:pointer;font:900 15px var(--display);letter-spacing:.12em;color:#fff3cf;background:linear-gradient(180deg,#3a2258,#1a0e2c);box-shadow:0 3px 0 #0a0510;position:relative}
-.pf2-btn.red{background:linear-gradient(180deg,#8a1420,#4a060c)}
-.pf2-btn .armtx{display:none}.pf2-btn.armed .armtx{display:inline}.pf2-btn.armed .pf2-rt{display:none}.pf2-btn.armed{box-shadow:0 0 14px rgba(255,60,40,.9)}
-.pf2-note{margin:0;font:600 12px var(--body,serif);color:#ff9a8a;text-align:center}
+/* v0.181 (#PF1): PROFILE pe poza lui Marius assets/ui/pf_bg.webp (923x1500, gaura portretului transparentă); pozițiile în % din poză */
 .panel.prof{display:grid;place-items:center}
+.panel.prof>.pf2{position:relative;margin:auto;width:min(94vw,calc((100dvh - 30px) * .6153),420px)!important;aspect-ratio:923/1500;container-type:inline-size;padding:0;
+  background:url(assets/ui/pf_bg.webp) 0 0/100% 100% no-repeat!important;font-family:var(--display);color:#fff3cf;filter:drop-shadow(0 10px 30px rgba(0,0,0,.8))}
+.pf2>*{position:absolute;box-sizing:border-box;margin:0}
+.pf2-title{left:23.5%;top:7%;width:53%;height:5.6%;display:flex;align-items:center;justify-content:center;font-size:7cqw;letter-spacing:.16em;background:linear-gradient(180deg,#fff6dc,#f0cf86 55%,#c9973f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .4cqw 0 #2a0604)}
+.pf2-x{left:82.3%;top:8%;width:9.8%;height:6%;border-radius:50%;border:0;background:none;cursor:pointer;color:#fff3cf;font:900 4.6cqw/1 sans-serif;text-shadow:0 .3cqw .4cqw #000}
+.pf2-av{left:37.3%;top:15.8%;width:25.6%;height:15.7%;border-radius:50%;z-index:-1;overflow:hidden;background:#120a20}
+.pf2-av i{display:block;width:100%;height:100%;background:url(assets/ui/av_hero.webp) 50% 60%/115% no-repeat}
+.pf2-namebox{left:11%;top:36%;width:66%;height:6.7%;display:flex;align-items:center}
+.pf2-name{width:100%;min-width:0;border:0;outline:0;background:none;color:#fff3cf;font:900 6cqw var(--display);letter-spacing:.06em;text-align:center;text-shadow:0 .4cqw .4cqw #000}
+.pf2-ed{left:79.4%;top:36.7%;width:9.1%;height:5.6%;display:grid;place-items:center;border-radius:50%;border:0;padding:0;cursor:pointer;background:none;font:900 4.6cqw/1 sans-serif;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)}
+.pf2-hint{left:10%;top:42.9%;width:80%;height:2.6%;display:flex;align-items:center;justify-content:center;font:600 2.7cqw var(--body,serif);color:#cbbcff;opacity:.85}
+.pf2-stats{left:9.8%;top:46%;width:80.3%;height:7.3%;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:3.1%}
+.pf2-stats div{display:grid;align-content:center;justify-items:center;gap:.6cqw}
+.pf2-stats small{font-size:2.5cqw;letter-spacing:.12em;color:#e8c27a}.pf2-stats b{font-size:5cqw;color:#fff3cf;text-shadow:0 .3cqw .4cqw #000}
+.pf2-row{left:9.8%;top:55.7%;width:80.7%;height:6.7%;display:flex;align-items:center;justify-content:space-between;padding:0 5cqw;font-size:4.4cqw;letter-spacing:.12em}
+.pf2-sw{width:14cqw;height:7cqw;border-radius:4cqw;border:.5cqw solid #c9973f;background:#2a1606;padding:0;cursor:pointer;position:relative}
+.pf2-sw i{position:absolute;top:.5cqw;left:.5cqw;width:5cqw;height:5cqw;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff0c0,#e8c27a 50%,#8a6424);transition:left .2s}
+.pf2-sw[aria-checked="true"]{background:#5a2a8a}.pf2-sw[aria-checked="true"] i{left:7.5cqw}
+.pf2 .pf2-btn{left:9.2%;width:81.6%;height:7.3%;border:0;border-radius:2cqw;background:none;cursor:pointer;font:900 4.6cqw var(--display);letter-spacing:.12em;color:#fff3cf;text-shadow:0 .4cqw .4cqw #000}
+#pf2Set{top:65%}#pf2Title{top:74.3%}#pf2Reset{top:84%}
+.pf2-btn .armtx{display:none}.pf2-btn.armed .armtx{display:inline}.pf2-btn.armed .pf2-rt{display:none}.pf2-btn.armed{animation:armp .7s ease-in-out infinite}
+.pf2-note{left:8%;top:91.6%;width:84%;font:600 2.8cqw var(--body,serif);color:#ff9a8a;text-align:center}
 /* v0.166 (#SS1): pagina SELECT STAGE = poza lui Marius assets/ui/ss_bg.webp (721x1536); pozițiile în % din poză */
 .ss{position:relative;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .4694));aspect-ratio:721/1536;margin:auto;container-type:inline-size;
   background:url(assets/ui/ss_bg.webp) 0 0/100% 100% no-repeat;font-family:var(--display);color:#fff3cf;animation:pagein .25s ease-out}
@@ -5360,13 +5360,13 @@ function promote(){ if(!canPromote()) return; const c=promoCost(P_.cls);
   P_.stones-=c.stones; P_.gold-=c.gold; P_.cls++; saveP(); renderTop(true); sfxStart(); flashChar('promo');
   toast(`Promoted to ${CLASSES[P_.cls-1]}!`); renderChar() }
 document.getElementById('tbPlusGems').onclick=document.getElementById('tbPlusGold').onclick=()=>{sfxClick();toast('The shop opens in a later update')};
-/* v0.180 (Discord, Sisyphus: „when we click the character icon we have this” – poza veche profile_bg era ștearsă): PROFILUL refăcut,
+/* v0.181 (#PF1): fereastra pe poza lui Marius. v0.180 (Discord, Sisyphus: „when we click the character icon we have this” – poza veche profile_bg era ștearsă): PROFILUL refăcut,
    aceeași temă (plăci mov-negre cu ramă aurie) + numele se poate schimba (RENAME). Provizoriu din cod până vine poza #PF1. */
 document.getElementById('tbAvatar').onclick=()=>{sfxClick(); const pw=heroPower(heroStats()), b=posOf(Math.max(1,P_.best||1));
   openPanel(`<div class="pf2" id="pf2Box" role="group" aria-label="Profile">
   <b class="pf2-title">PROFILE</b><button class="pf2-x" id="pf2X" aria-label="Close">✕</button>
   <div class="pf2-av"><i></i></div>
-  <div class="pf2-namebox"><input id="pf2Name" class="pf2-name" maxlength="14" aria-label="Hero name" value="${heroName().replace(/"/g,'&quot;')}"><button class="pf2-ed" id="pf2Ed" aria-label="Rename">✎</button></div>
+  <div class="pf2-namebox"><input id="pf2Name" class="pf2-name" maxlength="14" aria-label="Hero name" value="${heroName().replace(/"/g,'&quot;')}"></div><button class="pf2-ed" id="pf2Ed" aria-label="Rename">✎</button>
   <small class="pf2-hint">Tap your name to change it (max 14 letters)</small>
   <div class="pf2-stats"><div><small>LEVEL</small><b>${P_.level}</b></div><div><small>POWER</small><b>${fmt(pw)}</b></div><div><small>BEST STAGE</small><b>${b.ch}-${b.st}</b></div></div>
   <div class="pf2-row"><span>MUSIC</span><button class="pf2-sw" id="pf2Mus" role="switch" aria-checked="${S.music}" aria-label="Music"><i></i></button></div>
@@ -8344,7 +8344,7 @@ for(const n of ['renderDivine','renderArena','renderGuild','renderExp','openExpR
 /* ===================== v52: LOADING SCREEN =====================
    Every picture of the game is downloaded and decoded while this page is up; the bar shows the real progress.
    At 100% the battle starts by itself. Music starts with the first tap (phones only allow sound after a touch). */
-const EA_ASSETS=["assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp", "assets/mon_wolf.webp", "assets/mon_igolem.webp", "assets/mon_queen.webp"];
+const EA_ASSETS=["assets/ui/pf_bg.webp","assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp", "assets/mon_wolf.webp", "assets/mon_igolem.webp", "assets/mon_queen.webp"];
 (function(){
   const L=document.getElementById('loader'), fill=document.getElementById('ldBox'), pct=document.getElementById('ldPct');
   const sk=HERO_SKINS[FORM_SKIN[P_.awk||0]], list=(Array.isArray(EA_ASSETS)?EA_ASSETS:[]).concat(sk.sheet.startsWith('assets/')&&!EA_ASSETS.includes(sk.sheet)?[sk.sheet,sk.ult.sheet]:[]), t0=performance.now(), MIN=2600; let done=0, shown=0, ready=false, gone=false;

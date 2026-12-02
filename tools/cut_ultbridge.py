@@ -41,6 +41,8 @@ fa = fit(cells[0], ucell(A)); fb = fit(cells[7], ucell(B)); print('START', fa, '
 os.makedirs(out, exist_ok=True)
 for i, c in enumerate(cells):   # scale / poziție împărțite lin între START și END
     k = i / 7; s = fa[1] + (fb[1]-fa[1])*k; dx = round(fa[2] + (fb[2]-fa[2])*k); dy = round(fa[3] + (fb[3]-fa[3])*k)
+    if os.environ.get('AIR'):   # în aer: scale / poziție trec lin de la START la END (fără lipit de pământ)
+        k = i / 7; place(c, fa[1] + (fb[1]-fa[1])*k, round(fa[2] + (fb[2]-fa[2])*k), round(fa[3] + (fb[3]-fa[3])*k)).save(f'{out}/{i}.png'); continue
     o = place(c, fa[1], fa[2], fa[3])   # scale și poziția de la START (END doar pentru verificare)
     n = np.array(o); v = n[..., :3].max(axis=2); d = (n[..., 3] > 120) & (v < 150); fy = np.where(d)[0].max()
-    o2 = Image.new('RGBA', o.size, (0, 0, 0, 0)); o2.paste(o, (0, FEET - fy), o); o2.save(f'{out}/{i}.png')   # picioarele pe linia ultimate-ului
+    o2 = Image.new('RGBA', o.size, (0, 0, 0, 0)); o2.paste(o, (0, (FEET - fy) if not os.environ.get('AIR') else 0), o); o2.save(f'{out}/{i}.png')   # AIR=1 (#W2, eroul în aer): fără lipit de pământ, poziția de la START pentru toate   # picioarele pe linia ultimate-ului

@@ -226,7 +226,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.165.0';
+window.EA_VER='0.166.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -252,6 +252,7 @@ window.EA_VER='0.165.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -1977,22 +1978,27 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .game:not(.indg) .stpill{pointer-events:auto;cursor:pointer}
 .game:not(.indg) .stpill::after{content:"▼";font-size:9px;color:#ffd36a;margin-left:4px;align-self:center}
 .stpill.farm em{color:#7dff9a}
-.ss{position:relative;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .47));min-height:min(100dvh,640px);box-sizing:border-box;padding:22px 16px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;
-  background:linear-gradient(180deg,rgba(10,6,20,.55),rgba(10,6,20,.92) 45%),var(--map) center top/cover no-repeat;border:2px solid #c9973f;border-radius:14px;box-shadow:0 0 0 3px #2a1606,0 0 30px rgba(170,90,255,.35);font-family:var(--display);color:#fff3cf;animation:pagein .25s ease-out}
-.ss-title{font-size:24px;letter-spacing:.14em;background:linear-gradient(180deg,#fff6dc,#f0cf86 55%,#c9973f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a0604)}
-.ss-x{position:absolute;right:10px;top:12px;width:34px;height:34px;border-radius:50%;border:2px solid #c9973f;background:#3a0a10;color:#ffe9d0;font:900 16px/1 sans-serif;cursor:pointer}
-.ss-ch{display:flex;align-items:center;gap:12px;width:100%;justify-content:space-between;padding:8px 10px;box-sizing:border-box;border-radius:30px;background:linear-gradient(180deg,rgba(40,22,70,.92),rgba(14,8,28,.92));box-shadow:0 0 0 2px #c9973f}
-.ss-ch div{display:grid;text-align:center}.ss-ch b{font-size:18px;letter-spacing:.1em}.ss-ch small{font-size:11px;color:#e8c27a;letter-spacing:.08em}
-.ss .d3-lb{width:36px;height:36px;border-radius:50%;border:0;padding:0;font:900 15px/1 sans-serif;color:#2a1606;cursor:pointer;background:radial-gradient(circle at 40% 35%,#fff0c0,#e8c27a 50%,#8a6424);box-shadow:0 2px 0 #4a2e0a}
-.ss .d3-lb:disabled{opacity:.35;cursor:default}
-.ss-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-height:46dvh;overflow-y:auto;padding:4px}
-.ss-st{position:relative;aspect-ratio:1;border-radius:10px;border:2px solid #6b4a1a;background:linear-gradient(180deg,#3a2a14,#1c140a);color:#fff3cf;font:800 13px var(--display);cursor:pointer;display:grid;place-items:center;padding:0}
-.ss-st.done{border-color:#c9973f}.ss-st.next{border-color:#7dff9a;box-shadow:0 0 10px rgba(125,255,154,.6)}
-.ss-st.lock{opacity:.45;cursor:default}.ss-st.cur{background:linear-gradient(180deg,#6a3a9a,#2a1446);box-shadow:0 0 0 2px #ffd36a,0 0 12px rgba(255,211,106,.8)}
-.ss-st.boss{border-color:#ff6a3a}.ss-st i{position:absolute;bottom:2px;left:0;right:0;font:900 8px sans-serif;font-style:normal;letter-spacing:.08em;color:#ff8a5a}
-.ss-st.mini i{color:#ffd36a;font-size:10px;bottom:1px}
-.ss-hint{margin:0;font:600 12px/1.4 var(--body,serif);color:#e8e2ff;text-align:center}.ss-hint em{font-style:normal;color:#7dff9a}
-.ss-go{margin-top:auto;padding:12px 26px;border-radius:12px;border:2px solid #fff0c0;font:900 16px var(--display);letter-spacing:.1em;color:#2a1606;cursor:pointer;background:linear-gradient(180deg,#ffe48a,#e0a63a 55%,#a8701c);box-shadow:0 3px 0 #5a3a0a,0 0 16px rgba(255,200,80,.5)}
+/* v0.166 (#SS1): pagina SELECT STAGE = poza lui Marius assets/ui/ss_bg.webp (721x1536); pozițiile în % din poză */
+.ss{position:relative;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .4694));aspect-ratio:721/1536;margin:auto;container-type:inline-size;
+  background:url(assets/ui/ss_bg.webp) 0 0/100% 100% no-repeat;font-family:var(--display);color:#fff3cf;animation:pagein .25s ease-out}
+.stselscreen:has(.ss){display:grid;place-items:center}
+.ss>*{position:absolute;box-sizing:border-box;margin:0}
+.ss .sst{display:flex;align-items:center;justify-content:center;text-align:center;text-shadow:0 .4cqw .4cqw #000}
+.ss-title{left:16%;top:4.6%;width:68%;height:4.8%;font-weight:900;font-size:6.6cqw;letter-spacing:.12em;color:#fff3cf;text-shadow:0 0 2cqw rgba(170,90,255,.8),0 .5cqw .5cqw #000!important}
+.ss-x{left:86.6%;top:3.9%;width:11%;height:5.2%;border-radius:50%;border:0;background:none;cursor:pointer;font-size:0}
+.ss-ch{left:19.5%;top:12.2%;width:61%;height:5.8%;display:grid!important;align-content:center;gap:.4cqw}
+.ss-ch b{font-size:5.2cqw;letter-spacing:.12em}.ss-ch small{font-size:3.2cqw;color:#e8c27a;letter-spacing:.08em;font-weight:700}
+.ss-ar{top:12.5%;width:11.2%;height:5.3%;border-radius:50%;border:0;background:none;cursor:pointer;font:900 5cqw/1 sans-serif;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)}
+.ss-ar:disabled{opacity:.35;cursor:default;filter:grayscale(1)}
+.ss-ar.l{left:6.4%}.ss-ar.r{left:82.3%}
+.ss-grid{left:6.5%;top:22%;width:87%;height:50.6%;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:min-content;gap:2.4cqw;overflow-y:auto;padding:2cqw;align-content:start}
+.ss-st{position:relative;aspect-ratio:1;border-radius:2.4cqw;border:.6cqw solid #6b4a1a;background:linear-gradient(180deg,#3a2a14,#1c140a);color:#fff3cf;font:800 3.8cqw var(--display);cursor:pointer;display:grid;place-items:center;padding:0}
+.ss-st.done{border-color:#c9973f}.ss-st.next{border-color:#7dff9a;box-shadow:0 0 2.4cqw rgba(125,255,154,.6)}
+.ss-st.lock{opacity:.45;cursor:default}.ss-st.cur{background:linear-gradient(180deg,#6a3a9a,#2a1446);box-shadow:0 0 0 .5cqw #ffd36a,0 0 3cqw rgba(255,211,106,.8)}
+.ss-st.boss{border-color:#ff6a3a}.ss-st i{position:absolute;bottom:.4cqw;left:0;right:0;font:900 2.2cqw sans-serif;font-style:normal;letter-spacing:.08em;color:#ff8a5a}
+.ss-st.mini i{color:#ffd36a;font-size:2.8cqw}
+.ss-hint{left:7.5%;top:77.4%;width:85%;height:5.4%;font:700 3.2cqw/1.35 var(--body,serif);color:#e8e2ff;padding:0 2cqw}.ss-hint em{font-style:normal;color:#7dff9a}
+.ss-go{left:20.6%;top:87.7%;width:58.8%;height:5.4%;border:0;border-radius:3cqw;background:none;cursor:pointer;font-family:var(--display);font-weight:900;font-size:5cqw;letter-spacing:.08em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)!important}
 .game:not(.indg){--tabh:34px}
 /* Boss Rush kill streak banners */
 .killban{position:absolute;left:50%;top:29%;z-index:40;width:min(58vw,300px);translate:-50% 0;pointer-events:none;animation:kbIn .45s cubic-bezier(.2,1.5,.4,1) both;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
@@ -4624,16 +4630,14 @@ const stselscreen=document.getElementById('stselscreen'), ssBox=document.getElem
 function bestCh(){ return posOf(Math.max(1,P_.best||1)).ch }
 function openStageSel(){ if(DG||switching||gameEl.classList.contains('indg')) return; sfxClick(); ssCh=posOf(Math.max(1,battle)).ch; xShow(stselscreen); renderStageSel() }
 function renderStageSel(){ const mx=bestCh(), ch=Math.max(1,Math.min(mx,ssCh)), CHD=chapterOf(ch), len=chLen(ch), s0=chStart(ch), best=P_.best||1, cur=battle;
-  const f=FIELDS.find(x=>x.id===stageFieldOf(ch,1))||FIELDS[0];
-  ssBox.style.setProperty('--map',`url(${f.img})`);
-  ssBox.innerHTML=`<b class="ss-title">SELECT STAGE</b><button class="ss-x" id="ssX" aria-label="Close">✕</button>
-    <div class="ss-ch"><button class="d3-lb" id="ssPrev" aria-label="Previous chapter" ${ch<=1?'disabled':''}>◀</button>
-      <div><b>CHAPTER ${ch}</b><small>${CHD.title||'The Village'}</small></div>
-      <button class="d3-lb" id="ssNext" aria-label="Next chapter" ${ch>=mx?'disabled':''}>▶</button></div>
+  ssBox.innerHTML=`<b class="sst ss-title">SELECT STAGE</b><button class="ss-x" id="ssX" aria-label="Close">✕</button>
+    <button class="ss-ar l" id="ssPrev" aria-label="Previous chapter" ${ch<=1?'disabled':''}>◀</button>
+    <div class="sst ss-ch"><b>CHAPTER ${ch}</b><small>${CHD.title||'The Village'}</small></div>
+    <button class="ss-ar r" id="ssNext" aria-label="Next chapter" ${ch>=mx?'disabled':''}>▶</button>
     <div class="ss-grid">${Array.from({length:len},(_,i)=>{ const b=s0+i+1, st=i+1, rk=stageRank(ch,st), ok=b<=best;
       return `<button class="ss-st ${b<best?'done':b===best?'next':'lock'} ${rk} ${b===cur?'cur':''}" data-b="${b}" ${ok?'':'disabled'} aria-label="Stage ${ch}-${st}">${ok?`${ch}-${st}`:'🔒'}${rk==='boss'?'<i>BOSS</i>':rk==='mini'?'<i>★</i>':''}</button>` }).join('')}</div>
-    <p class="ss-hint">Beaten stages can be replayed to <em>farm</em> gold, XP and items. The hero stays there until you press CONTINUE.</p>
-    <button class="ss-go" id="ssGo">CONTINUE ▶ ${posOf(best).ch}-${posOf(best).st}</button>`;
+    <p class="sst ss-hint"><span>Replay beaten stages to <em>farm</em> gold, XP and items. CONTINUE takes you back to your best stage.</span></p>
+    <button class="sst ss-go" id="ssGo">CONTINUE ▶ ${posOf(best).ch}-${posOf(best).st}</button>`;
   document.getElementById('ssX').onclick=()=>{ sfxClick(); xHide(stselscreen) };
   document.getElementById('ssPrev').onclick=()=>{ sfxClick(); ssCh=ch-1; renderStageSel() };
   document.getElementById('ssNext').onclick=()=>{ sfxClick(); ssCh=ch+1; renderStageSel() };
@@ -8228,7 +8232,7 @@ for(const n of ['renderDivine','renderArena','renderGuild','renderExp','openExpR
 /* ===================== v52: LOADING SCREEN =====================
    Every picture of the game is downloaded and decoded while this page is up; the bar shows the real progress.
    At 100% the battle starts by itself. Music starts with the first tap (phones only allow sound after a touch). */
-const EA_ASSETS=["assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp", "assets/mon_wolf.webp", "assets/mon_igolem.webp", "assets/mon_queen.webp"];
+const EA_ASSETS=["assets/ui/ss_bg.webp","assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp", "assets/mon_wolf.webp", "assets/mon_igolem.webp", "assets/mon_queen.webp"];
 (function(){
   const L=document.getElementById('loader'), fill=document.getElementById('ldBox'), pct=document.getElementById('ldPct');
   const sk=HERO_SKINS[FORM_SKIN[P_.awk||0]], list=(Array.isArray(EA_ASSETS)?EA_ASSETS:[]).concat(sk.sheet.startsWith('assets/')&&!EA_ASSETS.includes(sk.sheet)?[sk.sheet,sk.ult.sheet]:[]), t0=performance.now(), MIN=2600; let done=0, shown=0, ready=false, gone=false;

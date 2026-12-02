@@ -1,3 +1,4 @@
+## v0.220.0 (2 dec 2026) – RUNE FORGE: fundalul = poza lui Marius (#RF2) → `assets/ui/rf/rf_bg.webp` (cover). Urmează #RF3 rama tablei.
 ## v0.219.0 (2 dec 2026) – RUNE FORGE: runele = pozele lui Marius (#RF1)
 - `art/rf/RF1_runes.png` tăiat cu `tools/cut_runes.py` → `assets/ui/rf/rune_fire|ice|blood|nature|gold|blast|dragon.webp` (256x256). NATURE e verde → flood fill doar de la margine.
 - BLAST / DRAGON păstrează culoarea runei (hue-rotate pe poza lor) + aură pulsantă, ca să se vadă cu ce se potrivesc. Pozele preîncărcate (fără flash).

@@ -11,3 +11,6 @@ Next: #RF2 rama tablei + fundal, #RF3 efecte (explozie BLAST, raza DRAGON, parti
 
 ## #RF2 – BACKGROUND (fundalul ecranului Rune Forge) – 1024x1536 portret – referință `art/ref/RF2_bg_ref.png`
 Fără tablă, fără UI, fără text. Centrul (unde stă tabla, ~70 % din lățime, între 30 % și 78 % din înălțime) mai întunecat și liniștit. → `assets/ui/rf/rf_bg.webp` (cover).
+
+## #RF3 – BOARD FRAME (rama tablei 7x7) – 1024x1024 – referință `art/ref/RF3_frame_ref.png`
+Doar rama (64 px grosime), interiorul verde #00FF00 gol, fundal exterior verde. → `assets/ui/rf/rf_frame.webp` (cheie de verde, interiorul transparent; celulele întunecate rămân din cod).

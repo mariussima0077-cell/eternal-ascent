@@ -6,8 +6,8 @@ Un prompt odată, pe rând.
 
 ## Lista (ordinea)
 1. ✅ **#SS1 pagina SELECT STAGE** (pe tot ecranul) – primit 2 dec → ✅✅ v0.166.0 în joc – referința `art/ref/SS1_stage_select_ref.jpg` (`tools/make_ref_stage.py`)
-2. ⏳ **#SS2 butoanele de etapă + săgețile rotunde** (pe verde): pătratul de etapă în 5 stări (trecută, curentă, următoarea, blocată cu lacăt, BOSS) + butonul rotund ◀ / ▶ + placa selectorului „MINE LV.” – folosite și în SELECT STAGE, și în Resource Dungeon.
-3. **#T1 tutorialul** (pe verde): fereastra de explicație, mânuța care arată, butonul SKIP.
+2. ✅ **#SS2 butoanele de etapă + săgețile rotunde** (pe verde): pătratul de etapă în 5 stări (trecută, curentă, următoarea, blocată cu lacăt, BOSS) + butonul rotund ◀ / ▶ + placa selectorului „MINE LV.” – folosite și în SELECT STAGE, și în Resource Dungeon.
+3. ⏳ **#T1 tutorialul** (TRIMIS 2 dec) (pe verde): fereastra de explicație, mânuța care arată, butonul SKIP.
 4. **#PC1 rama de PC** (pe verde, interiorul verde = jocul): rama aurie de telefon + fundalul lateral.
 
 ## #SS1 – PAGINA SELECT STAGE pe tot ecranul
@@ -28,4 +28,17 @@ Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone
 Top row, 5 square stage buttons with rounded corners, same size, dark inside: 1 = gold rim (stage beaten); 2 = bright purple glowing inside with a shining gold rim (current stage); 3 = gold rim with a soft green magic glow around it (next stage to beat); 4 = dark dull iron rim, darker inside, with ONE small closed padlock in the middle (locked); 5 = blood-red and gold rim with a small horned skull at the top edge (boss stage).
 Under them: 6 = one wide rounded selector plate (dark purple stone with gold frame), with one round gold button at each end, the middle empty.
 IMPORTANT: no text, no numbers, no letters, no arrows (the game adds them); only the padlock on button 4 and the small skull on button 5. Clean edges, high detail, no watermark.
+```
+
+✅ #SS2 primit (`art/res/SS2_stage_buttons.png`, verdele scos cu `key()` din `cut_free.py` (MON=1), celule fixe 244×284 în jurul centrelor x 147/387/627/867/1111 → `assets/ui/ss_done|ss_cur|ss_next|ss_lock|ss_boss.webp` 183×213; placa → `ss_sel.webp` 800×200). **v0.168.0:** pătratele din SELECT STAGE pe poze (trecută / curentă / următoarea (+ strălucire verde din CSS, verdele pictat s-a pierdut la decupare) / blocată / BOSS; boss blocat = boss estompat) + selectorul MINE LV. din Resource Dungeon pe placa nouă (◀ ▶ pe cercurile aurii).
+
+## #T1 – TUTORIALUL (TRIMIS 2 dec) – referința `art/ref/T1_tutorial_ref.jpg` (`tools/make_ref_t1.py`)
+1024x1024 pe verde: fereastra de explicație (cu plăcuța de titlu), mânuța care arată în sus, butonul SKIP.
+```
+#T1 TUTORIAL PIECES – Eternal Ascent. Mobile game UI sprite sheet, 1024x1024, follow the attached layout sketch exactly (same items, same positions, same sizes). Pure flat green #00FF00 background everywhere around the items; the items themselves fully opaque, no shadow on the green.
+Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone and dark metal with gold trim, small red gems and glowing purple runes, exactly the same style as the other pages of this game (matching a chibi knight hero in black-gold armor with a red cape).
+1 = a wide dialog window: dark purple stone inside, ornate gold frame with small red gems, with a small ornate gold title plate sitting on its top edge; the inside almost plain so text is easy to read.
+2 = a pointing hand in a black-and-gold knight gauntlet, index finger pointing straight UP, glossy, clear outline.
+3 = a small rounded dark button with a gold rim (pill shape).
+IMPORTANT: no text, no numbers, no letters, no icons on the window and the buttons (the game adds the text). Clean edges, high detail, no watermark.
 ```

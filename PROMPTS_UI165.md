@@ -77,3 +77,12 @@ IMPORTANT: no text, no letters, no numbers on the badges. Clean edges, high deta
 ```
 
 ✅ #RB1 primit (`art/res/RB1_rank_badges.png`). Verdele scos, fiecare badge tăiat după coloanele lui (aripile lungi), pus pe pătrat → `assets/ui/rank/rk1..rk15.webp` 192×192. **v0.185.0:** badge-urile din cod înlocuite cu pozele (`--rk` pe `.rkb-ic`), luciul trece doar peste badge (mască = aceeași poză), treptele 4-5 pulsează în continuare; în animația PROMOTED! badge-ul mare.
+
+## #ST1 – FEREASTRA SETTINGS (TRIMIS 2 dec) – referința `art/ref/ST1_settings_ref.jpg` (`tools/make_ref_st1.py`)
+Marius (2 dec): „pagina de Settings trebuie alta, nu din cod” + „scoate MUSIC din pagina nouă (PROFILE), apare deja la Settings”. **v0.186.0:** rândul MUSIC scos din PROFILE – placa lui tăiată din poză (`assets/ui/pf_bg2.webp` 923×1366, originalul în `art/res/pf_bg_v181.webp`), pozițiile mutate. SETTINGS e încă pagina veche din cod → poza #ST1.
+Plan după poză: titlul + X, panglica SOUND (MUSIC ⏻, VOLUME slider, SOUND EFFECTS ⏻), panglica GRAPHICS (FPS 30/60/90/120/MAX, QUALITY LOW/MEDIUM/HIGH, CHARACTERS SMOOTH/SHARP), apoi ANIMATIONS, SCREEN SHAKE, DAMAGE NUMBERS, SHOW FPS ⏻. Apoi #ST2: întrerupătorul ON/OFF + butonul ales / neales + bila sliderului.
+```
+#ST1 SETTINGS WINDOW – Eternal Ascent. Mobile game UI popup window, 1024x1536, follow the attached layout sketch exactly (same plates, same positions, same sizes). Pure flat green #00FF00 background AROUND the window (outside it), the window itself fully opaque.
+Style: dark fantasy RPG UI, polished glossy 2D game art, deep purple-black stone and dark metal frame with gold trim, small red gems and glowing purple runes, exactly the same style as the other pages of this game (matching a chibi knight hero in black-gold armor with a red cape). Inside the window: an ornate title plate at the top with a small round red X button on its right; a small dark-red ribbon banner; 3 wide row plates (the 1st and 3rd with a small dark recessed pill-shaped socket at the right end, the 2nd with a long thin dark recessed groove on its right half); a second small dark-red ribbon banner; 3 taller plates, each with a row of small dark recessed button sockets in its lower half (5 sockets, then 3, then 2); 4 more wide row plates, each with the small dark recessed pill-shaped socket at the right end.
+IMPORTANT: ALL plates, ribbons, sockets and buttons EMPTY – no text, no numbers, no letters, no icons, no switches or knobs inside the sockets. Clean edges, high detail, no watermark.
+```

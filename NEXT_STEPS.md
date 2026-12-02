@@ -159,3 +159,5 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - 2 dec, **v0.175.0: atacurile monștrilor mai line** (telegraf, timp pe cadru, hit-stop la armele grele, squash & stretch, monstrul lovit se apleacă, eroul lovit împins înapoi) – toți monștrii, fără poze noi. ⏳ Opțional: goblinul în 16 cadre cu poze noi.
 - 2 dec, **v0.176.0: monștrii mai aproape** (coada strânsă, toată pe ecran) + **DRAGON'S INFERNO** cu inspirare ținută și hit-stop. ⏳ #A3 trimis (Discord: dâra tăieturii arăta ca o împunsătură) → înlocuiește cadrele A1 5-8 + A2 1-4.
 - 2 dec, **v0.178.0: #A3 – dâra atacului de bază merge acum de sus în jos** (Discord: arăta ca o împunsătură).
+
+- 2 dec, **v0.186.0: MUSIC scos din PROFILE** (Marius: „apare deja la Settings”) – placa rândului tăiată din poza #PF1 (`pf_bg2.webp`), verificat pe telefon simulat. ⏳ **#ST1 pagina SETTINGS pe poză TRIMIS** (Marius: „trebuie alta, nu din cod”) – `PROMPTS_UI165.md`, apoi #ST2 (întrerupătoare / butoane / slider).

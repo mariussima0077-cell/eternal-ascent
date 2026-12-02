@@ -239,7 +239,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.202.0';
+window.EA_VER='0.203.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -265,6 +265,7 @@ window.EA_VER='0.202.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2217,6 +2218,45 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .ss-st.mini i{color:#ffd36a;font-size:3cqw}
 .ss-hint{left:7.5%;top:77.4%;width:85%;height:5.4%;font:700 3.2cqw/1.35 var(--body,serif);color:#e8e2ff;padding:0 2cqw}.ss-hint em{font-style:normal;color:#7dff9a}
 .ss-go{left:20.6%;top:87.7%;width:58.8%;height:5.4%;border:0;border-radius:3cqw;background:none;cursor:pointer;font-family:var(--display);font-weight:900;font-size:5cqw;letter-spacing:.08em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)!important}
+/* v0.202 RANKING (Marius 2 dec: „ranking pentru stage și power”) – online, top 100 per tab. Poza paginii = assets/ui/rk/rk_bg.webp
+   (ss_bg + podium desenat de Claude, tools/make_rank_art.py), butonul = rk/btn_rank.webp, medaliile rk/md1-3.webp, rândurile ui199/row.webp */
+#tabRank{background:url(assets/ui/rk/btn_rank.webp) center 30%/96% no-repeat,radial-gradient(circle,#2a1f40,#0c0a18 70%)!important;border-radius:50%!important;box-shadow:0 0 0 2px var(--cgold),0 3px 8px rgba(0,0,0,.7)}
+#tabRank::after{content:attr(aria-label);position:absolute;left:50%;bottom:2px;transform:translateX(-50%);white-space:nowrap;font:900 8px/1 var(--display);letter-spacing:.04em;color:#ffe9b0;padding:2px 4px;border-radius:99px;background:rgba(6,4,16,.8);text-shadow:0 1px 2px #000,0 0 4px #000;text-transform:uppercase}
+.lbscreen{--pbg:url(assets/ui/rk/rk_bg.webp)}.lbscreen:has(.lb){display:grid;place-items:center}
+.lb{position:relative;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .4694));aspect-ratio:721/1536;margin:auto;container-type:inline-size;will-change:transform;
+  background:url(assets/ui/rk/rk_bg.webp) 0 0/100% 100% no-repeat;font-family:var(--display);color:#fff3cf;animation:pagein .25s ease-out}
+.lb>*{position:absolute;box-sizing:border-box;margin:0}
+.lb-title{left:16%;top:4.6%;width:68%;height:4.8%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:6.6cqw;letter-spacing:.12em;text-shadow:0 0 2cqw rgba(170,90,255,.8),0 .5cqw .5cqw #000}
+.lb-x{left:86.6%;top:3.9%;width:11%;height:5.2%;border-radius:50%;border:0;background:none;cursor:pointer;font-size:0}
+.lb-ic{top:12.5%;width:11.2%;height:5.3%;display:grid;place-items:center;pointer-events:none}.lb-ic.l{left:6.4%}.lb-ic.r{left:82.3%}
+.lb-ic img{width:78%;height:auto;filter:drop-shadow(0 .4cqw .4cqw rgba(0,0,0,.6))}
+.lb-tabs{left:19.5%;top:12.9%;width:61%;height:4.4%;display:flex;gap:2cqw}
+.lb-tabs button{flex:1;border:0;padding:0;cursor:pointer;background:url(assets/ui/ui199/tab_dark.webp) 0 0/100% 100% no-repeat;font:900 4cqw/1 var(--display);letter-spacing:.08em;color:#e8dcff;text-shadow:0 .3cqw .3cqw #000}
+.lb-tabs button.on{background-image:url(assets/ui/ui199/tab_gold.webp);color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)}
+.lb-pod{width:26%;height:8.6%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:.4cqw}
+.lb-pod.p1{left:37%;top:22.5%}.lb-pod.p2{left:10.5%;top:24.4%}.lb-pod.p3{left:63.5%;top:25.6%}
+.lb-pod i{display:block;flex:0 1 auto;min-height:0;width:11cqw;aspect-ratio:1;background:var(--rk) center/contain no-repeat;filter:drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.7))}
+.lb-pod.p1 i{width:14cqw;animation:lbFloat 3s ease-in-out infinite}
+.lb-pod b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:3.4cqw;text-shadow:0 .3cqw .3cqw #000}
+.lb-pod small{font:900 3.2cqw/1 var(--display);color:#ffd84a;text-shadow:0 .3cqw .3cqw #000}
+.lb-pod.me b{color:#7dff9a}.lb-pod.empty i{opacity:.25;filter:grayscale(1)}
+@keyframes lbFloat{50%{transform:translateY(-1.2cqw)}}
+.lb-list{left:7.5%;top:42.4%;width:85%;height:29.6%;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:1.2cqw;padding:.6cqw 1cqw}
+.lb-row{position:relative;flex:0 0 auto;height:10.6cqw;display:grid;grid-template-columns:9.5cqw 9cqw 1fr auto;align-items:center;gap:1.6cqw;padding:0 7cqw 0 2.4cqw;
+  background:url(assets/ui/ui199/row.webp) 0 0/100% 100% no-repeat;font-size:3.4cqw}
+.lb-row .n{display:grid;place-items:center;font:900 4cqw/1 var(--display);color:#e8dcff;text-shadow:0 .3cqw .3cqw #000}
+.lb-row .n img{width:100%;height:auto}
+.lb-row .bd{width:9cqw;aspect-ratio:1;background:var(--rk) center/contain no-repeat}
+.lb-row .nm{min-width:0;display:grid;gap:.3cqw}.lb-row .nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 .3cqw .3cqw #000}
+.lb-row .nm small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 2.5cqw/1 var(--display);color:#c9b7e8;letter-spacing:.04em}
+.lb-row .v{font:900 4cqw/1 var(--display);color:#ffd84a;text-align:right;text-shadow:0 .3cqw .3cqw #000;font-variant-numeric:tabular-nums}
+.lb-row .v small{display:block;font:700 2.3cqw/1.2 var(--display);color:#c9b7e8;letter-spacing:.06em}
+.lb-row.me{filter:drop-shadow(0 0 1.4cqw rgba(90,255,130,.55))}.lb-row.me .nm b{color:#7dff9a}
+.lb-row.t1{filter:drop-shadow(0 0 1.2cqw rgba(255,200,60,.5))}
+.lb-msg{display:grid;place-items:center;height:100%;text-align:center;font:700 3.4cqw/1.4 var(--display);color:#c9b7e8;padding:0 4cqw}
+.lb-me{left:4%;top:77.6%;width:92%;height:5%;background:none!important;padding:0 6cqw 0 4.4cqw}
+.lb-go{left:20.6%;top:87.7%;width:58.8%;height:5.4%;border:0;border-radius:3cqw;background:none;cursor:pointer;font:900 4.6cqw var(--display);letter-spacing:.08em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)}
+.lb-tot{left:10%;top:83.4%;width:80%;height:2.6%;display:flex;align-items:center;justify-content:center;font:700 2.7cqw/1 var(--display);color:#c9b7e8;letter-spacing:.06em;text-shadow:0 .3cqw .3cqw #000}
 .game:not(.indg){--tabh:34px}
 /* Boss Rush kill streak banners */
 .killban{position:absolute;left:50%;top:29%;z-index:40;width:min(58vw,300px);translate:-50% 0;pointer-events:none;animation:kbIn .45s cubic-bezier(.2,1.5,.4,1) both;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
@@ -3630,6 +3670,7 @@ button.ex-slot{cursor:pointer}
   <div class="bar" id="bar">
     <button id="tabChar" class="uimg u-btn_char" aria-label="Character"></button>
     <button id="tabDung" class="uimg u-btn_dung" aria-label="Dungeons"><b class="tdot" id="dungDot" hidden>!</b></button>
+    <button id="tabRank" aria-label="Ranking"></button>
     <button id="tabArena" class="uimg u-btn_arena" aria-label="Arena"><b class="tdot" id="arDot" hidden>!</b></button>
     <button id="tabGuild" class="uimg u-btn_guild" aria-label="Guild"><b class="tdot" id="gdDot" hidden>!</b></button>
   </div>
@@ -3687,6 +3728,7 @@ button.ex-slot{cursor:pointer}
 <div class="xscreen dwscreen" id="dwscreen" hidden role="dialog" aria-modal="true" aria-label="Divine Weapons"><div class="nw ex uimg u-exp_bg" id="dwBox"></div></div>
 <div class="xscreen apscreen" id="apscreen" hidden role="dialog" aria-modal="true" aria-label="Arena"><div class="nw ex uimg u-exp_bg" id="apBox"></div></div>
 <div class="xscreen gdscreen" id="gdscreen" hidden role="dialog" aria-modal="true" aria-label="Guild"><div class="nw ex uimg u-exp_bg" id="gdBox"></div></div>
+<div class="xscreen lbscreen" id="lbscreen" hidden role="dialog" aria-modal="true" aria-label="Ranking"><div class="lb" id="lbBox"></div></div>
 <div class="xscreen rankscreen" id="rankscreen" hidden role="dialog" aria-modal="true" aria-label="Dungeons Ranking"><div class="rk" id="rkBox"></div></div>
 <div class="xscreen itemscreen" id="itemscreen" hidden role="dialog" aria-modal="true" aria-label="Item stats"><div class="isw" id="isWrap"><div class="is uimg u-is_bg" id="isBox"></div><div class="is-extra" id="isExtra"></div></div></div>
 <div class="xscreen cmpscreen" id="cmpscreen" hidden role="dialog" aria-modal="true" aria-label="Compare items"><div class="cmpw" id="cmpBox"></div></div>
@@ -5448,6 +5490,46 @@ function enhance(it){ if(!it||!isEquipped(it)||it.r<R_LEG) return; const c=enhCo
 /* ---------- bottom bar ---------- */
 document.getElementById('tabChar').onclick=()=>{sfxClick();openChar()};
 document.getElementById('tabDung').onclick=()=>{sfxClick();openDungeons()};
+/* ===== v0.202 RANKING online (Marius 2 dec): STAGE = cea mai bună etapă, POWER = puterea eroului. Serverul = Torque Guard
+   (repo-ul Torque Empire, server/ea.js, tabelul ea_rank). Jocul trimite progresul la pornire și la fiecare minut dacă s-a schimbat. */
+const EA_API='https://torque-guard.torqueempirehelp.workers.dev/api/ea/';
+const lbscreen=document.getElementById('lbscreen'), lbBox=document.getElementById('lbBox');
+let lbBy='stage', lbData={}, lbLast='';
+function eaRid(){ if(!P_.rid){ const a=new Uint8Array(12); (crypto.getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.random()*256|0)); P_.rid=[...a].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,20); saveP() } return P_.rid }
+function lbName(){ return P_.nameSet&&P_.name?heroName():'Hero '+eaRid().slice(0,4).toUpperCase() }
+async function lbCall(op,b){ const c=new AbortController(), t=setTimeout(()=>c.abort(),9000);
+  try{ const r=await fetch(EA_API+op,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),signal:c.signal}); return await r.json() }
+  catch(e){ return {err:'net'} } finally{ clearTimeout(t) } }
+function lbMine(){ return {rid:eaRid(),name:lbName(),best:Math.max(1,(P_.best||1)-1),pow:heroPower(heroStats()),cls:P_.cls||1,lv:P_.level||1} }
+async function lbSub(force){ if(window.EA_TEST_NOLB) return; const m=lbMine(), k=[m.name,m.best,m.pow,m.cls,m.lv].join('|'); if(!force&&k===lbLast) return;
+  const r=await lbCall('sub',m); if(r&&r.ok&&!r.skip) lbLast=k }
+const lbStage=b=>{ const p=posOf(Math.max(1,b)); return p.ch+'-'+p.st };
+const lbRk=c=>`url(assets/ui/rank/rk${Math.max(1,Math.min(CLASSES.length,c||1))}.webp)`;
+const lbVal=r=>lbBy==='power'?fmt(r.pow):lbStage(r.best);
+const lbSub2=r=>lbBy==='power'?'STAGE '+lbStage(r.best):'POWER '+fmt(r.pow);
+function lbRow(r,i){ const n=i<3?`<img src="assets/ui/rk/md${i+1}.webp" alt="${i+1}">`:(i+1);
+  return `<div class="lb-row ${r.me?'me':''} ${i===0?'t1':''}"><span class="n">${n}</span><i class="bd" style="--rk:${lbRk(r.cls)}"></i><span class="nm"><b>${lbEsc(r.name)}</b><small>LV.${r.lv} · ${(CLASSES[(r.cls||1)-1]||'').toUpperCase()}</small></span><span class="v">${lbVal(r)}<small>${lbSub2(r)}</small></span></div>` }
+function lbEsc(t){ return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) }
+function openRank(){ if(DG||switching) return; sfxClick(); xShow(lbscreen); renderRank(); lbSub(true).then(()=>lbLoad()) }
+async function lbLoad(){ const by=lbBy, r=await lbCall('top',{by,rid:eaRid()}); if(r&&r.ok) lbData[by]=r; else if(!lbData[by]) lbData[by]={err:1}; if(!lbscreen.hidden&&by===lbBy) renderRank() }
+function renderRank(){ const d=lbData[lbBy], L=d&&d.list||[], mine=lbMine();
+  const pod=[0,1,2].map(i=>{ const r=L[i]; return `<div class="lb-pod p${i+1} ${r?'':'empty'} ${r&&r.me?'me':''}"><i style="--rk:${lbRk(r?r.cls:1)}"></i><b>${r?lbEsc(r.name):'—'}</b><small>${r?lbVal(r):''}</small></div>` }).join('');
+  const list=!d?'<div class="lb-msg">Loading the ranking…</div>':d.err?'<div class="lb-msg">No connection.<br>The ranking needs internet.</div>':L.length<4?`<div class="lb-msg">${L.length?'More heroes are coming… climb to the top!':'No heroes yet – be the first!'}</div>`:L.slice(3).map((r,i)=>lbRow(r,i+3)).join('');
+  const me={...mine,me:true}, place=d&&d.place;
+  lbBox.innerHTML=`<b class="lb-title">RANKING</b><button class="lb-x" id="lbX" aria-label="Close">✕</button>
+    <span class="lb-ic l"><img src="assets/ui/ss_boss.webp" alt=""></span><span class="lb-ic r"><img src="assets/ui/sk_sword.webp" alt=""></span>
+    <div class="lb-tabs" role="tablist"><button data-by="stage" class="${lbBy==='stage'?'on':''}" role="tab">STAGE</button><button data-by="power" class="${lbBy==='power'?'on':''}" role="tab">POWER</button></div>
+    ${pod}<div class="lb-list" id="lbList">${list}</div>
+    ${lbRow(me,(place||0)-1).replace('class="lb-row','class="lb-row lb-me').replace(/<span class="n">[^]*?<\/span>/,`<span class="n">${place>0&&place<=3?`<img src="assets/ui/rk/md${place}.webp" alt="${place}">`:place>0?place:'–'}</span>`)}
+    <span class="lb-tot">${d&&d.total?`${fmt(d.total)} HEROES · YOUR PLACE ${place>0?'#'+fmt(place):'–'}`:''}</span>
+    <button class="lb-go" id="lbGo">${place>0&&place<=100?'FIND ME':'REFRESH'}</button>`;
+  document.getElementById('lbX').onclick=()=>{ sfxClick(); xHide(lbscreen) };
+  lbBox.querySelectorAll('.lb-tabs button').forEach(b=>b.onclick=()=>{ if(b.dataset.by===lbBy) return; sfxClick(); lbBy=b.dataset.by; renderRank(); lbLoad() });
+  document.getElementById('lbGo').onclick=()=>{ sfxClick(); const e=lbBox.querySelector('#lbList .lb-row.me');
+    if(e) e.scrollIntoView({block:'center',behavior:'smooth'}); else if(place>0&&place<=3) toast('You are on the podium!'); else { lbSub(true).then(()=>lbLoad()) } } }
+document.getElementById('tabRank').onclick=openRank;
+setTimeout(()=>lbSub(true),8000); setInterval(()=>{ if(!document.hidden) lbSub(false) },60000);
+
 
 
 /* ---------- right-side shortcuts ---------- */
@@ -6241,7 +6323,7 @@ if(P_.pe==null) P_.pe=0;
 petSync();
 
 /* ===================== v47: full-screen pages ===================== */
-const XS=['stselscreen','bagscreen','newsscreen','dgscreen','spirescreen','itemscreen','pskscreen','dgrscreen','cmpscreen','cgscreen'].map(id=>document.getElementById(id));
+const XS=['lbscreen','stselscreen','bagscreen','newsscreen','dgscreen','spirescreen','itemscreen','pskscreen','dgrscreen','cmpscreen','cgscreen'].map(id=>document.getElementById(id));
 function xOpen(){ for(const e of XS) if(!e.hidden) return true; return false }
 function xShow(e){ e.hidden=false; document.body.classList.add('charopen') }
 function xHide(e){ e.hidden=true; if(!xOpen()&&cscreen.hidden&&petscreen.hidden) document.body.classList.remove('charopen') }
@@ -9223,7 +9305,7 @@ for(const n of ['renderDivine','renderArena','renderGuild','renderExp','openExpR
 /* ===================== v52: LOADING SCREEN =====================
    Every picture of the game is downloaded and decoded while this page is up; the bar shows the real progress.
    At 100% the battle starts by itself. Music starts with the first tap (phones only allow sound after a touch). */
-const EA_ASSETS=["assets/ui/ui199/lock.webp","assets/ui/ui199/check.webp","assets/ui/ui199/bolt.webp","assets/ui/ui199/eqb.webp","assets/ui/ui199/close.webp","assets/ui/ui199/ring.webp","assets/ui/ui199/row.webp","assets/ui/ui199/box.webp","assets/ui/ui199/bar.webp","assets/ui/ui199/fill.webp","assets/ui/ui199/socket.webp","assets/ui/ui199/tab_dark.webp","assets/ui/ui199/tab_gold.webp","assets/ui/ui198/ui_frame.webp","assets/ui/ui198/btn_gold.webp","assets/ui/ui198/btn_dark.webp","assets/ui/ui198/btn_red.webp","assets/ui/cg/cg_bg.webp","assets/ui/dg_bg4.webp","assets/ui/cp_bg.webp","assets/ui/cp_stamp.webp","assets/ui/st_on.webp","assets/ui/st_knob.webp","assets/ui/st_sel.webp","assets/ui/st_bar.webp","assets/ui/st_bg.webp","assets/ui/rank/rk1.webp","assets/ui/rank/rk2.webp","assets/ui/rank/rk3.webp","assets/ui/rank/rk4.webp","assets/ui/rank/rk5.webp","assets/ui/rank/rk6.webp","assets/ui/rank/rk7.webp","assets/ui/rank/rk8.webp","assets/ui/rank/rk9.webp","assets/ui/rank/rk10.webp","assets/ui/rank/rk11.webp","assets/ui/rank/rk12.webp","assets/ui/rank/rk13.webp","assets/ui/rank/rk14.webp","assets/ui/rank/rk15.webp","assets/ui/pf_bg2.webp","assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp", "assets/mon_wolf.webp", "assets/mon_igolem.webp", "assets/mon_queen.webp"];
+const EA_ASSETS=["assets/ui/rk/rk_bg.webp","assets/ui/rk/btn_rank.webp","assets/ui/rk/md1.webp","assets/ui/rk/md2.webp","assets/ui/rk/md3.webp","assets/ui/ui199/lock.webp","assets/ui/ui199/check.webp","assets/ui/ui199/bolt.webp","assets/ui/ui199/eqb.webp","assets/ui/ui199/close.webp","assets/ui/ui199/ring.webp","assets/ui/ui199/row.webp","assets/ui/ui199/box.webp","assets/ui/ui199/bar.webp","assets/ui/ui199/fill.webp","assets/ui/ui199/socket.webp","assets/ui/ui199/tab_dark.webp","assets/ui/ui199/tab_gold.webp","assets/ui/ui198/ui_frame.webp","assets/ui/ui198/btn_gold.webp","assets/ui/ui198/btn_dark.webp","assets/ui/ui198/btn_red.webp","assets/ui/cg/cg_bg.webp","assets/ui/dg_bg4.webp","assets/ui/cp_bg.webp","assets/ui/cp_stamp.webp","assets/ui/st_on.webp","assets/ui/st_knob.webp","assets/ui/st_sel.webp","assets/ui/st_bar.webp","assets/ui/st_bg.webp","assets/ui/rank/rk1.webp","assets/ui/rank/rk2.webp","assets/ui/rank/rk3.webp","assets/ui/rank/rk4.webp","assets/ui/rank/rk5.webp","assets/ui/rank/rk6.webp","assets/ui/rank/rk7.webp","assets/ui/rank/rk8.webp","assets/ui/rank/rk9.webp","assets/ui/rank/rk10.webp","assets/ui/rank/rk11.webp","assets/ui/rank/rk12.webp","assets/ui/rank/rk13.webp","assets/ui/rank/rk14.webp","assets/ui/rank/rk15.webp","assets/ui/pf_bg2.webp","assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp", "assets/mon_wolf.webp", "assets/mon_igolem.webp", "assets/mon_queen.webp"];
 /* v0.182 (cercetarea despre animații, 2 dec): foile monștrilor ocupă ~600 MB decodate (3840 px lățime fiecare).
    La pornire decodăm doar monștrii capitolului curent + ai capitolului 1; restul se încarcă după intrare, pe rând, fără decodare.
    La fiecare luptă nouă, capitolul curent și următorul sunt decodați dinainte și ținuți în memorie (EA_PIN), ca monstrul nou să apară fără sacadare. */

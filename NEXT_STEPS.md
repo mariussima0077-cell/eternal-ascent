@@ -1,3 +1,11 @@
+## v0.203.0 (2 dec 2026) – RANKING online: STAGE + POWER
+- Marius: „ranking pentru stage și power, îți creezi tu singur pozele, vezi cum e făcut la Torque Empire”.
+- Butonul **RANKING** în bara de jos (lângă CHARACTER / DUNGEONS) → pagina pe tot ecranul cu 2 taburi **STAGE** (cea mai bună etapă terminată) și **POWER** (puterea eroului). Podium top 3 (insigna de clasă rk1-15 deasupra), lista 4-100 cu medalii, rândul tău jos („YOUR PLACE #x”), FIND ME / REFRESH. Fără net: „No connection”.
+- **Server**: același Torque Guard ca Torque Empire (repo `mariussima0077-cell.github.io`, fișierul `server/ea.js`, ruta `/api/ea/sub` + `/api/ea/top`, tabelul propriu `ea_rank` – nu atinge nimic din Torque Empire; se publică singur pe Cloudflare la push). Verificat live: răspunde OK.
+- Jocul trimite progresul la ~8 s după pornire și apoi la fiecare minut doar dacă s-a schimbat (id aleator `P_.rid`, fără cont). Numele = numele eroului (sau „Hero XXXX” dacă nu l-a schimbat). Verificări ușoare pe server: max 1 scriere / 15 s, etapa nu sare cu +300 dintr-odată, puterea nu crește ×4 dintr-odată (rândul primește `sus`), `hid=1` ascunde un jucător (din consola D1 deocamdată).
+- **Pozele le-a făcut Claude din piesele lui Marius** (`tools/make_rank_art.py`): `assets/ui/rk/rk_bg.webp` (ss_bg + podium auriu/argintiu/bronz cu raze), `rk/btn_rank.webp` (insigna rk15), `rk/md1-3.webp` (medalii). Rândurile/taburile = ui199. Dacă vrea poze ChatGPT mai frumoase pentru podium / buton → le înlocuim 1:1 (aceleași mărimi).
+- Idei pentru mai târziu (doar dacă vrea): recompense săptămânale pentru top, ranking Spire / Boss Rush, pagina /admin pentru ascunderea trișorilor.
+
 ## v0.202.0 (2 dec 2026) – simbolurile din cod → iconițe pe poze (#UI7)
 - Lacăt, bifă, fulger și insigna EQUIPPED (ChatGPT, trimise de Claude) înlocuiesc 🔒 ✓ ⚡ și „E” pe paginile care se pot deschide; fereastra obiectului are iconițe pe poze la Type / Rarity / Chapter / Power. QA din nou: 0 erori.
 - Mai e din cod: textele (normal), barele HP din luptă, insignele de pe paginile vechi ascunse (Arena, Events, Pass, VIP – nu se pot deschide).

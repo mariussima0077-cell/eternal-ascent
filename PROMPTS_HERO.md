@@ -895,3 +895,12 @@ Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 fram
 Smooth in-between animation that goes through POSE 4 → POSE 5 → POSE 6 → POSE 7 → POSE 8 of the reference #A2, small change from one frame to the next: frame 1 = POSE 4 (just after the hit, the crescent slash starts fading) · frame 2 the slash trail fades, sword follows through downward · frame 3 = POSE 5 (sword low in front, small fading trail) · frame 4 = POSE 6 (sword pointing down-forward, no trail, cape settling) · frame 5 he pulls the sword back up · frame 6 = POSE 7 (sword at chest height, pointing forward) · frame 7 almost back to the idle stance · frame 8 = POSE 8 (exactly the idle stance, sword up in front).
 No text, no numbers, no extra objects, no ground shadow.
 ```
+
+### Cercetare online (2 dec, Marius: „cum se face profesionist”) – de aplicat la atacul de 16 cadre
+1. **Timpul pe cadru, nu doar numărul de cadre**: fiecare cadru cu durata lui (pregătire ținută mai mult, tăietura foarte rapidă, impact ținut, revenire mai lentă). Acum toate cadrele au aceeași durată (`d`). → `d` pe cadru (`ds:[...]`) în `HERO_SKINS`.
+2. **Hit-stop**: la impact eroul ȘI monstrul îngheață ~60-80 ms (nu doar monstrul).
+3. **Knockback mic**: monstrul împins puțin înapoi și revine în ~200-300 ms (nu teleport).
+4. **Scântei / impact în punctul de contact** (din pozele lui Marius, nu desenate din cod).
+5. **Smear**: tăietura de foc din cadrele lui ține deja loc de smear – în #A1/#A2 1-2 cadre cu dâră, nu mai multe.
+6. Screen shake doar la crit / ultimate / boss, nu la fiecare lovitură.
+⏳ De confirmat cu Marius ce aplicăm (regula Torque: la ultimate fără efecte adăugate din cod).

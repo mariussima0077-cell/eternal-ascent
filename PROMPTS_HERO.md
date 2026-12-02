@@ -872,3 +872,26 @@ Animation facing LEFT: 1 hit – recoils, ice sparks · 2 back to standing · 3 
 ```
 
 ✅ Toate 11 planșele cap. 6 primite (1 dec, `art/69…81_*.png`). Scale față de walk: lup attack/death ×0,91; Sentinel attack ×1,11, armor ×1,0, death ×0,99; Isolde attack ×1,08, BLIZZARD ×1,17, death ×1,0. **v0.164.0:** `ENEMY.wolf` (h .66, 3 rânduri, hurt [16,17], die [18-23]), `igolem` (h 1, 4 rânduri, skill [16-23] impact cadrul 5), `queen` (h 1,18, barrier .2, skill impact cadrul 6) – **CAPITOLUL 6 COMPLET**. ⚠ #79 cadrele 5-6: spatele Isoldei tăiat drept de ChatGPT.
+
+# ATACUL DE BAZĂ ÎN 16 CADRE (2 dec 2026, Marius: „mai multe cadre să fie mai smooth”)
+Verificat: idle (8) și run (8) sunt line; **atacul de bază are doar 8 cadre, cu salturi mari** – poza 1→2 (sabia sare din față peste cap), 2→3 și mai ales 3→4 (tăietura apare dintr-un cadru în altul). Double / triple nu se mai folosesc în luptă (v0.142), rămân doar pentru BERSERK.
+Metoda Torque (ca la ultimate): 2 părți × 8 cadre = 16, fiecare prompt are pozițiile START…END din `art/04_hero_attack1.png` (tăiate în `art/hero/f1_atk1/`), ChatGPT desenează mișcarea dintre ele. Referințe: `tools/make_ref_atk16.py`. Fără cadre interpolate de Claude.
+În joc după: `atk[0]` = 16 cadre (A1 0-7 + A2 0-7, cadrul 1 din A2 = HIT dublat → se poate sări), `d` ≈ .035, `hit` = cadrul 8 din A1 (index 7). Rândurile din `hero_f1.webp` cresc (8 coloane → 2 rânduri noi pentru atac) – `tools/build_hero_sheet.py`.
+
+## #A1 – BASIC ATTACK PART 1 (pregătirea + lovitura) – trimis 2 dec – referință `art/ref/A1_atk_part1_ref.jpg`
+1536x1024, 4×2 cadre de 384×512 (ca idle #2 / #U3), fond verde, spre DREAPTA.
+```
+#A1 – HERO BASIC ATTACK PART 1 – Eternal Ascent. Sprite sheet for a 2D mobile RPG, glossy painted dark-fantasy style, exactly the same hero as in the reference #A1 picture: young heroic knight, chibi-heroic proportions (head about 1/4 of the body), silver-white spiky hair, glowing red eyes, scar on the left cheek, long red scarf, dark purple-black plate armor with gold trim and red diamond gems, gold shoulder guards, red cape with gold pattern, black gauntlets, armored boots with gold toes, big dark greatsword with gold guard and a glowing red cracked crystal core.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the slash trail must NOT cross into the next cell), the hero facing RIGHT, same size and feet on the same ground line in all 8 frames.
+Smooth in-between animation that goes through POSE 1 → POSE 2 → POSE 3 → POSE 4 of the reference #A1, small change from one frame to the next: frame 1 = POSE 1 (idle stance, sword up in front) · frame 2 he starts lifting the sword back · frame 3 = POSE 2 (sword raised high behind his head) · frame 4 he leans back, cape lifts · frame 5 = POSE 3 (deep wind-up, sword cocked behind, weight on the back leg) · frame 6 he steps forward, the sword starts to swing down-forward, a thin orange trail begins · frame 7 the sword is halfway, longer fire trail · frame 8 = POSE 4 = HIT (arm fully extended forward, big orange-red crescent slash in front).
+No text, no numbers, no extra objects, no ground shadow.
+```
+
+## #A2 – BASIC ATTACK PART 2 (urmarea + revenirea) – trimis 2 dec – referință `art/ref/A2_atk_part2_ref.jpg`
+1536x1024, 4×2 cadre de 384×512, fond verde, spre DREAPTA. Cadrul 8 trebuie să fie exact idle-ul (bucla se leagă).
+```
+#A2 – HERO BASIC ATTACK PART 2 – Eternal Ascent. Sprite sheet for a 2D mobile RPG, glossy painted dark-fantasy style, exactly the same hero as in the reference #A2 picture: young heroic knight, chibi-heroic proportions (head about 1/4 of the body), silver-white spiky hair, glowing red eyes, scar on the left cheek, long red scarf, dark purple-black plate armor with gold trim and red diamond gems, gold shoulder guards, red cape with gold pattern, black gauntlets, armored boots with gold toes, big dark greatsword with gold guard and a glowing red cracked crystal core.
+Size 1536x1024, flat pure green #00FF00 background, 4 columns × 2 rows = 8 frames, each frame 384x512, every frame fully inside its own cell (the slash trail must NOT cross into the next cell), the hero facing RIGHT, same size and feet on the same ground line in all 8 frames.
+Smooth in-between animation that goes through POSE 4 → POSE 5 → POSE 6 → POSE 7 → POSE 8 of the reference #A2, small change from one frame to the next: frame 1 = POSE 4 (just after the hit, the crescent slash starts fading) · frame 2 the slash trail fades, sword follows through downward · frame 3 = POSE 5 (sword low in front, small fading trail) · frame 4 = POSE 6 (sword pointing down-forward, no trail, cape settling) · frame 5 he pulls the sword back up · frame 6 = POSE 7 (sword at chest height, pointing forward) · frame 7 almost back to the idle stance · frame 8 = POSE 8 (exactly the idle stance, sword up in front).
+No text, no numbers, no extra objects, no ground shadow.
+```

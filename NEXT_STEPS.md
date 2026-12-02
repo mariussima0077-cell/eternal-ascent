@@ -124,3 +124,5 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 **⚠️ 3 chaturi lucrează în paralel (monștri/hărți + pet + dronă):** `git pull` chiar înainte de `tools/build.py`, versiunea = următoarea după cea de pe `main`.
 
 **Regula lui Marius (30 nov):** la sfârșitul fiecărui pas se salvează tot pe GitHub (`NEXT_STEPS.md`, `PROMPTS_HERO.md`, pozele în `art/`), ca un chat nou să știe exact unde am rămas. Un singur prompt odată.
+
+- 2 dec: **verificate animațiile eroului** (Marius: „mai multe cadre, mai smooth”). Idle și run (8 cadre) sunt OK; **atacul de bază are doar 8 cadre cu salturi mari** (sabia sare peste cap, tăietura apare dintr-odată). Plan: atacul în **16 cadre** (2 părți, metoda Torque) → prompturile **#A1** și **#A2** în `PROMPTS_HERO.md` („ATACUL DE BAZĂ ÎN 16 CADRE”), referințele `art/ref/A1_atk_part1_ref.jpg`, `art/ref/A2_atk_part2_ref.jpg`. ⏳ Aștept pozele lui Marius → tăiere cu `tools/cut_free.py` (ca #4, ×1,305) → 2 rânduri noi în `hero_f1.webp` → `atk[0]` 16 cadre, d ≈ .035, hit index 7 → verificare cadru cu cadru pe telefon simulat.

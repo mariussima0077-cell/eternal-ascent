@@ -228,7 +228,7 @@
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.181.0';
+window.EA_VER='0.182.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -254,6 +254,7 @@ window.EA_VER='0.181.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -3912,6 +3913,7 @@ function nextBattle(won,retry){
   const go=()=>{ if(!retry) battle++;
     battle=P_.hold?P_.hold:FARM.pick(battle,retry); if(battle>totalStages()){ battle=totalStages(); if(!P_.allDone){ P_.allDone=1; toast('ALL 50 CHAPTERS CONQUERED!') } }
     const {ch:chapter,st:stage,len}=posOf(battle), CHD=chapterOf(chapter);
+    try{ eaWarm(chapter) }catch(e){}
     const f=FIELDS.find(x=>x.id===stageFieldOf(chapter,stage))||FIELDS[0]; if(run&&current&&current.img!==f.img) fieldFade(); buildField(f);
     if(!P_.ult) P_.ult={c:0,auto:false,ch:0};
     if(stage===1 && !retry && P_.ult.ch!==chapter){ P_.ult.c=0 } P_.ult.ch=chapter;
@@ -8345,9 +8347,25 @@ for(const n of ['renderDivine','renderArena','renderGuild','renderExp','openExpR
    Every picture of the game is downloaded and decoded while this page is up; the bar shows the real progress.
    At 100% the battle starts by itself. Music starts with the first tap (phones only allow sound after a touch). */
 const EA_ASSETS=["assets/ui/pf_bg.webp","assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp", "assets/mon_wolf.webp", "assets/mon_igolem.webp", "assets/mon_queen.webp"];
+/* v0.182 (cercetarea despre animații, 2 dec): foile monștrilor ocupă ~600 MB decodate (3840 px lățime fiecare).
+   La pornire decodăm doar monștrii capitolului curent + ai capitolului 1; restul se încarcă după intrare, pe rând, fără decodare.
+   La fiecare luptă nouă, capitolul curent și următorul sunt decodați dinainte și ținuți în memorie (EA_PIN), ca monstrul nou să apară fără sacadare. */
+const EA_PIN={};
+function eaChSheets(ch){ const out=new Set(['assets/mon_goblin.webp','assets/mon_orc.webp','assets/mon_boss1.webp']);
+  try{ const C_=chapterOf(ch); if(!C_) return [...out];
+    const ts=[...(C_.normals||[C_.normal]),...(C_.minis||[C_.mini]).map(m=>m&&m.type),...(C_.bosses||[C_.boss]).map(m=>m&&m.type)];
+    ts.forEach(t=>{ const T=t&&ENEMY[t]; if(T&&T.sheet) out.add(T.sheet) }) }catch(e){}
+  return [...out] }
+function eaWarm(ch){ const want=new Set([...eaChSheets(ch),...eaChSheets(ch+1)]);
+  want.forEach(u=>{ if(EA_PIN[u]) return; const im=new Image(); im.src=u; EA_PIN[u]=im; if(im.decode) im.decode().catch(()=>{}) });
+  Object.keys(EA_PIN).forEach(u=>{ if(!want.has(u)) delete EA_PIN[u] }) }
+let EA_LATER=[];
+function eaLoadList(all){ let keep; try{ keep=new Set(eaChSheets(posOf(Math.max(1,P_.battle||1)).ch)) }catch(e){ return all }
+  const now=[]; EA_LATER=[]; all.forEach(u=>(/\/mon_[^/]+\.webp$/.test(u)&&!keep.has(u)?EA_LATER:now).push(u)); return now }
+function eaFetchLater(){ const q=EA_LATER.slice(); EA_LATER=[]; const step=()=>{ const u=q.shift(); if(!u) return; fetch(u).catch(()=>{}).finally(()=>setTimeout(step,400)) }; setTimeout(step,3000) }
 (function(){
   const L=document.getElementById('loader'), fill=document.getElementById('ldBox'), pct=document.getElementById('ldPct');
-  const sk=HERO_SKINS[FORM_SKIN[P_.awk||0]], list=(Array.isArray(EA_ASSETS)?EA_ASSETS:[]).concat(sk.sheet.startsWith('assets/')&&!EA_ASSETS.includes(sk.sheet)?[sk.sheet,sk.ult.sheet]:[]), t0=performance.now(), MIN=2600; let done=0, shown=0, ready=false, gone=false;
+  const sk=HERO_SKINS[FORM_SKIN[P_.awk||0]], list=eaLoadList((Array.isArray(EA_ASSETS)?EA_ASSETS:[])).concat(sk.sheet.startsWith('assets/')&&!EA_ASSETS.includes(sk.sheet)?[sk.sheet,sk.ult.sheet]:[]), t0=performance.now(), MIN=2600; let done=0, shown=0, ready=false, gone=false;
   const one=u=>new Promise(res=>{ const im=new Image(), fin=()=>{ done++; res() };
     im.onload=()=>{ im.decode?im.decode().then(fin,fin):fin() }; im.onerror=fin; im.src=u });
   let next=0; const worker=async()=>{ while(next<list.length) await one(list[next++]) };
@@ -8363,7 +8381,7 @@ const EA_ASSETS=["assets/ui/pf_bg.webp","assets/ui/drone_bg3.webp","assets/ui/ss
     const real=list.length?done/list.length:1, time=Math.min(1,(now-t0)/MIN), target=ready?Math.min(1,time+.02):Math.min(real*.98,time);
     shown+=(target-shown)*.1; if(target-shown<.002) shown=target;
     fill.style.setProperty('--p',shown.toFixed(4)); const n=Math.floor(shown*100); pct.textContent=n+'%'; L.setAttribute('aria-valuenow',n);
-    if(ready && shown>=1 && wrapEl.hidden){ gone=true; entered=true; L.classList.add('out'); enterGame(); setTimeout(()=>{ L.hidden=true },650); return }
+    if(ready && shown>=1 && wrapEl.hidden){ gone=true; entered=true; L.classList.add('out'); enterGame(); eaFetchLater(); setTimeout(()=>{ L.hidden=true },650); return }
     requestAnimationFrame(frame) }
   requestAnimationFrame(frame);
 })();

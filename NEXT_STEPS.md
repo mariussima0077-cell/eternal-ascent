@@ -7,6 +7,13 @@ RPG fantasy dark (un erou, valuri de monștri, pets, drone, guardians, dungeons,
 - **Discord (1 dec)**: secțiunea **⚔️ ETERNAL ASCENT** pe serverul Torque Empire (rol ⚔️ Eternal Ascent, canale 📢┃ea-announcements + 🧪┃ea-play-test fixate, 💬┃ea-chat, 🐞┃ea-bug-reports). Scriptul și textele sunt în repo-ul `mariussima0077-cell.github.io`: `discord/eternal.mjs`, `discord/eternal/` (Actions → Discord → `eternal`). Linkul APK din play-test = `android-2`; la un APK nou (`android-N`) se schimbă în `discord/eternal/test/text.md` și se editează mesajul.
 - Construire: `python3 tools/build.py X.Y.Z` → bannerul UPDATE + `version.json`.
 
+## 🎬 ANIMAȚII PROFESIONALE – planul din cercetare (2 dec 2026)
+Cercetarea (PixiJS, sprite-uri AI, game feel, WebView Android) a fost făcută pentru toate jocurile; Marius a ales să începem cu Eternal Ascent.
+**Ce are deja jocul:** buclă cu delta time + clamp (.05 s), limită de FPS din Settings, knockback care se oprește lin, hit-stop pe atacul de bază (16 cadre), preîncărcare cu `decode()`.
+**Ce am găsit (audit 2 dec):** toate pozele = ~760 MB decodate (foile monștrilor 3840 px = ~25 MB fiecare); 8 benzi mai late de 4096 px (`pet*_f*.webp` 7360 px, `drone_f*.webp` 5376–6208 px) – risc pe telefoane slabe; ~16 `setInterval`-uri de animație separate de bucla principală; citiri `offsetTop/offsetWidth` în bucla de luptă (layout la fiecare cadru).
+- ✅ **v0.182.0: încărcare inteligentă** – la pornire se decodează doar monștrii capitolului curent (+ cap. 1); restul se descarcă după intrare, pe rând. La fiecare luptă, capitolul curent + următorul sunt decodați dinainte (`eaWarm`, `EA_PIN`). Încărcarea: ~4,8 s → ~3,3 s pe telefon slab simulat.
+- ⏳ Urmează, pe rând: (1) benzile pet/drone peste 4096 px refăcute în grilă (≤ 4096); (2) skillurile cu același tratament ca atacul de bază: timing per cadru, hit-stop, flash scurt, shake după „trauma”, sunet pe cadrul de impact; (3) cache pentru pozițiile din `offsetTop/offsetWidth` în bucla de luptă; (4) opțiuni în Settings: Screen shake / Flash ON-OFF; (5) mai târziu: PixiJS doar pentru arena de luptă.
+
 ## Notița curentă (30 nov 2026, v0.62.0)
 **Făcut:**
 - Jocul mutat din artefact pe GitHub: `index.html` + 398 de poze în `assets/` (toate verificate cu sha256).

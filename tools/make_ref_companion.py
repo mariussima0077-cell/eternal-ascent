@@ -29,3 +29,8 @@ for i,f in enumerate(['assets/ui/pet/psk_claw.webp','assets/ui/drone/dsk_bolt.we
 ImageDraw.Draw(st).text((20,15),'STYLE REFERENCE – existing Eternal Ascent icons',fill=(255,220,120),font=font(24))
 st.save(os.path.join(R,'art','ref','CG_style_ref.jpg'),quality=90)
 print('ok')
+# v0.196: #CG4 (pagina COMPANION GEAR) și #CG5 (DUNGEONS cu 4 taburi) = editarea pozelor existente, puse pe 1024x1536 cu benzi negre
+def pad(src,dst):
+    a=Image.open(os.path.join(R,src)).convert('RGB'); o=Image.new('RGB',(1024,1536),(0,0,0)); o.paste(a,((1024-a.width)//2,0)); o.save(os.path.join(R,'art','ref',dst),quality=92)
+pad('assets/ui/bag_bg.webp','CG4_bag_bg_padded.jpg')
+pad('assets/ui/dg_bg3.webp','CG5_dg_bg3_padded.jpg')

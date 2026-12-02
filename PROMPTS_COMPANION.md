@@ -51,3 +51,25 @@ No text, no letters, no numbers, no shadow on the background, crisp clean edges,
 ## ✅ Rezultat (2 dec, v0.195.0)
 Toate 3 trimise de Claude în ChatGPT (3 taburi în paralel), primite din prima. Pozele au ajuns în repo prin pagina GitHub „Upload files” (copiere din ChatGPT → lipire pe GitHub, în Chrome-ul lui Marius) → `art/companion/CG1_slot_icons.png`, `CG2_soul_orbs.png`, `CG3_feature_icons.png`.
 `tools/cut_companion.py` (verde → transparent doar pentru verdele legat de margine + găurile verde curat, ca orb-ul verde HP să rămână întreg) → `assets/ui/cg/`: `cg_collar/claws/talis/core/cannon/chip` (192), `orb_<stat>` (128), `cgi_gear/dust/forge/synth/auto/bond` (160).
+
+## #CG4 – COMPANION GEAR PAGE (editare pe poza BAG) – 1024x1536, referință `art/ref/CG4_bag_bg_padded.jpg`
+Poza BAG (746×1536) e pusă la mijloc pe 1024×1536 cu benzi negre; după primire se taie înapoi banda din mijloc (139…885) → `assets/ui/cg/cg_bg.webp`. Aranjamentul trebuie să rămână identic (pozițiile din CSS `.bg4`).
+```
+#CG4 COMPANION GEAR PAGE – Eternal Ascent. Edit the attached image (mobile game page background, glossy painted dark-fantasy RPG style: deep purple-black stone and dark metal, gold trim, red gems). Size 1024x1536. Keep the black side bars exactly black. Keep EVERYTHING exactly the same – the same layout, the same plates, the same 9 small boxes, the same big panel, the same buttons, the same positions and sizes – change ONLY these things:
+1 Replace the backpack emblem on top of the title plate with a glowing emblem of a blue moon-wolf paw print and a small gold gear, same size and position.
+2 Inside the big middle panel, add a thin gold divider line across the panel at about one third of its height (the upper part shows equipped gear, the lower part the gear list); keep the panel inside empty and dark.
+3 Add a soft blue-violet magical glow and a few small floating crystals in the corners of the page, matching the pet and drone pages.
+No text, no letters, no numbers anywhere, all plates and buttons empty, no watermark.
+```
+
+## #CG5 – DUNGEONS PAGE CU 4 TABURI (editare pe `dg_bg3`) – 1024x1536, referință `art/ref/CG5_dg_bg3_padded.jpg`
+Pus la mijloc pe 1024×1536 (721 lățime → banda 151…872); după primire se taie înapoi → `assets/ui/dg_bg4.webp`.
+```
+#CG5 DUNGEONS PAGE 4 TABS – Eternal Ascent. Edit the attached image (mobile game page background, glossy painted dark-fantasy RPG style: deep purple-black stone and dark metal, gold trim, red gems). Size 1024x1536. Keep the black side bars exactly black. Keep EVERYTHING exactly the same – the title plate, the big picture window, the text panel, the small bar, the big gold button, the pillars, the same positions and sizes – change ONLY the row of 3 tab plates under the title: replace it with a row of 4 tab plates, all 4 the same size and the same style as the old ones (dark purple plate, gold frame, small red gem on top), evenly spaced in the same row, same height, the row the same total width as before. No text, no letters, no numbers anywhere, all plates empty, no watermark.
+```
+
+## #CG6 – COMPANION TRIAL MAP (vitrina în DUNGEONS) – 1024x1536, referință de stil `art/ref/CG6_style_map_resdg.jpg`
+→ `assets/map_comp.jpg`
+```
+#CG6 COMPANION TRIAL MAP – Eternal Ascent. Vertical mobile game dungeon picture, glossy painted dark-fantasy RPG style, exactly the same style, colors and lighting as the attached reference map. Size 1024x1536. A moonlit sacred training arena for magical companions: a round ancient stone arena floor with a glowing blue paw-print rune circle in the middle, surrounded by tall stone pillars with glowing blue crystals and floating arcane gear rings (drone theme), a big full moon and starry night sky above, silver trees and waterfalls in the distance, magical blue and violet fireflies. The center and the lower half of the picture stay fairly open (the game puts text over the bottom). No characters, no animals, no creatures, no people, no text, no letters, no watermark.
+```

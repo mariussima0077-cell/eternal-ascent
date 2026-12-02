@@ -240,7 +240,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.212.0';
+window.EA_VER='0.213.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -266,6 +266,7 @@ window.EA_VER='0.212.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5400,7 +5401,9 @@ function gearIn(it,x,y){
   if(x!=null){ if(it.r>=2) sfxShield(); if(it.r>=R_LEG) dropNote(it) }
   return true }
 /* v0.159: itemele din BAG mai slabe decât ce porți pe același slot (după puterea itemului) → gold */
-function weakItems(){ return (P_.bag||[]).filter(it=>{ const e=P_.eq&&P_.eq[it.s]; return e&&itemPow(it)<=itemPow(e) }) }
+/* v0.213 (Discord, Sisyphus: „auto salvage lasă iteme”): „vechi” = cu el puterea eroului NU crește (aceeași regulă ca AUTO EQUIP și ▲),
+   nu doar puterea itemului – înainte rămâneau iteme care nu erau nici mai bune la AUTO EQUIP, nici „vechi” la SALVAGE */
+function weakItems(){ const eq=P_.eq||{}, base=powerWith({...eq}); return (P_.bag||[]).filter(it=>eq[it.s]&&!it.lock&&powerWith({...eq,[it.s]:it})<=base) }
 function sellWeak(quiet){ const L=weakItems(); let g=0, fd=0; L.forEach(it=>{ const v=salvageValue(it); g+=v.gold; fd+=v.fd }); if(!L.length) return {n:0,g:0}; P_.fd=(P_.fd|0)+fd;
   const set=new Set(L); P_.bag=P_.bag.filter(x=>!set.has(x)); P_.gold+=g; saveP(); renderTop(true);
   if(!quiet) toast(`Salvaged ${L.length} old item${L.length>1?'s':''}: +${fmt(g)} gold · +${fmt(fd)} Forge Dust`); return {n:L.length,g,fd} }

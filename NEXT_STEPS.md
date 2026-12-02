@@ -1,3 +1,7 @@
+## v0.213.0 (2 dec 2026) – SALVAGE OLD nu mai lasă iteme (Discord, Sisyphus)
+- `weakItems()` folosea doar puterea itemului (`itemPow`), iar AUTO EQUIP / ▲ folosesc puterea reală a eroului (`powerWith`) → rămâneau iteme „nici mai bune, nici vechi”. Acum „vechi” = cu el puterea eroului nu crește (aceeași regulă ca AUTO EQUIP). Contează și pentru auto-salvage când BAG e plin.
+- Test: 60 iteme cap. 4 → AUTO EQUIP + SALVAGE OLD → 0 rămase, 0 erori.
+
 ## v0.212.0 (2 dec 2026) – AFK REWARDS ÎN DIRECT (Discord, Sisyphus)
 - Pagina AFK REWARDS se actualizează la fiecare secundă cât timp e deschisă: timpul AWAY (cu secunde sub 1 h), gold, XP (cifrele cresc cu un mic „bump”) și prada nouă din lupta care merge în spate. Nu se numără nimic de două ori (doar ce s-a câștigat efectiv; cheltuielile nu scad cifrele).
 - Dacă jucătorul iese din aplicație cu pagina deschisă și revine (> 2 min), recompensele AFK noi intră în ACEEAȘI pagină (nu se mai deschide alta după CLAIM). Butonul EQUIP BEST ▲ apare dacă vine un item mai bun.

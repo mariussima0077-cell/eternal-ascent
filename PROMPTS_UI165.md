@@ -97,3 +97,5 @@ Style: dark fantasy RPG UI, polished glossy 2D game art, exactly the same style 
 Parts: (1) a glowing purple-violet magic pill shape (switch ON fill), thin gold edge, soft inner glow; (2) a round polished gold knob with a small red gem in the center; (3) a wide rounded glowing purple button plate with a thin bright gold rim (the SELECTED option); (4) a long thin glowing purple-violet energy bar with rounded ends (slider fill).
 IMPORTANT: no text, no letters, no numbers, no icons. Clean edges, high detail, no watermark.
 ```
+
+✅ #ST2 primit (`art/res/ST2_settings_parts.png` → `assets/ui/st_on.webp`, `st_knob.webp`, `st_sel.webp`, `st_bar.webp`). **v0.190.0:** întrerupătoarele (umplutura ON + bila), butonul ales (border-image, colțurile păstrate) și sliderul (bara tăiată după volum + bila) pe poze. **SETTINGS gata complet, fără nimic desenat din cod.**

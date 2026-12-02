@@ -1,3 +1,8 @@
+## v0.210.0 (2 dec 2026) – CAP. 8: Tidal Leviathan + Abyssal Sovereign NOI
+- #108-#112 Tidal Leviathan (mini-boss: walk, atac cu tentacula, INK CLOUD cu nor de cerneală violet, lovit, moarte = cască spartă) și #113-#117 Abyssal Sovereign (boss: walk, atac cu tridentul, TIDAL WAVE cu val uriaș, lovit, moarte = se topește în apă, rămân coroana și tridentul) → `assets/mon_levi.webp` (h .95), `mon_sover.webp` (h 1.25), 4 rânduri, `MON_OK`, `EA_ASSETS`. Skill-urile rămân la fel (INK CLOUD = blind 4 s, TIDAL WAVE = scut șters + împins înapoi, pasiv CALL OF THE DEEP).
+- Testat pe 360 px: cap. 8 = `startBattle(8, …)` (SEQ: 4 = Gauntlet, 8 = Gauntlet), etapa 10 levi, etapa 50 sover: 0 erori, eroul se vede.
+- ⏳ Mai lipsește doar Abyss Prowler: #101 walk ✅, #102 attack ✅ (tăiate), #103 hit+death trimis în ChatGPT.
+
 ## v0.209.0 (2 dec 2026) – CAP. 8: Coral Crusher NOU
 - #104-#107 Coral Crusher (walk, atac cu cleștele, lovit + moarte = crab pe spate, coralul cade) → `assets/mon_coral.webp` (3 rânduri), `MON_OK`, `EA_ASSETS`, h .66. Testat în cap. 8 pe 360 px: 0 erori.
 - Unealtă nouă `tools/walk_scale.py` (scale-ul walk-ului unui monstru nou: corp ≈ 360 px lățime / 420 px înălțime, ca ceilalți).

@@ -216,7 +216,7 @@
 @keyframes flb{0%{transform:scale(.4);opacity:0}14%{transform:scale(1.08);opacity:1}22%{transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05) translateY(-6%)}}
 /* ===== v0.189 (Marius: „toate”): cifre care explodează, scântei, urme după erou ===== */
 .fdmg{animation:fdpop .95s cubic-bezier(.2,.8,.3,1) forwards!important}
-.fdmg.crit{animation:fdcrit 1.2s cubic-bezier(.2,.8,.3,1) forwards!important;z-index:31}
+.fdmg.crit{animation:fdcrit 1.2s cubic-bezier(.2,.8,.3,1) forwards!important;z-index:67}
 @keyframes fdpop{0%{opacity:0;transform:translate(-50%,4px) scale(1.7)}10%{opacity:1;transform:translate(-50%,-4px) scale(.9)}18%{transform:translate(-50%,-7px) scale(1.06)}26%{transform:translate(-50%,-9px) scale(1)}72%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-52px) scale(.9)}}
 @keyframes fdcrit{0%{opacity:0;transform:translate(-50%,6px) scale(2.8) rotate(-9deg)}8%{opacity:1;transform:translate(-50%,-6px) scale(1.05) rotate(5deg)}13%{transform:translate(-50%,-8px) scale(1.38) rotate(-4deg)}19%{transform:translate(-50%,-10px) scale(1.16) rotate(2deg)}26%{transform:translate(-50%,-12px) scale(1.24) rotate(0)}78%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-62px) scale(1.06)}}
 .spk{position:absolute;z-index:120;pointer-events:none;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:radial-gradient(circle,#fff 0 35%,var(--sc,#ffb040) 70%);box-shadow:0 0 6px 2px var(--sc,#ffb040);will-change:transform,opacity}
@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.232.0';
+window.EA_VER='0.233.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.232.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -1146,10 +1147,6 @@ body.calm .ann-title,body.calm .ann-open{animation:none!important}
   padding:4px 14px;border-radius:3px;background:linear-gradient(180deg,rgba(120,16,20,.9),rgba(60,7,9,.9));border:1px solid #c79a4a;pointer-events:none}
 .powchip span{font:700 10px var(--display);letter-spacing:.12em;color:#f3e2c0}
 .powchip b{font:900 15px var(--display);color:#ffd84a;font-variant-numeric:tabular-nums}
-.beam{position:absolute;bottom:var(--ground);width:46px;margin-left:-23px;height:60%;pointer-events:none;z-index:85;
-  background:linear-gradient(0deg,color-mix(in srgb,var(--rc) 90%,#fff),color-mix(in srgb,var(--rc) 50%,transparent) 40%,transparent);
-  filter:blur(1px);opacity:0;animation:beam 1.3s ease-out forwards;transform-origin:50% 100%}
-@keyframes beam{0%{opacity:0;transform:scaleX(.2) scaleY(.2)}15%{opacity:.95;transform:scaleX(1) scaleY(1)}100%{opacity:0;transform:scaleX(.4) scaleY(1)}}
 .dmg.drop{font-size:14px;letter-spacing:.02em}
 .dmg.drop.r0{color:#d4d9df}.dmg.drop.r1{color:#5aa2ff}.dmg.drop.r2{color:#c27bff}.dmg.drop.r3{color:#ffc94a;font-size:17px}.dmg.drop.r4{color:#ff4a4a;font-size:18px}.dmg.drop.r5{color:#ff6be0;font-size:19px}.dmg.drop.r6{color:#8cc4ff;font-size:20px}.dmg.drop.r7{color:#4ff0ff;font-size:19px}
 .cs-tabs button{font:700 15px var(--display);letter-spacing:.04em;color:#d8c8a6;padding:9px 4px;cursor:pointer;border-radius:4px;
@@ -2515,15 +2512,15 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .gob .tag{margin-top:calc(var(--cellh) * -.1)}.gob.bb .tag{margin-top:calc(var(--cellh) * -.27)}
 .gob .ragetag{margin-top:calc(var(--cellh) * -.1)}.gob.bb .ragetag{margin-top:calc(var(--cellh) * -.27)}
 /* damage numbers: the fire digits, small */
-.fdmg{position:absolute;z-index:30;pointer-events:none;display:flex;align-items:flex-end;transform:translate(-50%,0);--h:15px;
+.fdmg{position:absolute;z-index:66;pointer-events:none;display:flex;align-items:flex-end;transform:translate(-50%,0);--h:15px;
   filter:drop-shadow(0 1px 1px rgba(0,0,0,.9));animation:dmg .9s ease-out forwards}
 .fdmg i{display:block;width:calc(var(--h) * .95);height:var(--h);margin-right:calc(var(--h) * -.3);background:url(assets/ui/digits.webp) 0 0/1000% 100% no-repeat}
 .fdmg i:last-child{margin-right:0}
 .fdmg u{font:900 calc(var(--h) * .8)/1 var(--display);text-decoration:none;color:#ffcf5a;margin-left:2px}
 .fdmg.crit{--h:21px;filter:drop-shadow(0 0 4px rgba(255,200,60,.9)) drop-shadow(0 1px 1px #000)}
 .fdmg.pet,.fdmg.drone,.fdmg.dot{--h:13px}
-.fdmg.in{--h:13px;filter:hue-rotate(-28deg) saturate(1.5) brightness(.95) drop-shadow(0 1px 1px #000)}
-.fdmg.blk{--h:12px;filter:hue-rotate(170deg) saturate(1.3) drop-shadow(0 1px 1px #000)}
+.fdmg.in{--h:13px}
+.fdmg.blk{--h:12px}   /* v0.233: hue-rotate scos (era pentru cifrele vechi pe poză – colora cifrele noi în roz / gri) */
 /* ===== v59: EXPEDITIONS + EXPEDITION GEAR (same pieces as the existing pages: News frame, Resource result frame, Bag header/middle/bottom, item frames) ===== */
 .tdot{position:absolute;right:4%;top:4%;z-index:3;width:17px;height:17px;border-radius:50%;background:#d4161e;color:#fff;font:900 11px/17px var(--display);text-align:center;box-shadow:0 0 0 2px #2a0b0c;font-style:normal}
 .tdot[hidden]{display:none} #csSk .nbadge{position:absolute;z-index:6;pointer-events:none;left:calc(18.36% + 4.6cqw);top:-7.6cqw;width:15px;height:15px;border-radius:50%;background:#d4161e;color:#fff;font:900 10px/15px var(--display);text-align:center;font-style:normal;box-shadow:0 0 0 2px #2a0b0c,0 0 6px #ff3030;animation:drgdot 1s ease-in-out infinite alternate} #csSk .nbadge[hidden]{display:none} @keyframes drgdot{to{transform:scale(1.15)}}
@@ -4786,8 +4783,8 @@ function silenceHero(sec){ if(ccBlocked()) return; C.silence=Math.max(C.silence|
 function blindHero(sec){ if(ccBlocked()) return; C.blind=Math.max(C.blind||0,sec*(1-(C.hero?C.hero.res:0))); heroEl.classList.add('blinded'); popup('BLINDED','enemy',heroX(),arena.clientHeight-heroEl.offsetTop+4) }
 function stunHero(sec){ if(ccBlocked()) return; sec*=1-(C.hero?C.hero.res:0); C.stun=Math.max(C.stun||0,sec); heroEl.classList.add('stunned'); document.getElementById('stun').hidden=false; play('idle') }
 function hurtHero(dmg,cls){ const h=C.hero; if(!h||C.state!=='fight') return; const hx=heroX(); chargeUlt(ULT.perHurt);
-  if(h.shield>0){ const a=Math.min(h.shield,dmg); h.shield-=a; dmg-=a; popup('-'+a,'block',hx-14,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.35) }
-  if(dmg>0){ h.hp-=dmg; shSave(h); checkBerserk(); popup('-'+dmg,cls||'enemy',hx+10,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.25);
+  if(h.shield>0){ const a=Math.min(h.shield,dmg); h.shield-=a; dmg-=a; popup('-'+a,'block',hx-heroEl.offsetWidth*.32,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.78) }
+  if(dmg>0){ h.hp-=dmg; shSave(h); checkBerserk(); popup('-'+dmg,cls||'enemy',hx-heroEl.offsetWidth*.3,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.72);
     heroEl.classList.add('hurt'); setTimeout(()=>heroEl.classList.remove('hurt'),110); heroFlinch() }
   updateBars();
   if(h.hp<=0){ C.state='lost'; heroEl.classList.add('dead'); heroKO(); toast('Defeated. Try again'); setTimeout(()=>{ if(C.state==='lost') nextBattle(false,'lost') },1600) } }
@@ -4796,8 +4793,8 @@ function goblinHit(g,heavy){ const h=C.hero; if(!h||C.state!=='fight') return; c
   dmg=Math.max(1,Math.round(dmg*BAL.dk*C.k/(BAL.dk*C.k+h.def*(C.melt>0?.5:1))));   // v53: DEF vs the monster's strength (halved while melted)
   if(C.dwDr>0){ dmg=Math.max(1,Math.round(dmg*.7)); if(C.dwRf){ const back=Math.max(1,Math.round(dmg*C.dwRf)); setTimeout(()=>{ if(!g.dead&&C.state==='fight') hitEnemy(g,back,false,false,'dot') },110) } }   // v60 Aegis of Dawn
   if(C.dr>0){ const s=awS(); dmg=Math.max(1,Math.round(dmg*(1-s.dr))); if(s.rf){ const back=Math.max(1,Math.round(dmg*s.rf)); setTimeout(()=>{ if(!g.dead&&C.state==='fight') hitEnemy(g,back,false,false,'dot') },100) } }
-  if(h.shield>0){ const a=Math.min(h.shield,dmg); h.shield-=a; dmg-=a; popup('-'+a,'block',hx-14,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.35); sfxBlock(); }
-  if(dmg>0){ h.hp-=dmg; shSave(h); checkBerserk(); popup('-'+dmg,'enemy',hx+10,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.25);
+  if(h.shield>0){ const a=Math.min(h.shield,dmg); h.shield-=a; dmg-=a; popup('-'+a,'block',hx-heroEl.offsetWidth*.32,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.78); sfxBlock(); }
+  if(dmg>0){ h.hp-=dmg; shSave(h); checkBerserk(); popup('-'+dmg,'enemy',hx-heroEl.offsetWidth*.3,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.72);
     heroEl.classList.add('hurt'); setTimeout(()=>heroEl.classList.remove('hurt'),110); heroFlinch(); }
   { const bb=g.el&&g.el.classList.contains('bb'); C.hstop=Math.max(C.hstop||0,heavy===true?.1:bb?.06:.035); C.hk=Math.max(C.hk||0,heavy===true?16:bb?11:6) }   // v0.175.0: HIT-STOP (armele grele mai lung) + eroul împins puțin înapoi
   updateBars();
@@ -5617,7 +5614,7 @@ function dropItems(t,ch,mix){
     if(boss&&i===0){ P_.pity=(P_.pity||0)+1; if(P_.pity>=PITY_N&&r<R_LEG) r=R_LEG }   // v0.159: PITY – al 10-lea boss fără Legendary dă sigur Legendary+
     if(boss&&r>=R_LEG) P_.pity=0;
     const it=rollItem(pick(SLOTS),r,ch);
-    setTimeout(()=>{ beam(x,it.r); gearIn(it,x,arena.clientHeight-t.el.offsetTop-30); saveP(); if(!cscreen.hidden) renderChar() },650+i*350) }
+    setTimeout(()=>{ gearIn(it,x,arena.clientHeight-t.el.offsetTop-30); saveP(); if(!cscreen.hidden) renderChar() },650+i*350) }
 }
 const PITY_N=10;
 /* v0.159: un item nou intră în BAG: ▲ dacă e mai bun, AUTO EQUIP (dacă e pornit), BAG plin → întâi vinde itemele slabe, apoi gold */
@@ -5630,9 +5627,12 @@ function gearIn(it,x,y){
   if((P_.bag||[]).length>=BAG_MAX) sellWeak(true);
   if((P_.bag||[]).length>=BAG_MAX){ const g=salvageValue(it); P_.gold+=g.gold; P_.fd=(P_.fd|0)+g.fd; if(x!=null) popup(`${RAR[it.r].n} → +${fmt(g.gold)} gold`,'stone',x,y); return false }
   P_.bag.push(it); const up=deltaFor(it)>0;
-  if(up&&P_.aeq!==false){ equip(it.id); if(x!=null) popup('EQUIPPED ▲','drop r'+it.r,x,y) }
-  else if(x!=null) popup(it.name+(up?' ▲':''),'drop r'+it.r,x,y);
-  if(x!=null){ if(it.r>=2) sfxShield(); if(it.r>=R_LEG) dropNote(it) }
+  /* v0.233 (Marius: „raza e urâtă, mai bine doar scris / notificare când primim arma bună”): fără rază, fără numele fiecărui item în luptă.
+     Item bun = Legendary+ sau Epic care e mai bun (▲) → bannerul de sus; ▲ mai mic → doar „EQUIPPED ▲” / „▲ BETTER” scurt; restul intră în BAG în liniște */
+  const eqd=up&&P_.aeq!==false; if(eqd) equip(it.id);
+  if(x!=null){ const note=it.r>=R_LEG||(up&&it.r>=2);
+    if(note) dropNote(it); else if(up) popup(eqd?'EQUIPPED ▲':'▲ BETTER','drop r'+it.r,x,y);
+    if(!note&&up&&it.r>=1) sfxShield() }
   return true }
 /* v0.159: itemele din BAG mai slabe decât ce porți pe același slot (după puterea itemului) → gold */
 /* v0.213 (Discord, Sisyphus: „auto salvage lasă iteme”): „vechi” = cu el puterea eroului NU crește (aceeași regulă ca AUTO EQUIP și ▲),
@@ -5644,14 +5644,13 @@ function sellWeak(quiet){ const L=weakItems(); let g=0, fd=0; L.forEach(it=>{ co
 const BAG_MAX=120;
 /* small banner under the stage bar when a Legendary or better item drops */
 const DN=[]; let dnBusy=false;
-function dropNote(it){ DN.push(it); if(!dnBusy) dnNext() }
+function dropNote(it){ if(DN.length>=3) return; DN.push(it); if(!dnBusy) dnNext() }   // v0.233: max 3 în coadă (nu rămân bannere minute întregi)
 function dnNext(){ const it=DN.shift(); if(!it){ dnBusy=false; return } dnBusy=true; const el=document.getElementById('dropNote');
   if(it.ar){ const A=arK(it.ar); el.style.setProperty('--rc',AR_R[it.r].c); el.innerHTML=`<img class="ar-ni" src="${arImg(it.ar,it.r,it.i)}" alt=""><div><b>NEW ${AR_R[it.r].n.toUpperCase()} ${A.what.toUpperCase()}!</b><span>${A.N[it.i][it.r]}</span></div>`;
     el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); sfxStart(); setTimeout(()=>{ el.classList.remove('on'); setTimeout(dnNext,350) },2600); return }
   el.style.setProperty('--rc',RAR[it.r].c); el.innerHTML=`${iconHtml(it)}<div><b>${RAR[it.r].n.toUpperCase()} DROP!</b><span>${it.name}${isEquipped(it)?' · EQUIPPED':deltaFor(it)>0?' · ▲ BETTER':''}</span></div>`;
   el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); sfxStart();
   setTimeout(()=>{ el.classList.remove('on'); setTimeout(dnNext,350) },2600) }
-function beam(x,r){ const b=document.createElement('div'); b.className='beam'; b.style.left=x+'px'; b.style.setProperty('--rc',RAR[r].c); arena.appendChild(b); setTimeout(()=>b.remove(),1300) }
 
 /* salvage + enhance */
 function salvageValue(it){ return {es:0,gold:Math.round([5,20,60,150,400,900,2000,800][it.r]*incOf(it.ch-1)),fd:Math.round([1,3,8,20,50,120,300,80][it.r]*(1+.25*((it.ch||1)-1)))} }
@@ -6902,7 +6901,7 @@ function cgLoot(t){ const d=DG, lv=d.ml||1, rank=t.rank||'normal', x=t.x+t.el.of
   let ni=rank==='boss'?1+Math.floor(lv/3):rank==='mini'?1:Math.random()<pi?1:0, no=rank==='boss'?1+Math.floor(lv/4):rank==='mini'?1:Math.random()<po?1:0;
   let k=0;
   for(let i=0;i<ni;i++){ const it=cgNew(pick(CG_SLOTS).k,cgRollG()); if(cgGain(it)){ E.cgi=(E.cgi||0)+1; E[CG_S[it.s].o==='pet'?'cgp':'cgd']=(E[CG_S[it.s].o==='pet'?'cgp':'cgd']||0)+1 }
-    setTimeout(()=>{ beam(x,it.g); popup(cgName(it),'drop r'+it.g,x,y) },500+(k++)*300) }
+    setTimeout(()=>{ popup(cgName(it),'drop r'+it.g,x,y) },500+(k++)*300) }
   for(let i=0;i<no;i++){ const o={t:pick(ORB_T),g:cgRollG()}; if(orbGain(o)) E.orb=(E.orb||0)+1;
     setTimeout(()=>popup(`${RAR[o.g].n} ${CG_STAT[o.t][0]} ORB`,'drop r'+o.g,x,y-18),500+(k++)*300) }
   _cgt=null; _gt=null; saveP(); renderTop(true) }

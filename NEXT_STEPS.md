@@ -1,3 +1,7 @@
+## v0.233.0 (3 dec 2026) – cifrele de damage + drop-uri fără rază (Marius)
+- **Bug cifre** (poză Marius: cifrele pe erou roz / gri, ascunse sub bare): `.fdmg.in` / `.fdmg.blk` mai aveau `hue-rotate` de la cifrele vechi pe poză → scos. `.fdmg` z-index 30 → 66 (crit 67), peste erou (62) și pet (64). Damage-ul primit de erou apare în STÂNGA eroului, la piept (nu mai trece prin barele HP / ULT).
+- **Drop-uri** (Marius: „raza e urâtă, doar scris / notificare la arma bună”): raza `beam()` scoasă (+ CSS, și la gear pet/dronă). Fără numele fiecărui item în luptă. Legendary+ sau Epic ▲ = bannerul de sus (`dropNote`, max 3 în coadă); alt ▲ = text scurt „EQUIPPED ▲” / „▲ BETTER”; restul intră în BAG în liniște.
+- Testat pe 360 px, 0 erori JS. 🖼 Nu lipsesc poze.
 ## v0.232.0 (3 dec 2026) – retururi Discord (Sisyphus) + Marius
 - **DRAGON EMBERS** (Marius: „farmăm boss-ul cap. 1 câteva ore și dragonul e maxat”): plafon `drgCap()` = 3 + 2 × capitolul atins (cap. 1 = Lv.5 … cap. 29 = Lv.60; cine e peste rămâne). Boss nou = 2-4, mini nou = 1; boși rejucați (farm / dungeons) 1-3 / 1 dar max `DEM_FARM`=20 pe zi (`P_.demD`). Fereastra dragonului: LOCKED + „Reach chapter X”.
 - **Bara dragonului +25 %** (`ULT_GAIN` 1.25 în `chargeUlt`).

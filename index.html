@@ -261,7 +261,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.261.0';
+window.EA_VER='0.262.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -287,6 +287,7 @@ window.EA_VER='0.261.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -1308,6 +1309,8 @@ body.calm .ann-title,body.calm .ann-open{animation:none!important}
 .opheal{position:absolute;pointer-events:none;z-index:60;height:7px;margin-top:-3.5px;border-radius:99px;transform-origin:0 50%;opacity:.6;
   background:linear-gradient(180deg,transparent,rgba(120,255,140,.9) 30%,#eaffea 50%,rgba(120,255,140,.9) 70%,transparent);box-shadow:0 0 10px rgba(90,255,120,.8);animation:opheal .65s ease-out forwards}
 @keyframes opheal{0%{clip-path:inset(0 100% 0 0)}35%{clip-path:inset(0 0 0 0)}80%{opacity:.6}100%{clip-path:inset(0 0 0 0);opacity:0}}
+.opheal.buff{opacity:.65;background:linear-gradient(180deg,transparent,rgba(110,190,255,.95) 30%,#eaf6ff 50%,rgba(110,190,255,.95) 70%,transparent);box-shadow:0 0 10px rgba(80,160,255,.9)}
+.arena .knight.ovc{text-shadow:none}
 body.lowfx .opbeam,body.lowfx .opheal{box-shadow:none}
 /* pagina */
 .op-p{text-align:center}.op-p h2{display:flex;align-items:center;justify-content:center;gap:8px}
@@ -4869,7 +4872,7 @@ function topOf(el){return arena.clientHeight-(el.offsetTop)}  // distance from b
 
 function heroHit(mul){ const t=alive()[0]; if(!t) return; const h=C.hero; mul=mul||1;
   if(C.blind>0 && Math.random()<.5){ popup('MISS','block',t.x+elW(t)/2,topOf(t.el)-10); return }
-  const crit=Math.random()<h.crit+(C.bers>0?C.bsk.crit:0), dmg=Math.round(h.atk*(C.rage>0?1.3:1)*(crit?h.critDmg:1)*mul*rnd(.9,1.1));
+  const crit=Math.random()<h.crit+(C.bers>0?C.bsk.crit:0)+(C.ovc>0?C.ovcC:0), dmg=Math.round(h.atk*(C.rage>0?1.3:1)*(C.ovc>0?1+C.ovcA:1)*(crit?h.critDmg:1)*mul*rnd(.9,1.1));
   chargeUlt(ULT.perHit); if(crit) C.hstop=Math.max(C.hstop||0,.085); hitEnemy(t,dmg,crit); if(crit) critProc(t); if(C.bers>0) bskLeech(dmg); if(crit) setCrit(t); setEcho(t) }   // v0.244: PHOENIX 4, RESONANCE 4
 function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
   dmg=setDmgIn(t,dmg,src);   // v0.244: WARLORD 4
@@ -6515,7 +6518,7 @@ function ultVolley(){ const h=C.hero, n=C.ultN, list=alive().slice(), per=3+n;
     list.forEach(t=>{ if(t.dead) return;
       const tx=t.x+elW(t)*rnd(.35,.65)+(t.knock||0), ty=t.el.offsetTop+(t.y||0)+t.el.offsetHeight*rnd(.35,.7);
       if(!lowFx()&&!ULTFX[P_.awk||0]){ const ex=document.createElement('div'); ex.className='fireboom sm'; ex.style.left=tx+'px'; ex.style.top=ty+'px'; arena.appendChild(ex); setTimeout(()=>ex.remove(),500) }
-      const crit=Math.random()<h.crit+(C.bers>0?C.bsk.crit:0); hitEnemy(t,Math.round(h.atk*SKILL.mult*n/per*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true) });
+      const crit=Math.random()<h.crit+(C.bers>0?C.bsk.crit:0)+(C.ovc>0?C.ovcC:0); hitEnemy(t,Math.round(h.atk*(C.ovc>0?1+C.ovcA:1)*SKILL.mult*n/per*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true) });
     if(Math.random()<.6) sfxHit(true) },delay+w*gap);
 }
 /* v0.169: DRAGONFIRE WRATH cu timp pe fiecare cadru (ULT.ds): dragonul ținut la vârf, saltul rapid, impactul ținut */
@@ -8014,14 +8017,16 @@ function droneStep(dt){ if(!droneOn()||away('drone')||!C.hero||!C.dr_) return; c
 /* ===================== v0.197: PET DE SUPORT „LUMI, THE STAR OWL” (Marius: „pet de support dar să atace de la distanță”) =====================
    Al doilea pet: stă în SPATELE eroului, plutește și aruncă STAR ORB (#SP2 idle, #SP3 atac, #SP4 steaua) de la distanță.
    Se deblochează când petul principal ajunge la Lv.50. Damage = 55 % din damage-ul petului principal (urcă odată cu el) + PET DMG din Companion Gear. */
-const LUMI={sheet:'assets/sp_lumi.webp',nf:16,idle:8,atk:8,throwF:3,ar:233/200,h:.6,cd:2.6,mult:.55,unlock:10,
+const LUMI={sheet:'assets/sp_lumi.webp',nf:16,idle:8,atk:8,throwF:3,ar:233/200,h:.6,cd:2.6,mult:.3,unlock:10,healCd:8,shLv:100,   // v0.262: Lumi = suport (heal + RUNE SHIELD), steaua 55 % → 30 %
   star:'assets/fx_star.webp',fly:.42};
 const lumiOn=()=>petOn()&&(P_.pet.lv|0)>=LUMI.unlock;
+const lumiHealPct=()=>.03+.04*Math.min(1,Math.max(0,((P_.pet?P_.pet.lv|0:0)-LUMI.unlock)/(PET_MAX-LUMI.unlock)));   // 3 % → 7 % HP max
+const lumiShOn=()=>lumiOn()&&(P_.pet.lv|0)>=LUMI.shLv;
 /* v0.242 (Marius: „Lumi support pet să vină mai repede cu un mic tutorial”): Lumi la Pet Lv.10 (înainte 50) + ghid în 3 pași o dată (P_.tutLumi) */
 const LUMI_TUT=[
   {t:'NEW SUPPORT PET: LUMI',d:`Your pet reached <em>Lv.${LUMI.unlock}</em>! <em>Lumi, the Star Owl</em> now flies behind your hero and fights with you.`},
   {el:'psLumi',t:'MEET LUMI',d:'Tap <em>LUMI</em> on the <em>PETS</em> page anytime to see her skill.'},
-  {t:'STAR ORB',d:`Every <em>${LUMI.cd}s</em> Lumi throws a star: <em>${Math.round(LUMI.mult*100)}%</em> of your pet's damage. Level up your pet and get <em>PET DMG</em> from Companion Gear to make her stronger!`}];
+  {t:'STAR ORB',d:`Every <em>${LUMI.cd}s</em> Lumi throws a star: <em>${Math.round(LUMI.mult*100)}%</em> of your pet's damage, and every <em>${LUMI.healCd}s</em> she <em>heals</em> your hero (at Pet Lv.${LUMI.shLv} also a <em>RUNE SHIELD</em>). Level up your pet and get <em>PET DMG</em> from Companion Gear to make her stronger!`}];
 function lumiTut(boot){ if(P_.tutLumi||!lumiOn()) return; if(boot&&(P_.pet.lv|0)>=50){ P_.tutLumi=1; saveP(); return }
   if(tutEl||(typeof DG!=='undefined'&&DG)||(boot&&(!P_.tut||xOpen()||!wrapEl.hidden||switching))){ setTimeout(()=>lumiTut(boot),3000); return }
   lumiSync(); tutL=LUMI_TUT; tutK='tutLumi'; tutOpen() }
@@ -8048,7 +8053,10 @@ function lumiStep(dt){ if(!lumiOn()||!C.hero||(typeof away==='function'&&away('p
   if(Math.abs(lumiW.offsetHeight-lh)>1){ lumiW.style.height=lh.toFixed(1)+'px'; lumiW.style.width=(lh*LUMI.ar).toFixed(1)+'px' }
   if(L.ai!=null){ L.at+=dt; if(L.at>=.07){ L.at=0; L.ai++; if(L.ai===LUMI.throwF&&!L.thrown){ L.thrown=true; if(C.state==='fight') lumiStar() } if(L.ai>=LUMI.atk){ L.ai=null; L.i=0 } } if(L.ai!=null) lumiPos(LUMI.idle+L.ai) }
   if(L.ai==null){ L.t+=dt; if(L.t>=.1){ L.t=0; L.i=(L.i+1)%LUMI.idle; lumiPos(L.i) } }
-  if(C.state==='fight'){ L.cd-=dt; const front=alive()[0]; if(L.cd<=0&&L.ai==null&&front&&onStage(front)){ L.cd=LUMI.cd; L.ai=0; L.at=0; L.thrown=false; lumiPos(LUMI.idle) } }
+  if(C.state==='fight'){ L.cd-=dt; const front=alive()[0]; if(L.cd<=0&&L.ai==null&&front&&onStage(front)){ L.cd=LUMI.cd; L.ai=0; L.at=0; L.thrown=false; lumiPos(LUMI.idle) }
+    L.hc=(L.hc??3)-dt; if(L.hc<=0){ const lw=lumiW.offsetWidth; L.hc=opHeal(lumiHealPct(),(L.x||heroX())+lw*.1,lumiW.offsetTop+lumiW.offsetHeight*.45)?LUMI.healCd:1 }
+    if(lumiShOn()){ L.sc=(L.sc??6)-dt; if(L.sc<=0&&front&&onStage(front)){ L.sc=OP.shCd; opShield() } } }
+  if(C.opSh>0) C.opSh-=dt;
   const w=lumiW.offsetWidth, tx=heroX()-cellW()*.62; L.x=L.x==null?tx:L.x+(tx-L.x)*Math.min(1,dt*4); L.b+=dt;
   lumiW.style.transform=`translate3d(${(L.x-w*.5).toFixed(1)}px,${(Math.sin(L.b*2.6)*6).toFixed(1)}px,0)` }
 
@@ -8056,7 +8064,9 @@ function openLumi(){ const on=lumiOn(), lv=P_.pet?P_.pet.lv|0:0;
   openPanel(`<div class="sp-p"><div class="sp-h"><i class="sp-por"></i><div><b>LUMI</b><small>the Star Owl</small><em class="sp-badge">SUPPORT PET</em></div></div>
     <div class="sp-show"><i class="sp-owl"></i></div>
     <p class="sp-st ${on?'on':''}">${on?'<i class="i7 check"></i> Fights with you':`<i class="i7 lock"></i> Unlocks at <em>Pet Lv.${LUMI.unlock}</em> (now Lv.${lv})`}</p>
-    <div class="sp-sk"><i class="sp-ic star"></i><div><b>STAR ORB</b><p>Every ${LUMI.cd}s Lumi throws a star from behind the hero: <em>${Math.round(LUMI.mult*100)}%</em> of your pet's damage${petOn()?` (<em>${pctS(petAtkPct()*LUMI.mult)}</em> ATK)`:''}. Grows with your pet's level and with <em>PET DMG</em> from Companion Gear.</p></div></div></div>`,'spp') }
+    <div class="sp-sk"><i class="sp-ic star"></i><div><b>STAR ORB</b><p>Every ${LUMI.cd}s Lumi throws a star from behind the hero: <em>${Math.round(LUMI.mult*100)}%</em> of your pet's damage${petOn()?` (<em>${pctS(petAtkPct()*LUMI.mult)}</em> ATK)`:''}. Grows with your pet's level and with <em>PET DMG</em> from Companion Gear.</p></div></div>
+    <div class="sp-sk op-sk"><i class="op-ic" style="background-image:url(assets/ui/op/ic_heal.webp)"></i><div><b>HEAL LIGHT</b><p>Every <em>${LUMI.healCd}s</em> Lumi heals your hero for <em>${(lumiHealPct()*100).toFixed(1)}%</em> max HP (3% → 7% with your pet's level).</p></div></div>
+    <div class="sp-sk op-sk ${lumiShOn()?'':'lk'}"><i class="op-ic" style="background-image:url(assets/ui/op/ic_shield.webp)"></i><div><b>RUNE SHIELD</b><p>${lumiShOn()?`Every <em>${OP.shCd}s</em> your hero takes <em>-${OP.shRed*100}%</em> damage for <em>${OP.shT}s</em>.`:`Unlocks at <em>Pet Lv.${LUMI.shLv}</em>: every ${OP.shCd}s, -${OP.shRed*100}% damage for ${OP.shT}s.`}</p></div></div></div>`,'spp') }
 function openBlade(){ openPanel(`<div class="sp-p"><div class="sp-h"><i class="sp-ic blade big"></i><div><b>BLADE DASH</b><small>Drone skill · all forms</small></div></div>
     <p class="sp-tx">Every <em>${BLADE.cd}s</em> your drone dashes to the first enemy, cuts it for <em>${Math.round(BLADE.mult*100)}%</em> of the drone's damage${droneOn()?` (<em>${pctS(droneAtkPct()*BLADE.mult)}</em> ATK)`:''} and flies back. Grows with the drone's level and with <em>DRONE DMG</em> from Companion Gear.</p></div>`,'spp') }
 /* ===================== v0.259: TANCUL DRONEI (Marius, 3 dec: „un mini tanc care trage foarte tare și dă heal la erou cu o rază;
@@ -8064,7 +8074,8 @@ function openBlade(){ openPanel(`<div class="sp-p"><div class="sp-h"><i class="s
    Pozele #OP2-#OP10 (ChatGPT, făcute de Claude): assets/op_tank.webp (5 tancuri × 8 cadre de tragere), fx_opboom.webp (explozie 0-3, heal 4-7),
    fx_opproj.webp (obuz, rachetă, plasmă, laser-hit, scut 4-7), ui/op/ic_*.webp. Se deblochează la Drone Lv.20.
    Crește cu drona (fără upgrade separat). (Numele interne rămân OP / op…) */
-const OP={unlock:20,cd:4,healCd:8,shCd:12,shT:3,shRed:.3,mult:3,
+const OP={unlock:20,cd:4,bfCd:10,bfT:4,bf:[.10,.14,.18,.22,.25],bfCrit:.1,shCd:12,shT:3,shRed:.3,mult:3,
+  /* v0.262 (Marius: „tankul pe attack și buff, pet support pe heal”): tancul = lovitura + OVERCHARGE (+ATK erou, Titan și +CRIT); HEAL BEAM și RUNE SHIELD s-au mutat la Lumi. */
   /* v0.259 (Marius: „așa vreau și tancul” = ca Lumi, fără upgrade separat; „delete la resursa nouă”): tancul crește cu drona – damage = 3 × damage-ul dronei
      (nivelul dronei + DRONE DMG din Companion Gear), tanc nou la Drone Lv.20 / 50 / 90 / 130 / 170. Fără Iron Cores. */
   tiers:[{lv:20,tank:'CANNON TANK',w:'cannon',sk:'CANNON SHOT',heal:.03},{lv:50,tank:'LASER TANK',w:'laser',sk:'PIERCING LASER',heal:.04},
@@ -8074,14 +8085,14 @@ const OP={unlock:20,cd:4,healCd:8,shCd:12,shT:3,shRed:.3,mult:3,
 const opOn=()=>droneOn()&&(P_.drone.lv|0)>=OP.unlock&&!away('drone');
 const opTier=(lv=droneOn()?P_.drone.lv|0:0)=>{ let t=0; OP.tiers.forEach((T,i)=>{ if(lv>=T.lv) t=i }); return t };
 const opAtk=()=>droneAtkPct()*OP.mult*OP.tmul[opTier()];
-const opHealPct=()=>OP.tiers[opTier()].heal;
+const opBuffPct=()=>OP.bf[opTier()];
 
 const opTk=document.createElement('div'); opTk.className='optk'; opTk.setAttribute('aria-hidden','true');
 arena.appendChild(opTk);
 const opTkPos=i=>opTk.style.backgroundPosition=`${(i/7*100).toFixed(3)}% ${(opTier()/4*100).toFixed(3)}%`;
 function opSync(){ const on=opOn(); gameEl.classList.toggle('hasop',on); if(!on) return; const t=opTier();
   opTkPos(0);
-  if(!C.op) C.op={cd:1.2,hc:3,sc:6,ai:null,at:0,fired:false,hx:null} }
+  if(!C.op) C.op={cd:1.2,hc:2.5,sc:6,ai:null,at:0,fired:false,hx:null} }
 function opPlace(){ const ch=heroH(), hx=(C.run?C.op.hx:C.hx)??C.hx; if(!C.run) C.op.hx=C.hx;
   const th=ch*OP.th, tw=th*OP.tar, tx=Math.max(2,hx-cellW()*.42-tw);
   const k=`${ch.toFixed(1)}|${tx.toFixed(1)}`; if(C.op.k!==k){ C.op.k=k;
@@ -8109,27 +8120,32 @@ function opFire(){ const W=OP.tiers[opTier()].w, ts=opTgt(W==='titan'?3:W==='las
   else if(W==='rockets') ts.concat(ts,ts).slice(0,3).forEach((t,i)=>setTimeout(()=>{ if(!t.dead) opShell(1,t,.45,.75,.8) },i*90));
   else if(W==='plasma'){ const t=ts[0]; opShell(2,t,(t.rank==='boss'||t.rank==='mini')?1.725:1.15,.22,1.25) }
   else opLaser(ts,true) }
-function opHeal(){ const h=C.hero; if(!h||h.hp>=h.maxHp) return false; const o=C.op, a=Math.min(h.maxHp-h.hp,Math.round(h.maxHp*opHealPct())); if(a<=0) return false;
-  const sx=o.tx+o.tw*.16, sy=opTk.offsetTop+o.th*.14, ex=heroX(), ey=heroEl.offsetTop+heroH()*.45;
-  const b=document.createElement('div'); b.className='opheal'; const dx=ex-sx, dy=ey-sy, len=Math.hypot(dx,dy);
+function opBeam(sx,sy,cls){ const ex=heroX(), ey=heroEl.offsetTop+heroH()*.45; const b=document.createElement('div'); b.className='opheal'+(cls?' '+cls:''); const dx=ex-sx, dy=ey-sy, len=Math.hypot(dx,dy);
+  b.style.cssText=`left:${sx.toFixed(1)}px;top:${sy.toFixed(1)}px;width:${len.toFixed(1)}px;transform:rotate(${Math.atan2(dy,dx)}rad)`; arena.appendChild(b); setTimeout(()=>b.remove(),650) }
+/* heal (acum de la Lumi): pct din HP max, raza pleacă din (sx,sy) */
+function opHeal(pct,sx,sy){ const h=C.hero; if(!h||h.hp>=h.maxHp) return false; const a=Math.min(h.maxHp-h.hp,Math.round(h.maxHp*pct)); if(a<=0) return false;
+  const b=document.createElement('div'); b.className='opheal'; const ex=heroX(), ey=heroEl.offsetTop+heroH()*.45; const dx=ex-sx, dy=ey-sy, len=Math.hypot(dx,dy);
   b.style.cssText=`left:${sx.toFixed(1)}px;top:${sy.toFixed(1)}px;width:${len.toFixed(1)}px;transform:rotate(${Math.atan2(dy,dx)}rad)`; arena.appendChild(b); setTimeout(()=>b.remove(),650);
   setTimeout(()=>{ if(!C.hero) return; h.hp=Math.min(h.maxHp,h.hp+a); updateBars(); popup('+'+fmt(a),'heal',heroX()+16,arena.clientHeight-heroEl.offsetTop-heroH()*.2);
     opFx('healfx',heroX(),heroEl.offsetTop+heroH()*.55,heroH()*.8,heroH()*1.07,[4,5,6,7],80,.6) },260); return true }
+/* OVERCHARGE: tancul îi dă eroului +ATK (Titan și +CRIT) pentru OP.bfT secunde – raza albastră */
+function opBuff(){ const o=C.op, t=opTier(); C.ovc=OP.bfT; C.ovcA=OP.bf[t]; C.ovcC=t>=4?OP.bfCrit:0; opBeam(o.tx+o.tw*.5,opTk.offsetTop+o.th*.2,'buff');
+  setTimeout(()=>{ if(!C.hero) return; heroEl.classList.add('ovc'); popup(`OVERCHARGE +${Math.round(C.ovcA*100)}% ATK`,'rage',heroX(),arena.clientHeight-heroEl.offsetTop+10);
+    opFx('proj',heroX(),heroEl.offsetTop+heroH()*.5,heroH()*.6,heroH()*.8,[3],260,.7); sfxShield() },260) }
 function opShield(){ C.opSh=OP.shT; const s=heroH()*1.25; const el=opFx('shield',heroX(),heroEl.offsetTop+heroH()*.52,s*.75,s,[4,5,6,6,6,6,6,6,6,6,6,6,7],OP.shT*1000/13,.55); sfxShield() }
 function opStep(dt){ if(!opOn()||!C.hero){ if(gameEl.classList.contains('hasop')) gameEl.classList.remove('hasop'); return }
   if(!gameEl.classList.contains('hasop')||!C.op) opSync(); const o=C.op; opPlace();
-  if(C.opSh>0) C.opSh-=dt;
+  if(C.ovc>0){ C.ovc-=dt; if(C.ovc<=0){ C.ovc=0; heroEl.classList.remove('ovc') } }
   if(o.ai!=null){ o.at+=dt; if(o.at>=OP.fd){ o.at=0; o.ai++; if(o.ai===OP.fireF&&!o.fired){ o.fired=true; if(C.state==='fight') opFire() } if(o.ai>=8){ o.ai=null; opTkPos(0) } else opTkPos(o.ai) } }
   if(C.state==='fight'){ o.cd-=dt; o.hc-=dt; const front=alive()[0];
     if(o.cd<=0&&o.ai==null&&front&&onStage(front)){ o.cd=OP.cd; o.ai=0; o.at=0; o.fired=false; opTkPos(0) }
-    if(o.hc<=0){ o.hc=opHeal()?OP.healCd:1 }
-    if(opTier()>=4){ o.sc-=dt; if(o.sc<=0&&front&&onStage(front)){ o.sc=OP.shCd; opShield() } } } }
+    if(o.hc<=0&&front&&onStage(front)){ o.hc=OP.bfCd; opBuff() } } }
 
 /* ---------- deblocare + ghid ---------- */
 const OP_TUT=[
   {t:'NEW: BATTLE TANK',d:`Your drone reached <em>Lv.${OP.unlock}</em>! A <em>mini tank</em> now fights behind your hero.`},
-  {t:'THE TANK',d:`Every <em>${OP.cd}s</em> the tank fires a heavy shot, and every <em>${OP.healCd}s</em> it <em>heals</em> your hero with a green beam.`},
-  {t:'MAKE IT STRONGER',d:'It grows with your <em>drone</em>: level up the drone and get <em>DRONE DMG</em> from Companion Gear. At <em>Drone Lv.50, 90, 130, 170</em> it becomes a new tank with a new weapon (laser, rockets, plasma, twin lasers + shield).'}];
+  {t:'THE TANK',d:`Every <em>${OP.cd}s</em> the tank fires a heavy shot, and every <em>${OP.bfCd}s</em> its <em>OVERCHARGE</em> beam gives your hero <em>+ATK</em>.`},
+  {t:'MAKE IT STRONGER',d:'It grows with your <em>drone</em>: level up the drone and get <em>DRONE DMG</em> from Companion Gear. At <em>Drone Lv.50, 90, 130, 170</em> it becomes a new tank with a new weapon (laser, rockets, plasma, twin lasers + more crit).'}];
 function tryOpUnlock(){ if(P_.tutOp||!opOn()||gameEl.hidden) return;
   if(!wrapEl.hidden||C.lock||!cscreen.hidden||switching||tutEl||(typeof DG!=='undefined'&&DG)){ setTimeout(tryOpUnlock,2500); return }
   C.op=null; opSync(); sfxStart(); setTimeout(()=>{ if(tutEl) return; tutL=OP_TUT; tutK='tutOp'; tutOpen() },900) }
@@ -8141,21 +8157,21 @@ let _opPg=null;
 function openOutpost(){ const on=opOn(), dl=droneOn()?P_.drone.lv|0:0, first=wrapEl.hidden||!document.querySelector('.op-p');
   const t=opTier(), T=OP.tiers[t], nx=OP.tiers[t+1];
   const sk=[[T.w==='titan'?'laser':T.w,T.sk,{cannon:'A heavy shell',laser:'A laser that pierces <em>2</em> enemies',rockets:'A salvo of <em>3</em> rockets',plasma:'A plasma ball, <em>+50%</em> vs bosses',titan:'Twin lasers that pierce <em>3</em> enemies'}[T.w]+` every <em>${OP.cd}s</em>: <em>${Math.round(OP.mult*OP.tmul[t]*100)}%</em> of your drone's damage${droneOn()?` (<em>${pctS(opAtk())}</em> ATK)`:''}.`],
-    ['heal','HEAL BEAM',`Every <em>${OP.healCd}s</em> heals your hero for <em>${(opHealPct()*100).toFixed(1)}%</em> max HP.`],
-    ['shield','RUNE SHIELD',t>=4?`Every <em>${OP.shCd}s</em> your hero takes <em>-${OP.shRed*100}%</em> damage for <em>${OP.shT}s</em>.`:`Unlocks with the <em>TITAN TANK</em> (Drone Lv.${OP.tiers[4].lv}).`,t<4]];
+    ['plasma','OVERCHARGE',`Every <em>${OP.bfCd}s</em> a blue beam gives your hero <em>+${Math.round(opBuffPct()*100)}% ATK</em> for <em>${OP.bfT}s</em> (+10% → +25% with each tank).`],
+    ['laser','TITAN CORE',t>=4?`During OVERCHARGE your hero also gets <em>+${OP.bfCrit*100}% CRIT</em>.`:`Unlocks with the <em>TITAN TANK</em> (Drone Lv.${OP.tiers[4].lv}): <em>+${OP.bfCrit*100}% CRIT</em> during OVERCHARGE.`,t<4]];
   openPanel(`<div class="op-p">
     <h2><i class="op-h"></i>${T.tank}</h2>
     <div class="op-show">${opTankImg(t,'anim')}</div>
     <p class="sp-st ${on?'on':''}">${on?'<i class="i7 check"></i> Fights with you':`<i class="i7 lock"></i> Unlocks at <em>Drone Lv.${OP.unlock}</em> (now Lv.${dl})`}</p>
     <div class="op-tiers">${OP.tiers.map((X,i)=>`<span class="${on&&i<=t?'on':''} ${on&&i===t?'cur':''}">${opTankImg(i)}<small>${on&&i<=t?X.tank.replace(' TANK',''):'Lv.'+X.lv}</small></span>`).join('')}</div>
-    ${nx?`<p class="drg-tx">At <em>Drone Lv.${nx.lv}</em>: <b>${nx.tank}</b> (${nx.sk}${nx.w==='titan'?' + RUNE SHIELD':''}).</p>`:''}
+    ${nx?`<p class="drg-tx">At <em>Drone Lv.${nx.lv}</em>: <b>${nx.tank}</b> (${nx.sk}${nx.w==='titan'?' + TITAN CORE':''}).</p>`:''}
     ${sk.map(([ic_,n,d,lk])=>`<div class="sp-sk op-sk ${lk?'lk':''}"><i class="op-ic" style="background-image:url(assets/ui/op/ic_${ic_}.webp)"></i><div><b>${n}</b><p>${d}</p></div></div>`).join('')}
     <p class="drg-note">The tank grows with your <em>drone</em>: drone level and <em>DRONE DMG</em> from Companion Gear.</p></div>`,'drg opp');
   const p=document.querySelector('.op-p'); if(!p) return; if(first){ panel.scrollTop=0; requestAnimationFrame(()=>panel.scrollTop=0); setTimeout(()=>panel.scrollTop=0,60) }
   const tk=p.querySelector('.op-timg.anim'); let f=0; clearInterval(_opPg); _opPg=setInterval(()=>{ if(!document.body.contains(tk)){ clearInterval(_opPg); return } f=(f+1)%24; tk.style.backgroundPosition=`${((f<8?f:0)/7*100).toFixed(3)}% ${(t/4*100).toFixed(3)}%` },OP.fd*1000) }
 /* evoluția tancului când drona trece pragul (Drone Lv.50 / 90 / 130 / 170) */
 let _opT=null; setInterval(()=>{ if(!opOn()){ _opT=null; return } const t=opTier(); if(_opT!=null&&t>_opT){ const X=OP.tiers[t]; C.op&&(C.op.k=null); opSync();
-  evoFx({a:`<i class="evfx-op">${opTankImg(_opT)}</i>`,b:`<i class="evfx-op">${opTankImg(t)}</i>`,t:'TANK EVOLVED!',n:X.tank,s:`New weapon: <em>${X.sk}</em>${X.w==='titan'?' + <em>RUNE SHIELD</em>':''}`,c:'#7fd8ff'}) } _opT=t },1500);
+  evoFx({a:`<i class="evfx-op">${opTankImg(_opT)}</i>`,b:`<i class="evfx-op">${opTankImg(t)}</i>`,t:'TANK EVOLVED!',n:X.tank,s:`New weapon: <em>${X.sk}</em>${X.w==='titan'?' + <em>TITAN CORE</em>':''}`,c:'#7fd8ff'}) } _opT=t },1500);
 
 function tryDroneUnlock(){ if(droneOn()||gameEl.hidden||posOf(Math.max(P_.best||1,1)).ch<2) return;
   if(!wrapEl.hidden||C.lock||!cscreen.hidden||switching||!petOn()){ setTimeout(tryDroneUnlock,1700); return } droneUnlock() }

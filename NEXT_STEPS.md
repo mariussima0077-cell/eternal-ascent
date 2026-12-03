@@ -1,4 +1,4 @@
-## v0.240.0 (3 dec 2026) – RESOURCE DUNGEON: recompensa după MINĂ, nu după nivelul golemului (Discord, Sisyphus: „the mechanic is inversed”)
+## v0.241.0 (3 dec 2026) – RESOURCE DUNGEON: recompensa după MINĂ, nu după nivelul golemului (Discord, Sisyphus: „the mechanic is inversed”)
 - Înainte: nivelul L al golemului dădea L unități, Essence/Gears creșteau doar liniar cu mina → MINE 1 (golem Lv.27) dădea ~8× mai mult decât MINE 7 (golem Lv.6).
 - Acum `resLvGift`: `RES_U(L)` = 2,5 unități până la golem Lv.10, 0,75 după; XP/gold ×1,5 pe nivel de mină, Essence/Gears/Forge Dust ×1,4 (`M`). Ex.: mina 1 → Lv.27 ≈ 330 Essence; mina 7 → Lv.6 ≈ 850 Essence. Textul din DUNGEONS explică asta.
 - Testat pe 360 px, 0 erori. 🖼 Nu lipsesc poze.

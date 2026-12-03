@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.236.0';
+window.EA_VER='0.237.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.236.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -1699,6 +1700,7 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
   padding:5px 14px 5px 6px;border-radius:10px;border:1px solid var(--rc,#ffb82e);opacity:0;translate:-50% -14px;transition:opacity .25s,translate .3s cubic-bezier(.2,1.4,.4,1);
   background:linear-gradient(90deg,rgba(10,6,20,.92),rgba(30,16,40,.92));box-shadow:0 0 18px color-mix(in srgb,var(--rc,#ffb82e) 60%,transparent),inset 0 0 12px rgba(0,0,0,.6)}
 .dropnote.on{opacity:1;translate:-50% 0}
+.game.indg .dropnote{top:calc(var(--top) + var(--tabh) + 56px)}   /* v0.237: în dungeons nu mai acoperă butonul LEAVE */
 .dropnote .ibox{width:40px;height:40px;flex:none}
 .dropnote div{display:flex;flex-direction:column;line-height:1.1;white-space:nowrap}
 .dropnote b{font:900 12px var(--display);letter-spacing:.12em;color:var(--rc,#ffb82e);text-shadow:0 0 8px var(--rc,#ffb82e)}
@@ -7157,6 +7159,7 @@ function dgStart(kind){ if(kind==='spire'&&(P_.spire||0)>=SPIRE_MAX){ toast('You
   if(kind!=='spire'){ dgDay()[kind]++; }
   if(kind==='rush'&&(P_.rush||0)>=RUSH_MAX){ toast('Boss Rush complete: all 500 stages!'); return }
   DG={kind,ml:kind==='res'?resLv():kind==='comp'?cgLv():0,n:kind==='rush'?rushCp():0,floor:(P_.spire||0)+1,hp:null,earn:{xp:0,gold:0,stones:0,es:0,pe:0,gems:0,dg:0,ac:0},rl:1,rd:0,rt:0}; saveP();
+  try{ dgWarm(kind) }catch(e){}
   gameEl.classList.add('indg'); gameEl.classList.toggle('resdg',kind==='res'); gameEl.classList.toggle('incomp',kind==='comp'); resBarUI(); dgNext(true,true) }
 const SPIRE_MAX=500, RUSH_MAX=500;   // v53: Boss Rush ends at stage 500 (checkpoint every 10 stages)
 const RUSH_BOSSES=[{type:'lgolem',hp:5.2,atk:1.9,tag:'MOLTEN TITAN'},{type:'demon',hp:4.8,atk:2.1,tag:'MALZAREK, THE VOID LORD'},{type:'pirate',hp:5,atk:2,tag:'CAPTAIN DREADTIDE'}];
@@ -7208,7 +7211,7 @@ function dgNext(won,first){
   if(switching||!DG) return;
   if(!first){ if(!won) return dgEnd(false); dgCleared(); if(!DG) return }
   switching=true; veil.classList.add('on'); C.state='switch';
-  setTimeout(()=>{ if(!DG){ switching=false; return } const sp=dgSpec(); DG.kills=0; buildField(FIELDS.find(f=>f.id===sp.field));
+  setTimeout(()=>{ if(!DG){ switching=false; return } const sp=dgSpec(); DG.kills=0; if(!current||current.id!==sp.field) buildField(FIELDS.find(f=>f.id===sp.field));   /* v0.237: aceeași hartă → nu o mai reconstruim la fiecare stage */
     stageBar.classList.remove('story'); stageBar.classList.add('dgmode'); stageBar.style.setProperty('--heat',sp.list[0].rank==='boss'?'1':'.5'); stageBar.classList.toggle('boss',sp.list[0].rank==='boss');
     document.getElementById('stTitle').textContent=sp.label; stageBar.setAttribute('aria-label',sp.label);
     veil.classList.remove('on'); startBattle(0,0,sp); switching=false },first?600:700) }
@@ -7248,7 +7251,7 @@ function dgLoot(t){ const d=DG, ch=dgCh(), rank=t.rank||'normal'; if(d.sp) retur
   const E=d.earn; E.xp+=xp; E.gold+=gold; E.stones+=stones; E.es+=es; E.pe+=pe; E.dg=(E.dg||0)+dg; E.ac=(E.ac||0)+ac; saveP(); renderTop(true);
   const x=t.x+t.el.offsetWidth/2, y=arena.clientHeight-t.el.offsetTop-t.el.offsetHeight*.55;
   dropItems(t,d.kind==='spire'?(1+Math.floor((d.floor-1)/10)):ch,false) }
-function dgEnd(ok,left){ const d=DG; if(!d) return; if(d.sp) return sysEnd(d,ok,left); DG=null; C.state='switch'; gameEl.classList.remove('indg','resdg','incomp'); document.getElementById('tele').classList.remove('on');
+function dgEnd(ok,left){ const d=DG; if(!d) return; if(d.sp) return sysEnd(d,ok,left); DG=null; dgUnwarm(); C.state='switch'; gameEl.classList.remove('indg','resdg','incomp'); document.getElementById('tele').classList.remove('on');
   const ch=storyCh();
   if(d.kind==='comp'&&d.n>0&&(d.ml||1)>(P_.cgBest||0)&&d.n>=CG_WAVES) P_.cgBest=d.ml||1;
   if(d.kind==='rush'){ if(d.n>(P_.rush||0)) P_.rush=d.n }
@@ -9630,6 +9633,13 @@ function eaChSheets(ch){ const out=new Set(['assets/mon_goblin.webp','assets/mon
 function eaWarm(ch){ const want=new Set([...eaChSheets(ch),...eaChSheets(ch+1)]);
   want.forEach(u=>{ if(EA_PIN[u]) return; const im=new Image(); im.src=u; EA_PIN[u]=im; if(im.decode) im.decode().catch(()=>{}) });
   Object.keys(EA_PIN).forEach(u=>{ if(!want.has(u)) delete EA_PIN[u] }) }
+/* v0.237 (Marius: „la Boss Rush din stage în stage se sacadează”): foile monștrilor din dungeon (3840 px) nu erau decodate dinainte –
+   la fiecare stage nou (boss nou) telefonul decoda poza în mijlocul luptei. Acum, la intrare, toate foile dungeon-ului sunt decodate și ținute
+   în memorie cât durează run-ul (EA_DG), apoi eliberate la ieșire. */
+const EA_DG={}, DG_SHEETS={rush:()=>[...RUSH_BOSSES.map(b=>b.type),...RUSH_MIN],spire:()=>['goblin','crawler','sentinel','warden','archon'],res:()=>['golem']};
+function dgWarm(kind){ const f=DG_SHEETS[kind]; if(!f) return; f().forEach(t=>{ const T=ENEMY[t], u=T&&T.sheet; if(!u||EA_DG[u]) return;
+  const im=new Image(); im.decoding='async'; im.src=u; EA_DG[u]=im; if(im.decode) im.decode().catch(()=>{}) }) }
+function dgUnwarm(){ Object.keys(EA_DG).forEach(u=>delete EA_DG[u]) }
 let EA_LATER=[];
 function eaLoadList(all){ let keep; try{ keep=new Set(eaChSheets(posOf(Math.max(1,P_.battle||1)).ch)) }catch(e){ return all }
   const now=[]; EA_LATER=[]; all.forEach(u=>(/\/mon_[^/]+\.webp$/.test(u)&&!keep.has(u)?EA_LATER:now).push(u)); return now }

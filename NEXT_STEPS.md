@@ -1,3 +1,9 @@
+## v0.237.0 (3 dec 2026) – BOSS RUSH fără sacadare între stage-uri (Marius)
+- Cauza: foile monștrilor din dungeons (3840 px, ~1 MB fiecare) nu erau decodate dinainte (`eaWarm` ține doar capitolele din story) → la fiecare stage nou (alt boss) telefonul decoda poza în mijlocul luptei.
+- Acum: `dgWarm(kind)` la intrare decodează toate foile dungeon-ului (Rush: 3 boși + 3 minioni; Spire: goblin, crawler, sentinel, warden, archon; Resource: golem) și le ține în `EA_DG` cât durează run-ul; `dgUnwarm()` le eliberează la `dgEnd`.
+- `dgNext`: harta nu mai e reconstruită la fiecare stage dacă e aceeași (`current.id`).
+- Bannerul de drop în dungeons e mai jos (nu mai acoperă LEAVE).
+- Testat pe 360 px (Rush stage 1→2, CPU ×4), 0 erori. 🖼 Nu lipsesc poze.
 ## v0.236.0 (3 dec 2026) – COMPANION TRIAL: eroul atacă normal (Marius: „la compania dungeon eroul nu atacă… atacă normal”)
 - Scoase toate blocările `compMode()` (atac de bază, skill, Berserk, dragon/ultimate) și CSS-ul `.incomp` care ascundea bara ULT. Textele: „Your hero, pet and drone fight together”.
 - Trial-ul devine mai ușor (monștrii au tot HP ×0,34 / ATK ×0,5) – de reechilibrat dacă Marius vrea.

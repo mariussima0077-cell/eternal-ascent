@@ -4894,7 +4894,7 @@ function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
   popup(crit?dmg+'!':String(dmg),(src==='pet'?'pet ':src==='drone'?'drone ':src==='dot'?'dot ':'')+(crit?'crit':'')+(big?' ultdmg':''),gx+(src==='dot'?rnd(-14,14):0),top-10);
   if(src!=='dot'){ const fx=document.createElement('div');fx.className='slashfx'+(src==='pet'?' moon':src==='drone'?' arcane':'');fx.style.left=gx+'px';fx.style.top=(t.el.offsetTop+t.el.offsetHeight*.45)+'px';arena.appendChild(fx);setTimeout(()=>fx.remove(),300);
   sparks(gx-elW(t)*.12,t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45,crit?16:big?5:src?5:10,src==='pet'?'#7fc8ff':src==='drone'?'#c08cff':crit?'#ff6a1a':'#ffc860',crit);
-  t.el.classList.add('hit');setTimeout(()=>t.el.classList.remove('hit'),90); if(t.T.anim.hurt&&t.hp>0&&t.anim&&t.anim.n==='idle') t.anim={n:'hurt',i:0,t:0}; t.knock=src?(crit?14:9):(crit?20:13); t.hitT=.14; t.lean=Math.max(t.lean||0,(src?2.5:4)*(crit?1.6:1)*(t.el.classList.contains('bb')?.6:1)); if(crit&&src!=='pet'&&src!=='drone') microShake();
+  t.el.classList.add('hit');setTimeout(()=>t.el.classList.remove('hit'),90); if(t.T.anim.hurt&&t.hp>0&&t.anim&&t.anim.n==='idle') t.anim={n:'hurt',i:0,t:0}; { const kf=Math.min(1.45,Math.max(.75,.75+2.2*dmg/Math.max(1,t.max))); t.knock=(src?(crit?14:9):(crit?20:13))*kf } t.hitT=.14;   /* v0.265: reculul crește cu cât lovitura ia mai mult din viața monstrului */ t.lean=Math.max(t.lean||0,(src?2.5:4)*(crit?1.6:1)*(t.el.classList.contains('bb')?.6:1)); if(crit&&src!=='pet'&&src!=='drone') microShake();
   sfxHit(crit) }
   if(t.hp<=0 && t.T.rebirth && !t.reborn){ t.reborn=true; t.hp=Math.round(t.max*.5); t.bar.style.transform=`scaleX(.5)`;
     t.anim={n:t.T.anim.rebirth?'rebirth':'skill',i:0,t:0}; t.skillT=0; t.el.classList.add('reborn');   /* v0.159: cenușă → renaște (#67) */ setTimeout(()=>t.el.classList.remove('reborn'),1600);
@@ -5110,7 +5110,7 @@ function combatStep(dt){
     if(ultStacks()>=1 && !stunned && alive()[0].x<=slotX(0,alive()[0])+8) castDragon();   // dragonul vine doar când monstrul e în fața eroului
     else if(C.skc>=100 && !stunned && !(C.silence>0) && !(C.anim&&C.anim.name==='attack')) { castUlt(); if(C.ultT>0) return } }
   const busy=stunned || (C.anim && C.anim.name!=='idle');
-  const live=alive(), front=live[0];
+  const live=alive(), front=live[0]; C._mb=live.length<=3;   // v0.265: amestecul la monștri doar când sunt puțini (Boss Rush cu 6-7 monștri rămâne rapid)
   // hero walks toward the enemies until they are in sword reach
   let walking=false;
   if(C.state==='fight' && front && !busy){
@@ -5176,7 +5176,7 @@ function combatStep(dt){
           gAnim(g,'idle'); break } } }
     const fr=g.T.anim[g.anim.n].f[g.anim.i]||0;
     { const AM=g.T.anim[g.anim.n], ii=g.anim.i, nn=AM.f.length, jj=ii+1<nn?ii+1:(AM.loop?0:ii), fr2=AM.f[jj]||0, P=q=>g.T.grid?gridPos(q,g.T.grid.cols,g.T.grid.rows):`${g.T.frames>1?q*100/(g.T.frames-1):0}% 0`;   // v0.265 FLUID
-      const kk=g.anim.t/Math.max(.001,monDur(AM,ii,g.anim.n)); fxB(g.img,P(fr),P(fr2),AM.loop?kk:0) }
+      const kk=g.anim.t/Math.max(.001,monDur(AM,ii,g.anim.n)); const on=AM.loop&&(C._mb||g.rank==='boss'); const pa=P(fr); fxB(g.img,pa,on?P(fr2):pa,on?kk:0) }
     g.bob+=dt*(moving?(g.T.still?11:0):2.4);
     let by=moving?(g.T.still?-Math.abs(Math.sin(g.bob))*5:-Math.abs(Math.sin(g.bob*2.2))*1.5):Math.sin(g.bob)*1, lx=0, sq=1, sx=1;
     if(g.anim.n==='attack'||g.anim.n==='skill'||g.anim.n==='smash'){ const AA=g.T.anim[g.anim.n], n=g.anim.n, ii=g.anim.i, h=AA.hit!=null?AA.hit:Math.floor(AA.f.length/2), T=Math.max(0,h-2), f=Math.min(1,g.anim.t/monDur(AA,ii,n)), hv=n!=='attack'?1.4:1;
@@ -6651,15 +6651,15 @@ function dragonStream(getMouth){ const D=DSTREAM, el=document.createElement('div
 /* v0.265 FLUID FX (Marius: „de ce video poți face foarte fluid dar jocurile nu?”): cadrele lui Marius rămân aceleași, dar între două cadre
    se amestecă (crossfade pe un al doilea strat .fxnx) + mișcare calculată (curbe, easing, înclinare, respirație, recul). Totul pe requestAnimationFrame.
    POWER SAVE / calitate LOW (lowFx) = ca înainte, fără strat în plus. */
-function fxBlendInit(el){ if(lowFx()) return null; const o=document.createElement('i'); o.className='fxnx'; el.appendChild(o); el._nx=o; return o }
+function fxBlendInit(el){ if(lowFx()||S.motion===false) return null; const o=document.createElement('i'); o.className='fxnx'; el.appendChild(o); el._nx=o; return o }
 function fxBlend(el,a,b,k,cols,rows){ el.style.backgroundPosition=gridPos(a,cols,rows); const o=el._nx; if(!o) return;
   if(k<.03||a===b){ if(o._v){ o.style.opacity='0'; o._v=0 } return }
   if(o._b!==b){ o.style.backgroundPosition=gridPos(b,cols,rows); o._b=b } o.style.opacity=k.toFixed(2); o._v=1 }
 function fxB(el,pa,pb,k){   // v0.265: lovituri = tăietură curată (fără fantome), amestec doar pe bucle (idle/walk/zbor)
  if(!el) return; el.style.backgroundPosition=pa; let o=el._nx;   // v0.265: amestec generic (poziții deja calculate) – erou, monștri, pet, dronă, Lumi, tanc
   if(o===undefined){ if(lowFx()) return; o=el._nx=document.createElement('i'); o.className='fxnx'; if(getComputedStyle(el).position==='static') el.style.position='relative'; el.appendChild(o) }
-  if(!o) return; if(k<.03||pa===pb||lowFx()){ if(o._v){ o.style.opacity='0'; o._v=0 } return }
-  if(o._p!==pb){ o.style.backgroundPosition=pb; o._p=pb } o.style.opacity=k.toFixed(2); o._v=1 }
+  if(!o) return; if(k<.03||pa===pb||lowFx()||S.motion===false){ if(o._v){ o.style.opacity='0'; o._v=0 } return }
+  if(o._p!==pb){ o.style.backgroundPosition=pb; o._p=pb } const q=Math.round(k*8)/8; if(o._q!==q||!o._v){ o.style.opacity=q; o._q=q } o._v=1 }   // trepte de 1/8: mai puține scrieri de stil pe cadru
 const fxK=k=>{ k=Math.min(1,Math.max(0,(k-.3)/.7)); return k*k*(3-2*k) };   // cadrul stă clar ~30 % din timp, apoi se topește în următorul (păstrează „lovitura”)
 const eOutBack=(k,c=1.4)=>{ k=Math.min(1,Math.max(0,k)); return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2) };
 const eInOut=k=>{ k=Math.min(1,Math.max(0,k)); return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2 };

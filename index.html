@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.255.0';
+window.EA_VER='0.256.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.255.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5271,6 +5272,8 @@ function rfDot(){ const e=document.getElementById('rfDot'); if(e) e.hidden=!(rfI
 .rf-rw{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
 .rf-rw div{display:flex;justify-content:space-between;gap:6px;padding:7px 10px;border-radius:9px;background:rgba(0,0,0,.35);border:1px solid rgba(201,138,58,.45);font:800 12px/1 var(--display);color:#e8d8b8}
 .rf-rw div b{color:#ffd36a}
+.rf-rw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.rf-rw div.rw-i{align-items:center;padding:5px 7px 5px 4px;gap:4px;font-size:11px}.rf-rw .rw-i span{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rf-rw .rw-i b{flex:none}
+.rw-ic{flex:none;width:22px;height:22px;background:center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}.rw-ic.rw-rd{filter:hue-rotate(235deg) saturate(1.3) drop-shadow(0 1px 2px rgba(0,0,0,.8))}
 .rf-btn{margin-top:8px;width:100%;padding:13px 0;border:0;border-radius:12px;cursor:pointer;font:900 18px/1 var(--display);letter-spacing:.1em;color:#2a1000;background:linear-gradient(180deg,#fff3a0,#ffb21a 55%,#d8730a);box-shadow:0 4px 0 #6b3a00,0 0 18px rgba(255,170,40,.5)}
 .rf-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #6b3a00}
 .rf-btn.rf-off{filter:grayscale(1) brightness(.6);pointer-events:none}
@@ -5294,7 +5297,7 @@ function rfDot(){ const e=document.getElementById('rfDot'); if(e) e.hidden=!(rfI
 @keyframes rfaura{to{transform:scale(1.12);opacity:.5}}
 /* v0.226 (#RF7): ferestrele Rune Forge / Relics = poza lui Marius (assets/ui/rf/rf_win.webp 1024x1536), nine-slice 215/100/150/100; titlul stă în placa de sus */
 .rf-card,.rl-pg{background:none!important;box-shadow:none!important;border:solid transparent;border-width:68px 30px 46px;border-image:url(assets/ui/rf/rf_win.webp) 215 100 150 100 fill stretch;padding:4px 10px 8px!important;filter:drop-shadow(0 10px 24px rgba(0,0,0,.75))}
-.rf-card h2,.rl-pg h2{margin:-55px 0 22px!important;font-size:24px!important;line-height:34px!important}
+.rf-card h2,.rl-pg h2{margin:-47px 0 14px!important;font-size:22px!important;line-height:34px!important;letter-spacing:.06em!important;white-space:nowrap}   /* v0.256: coborât sub nestemata plăcii (o tăia pe telefon) */
 .rf-card .rf-x,.rl-pg .rf-x{top:-60px!important;right:-2px!important;width:30px;height:30px;font-size:14px}
 .rf-card .rf-q{right:auto!important;left:-2px!important}
 .rl-pg{overflow:visible!important;max-height:none!important;margin:64px 0 24px;flex:none}
@@ -5497,6 +5500,9 @@ function rfFx(f){ const cx=(f.x+.5)/RF_N*100, cy=(f.y+.5)/RF_N*100;
     const v=document.createElement('i'); v.className='rf-db'; v.style.cssText=`left:${cx-50}%;top:${50-H/2}%;width:100%;height:${H}%;rotate:90deg`; RF.fx.appendChild(v);
     setTimeout(()=>{ h.remove(); v.remove() },620) } }
 /* ---------- rewards ---------- */
+/* v0.256: iconițele recompenselor (Rune Forge + Egg Merge) – pozele existente ale jocului; Relic Dust = punga de praf colorată mov (deosebită de Forge Dust) */
+const RW_IC={dust:'assets/ui/cg/cgi_dust.webp',gold:'assets/ui/hero/hi_gold.webp',stones:'assets/ui/hero/hi_promo.webp',pe:'assets/ui/ic_pet.webp',dg:'assets/ui/ic_gear.webp',dem:'assets/ui/sp/sp_ember.webp'};
+const rwRow=(n,v,ic,cl)=>v?`<div class="rw-i">${ic?`<i class="rw-ic ${cl||''}" style="background-image:url(${ic})"></i>`:''}<span>${n}</span><b>+${fmt(v)}</b></div>`:'';
 function rfRewards(sc){ const ch=Math.max(1,posOf(Math.max(P_.best||1,1)).ch), u=sc/1700;   // v0.230: scaled for 20 moves
   const rw={dust:Math.min(60,Math.floor(sc/80)), gold:Math.round(400*incOf(ch-1)*u*goldMul()), stones:Math.round(Math.min(4,u)*3*Math.pow(1.3,ch-1))};
   if(petOn()) rw.pe=Math.min(30,Math.floor(sc/480)); if(droneOn()) rw.dg=Math.min(30,Math.floor(sc/480));
@@ -5504,9 +5510,9 @@ function rfRewards(sc){ const ch=Math.max(1,posOf(Math.max(P_.best||1,1)).ch), u
 function rfResult(){ const sc=RF.score, r=rfInit(), nb=sc>(r.best|0); r.best=Math.max(r.best|0,sc); r.bd=Math.max(r.bd|0,sc);
   const rw=rfRewards(sc); P_.rdust=(P_.rdust|0)+rw.dust; P_.gold+=rw.gold; P_.stones=(P_.stones||0)+rw.stones; if(rw.pe) P_.pe=(P_.pe||0)+rw.pe; if(rw.dg) P_.dg=(P_.dg||0)+rw.dg; if(rw.dem) P_.dem=(P_.dem|0)+rw.dem;
   saveP(); renderTop(true); try{ drgDots() }catch(e){} rfDot(); setTimeout(()=>{ try{ lbSub(true) }catch(e){} },300);   // v0.228: scorul merge în ranking
-  const row=(n,v)=>v?`<div>${n}<b>+${fmt(v)}</b></div>`:'';
+  const row=rwRow;   // v0.256 (Marius: „ar trebui să apară icoanele de la rewards”)
   rfEl.innerHTML=`<div class="rf-card"><h2>RUNE FORGE</h2><div class="rf-lbl">SCORE</div><div class="rf-big">${fmt(sc)}</div>${nb?'<span class="rf-nb">NEW BEST!</span>':`<p>Best: <em>${fmt(r.best)}</em></p>`}
-    <div class="rf-rw">${row('RELIC DUST',rw.dust)}${row('GOLD',rw.gold)}${row('PROMO STONES',rw.stones)}${row('PET ESSENCE',rw.pe)}${row('DRONE PARTS',rw.dg)}${row('DRAGON EMBERS',rw.dem)}</div>
+    <div class="rf-rw">${row('RELIC DUST',rw.dust,RW_IC.dust,'rw-rd')}${row('GOLD',rw.gold,RW_IC.gold)}${row('PROMO STONES',rw.stones,RW_IC.stones)}${row('PET ESSENCE',rw.pe,RW_IC.pe)}${row('DRONE PARTS',rw.dg,RW_IC.dg)}${row('DRAGON EMBERS',rw.dem,RW_IC.dem)}</div>
     <p style="font-size:11px;opacity:.75">Summon relics with Relic Dust at the altar (RELICS). Your best score goes to the RANKING.</p>
     <button class="rf-btn ${r.t>0?'':'rf-off'}" id="rfAgain">${r.t>0?`PLAY AGAIN (${r.t})`:'NO TRIES LEFT'}</button><button class="rf-btn rf-dk" id="rfBack">CLOSE</button></div>`;
   rfTone(523,.15,'triangle',.12,1); setTimeout(()=>rfTone(659,.15,'triangle',.12,1),140); setTimeout(()=>rfTone(784,.3,'triangle',.14,1.01),280);
@@ -10178,10 +10184,10 @@ function egEnd(){ EG.on=false; const sc=EG.score, e=egInit(), nb=sc>(e.best|0); 
   egBig('NEST FULL!','#ff5a3a'); rfBoom(.4,700);
   const B=EG.b.slice().sort((a,b)=>a.y-b.y); B.forEach((o,i)=>setTimeout(()=>{ if(EG) egBurst(o.x,o.y,o.r*2.2,EGG_T[o.k].c) },120+i*40));
   setTimeout(()=>egResult(sc,nb,rw),700+B.length*40) }
-function egResult(sc,nb,rw){ const e=egInit(), row=(n,v,ic)=>v?`<div>${ic?`<i class="eg-ic" style="background-image:url(${ic})"></i>`:''}${n}<b>+${fmt(v)}</b></div>`:'';
+function egResult(sc,nb,rw){ const e=egInit(), row=rwRow;
   egEl.innerHTML=`<div class="rf-card eg-card"><h2>EGG MERGE</h2><div class="rf-lbl">SCORE</div><div class="rf-big">${fmt(sc)}</div>${nb?'<span class="rf-nb">NEW BEST!</span>':`<p>Best: <em>${fmt(e.best)}</em></p>`}
     ${EG&&EG.hatch?`<p class="eg-h">🐉 Dragons hatched: <em>${EG.hatch}</em></p>`:''}
-    <div class="rf-rw">${row('WYRM SHARDS',rw.wyrm,WYRM_IMG)}${row('GOLD',rw.gold)}${row('PROMO STONES',rw.stones)}${row('DRAGON EMBERS',rw.dem)}</div>
+    <div class="rf-rw">${row('WYRM SHARDS',rw.wyrm,WYRM_IMG)}${row('GOLD',rw.gold,RW_IC.gold)}${row('PROMO STONES',rw.stones,RW_IC.stones)}${row('DRAGON EMBERS',rw.dem,RW_IC.dem)}</div>
     <p style="font-size:11px;opacity:.75">Wyrm Shards: <em>${fmt(P_.wyrm|0)}</em> – spend them to <em>PROMOTE</em> your dragon.</p>
     <button class="rf-btn ${e.t>0?'':'rf-off'}" id="egAgain">${e.t>0?`PLAY AGAIN (${e.t})`:'NO TICKETS LEFT'}</button><button class="rf-btn rf-dk" id="egBack">CLOSE</button></div>`;
   rfTone(523,.15,'triangle',.12,1); setTimeout(()=>rfTone(659,.15,'triangle',.12,1),140); setTimeout(()=>rfTone(784,.3,'triangle',.14,1.01),280);

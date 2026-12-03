@@ -1,3 +1,7 @@
+## v0.250.0 (3 dec 2026) – EGG MERGE: AUTO ×2 (Marius: „mod automat ×2 în caz că cineva nu vrea manual”)
+- Buton AUTO ×2 sub BEST (`#egAuto`, ținut minte în `P_.egg.auto`): ouăle cad singure, fizica merge de 2 ori pe cadru. `egBotX()` alege locul: ou la fel dedesubt (+), ou la fel lângă (+), cel mai jos, nu acoperi ouă mai mici cu unul mare, evită linia roșie. Pas nou în ghid.
+- Test: AUTO a făcut ~21k scor în ~100 s → gold-ul din Egg Merge plafonat la scor 10k (`u` max 5, la fel ca Promotion Stones). Wyrm Shards erau deja max 15 (+3 / hatch), Embers max 2.
+- 0 erori. 🖼 Nu lipsesc poze. ⏭ Urmează: ACHIEVEMENTS (titluri animate + rame de avatar), Marius: „începe”.
 ## v0.249.0 (3 dec 2026) – CADRUL EROULUI de sus completat (Marius: „la cadrul de erou parcă lipsesc chestii”)
 - Iconița fulger (`ui199/bolt.webp`) lângă POWER; bara de XP sub nivel (`#tbXp`, `tbXp()` în `renderTop`) – mov, devine aurie și pulsează când poți face LEVEL UP, plină aurie la nivel maxim.
 - Loc pregătit pentru TITLU (`#tbTitle`, `P_.title` + `TITLES` – încă nu există; vine cu achievements), în mijlocul cadrului, rândul 2.

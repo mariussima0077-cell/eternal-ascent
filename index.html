@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.249.0';
+window.EA_VER='0.250.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.249.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -9967,12 +9968,13 @@ let EG=null;
 const EGG_TUT=[
   {t:'EGG MERGE',d:'Tap or drag to aim, release to <em>drop</em> an egg into the nest. Two <em>same</em> eggs touching <em>merge</em> into a bigger one!'},
   {el:'egNext',t:'NEXT EGG',d:'This is the egg that comes after. Plan where it goes.'},
+  {el:'egAuto',t:'AUTO ×2',d:'Don\'t want to play by hand? Turn on <em>AUTO ×2</em>: the eggs drop by themselves, twice as fast. Tap it again to play yourself.'},
   {el:'egLine',t:'DANGER LINE',d:'If an egg stays above the <em>red line</em>, the round ends. Merge fast to make room!'},
   {t:'DRAGON EGG',d:'Two <em>Dragon Eggs</em> = <em>HATCH!</em> Bigger eggs give more <em>Wyrm Shards</em> – you need them to <em>PROMOTE</em> your dragon.'}];
 function egTut(force){ if(!force&&P_.tutEg) return; if(tutEl) return; tutL=EGG_TUT; tutK='tutEg'; tutOpen() }
 function openEgg(){ egInit(); xShow(egEl); egMenu() }
 function egClose(){ if(EG&&EG.on) return; EG=null; xHide(egEl); egDot() }
-function egRewards(sc,hatch){ const ch=Math.max(1,posOf(Math.max(P_.best||1,1)).ch), u=sc/2000;
+function egRewards(sc,hatch){ const ch=Math.max(1,posOf(Math.max(P_.best||1,1)).ch), u=Math.min(5,sc/2000);   // v0.250: plafon la 10k scor (AUTO face scoruri mari)
   return {wyrm:Math.min(15,Math.floor(sc/400))+3*(hatch|0), gold:Math.round(300*incOf(ch-1)*u*goldMul()), stones:Math.round(Math.min(3,u)*2*Math.pow(1.3,ch-1)), dem:sc>=5000?2:sc>=3000?1:0} }
 function egMenu(){ const e=egInit();
   egEl.innerHTML=`<div class="rf-card eg-card"><button class="rf-x" id="egX" aria-label="Close" style="right:8px;top:8px">✕</button><button class="rf-x rf-q" id="egQ" aria-label="How it works">?</button><h2>EGG MERGE</h2>
@@ -9990,24 +9992,39 @@ function egMenu(){ const e=egInit();
 function egStart(){ const e=egInit(); if(e.t<=0) return; e.t--; e.plays=(e.plays|0)+1; saveP(); egDot();
   egEl.innerHTML=`<div class="eg-top"><div><div class="rf-lbl">SCORE</div><div class="rf-sc" id="egSc">0</div></div><div class="eg-nx" id="egNext"><div class="rf-lbl">NEXT</div><i id="egNi"></i></div>
     <div class="eg-bst"><div class="rf-lbl">BEST</div><b>${fmt(e.best|0)}</b></div></div>
+    <button class="eg-auto ${e.auto?'on':''}" id="egAuto" aria-pressed="${!!e.auto}"><i></i>AUTO ×2</button>
     <div class="eg-wrap" id="egWrap"><i class="eg-nest"></i><canvas id="egCv"></canvas><i class="eg-line" id="egLine"></i><div class="eg-fx" id="egFx"></div></div>`;
   const wrap=egEl.querySelector('#egWrap'), cv=egEl.querySelector('#egCv'), dpr=Math.min(2,devicePixelRatio||1);
   const r=wrap.getBoundingClientRect(); /* interiorul cuibului (poza #EG3, măsurat): x 176-848 din 1024, y 250-1282 din 1536 */
   const W=r.width*672/1024, H=r.height*(1282-250)/1536; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); cv.style.width=W+'px'; cv.style.height=H+'px';
   EG={on:true,wrap,cv,ctx:cv.getContext('2d'),dpr,W,H,b:[],score:0,cur:egRnd(),nxt:egRnd(),aim:W/2,drop:0,line:H*.16,over:0,cmb:0,cmbT:0,hatch:0,best:k=>0,maxK:0,t0:performance.now(),last:performance.now(),id:0,fx:egEl.querySelector('#egFx'),shake:0};
+  EG.auto=!!e.auto; egEl.querySelector('#egAuto').onclick=ev=>{ ev.stopPropagation(); sfxClick(); EG.auto=!EG.auto; egInit().auto=EG.auto; saveP(); const b=egEl.querySelector('#egAuto'); b.classList.toggle('on',EG.auto); b.setAttribute('aria-pressed',EG.auto) };
   EG.ctx.scale(dpr,dpr); egEl.querySelector('#egLine').style.top=`calc(${250/1536*100}% + ${EG.line}px)`;
   egNext(); egInput(); requestAnimationFrame(egTick); setTimeout(()=>egTut(),400) }
 function egRnd(){ return wpick(EGG_SPAWN) }
+/* v0.250 (Marius: „mod automat ×2 pentru cine nu vrea manual”): AUTO alege singur locul – caută un ou la fel pe care să cadă, altfel locul cel mai jos; evită linia roșie */
+function egBotX(){ const k=EG.cur, r=egRad(k), W=EG.W, H=EG.H, N=22; let best=W/2, bs=-1e9;
+  for(let i=0;i<N;i++){ const x=r+(W-2*r)*i/(N-1); let y=H-r, hit=null;
+    for(const o of EG.b){ if(o.dead) continue; const dx=Math.abs(o.x-x), rs=o.r+r; if(dx>=rs) continue; const yc=o.y-Math.sqrt(rs*rs-dx*dx); if(yc<y){ y=yc; hit=o } }
+    let s=y; if(hit&&hit.k===k) s+=H*1.2;
+    for(const o of EG.b){ if(o!==hit&&o.k===k&&Math.hypot(o.x-x,o.y-y)<(o.r+r)*1.25) s+=H*.5 }
+    if(hit&&hit.k<k) s-=H*.12*(k-hit.k);   // nu acoperi ouăle mici cu unul mare
+    if(y-r<EG.line+H*.1) s-=H*3;
+    s+=Math.random()*H*.03; if(s>bs){ bs=s; best=x } }
+  return best }
 function egRad(k){ return EG.W*EGG_R[k] }
 function egNext(){ const n=egEl.querySelector('#egNi'); if(n){ n.style.backgroundImage=`url(${EGG_IMG(EG.nxt)})`; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop') } }
 function egInput(){ const cv=EG.cv; const pos=ev=>{ const r=cv.getBoundingClientRect(); return Math.max(0,Math.min(EG.W,(ev.clientX-r.left))) };
-  egEl.onpointerdown=ev=>{ if(!EG||!EG.on||tutEl) return; if(ev.target.closest('.eg-top')) return; EG.drag=true; EG.aim=pos(ev) };
+  egEl.onpointerdown=ev=>{ if(!EG||!EG.on||tutEl||EG.auto) return; if(ev.target.closest('.eg-top')||ev.target.closest('.eg-auto')) return; EG.drag=true; EG.aim=pos(ev) };
   egEl.onpointermove=ev=>{ if(EG&&EG.drag) EG.aim=pos(ev) };
   egEl.onpointerup=ev=>{ if(!EG||!EG.drag) return; EG.drag=false; EG.aim=pos(ev); egDrop() } }
 function egDrop(){ if(!EG.on||EG.drop>0) return; const k=EG.cur, rr=egRad(k), x=Math.max(rr,Math.min(EG.W-rr,EG.aim));
   EG.b.push({id:++EG.id,k,x,y:rr+2,px:x,py:rr+1,r:rr,a:0,va:0,sq:0,born:performance.now(),land:false,pop:0});
   EG.cur=EG.nxt; EG.nxt=egRnd(); egNext(); EG.drop=.45; rfTone(330,.08,'triangle',.08,.7) }
-function egTick(now){ if(!EG||!EG.on) return; const dt=Math.min(.033,(now-EG.last)/1000); EG.last=now; EG.drop=Math.max(0,EG.drop-dt);
+function egTick(now){ if(!EG||!EG.on) return; const dt=Math.min(.033,(now-EG.last)/1000); EG.last=now;
+  const SP=EG.auto?2:1; EG.drop=Math.max(0,EG.drop-dt*SP);   // v0.250: AUTO ×2 = de 2 ori fizica pe cadru
+  if(EG.auto&&EG.drop<=0&&!tutEl){ EG.aim=egBotX(); egDrop() }
+  for(let sp=0;sp<SP;sp++){
   const SUB=4, h=dt/SUB, g=EG.H*2.6;
   for(let s=0;s<SUB;s++){
     const VM=EG.H*.012; for(const o of EG.b){ let vx=(o.x-o.px)*.995, vy=(o.y-o.py)*.995; vx=Math.max(-VM,Math.min(VM,vx)); vy=Math.max(-VM,Math.min(VM*1.6,vy)); if(vy<-VM*.35) vy=-VM*.35; o.px=o.x; o.py=o.y; o.x+=vx; o.y+=vy+g*h*h }   // viteza limitată: unirile nu mai „aruncă” ouăle în sus
@@ -10024,9 +10041,10 @@ function egTick(now){ if(!EG||!EG.on) return; const dt=Math.min(.033,(now-EG.las
   /* unirile */
   for(const a of EG.b){ if(a.dead||!a.m) continue; const c=a.m; if(c.dead){ a.m=null; continue } egMerge(a,c) }
   EG.b=EG.b.filter(o=>!o.dead);
+  }
   for(const o of EG.b){ o.a+=(o.x-o.px)/o.r; o.sq=Math.max(0,o.sq-dt*4); o.pop=Math.max(0,o.pop-dt*3.5) }
   /* linia roșie */
-  const hi=EG.b.some(o=>o.land&&now-o.born>900&&o.y-o.r<EG.line); EG.over=hi?EG.over+dt:Math.max(0,EG.over-dt*2);
+  const hi=EG.b.some(o=>o.land&&now-o.born>900/SP&&o.y-o.r<EG.line); EG.over=hi?EG.over+dt*SP:Math.max(0,EG.over-dt*2*SP);
   const ln=egEl.querySelector('#egLine'); if(ln) ln.classList.toggle('warn',EG.over>0||EG.b.some(o=>o.land&&o.y-o.r<EG.line+EG.H*.08));
   if(EG.over>1.5) return egEnd();
   if(EG.cmbT>0){ EG.cmbT-=dt; if(EG.cmbT<=0) EG.cmb=0 }
@@ -10084,6 +10102,10 @@ function egResult(sc,nb,rw){ const e=egInit(), row=(n,v,ic)=>v?`<div>${ic?`<i cl
 @keyframes egBob{50%{transform:translateY(-4px)}}
 .eg-top{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(94vw,420px);gap:8px}
 .eg-top>div:first-child{text-align:left}.eg-bst{text-align:right}.eg-bst b{font:900 18px/1 var(--display);color:#ffd36a}
+.eg-auto{position:relative;z-index:3;align-self:flex-end;margin:-2px max(3vw,calc(50% - 210px)) 2px 0;display:flex;align-items:center;gap:6px;padding:6px 12px;border:0;border-radius:99px;cursor:pointer;font:900 12px/1 var(--display);letter-spacing:.08em;color:#ffe9b0;background:linear-gradient(180deg,#4a2060,#22082e);box-shadow:0 0 0 1.5px #c98a3a,0 3px 0 #0a0210}
+.eg-auto i{width:10px;height:10px;border-radius:50%;background:#5a4a3a;box-shadow:inset 0 1px 2px #000}
+.eg-auto.on{color:#2a1000;background:linear-gradient(180deg,#fff3a0,#ffb21a 55%,#d8730a);box-shadow:0 0 0 1.5px #fff3a0,0 3px 0 #6b3a00,0 0 14px rgba(255,170,40,.6)}
+.eg-auto.on i{background:#3fe07a;box-shadow:0 0 6px #3fe07a;animation:egAutoP .8s ease-in-out infinite alternate}@keyframes egAutoP{to{opacity:.4}}
 .eg-nx{display:flex;flex-direction:column;align-items:center;padding:4px 10px;border-radius:12px;background:rgba(0,0,0,.45);border:1px solid rgba(201,138,58,.5)}
 .eg-nx i{width:38px;height:38px;background:center/contain no-repeat}.eg-nx i.pop{animation:egPop .35s cubic-bezier(.2,1.7,.4,1)}
 @keyframes egPop{from{transform:scale(.3)}}

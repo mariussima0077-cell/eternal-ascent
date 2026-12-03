@@ -1293,7 +1293,7 @@ body.calm .ann-title,body.calm .ann-open{animation:none!important}
 .lumiw{position:absolute;left:0;bottom:calc(var(--ground) + var(--cellh) * .98);z-index:60;pointer-events:none;will-change:transform;display:none}.game.haslumi .lumiw{display:block}
 .lumiw .limg{position:absolute;inset:0;background:url(assets/sp_lumi.webp) 0 0/1600% 100% no-repeat}
 .starorb{position:absolute;z-index:63;pointer-events:none;background:url(assets/fx_star.webp) 0 0/400% 200% no-repeat;mix-blend-mode:screen}
-/* v0.257 OUTPOST: baza dronei + mini-tancul (stânga jos, în spatele eroului). Cu baza, eroul și monștrii stau puțin mai sus (--ground + .15 cellh). */
+/* v0.259 OUTPOST: baza dronei + mini-tancul (stânga jos, în spatele eroului). Cu baza, eroul și monștrii stau puțin mai sus (--ground + .15 cellh). */
 .game.hasop .arena{--ground:calc(env(safe-area-inset-bottom,0px) + 15dvh + var(--cellh) * .15)}
 .opw,.optk{position:absolute;left:0;pointer-events:none;display:none;will-change:transform;background-repeat:no-repeat}
 .game.hasop .opw,.game.hasop .optk{display:block}
@@ -1319,10 +1319,10 @@ body.lowfx .opbeam,body.lowfx .opheal{box-shadow:none}
 .op-show .op-bimg{left:4%;bottom:6%;height:86%;aspect-ratio:282/300}
 .op-show .op-timg{left:44%;bottom:5%;height:56%;aspect-ratio:253/220}
 .op-tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0}
-.op-tiers span{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;filter:grayscale(1) brightness(.55)}
+.op-tiers span{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;filter:grayscale(1) brightness(.55)}
 .op-tiers span.on{filter:none}.op-tiers span.cur .op-bimg{filter:drop-shadow(0 0 6px #7fd8ff)}
 .op-tiers .op-bimg{position:relative;width:100%;aspect-ratio:282/300}
-.op-tiers small{font:800 9px var(--display);color:#cfc4e8;letter-spacing:.02em}
+.op-tiers small{font:800 7.5px var(--display);color:#cfc4e8;letter-spacing:0;white-space:nowrap;max-width:100%;overflow:hidden}
 .op-sk{display:flex;gap:10px;align-items:center;text-align:left;margin:6px 0;padding:6px 8px;border-radius:10px}
 .op-sk.lk{opacity:.5}.op-sk b{font:900 13px var(--display);color:#fff3cf;letter-spacing:.06em}.op-sk p{margin:2px 0 0;font:600 12px/1.35 var(--display);color:#d9d0ee}.op-sk em{font-style:normal;color:#ffd36a}
 .op-ic{flex:none;width:44px;height:44px;background:center/contain no-repeat}
@@ -3588,9 +3588,9 @@ button:active,.hit3:active,[role=button]:active{scale:.94}
 .pgpop{animation:pgPop .26s cubic-bezier(.2,.8,.3,1)}
 @keyframes pgFade{from{opacity:0}}
 .pgghost{pointer-events:none!important;animation:pgOut .2s ease-in forwards!important}
-.pgghost *{animation:none!important;transition:none!important}   /* v0.257: copia nu-și mai repornește animațiile proprii (altfel pagina „reintra” la închidere) */
+.pgghost *{animation:none!important;transition:none!important}   /* v0.259: copia nu-și mai repornește animațiile proprii (altfel pagina „reintra” la închidere) */
 @keyframes pgOut{to{opacity:0;scale:.96}}
-@keyframes pgPop{0%{scale:.94;translate:0 12px}100%{scale:1;translate:0 0}}   /* v0.257: fără opacitate aici – doar pagina întreagă se aprinde o dată (înainte: fundalul apoi conținutul = „apare de 2 ori”) */
+@keyframes pgPop{0%{scale:.94;translate:0 12px}100%{scale:1;translate:0 0}}   /* v0.259: fără opacitate aici – doar pagina întreagă se aprinde o dată (înainte: fundalul apoi conținutul = „apare de 2 ori”) */
 /* v0.255: o lumină aurie trece o dată pe diagonală peste pagina nouă (ca la jocurile mari) */
 .pgsweep{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden}
 .pgsweep::before{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:45%;rotate:18deg;
@@ -4907,7 +4907,7 @@ function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
 function loot(t){
   try{ achKill(t) }catch(e){}   // v0.251: ACHIEVEMENTS
   drgDrop(t);   // v0.197: Dragon Embers din boși
-  try{ opDrop(t) }catch(e){}   // v0.257: Iron Cores (OUTPOST)
+  try{ opDrop(t) }catch(e){}   // v0.259: Iron Cores (OUTPOST)
   if(DG) return dgLoot(t);
   const {ch,st,len}=posOf(battle), CHD=chapterOf(ch);
   const cs=incOf(ch-1)*(CHD.mix?2:1), sf=Math.pow(BAL.G,(st-1)/len), rank=t.rank||'normal';
@@ -7936,7 +7936,7 @@ function droneStep(dt){ if(!droneOn()||away('drone')||!C.hero||!C.dr_) return; c
     if(P_.drone.f>=3 && D.ov<=0 && onStage(front)){ D.ov=12; droneBeam() }
     D.bd=(D.bd??3)-dt; if(D.bd<=0 && !D.dash && front && front.el && onStage(front)){ D.bd=BLADE.cd; bladeStart(D,front) } }
   const w=droneEl.offsetWidth, tx=C.run?heroX()-cellW()*.92:Math.max(w*.5+2,heroX()-cellW()*.92); D.homeX=tx;
-  if(D.opl){ if(opOn()&&opDroneTick(D,tx)) return; D.opl=null; droneEl.style.opacity='' }   // v0.257: decolează / aterizează în OUTPOST
+  if(D.opl){ if(opOn()&&opDroneTick(D,tx)) return; D.opl=null; droneEl.style.opacity='' }   // v0.259: decolează / aterizează în OUTPOST
   if(D.dash){ if(C.state!=='fight') D.dash=null; else if(bladeTick(D,dt)) return }
   D.x=D.x==null?tx:D.x+(tx-D.x)*Math.min(1,dt*4); D.b=(D.b||0)+dt;
   droneEl.style.transform=`translate3d(${(D.x-w*.5).toFixed(1)}px,${(Math.sin(D.b*2.2)*5).toFixed(1)}px,0)` }
@@ -7988,7 +7988,7 @@ function openLumi(){ const on=lumiOn(), lv=P_.pet?P_.pet.lv|0:0;
     <div class="sp-sk"><i class="sp-ic star"></i><div><b>STAR ORB</b><p>Every ${LUMI.cd}s Lumi throws a star from behind the hero: <em>${Math.round(LUMI.mult*100)}%</em> of your pet's damage${petOn()?` (<em>${pctS(petAtkPct()*LUMI.mult)}</em> ATK)`:''}. Grows with your pet's level and with <em>PET DMG</em> from Companion Gear.</p></div></div></div>`,'spp') }
 function openBlade(){ openPanel(`<div class="sp-p"><div class="sp-h"><i class="sp-ic blade big"></i><div><b>BLADE DASH</b><small>Drone skill · all forms</small></div></div>
     <p class="sp-tx">Every <em>${BLADE.cd}s</em> your drone dashes to the first enemy, cuts it for <em>${Math.round(BLADE.mult*100)}%</em> of the drone's damage${droneOn()?` (<em>${pctS(droneAtkPct()*BLADE.mult)}</em> ATK)`:''} and flies back. Grows with the drone's level and with <em>DRONE DMG</em> from Companion Gear.</p></div>`,'spp') }
-/* ===================== v0.257: OUTPOST – baza dronei + mini-tancul (Marius, 3 dec: „o mică bază în spatele eroului, de acolo iese drona
+/* ===================== v0.259: OUTPOST – baza dronei + mini-tancul (Marius, 3 dec: „o mică bază în spatele eroului, de acolo iese drona
    în luptă, și un mini tanc care trage foarte tare și dă heal la erou cu o rază; baza se face upgrade, la fiecare upgrade tanc diferit
    și skills mai bune și diferite, cu lasere”). Pozele #OP1-#OP10 (ChatGPT, făcute de Claude): assets/op_base.webp (5 baze), op_tank.webp
    (5 tancuri × 8 cadre de tragere), fx_opboom.webp (explozie 0-3, heal 4-7), fx_opproj.webp (obuz, rachetă, plasmă, laser-hit, scut 4-7), ui/op/ic_*.webp.
@@ -8085,7 +8085,7 @@ setInterval(tryOpUnlock,4000);
 const opBaseImg=t=>`<i class="op-bimg" style="background-position:${(t/4*100).toFixed(3)}% 0"></i>`;
 const opTankImg=(t,cls='')=>`<i class="op-timg ${cls}" style="background-position:0% ${(t/4*100).toFixed(3)}%"></i>`;
 let _opPg=null;
-function openOutpost(){ if(!P_.op){ toast(`The Outpost unlocks at Drone Lv.${OP.unlock}`); return }
+function openOutpost(){ if(!P_.op){ toast(`The Outpost unlocks at Drone Lv.${OP.unlock}`); return } const first=wrapEl.hidden||!document.querySelector('.op-p');
   const lv=P_.op.lv, t=opTier(), T=OP.tiers[t], nx=OP.tiers[t+1], cap=opCap(), c=opCost(lv), ic=P_.ic|0, mx=lv>=OP.max, capped=lv>=cap&&!mx, ok=!mx&&!capped&&ic>=c.ic&&P_.gold>=c.gold, fm=opFarm();
   const sk=[[T.w==='titan'?'laser':T.w,T.sk,{cannon:'A heavy shell',laser:'A laser that pierces <em>2</em> enemies',rockets:'A salvo of <em>3</em> rockets',plasma:'A plasma ball, <em>+50%</em> vs bosses',titan:'Twin lasers that pierce <em>3</em> enemies'}[T.w]+` every <em>${OP.cd}s</em>: <em>${pctS(opAtk())}</em> ATK.`],
     ['heal','HEAL BEAM',`Every <em>${OP.healCd}s</em> heals your hero for <em>${(opHealPct()*100).toFixed(1)}%</em> max HP.`],
@@ -8101,7 +8101,7 @@ function openOutpost(){ if(!P_.op){ toast(`The Outpost unlocks at Drone Lv.${OP.
       <button class="cg-b ${ok?'gold':'off'}" id="opUp" ${ok?'':'disabled'}>${mx?'MAX':capped?'LOCKED':'UPGRADE'}</button></div>
     ${capped?`<p class="drg-note">Max level for now: <em>Lv.${cap}</em>. Reach <em>chapter ${bestCh()+1}</em> to raise it by 10.</p>`:''}
     <p class="drg-note"><i class="op-core sm"></i> Iron Cores: a <em>new</em> boss gives <em>6-8</em>, any boss <em>3-5</em>, a mini boss <em>1-2</em>. Replayed bosses: up to <em>${OP.icFarm} a day</em> (today ${fm.n}/${OP.icFarm}).</p></div>`,'drg opp');
-  const p=document.querySelector('.op-p'); if(!p) return;
+  const p=document.querySelector('.op-p'); if(!p) return; if(first){ panel.scrollTop=0; requestAnimationFrame(()=>panel.scrollTop=0); setTimeout(()=>panel.scrollTop=0,60) }
   const tk=p.querySelector('.op-timg.anim'); let f=0; clearInterval(_opPg); _opPg=setInterval(()=>{ if(!document.body.contains(tk)){ clearInterval(_opPg); return } f=(f+1)%24; tk.style.backgroundPosition=`${((f<8?f:0)/7*100).toFixed(3)}% ${(t/4*100).toFixed(3)}%` },OP.fd*1000);
   p.querySelector('#opUp').onclick=()=>{ const L=P_.op.lv; if(L>=opCap()){ toast(`Reach chapter ${bestCh()+1} to raise the Outpost's max level`); return } const k=opCost(L); if((P_.ic|0)<k.ic){ toast('Not enough Iron Cores – beat bosses'); return } if(P_.gold<k.gold){ toast('Not enough gold'); return }
     const t0=opTier(); P_.ic-=k.ic; P_.gold-=k.gold; P_.op.lv++; saveP(); renderTop(true); sfxClick(); const t1=opTier(); if(C.op) C.op.k=null; opSync(); openOutpost();
@@ -10627,7 +10627,7 @@ function uiUrls(el){ const out=new Set(), add=v=>{ if(!v||v==='none') return; v.
 function uiWarm(){ const S=new Set(), OLD=/news_bg|exp_bg|exr_bg|salv_bg|art_bg|rel_bg|awk2_bg|ev_roulette/;
   try{ document.querySelectorAll('[id$=screen],#panelWrap').forEach(sc=>[sc,...sc.querySelectorAll('*')].forEach(n=>{ const v=[getComputedStyle(n).backgroundImage,getComputedStyle(n,'::before').backgroundImage,getComputedStyle(n,'::after').backgroundImage].join(' ');
     if(v) v.replace(/url\(["']?([^"')]+)["']?\)/g,(m,u)=>{ if(!OLD.test(u)) S.add(u) }) })) }catch(e){ return }
-  ['pet1_f1','pet2_f2','pet3_f3','pet4_f4','drone_f1','drone_f2','drone_f3','drone_f4'].forEach(n=>S.add(new URL('assets/'+n+'.webp',location.href).href));   // v0.257: formele din PETS / DRONES (altfel apăreau după pagină)
+  ['pet1_f1','pet2_f2','pet3_f3','pet4_f4','drone_f1','drone_f2','drone_f3','drone_f4'].forEach(n=>S.add(new URL('assets/'+n+'.webp',location.href).href));   // v0.259: formele din PETS / DRONES (altfel apăreau după pagină)
   const q=[...S]; const step=()=>{ const u=q.shift(); if(!u) return; uiPin(u).finally(()=>setTimeout(step,300)) }; step() }
 setTimeout(uiWarm,9000);
 function pgIn(el){ if(!el) return; const pw=el.id==='panelWrap', box=pw?document.getElementById('panel'):el.firstElementChild;
@@ -10639,8 +10639,8 @@ function pgIn(el){ if(!el) return; const pw=el.id==='panelWrap', box=pw?document
   const run=()=>{ if(go||el._pg!==tok) return; go=1; clearTimeout(tok.t); el.classList.remove('pgpre'); const T_=window.__pgT||(window.__pgT=[]); T_.push([el.id,Math.round(performance.now()-tok.t0)]); if(T_.length>30) T_.shift();   // timpul de intrare (pentru tools/flash_test.py)
     pgIn._w=setTimeout(()=>document.body.classList.remove('pgwait'),pw?0:300);
     if(el.hidden) return;
-    /* v0.257: lumina aurie (pgsweep) scoasă – Marius: „parcă mai apare o dată” */
-    /* v0.257 (Marius: „când deschid o pagină parcă mai apare o dată”): animația de intrare e acum Web Animation (el.animate), NU o clasă.
+    /* v0.259: lumina aurie (pgsweep) scoasă – Marius: „parcă mai apare o dată” */
+    /* v0.259 (Marius: „când deschid o pagină parcă mai apare o dată”): animația de intrare e acum Web Animation (el.animate), NU o clasă.
        Clasa .pgpop/.pgfade înlocuia animația proprie a paginii (ex. .panel.drg); când clasa se scotea la final, animația proprie pornea
        din nou de la zero → fereastra mai „intra” încă o dată. Web Animation stă doar deasupra, fără să repornească nimic. */
     if(typeof S!=='undefined'&&S.motion===false) return;

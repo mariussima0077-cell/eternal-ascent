@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.238.0';
+window.EA_VER='0.239.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.238.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -4067,6 +4068,7 @@ const FIELDS=[
   lava:true,
   emit:[{k:'fire',x:10,y:79.5},{k:'fire',x:90,y:79.5},{k:'fire',x:32,y:35},{k:'fire',x:68,y:35}],
   air:{embers:{n:50}}},
+ {id:'comp',dg:1,name:'Companion Trial',sub:'MOONLIT SANCTUARY',img:"assets/map_comp.jpg",air:{motes:{n:40,c:['120,200,255','200,220,255','180,140,255']}}},
  {id:'resdg',dg:1,name:'Resource Dungeon',sub:'THE TREASURE MINE',img:"assets/map_resdg.jpg",
   glow:[{x:23,y:22,w:10,h:6,c:'255,190,80',a:'flick'},{x:27,y:30,w:8,h:5,c:'255,190,80',a:'flick'},{x:78,y:30,w:8,h:5,c:'255,190,80',a:'flick'},
         {x:56,y:37,w:16,h:8,c:'255,170,60',a:'pulse'},{x:10,y:38,w:16,h:10,c:'90,170,255',a:'slowpulse'},{x:82,y:33,w:14,h:9,c:'200,100,255',a:'pulse'},
@@ -4118,6 +4120,12 @@ NEW_MAPS.resdg={img:"assets/map_resdg.jpg",ownAir:1,
   glow:[{x:21,y:27,w:7,h:5,c:'255,200,90',a:'flick'},{x:15,y:32.5,w:5,h:4,c:'255,200,90',a:'flick'},{x:82,y:26.5,w:7,h:5,c:'255,200,90',a:'flick'},
         {x:63,y:40,w:32,h:22,c:'255,190,70',a:'slowpulse'},{x:58,y:22,w:16,h:10,c:'120,200,255',a:'pulse'},{x:6,y:52,w:12,h:12,c:'200,110,255',a:'slowpulse'}],
   sparkle:[{x:5,y:44,w:30,h:16},{x:72,y:52,w:28,h:10},{x:12,y:92,w:85,h:7}]};
+/* v0.239 (Marius, 3 dec): #M11 COMPANION TRIAL – Moonlit Sanctuary. Dalele 61-87 % → fără întindere. Luna și cascada strălucesc,
+   flăcările albastre din cele 2 vase = glow, cercul cu laba de pe podea = ring. */
+NEW_MAPS.comp={img:"assets/map_comp.jpg",ownAir:1,ring:{x:50,y:69.5,w:44,h:5,c:'90,200,255'},
+  glow:[{x:50,y:20,w:30,h:16,c:'200,210,255',a:'slowpulse'},{x:5.5,y:49,w:8,h:6,c:'120,200,255',a:'flick'},{x:94.5,y:49,w:8,h:6,c:'120,200,255',a:'flick'},
+        {x:36,y:27,w:14,h:8,c:'120,200,255',a:'pulse'},{x:73,y:23,w:16,h:9,c:'120,200,255',a:'slowpulse'},{x:60,y:37,w:12,h:8,c:'255,210,140',a:'flick'}],
+  fall:[{x:44,y:41,w:6,h:12},{x:50.5,y:39,w:5,h:15},{x:47,y:47,w:6,h:6}],sparkle:[{x:10,y:52,w:80,h:8},{x:5,y:88,w:90,h:10}]};
 /* aerul (zăpadă / scântei / licurici) rămâne al capitolului la hărțile noi cu aceeași temă */
 NEW_MAPS.swamp.ownAir=NEW_MAPS.cave.ownAir=NEW_MAPS.lava.ownAir=NEW_MAPS.ice.ownAir=1;
 FIELDS.forEach(f=>{ if(f.dg&&!NEW_MAPS[f.id]) return; const n=NEW_MAPS[f.id]||NEW_MAPS.village;
@@ -4140,6 +4148,7 @@ const FIELD_LIGHT={
   sea:{f:'brightness(.9) saturate(.92) drop-shadow(-1px -1px 1px rgba(120,220,255,.55)) drop-shadow(1px 0 1px rgba(90,160,255,.3))',shade:'0,14,34',haze:'linear-gradient(0deg,rgba(40,150,220,.18),transparent)'},
   spire:{f:'brightness(.9) saturate(.95) drop-shadow(-1px -1px 1px rgba(210,120,255,.6)) drop-shadow(1px 0 1px rgba(255,170,80,.25))',shade:'18,4,34',haze:'linear-gradient(0deg,rgba(140,60,230,.18),transparent)'},
   rush:{f:'brightness(.9) saturate(1.05) drop-shadow(1px -1px 1px rgba(255,90,40,.6)) drop-shadow(-1px 0 1px rgba(190,90,255,.3))',shade:'34,4,0',haze:'linear-gradient(0deg,rgba(255,60,10,.16),transparent)'},
+  comp:{f:'brightness(.92) saturate(.95) drop-shadow(-1px -1px 1px rgba(150,200,255,.6)) drop-shadow(1px 0 1px rgba(200,140,255,.3))',shade:'8,10,34',haze:'linear-gradient(0deg,rgba(80,120,255,.16),transparent)'},
   resdg:{f:'brightness(.9) saturate(.95) drop-shadow(-1px -1px 1px rgba(130,180,255,.5)) drop-shadow(1px 0 1px rgba(255,180,80,.35))',shade:'10,8,26',haze:'linear-gradient(0deg,rgba(90,70,200,.14),transparent)'},
   swamp:{f:'brightness(.84) saturate(.92) drop-shadow(-1px -1px 1px rgba(150,255,120,.45)) drop-shadow(1px 0 1px rgba(255,180,80,.22))',shade:'4,22,8',haze:'linear-gradient(0deg,rgba(60,150,60,.18),transparent)'}
 };
@@ -6976,7 +6985,7 @@ function cgSpec(){ const lv=DG.ml||1, real=CHAPTERS.filter(c=>c.n<=Math.max(1,lv
   const C_=pick(pool), N=C_.normals||[C_.normal], k=stageK(lv,1)*BAL.cgK, last=n>=CG_WAVES-1;
   const cnt=Math.min(6,3+Math.floor(n/2)), list=Array.from({length:last?2:cnt},(_,j)=>({type:pick(N),scale:.94+H(j)*.1,hp:.34,atk:.5}));
   if(last) list.push({...C_.boss,scale:1,rank:'boss',hp:C_.boss.hp*.34,atk:C_.boss.atk*.5});
-  return {field:C_.fields[0],k,list,label:`Trial Lv.${lv} · Wave ${n+1}/${CG_WAVES}`} }
+  return {field:'comp',k,list,label:`Trial Lv.${lv} · Wave ${n+1}/${CG_WAVES}`} }
 function cgLoot(t){ const d=DG, lv=d.ml||1, rank=t.rank||'normal', x=t.x+t.el.offsetWidth/2, y=arena.clientHeight-t.el.offsetTop-30, cs=incOf(lv-1);
   const base={normal:[10,6],mini:[100,60],boss:[300,200],minion:[3,2]}[rank]||[10,6], xp=Math.round(base[0]*cs), gold=Math.round(base[1]*cs*goldMul());
   P_.xp+=xp; P_.gold+=gold; const E=d.earn; E.xp+=xp; E.gold+=gold;

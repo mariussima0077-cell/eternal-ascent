@@ -1,3 +1,6 @@
+## v0.239.0 (3 dec 2026) – COMPANION TRIAL: fundal nou #M11 „Moonlit Sanctuary” (poza lui Marius)
+- `art/M11_comp.png` → `assets/map_comp.jpg` (și pe cardul din DUNGEONS). FIELDS `comp` + `NEW_MAPS.comp` (lună/cascadă/flăcări albastre = glow/fall, cercul cu laba = ring, licurici albaștri), `FIELD_LIGHT.comp`; `cgSpec` folosește mereu `field:'comp'` (înainte: harta unui capitol la întâmplare).
+- Testat pe 360 px, 0 erori. 🖼 Nu lipsesc poze pentru Trial.
 ## v0.238.0 (3 dec 2026) – AUTO SALVAGE reparat + FORGE mai scump (Discord, Sisyphus)
 - „Auto salvage isn't working”: topea doar itemele NOI la cădere; itemele deja din bag și cele vechi scoase de AUTO EQUIP rămâneau. Acum `asgSweep()`: la pornirea AUTO SALVAGE (topește imediat bag-ul, cu toast), după fiecare AUTO EQUIP, după AFK și în Spire. Nu atinge LOCK și ▲.
 - „Forge too cheap atm, not as before”: `forgeRefLv` 1+0,8n → 5+n. Gold pe nivel: +20 ≈ 3k · +40 ≈ 31k · +50 ≈ 91k · +60 ≈ 260k · +80 ≈ 2,1M · +99 ≈ 14M (înainte de v0.232 depindea de nivelul eroului: +40 la Lv.78 ≈ 600k).

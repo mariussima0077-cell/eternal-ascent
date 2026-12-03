@@ -1,3 +1,7 @@
+## v0.240.0 (3 dec 2026) – RESOURCE DUNGEON: recompensa după MINĂ, nu după nivelul golemului (Discord, Sisyphus: „the mechanic is inversed”)
+- Înainte: nivelul L al golemului dădea L unități, Essence/Gears creșteau doar liniar cu mina → MINE 1 (golem Lv.27) dădea ~8× mai mult decât MINE 7 (golem Lv.6).
+- Acum `resLvGift`: `RES_U(L)` = 2,5 unități până la golem Lv.10, 0,75 după; XP/gold ×1,5 pe nivel de mină, Essence/Gears/Forge Dust ×1,4 (`M`). Ex.: mina 1 → Lv.27 ≈ 330 Essence; mina 7 → Lv.6 ≈ 850 Essence. Textul din DUNGEONS explică asta.
+- Testat pe 360 px, 0 erori. 🖼 Nu lipsesc poze.
 ## v0.240.0 (3 dec 2026) – FĂRĂ LAG, după metodele din Torque Empire (Marius)
 - **AUTO QUALITY** (ca `lowRes` din TE `battle.js`): `qaFrame` în pompa de cadre măsoară luptele; 2 ferestre la rând de ~2,5 s prea lente (medie > 45 ms/cadru sau mult sub limita de FPS) → HIGH → MEDIUM → LOW doar pentru sesiune (`sessionStorage ea_qa`) + toast. Alegerea manuală în Settings › QUALITY o oprește (`QA.man`).
 - **Citiri de mărime pe cadru** (forțau recalcularea paginii): `elW(o)` = lățimea monstrului o dată pe cadru (39 de locuri `t/g/front/far.el.offsetWidth`); observatorul FIT nu mai caută la fiecare cifră de damage (doar când apare / se schimbă un text din `FIT_SEL`) – înainte ~6 citiri + `querySelectorAll` la fiecare cadru.

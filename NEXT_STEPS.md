@@ -1,3 +1,12 @@
+## ⏳ 3 dec 2026 – PREVIEW pe ramura `preview-smooth-dragon` (NU e live): DRAGONUL FLUID (Marius: „de ce video poți face foarte fluid dar jocurile nu?” → „vreau din eternal”)
+- Ideea: aceleași poze ale lui Marius, dar **amestec între cadre** (al doilea strat `.fxnx` cu cadrul următor, opacitate = cât din cadru a trecut – `fxBlendInit` / `fxBlend`) + **mișcare calculată** pe `requestAnimationFrame`, ca în video-uri.
+- Dragonul (`dragonFly`): intră în picaj pe o curbă cu frână (`eOutBack`) și înclinare, inspiră (pieptul se umflă 7 %, capul înapoi), recul cât suflă, pleacă în arc cu nasul în sus; cadrele de zbor / gură amestecate.
+- Jetul de foc (`dragonStream`): pe rAF în loc de `setTimeout` 75 ms; „țâșnește” din gură (scaleX 0→1 în 0,2 s), pâlpâie (scaleY), se subțiază la final; ținta recitită tot la 75 ms (fără layout pe fiecare cadru). Scântei: canvas propriu `.fxembers` (z 61, 1x, se șterge singur) – `fxEmber`; + scântei pe monștri la fiecare val de foc.
+- BURN: flăcările de pe monștri amestecate pe rAF (`BURN_LIVE` / `burnVis`); intervalul vechi ține doar damage-ul (balanța neschimbată).
+- POWER SAVE / calitate LOW (`lowFx`) = exact ca înainte.
+- Testat: filmat la 60 fps EXACT cu `tools/rec_skill.py` (nou: Playwright clock oprit, timpul avansează câte 1/60 s între poze) cu salvarea avansată, vechi vs nou – 0 erori; `perf_phone.py story`: 53,1 fps / 4,09 ms (main: 50,6 fps / 3,93 ms – la fel). Filmuleț înainte/după trimis lui Marius.
+- ⏭ După OK: merge în `main`, `git pull` + versiune mai mare decât main (main = 0.264.0), build, test 360 px, push. Apoi aceeași metodă la: skill-ul eroului (Dragonfire Wrath), Berserk, pet, dronă, tanc, Lumi. 🖼 Nu lipsesc poze.
+
 ## v0.264.0 LIVE (3 dec 2026, Marius: „ok go live”) – RUNE FORGE: AUTO ×2 + EXIT CU RUNDA SALVATĂ (Marius: „bagă și aici auto X2” + „să putem ieși… să nu pierdem șansa și dacă intru iar să nu fie altă șansă la puncte, să rămână același joc”)
 - Butoane noi sub bara de mutări: **EXIT** (stânga) și **AUTO ×2** (dreapta, stilul Egg Merge; alegerea ținută în `P_.rf.auto`).
 - **Runda în curs** în `P_.rf.cur` {b: tabla (culoare + 10 blast / 20 dragon), sc, mv, rs: seed, pd: mutarea în curs}; salvată la start (încercarea se consumă o dată), la fiecare mutare și la EXIT. Meniul: „Your round is saved…” + **CONTINUE** (nu consumă încercare). `rfResult` șterge `cur`.

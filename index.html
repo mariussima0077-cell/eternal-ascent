@@ -1334,6 +1334,8 @@ body.lowfx .opbeam,body.lowfx .opheal{box-shadow:none}
 .cg-open.sp3{left:4%;top:37%!important}
 .bladefx{position:absolute;z-index:63;pointer-events:none;background:url(assets/fx_blade.webp) 0 0/400% 200% no-repeat;mix-blend-mode:screen}
 .burnfx{position:absolute;left:-15%;width:130%;bottom:2%;height:115%;z-index:5;pointer-events:none;background-repeat:no-repeat;opacity:.9}
+/* v0.265 FLUID FX: al doilea strat cu cadrul următor – amestec între cadre (crossfade), ca o animație la 60 fps din aceleași poze */
+.fxnx{position:absolute;inset:0;pointer-events:none;opacity:0;background-image:inherit;background-size:inherit;background-repeat:no-repeat}
 /* v0.197: culoarea dragonului (pe niveluri) – dragonul, jetul de foc, flăcările de pe monștri */
 .dragonfx,.dstream,.arena .ultfx,.burnfx{filter:var(--drgf,none)}
 .drg-p{text-align:center}.drg-show{margin:6px auto 0;width:min(78vw,300px);aspect-ratio:384/310;border-radius:14px;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--dc) 35%,transparent),transparent 70%),#0d0716;box-shadow:inset 0 0 0 2px #d9a94a}
@@ -6550,10 +6552,18 @@ function ultFxOn(t){ const F=ULTFX[P_.awk||0]; if(!F||!t.el) return 0;
   return F.impact*F.fd*1000 }
 /* v0.70 BURN (ca la Torque): după ultimate, monștrii lovați ard 4 s – flăcările lui Marius pe monstru (buclă 8 cadre) + 25 % ATK pe secundă */
 const BURN={sheet:"assets/fx_burn.webp",cols:4,rows:2,frames:8,fd:.09,dur:4,tick:.25};
+const BURN_LIVE=new Set(); let _burnRaf=0, _burnLast=0;
+function burnVis(){ if(_burnRaf) return; _burnLast=performance.now();
+  const tick=now=>{ const dt=Math.min(.05,(now-_burnLast)/1000); _burnLast=now;
+    for(const t of BURN_LIVE){ const el=t.burnEl; if(!el||t.dead){ BURN_LIVE.delete(t); continue } if(!el._nx) continue;
+      t.bph=((t.bph||Math.random()*BURN.frames)+dt/BURN.fd)%BURN.frames; const a=Math.floor(t.bph); fxBlend(el,a,(a+1)%BURN.frames,t.bph-a,BURN.cols,BURN.rows) }
+    if(BURN_LIVE.size) _burnRaf=requestAnimationFrame(tick); else _burnRaf=0 };
+  _burnRaf=requestAnimationFrame(tick) }
 function burnOn(t,o){ if(t.dead||!t.el) return; const h=C.hero; t.burnT=Math.max(t.burnT||0,(o&&o.dur)||BURN.dur); if(o&&o.mul) t.burnK=Math.max(t.burnK||1,o.mul);   // v0.244: PROMOTE I (dur / mul)
   if(!t.burnEl){ const el=document.createElement('div'); el.className='burnfx'; el.innerHTML='<i class="burnico"></i>'; el.style.backgroundImage=`url(${BURN.sheet})`; el.style.backgroundSize=`${BURN.cols*100}% ${BURN.rows*100}%`; t.el.appendChild(el); t.burnEl=el;
-    let i=0, k=0; const anim=setInterval(()=>{ if(t.dead||!t.burnEl||t.burnT<=0){ clearInterval(anim); t.burnK=1; if(t.burnEl){ t.burnEl.remove(); t.burnEl=null } return }
-      t.burnEl.style.backgroundPosition=gridPos(i++%BURN.frames,BURN.cols,BURN.rows);
+    let i=0, k=0; fxBlendInit(el); BURN_LIVE.add(t); burnVis();   // v0.265: flăcările se amestecă între cadre pe requestAnimationFrame (burnVis); intervalul de mai jos ține doar damage-ul
+    const anim=setInterval(()=>{ if(t.dead||!t.burnEl||t.burnT<=0){ clearInterval(anim); t.burnK=1; if(t.burnEl){ t.burnEl.remove(); t.burnEl=null } return }
+      if(!t.burnEl._nx) t.burnEl.style.backgroundPosition=gridPos(i++%BURN.frames,BURN.cols,BURN.rows);
       if(++k%Math.round(1/BURN.fd)===0){ t.burnT-=1; if(C.state==='fight') hitEnemy(t,Math.max(1,Math.round(h.atk*BURN.tick*setBurnMul()*(t.burnK||1)*rnd(.95,1.05))),false,false) } },BURN.fd*1000) } }
 function ultVolley(){ const h=C.hero, n=C.ultN, list=alive().slice(), per=3+n;
   let delay=0; list.forEach(t=>{ if(!t.dead) delay=Math.max(delay,ultFxOn(t)) });
@@ -6585,20 +6595,26 @@ const DRAGON_FX={sheet:"assets/fx_dragon.webp",cols:4,rows:4,ar:310/384,w:1.25,f
 function dragonFly(onFire){ const F=DRAGON_FX, el=document.createElement('div'); el.className='dragonfx';
   const w=cellW()*F.w*(drgTier()>=5?1.25:1), hh=w*F.ar, hx=heroX(), hTop=heroEl.offsetTop;
   const x1=Math.max(-w*.2,hx-cellW()*.25-w*F.mx), y=hTop+heroEl.offsetHeight*.12-hh*F.my;   // gura puțin în spatele eroului, la înălțimea capului
-  el.style.cssText=`position:absolute;z-index:61;pointer-events:none;width:${w}px;height:${hh}px;top:${y}px;left:0;background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat`;
-  arena.appendChild(el);
-  const x0=-w, inT=.55, opT=F.openDs.reduce((a,b)=>a+b,0), hdT=F.holdT, clT=F.close.length*F.brD, outT=.6; let t=0, fired=false, stream=null, last=performance.now();
+  el.style.cssText=`position:absolute;z-index:61;pointer-events:none;width:${w}px;height:${hh}px;top:${y}px;left:0;background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat;transform-origin:62% 48%`;
+  arena.appendChild(el); fxBlendInit(el);
+  const x0=-w, inT=.62, opT=F.openDs.reduce((a,b)=>a+b,0), hdT=F.holdT, clT=F.close.length*F.brD, outT=.7; let t=0, fired=false, stream=null, last=performance.now();
   const mouth=(x,yy)=>[x+w*F.mx,yy+hh*F.my];
-  const tick=now=>{ if(!el.isConnected){ if(stream) stream.end(); return } t+=Math.min(.05,(now-last)/1000); last=now; let x=x1, yy=y, f;
+  const seq=(arr,ph,loop)=>{ const n=arr.length, i=Math.floor(ph), a=loop?arr[i%n]:arr[Math.min(n-1,i)], b=loop?arr[(i+1)%n]:arr[Math.min(n-1,i+1)]; return [a,b,ph-i] };
+  const tick=now=>{ if(!el.isConnected){ if(stream) stream.end(); return } t+=Math.min(.05,(now-last)/1000); last=now; let x=x1, yy=y, rot=0, sc=1, fr;
     const b=Math.sin(t*6)*hh*.02; yy+=b;
-    if(t<inT){ const k=t/inT, e=1-(1-k)*(1-k); x=x0+(x1-x0)*e; f=F.fly[Math.floor(t/F.flyD)%F.fly.length] }
-    else if(t<inT+opT){ let e=t-inT, j=0; while(j<F.open.length-1&&e>=F.openDs[j]){ e-=F.openDs[j]; j++ } f=F.open[j] }   // v0.176.0: inspiră (burta se aprinde) – ultimul cadru ținut mai mult înainte de foc
-    else if(t<inT+opT+hdT){ f=F.hold[Math.floor((t-inT-opT)/F.brD)%F.hold.length];
+    if(t<inT){ const k=t/inT, e=eOutBack(k,1.2); x=x0+(x1-x0)*e; yy+=-hh*.55*Math.pow(1-k,2);   // v0.265: intră în picaj dintr-o curbă, cu un mic „overshoot” la frână
+      rot=10*(1-k)*(1-k)-3*Math.sin(Math.PI*k); fr=seq(F.fly,t/F.flyD,true) }
+    else if(t<inT+opT){ let e=t-inT, j=0; while(j<F.open.length-1&&e>=F.openDs[j]){ e-=F.openDs[j]; j++ }
+      const kk=e/F.openDs[j], K=(t-inT)/opT; fr=[F.open[j],F.open[Math.min(F.open.length-1,j+1)],eInOut(kk)];
+      sc=1+.07*Math.sin(Math.PI*Math.min(1,K)); x-=w*.025*Math.sin(Math.PI*Math.min(1,K)); rot=-4*Math.sin(Math.PI*Math.min(1,K)) }   // inspiră: pieptul se umflă, trage capul înapoi
+    else if(t<inT+opT+hdT){ const e=t-inT-opT; fr=seq(F.hold,e/F.brD,true);
+      x-=w*(.012+.008*Math.sin(t*41)); yy+=hh*.006*Math.sin(t*33); rot=-1.5+Math.sin(t*9)*.8;   // reculul cât suflă
       if(!fired){ fired=true; stream=dragonStream(()=>mouth(x1,y+Math.sin(t*6)*hh*.02)); onFire() } }
-    else if(t<inT+opT+hdT+clT){ if(stream){ stream.end(); stream=null } f=F.close[Math.min(F.close.length-1,Math.floor((t-inT-opT-hdT)/F.brD))] }
-    else if(t<inT+opT+hdT+clT+outT){ const k=(t-inT-opT-hdT-clT)/outT; x=x1+k*k*vw()*.9; yy=y+b-k*k*hh*1.6; f=F.fly[Math.floor(t/F.flyD)%F.fly.length] }
+    else if(t<inT+opT+hdT+clT){ if(stream){ stream.end(); stream=null } fr=seq(F.close,(t-inT-opT-hdT)/F.brD,false) }
+    else if(t<inT+opT+hdT+clT+outT){ const k=(t-inT-opT-hdT-clT)/outT, e=k*k*(3-2*k); x=x1+e*e*vw()*.95; yy=y+b-e*hh*1.7+Math.sin(Math.PI*k)*hh*.15; rot=-22*e; fr=seq(F.fly,t/F.flyD*1.25,true) }   // pleacă în arc, cu nasul în sus
     else { el.remove(); return }
-    el.style.transform=`translate3d(${x.toFixed(1)}px,${(yy-y).toFixed(1)}px,0)`; el.style.backgroundPosition=gridPos(f,F.cols,F.rows);
+    fxBlend(el,fr[0],fr[1],fr[2],F.cols,F.rows);
+    el.style.transform=`translate3d(${x.toFixed(1)}px,${(yy-y).toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
     requestAnimationFrame(tick) };
   requestAnimationFrame(tick) }
 /* v0.146 (#U10d): jetul de foc al lui Marius (8 cadre 768×256 pe negru). v0.159: cadrele 0-2 = pornește, 3-5 = jetul mare (în buclă cât suflă dragonul),
@@ -6607,17 +6623,52 @@ function dragonFly(onFire){ const F=DRAGON_FX, el=document.createElement('div');
 const DSTREAM={sheet:"assets/fx_dstream.webp",cols:2,rows:4,start:[0,1,2],loop:[3,4,5,4],end:[6,7],fd:.075,ox:10/768,h:.95};
 function dragonStream(getMouth){ const D=DSTREAM, el=document.createElement('div'); el.className='dstream';
   el.style.cssText=`position:absolute;z-index:61;pointer-events:none;left:0;top:0;transform-origin:${D.ox*100}% 50%;background:url(${D.sheet}) 0 0/${D.cols*100}% ${D.rows*100}% no-repeat`;
-  arena.appendChild(el); let tx=null, ty=null, i=0, ending=false, k=0;
+  arena.appendChild(el); fxBlendInit(el); fxArenaOff();
+  let tx=null, ty=null, ending=false, ph=0, endPh=0, t=0, pt=1, last=performance.now(), geo={len:0,ang:0,mx:0,my:0,hh:0};
   const place=()=>{ const [mx,my]=getMouth(), L=alive().filter(g=>g.el); if(L.length){ const far=L.reduce((a,g)=>g.x>a.x?g:a,L[0]), near=L[0];
       tx=far.x+(far.knock||0)+elW(far)*.8; ty=near.el.offsetTop+(near.y||0)+near.el.offsetHeight*.5 }
     if(tx==null){ tx=mx+vw()*.5; ty=my }
     const dx=tx-mx, dy=ty-my, len=Math.max(cellW()*1.5,Math.hypot(dx,dy)/(1-D.ox*1.1)), ang=Math.atan2(dy,dx), hh=cellW()*D.h*(drgTier()>=5?1.3:1);
-    el.style.width=len+'px'; el.style.height=hh+'px'; el.style.left=(mx-len*D.ox)+'px'; el.style.top=(my-hh/2)+'px'; el.style.transform=`rotate(${ang}rad)` };
-  const step=()=>{ if(!el.isConnected) return; if(C.state!=='fight'){ el.remove(); return }
-    let f; if(k<D.start.length) f=D.start[k]; else if(!ending) f=D.loop[(k-D.start.length)%D.loop.length]; else { if(i>=D.end.length){ el.remove(); return } f=D.end[i++] }
-    k++; place(); el.style.backgroundPosition=gridPos(f,D.cols,D.rows); setTimeout(step,D.fd*1000) };
-  step();
+    geo={len,ang,mx,my,hh}; el.style.width=len+'px'; el.style.height=hh+'px'; el.style.left=(mx-len*D.ox)+'px'; el.style.top=(my-hh/2)+'px' };
+  const seqLen=D.start.length;
+  const frameAt=p=>{ const i=Math.floor(p); if(i<seqLen) return D.start[i]; return D.loop[(i-seqLen)%D.loop.length] };
+  const tick=now=>{ if(!el.isConnected) return; if(C.state!=='fight'){ el.remove(); return }
+    const dt=Math.min(.05,(now-last)/1000); last=now; t+=dt; pt+=dt; if(pt>=D.fd){ pt=0; place() }   // ținta (monștrii) recitită la ritmul vechi, animația la fiecare cadru
+    let a,b,k;
+    if(!ending){ ph+=dt/D.fd; a=frameAt(ph); b=frameAt(ph+1); k=ph%1 }
+    else { endPh+=dt/D.fd; const i=Math.floor(endPh); if(i>=D.end.length){ el.remove(); return } a=D.end[i]; b=D.end[Math.min(D.end.length-1,i+1)]; k=endPh%1 }
+    fxBlend(el,a,b,k,D.cols,D.rows);
+    const grow=ending?1:eOutBack(t/.2,1.1), fl=1+.06*Math.sin(t*37)+.035*Math.sin(t*23+1), thin=ending?1-.45*Math.min(1,endPh/D.end.length):1;   // jetul „țâșnește” din gură și pâlpâie
+    el.style.transform=`rotate(${geo.ang}rad) scale(${(.08+.92*Math.min(1.08,grow)).toFixed(3)},${(fl*thin).toFixed(3)})`;
+    if(!ending && t>.08){ const vis=Math.min(1,(vw()-geo.mx)/Math.max(1,geo.len*(1-D.ox))); for(let n=0;n<3;n++){ const f=Math.pow(Math.random(),1.3)*(1-D.ox)*Math.min(1,grow)*vis, L=geo.len*f; fxEmber(geo.mx+Math.cos(geo.ang)*L, geo.my+Math.sin(geo.ang)*L+rnd(-.25,.25)*geo.hh, f>.6) } }
+    requestAnimationFrame(tick) };
+  place(); requestAnimationFrame(tick);
   return { end(){ ending=true } } }
+/* v0.265 FLUID FX (Marius: „de ce video poți face foarte fluid dar jocurile nu?”): cadrele lui Marius rămân aceleași, dar între două cadre
+   se amestecă (crossfade pe un al doilea strat .fxnx) + mișcare calculată (curbe, easing, înclinare, respirație, recul). Totul pe requestAnimationFrame.
+   POWER SAVE / calitate LOW (lowFx) = ca înainte, fără strat în plus. */
+function fxBlendInit(el){ if(lowFx()) return null; const o=document.createElement('i'); o.className='fxnx'; el.appendChild(o); el._nx=o; return o }
+function fxBlend(el,a,b,k,cols,rows){ el.style.backgroundPosition=gridPos(a,cols,rows); const o=el._nx; if(!o) return;
+  if(k<.03||a===b){ if(o._v){ o.style.opacity='0'; o._v=0 } return }
+  if(o._b!==b){ o.style.backgroundPosition=gridPos(b,cols,rows); o._b=b } o.style.opacity=k.toFixed(2); o._v=1 }
+const eOutBack=(k,c=1.4)=>{ k=Math.min(1,Math.max(0,k)); return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2) };
+const eInOut=k=>{ k=Math.min(1,Math.max(0,k)); return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2 };
+/* scântei de foc: canvas propriu peste arenă (z 61, în spatele eroului), la 1x, doar cât ține ultimate-ul (se șterge singur) */
+let FXC=null, FXP=[], _fxRaf=0, _fxLast=0;
+function fxArenaOff(){ if(lowFx()) return; if(!FXC||!FXC.isConnected){ FXC=document.createElement('canvas'); FXC.className='fxembers';
+    FXC.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;z-index:61;pointer-events:none'; arena.appendChild(FXC);
+    const d=Math.min(DPR,1); FXC.width=Math.round(vw()*d); FXC.height=Math.round(arena.clientHeight*d); FXC._d=d } }
+function fxEmber(x,y,big){ if(lowFx()||!FXC||FXP.length>260) return;
+  if(x<-10||x>FXC.width/FXC._d+10) return;
+  FXP.push({x,y,vx:rnd(-30,70),vy:rnd(-150,-40),r:rnd(2,big?5:3.6),life:0,max:rnd(.4,.9),c:Math.random()<.7?'255,190,70':'255,110,40'});
+  if(!_fxRaf){ _fxLast=performance.now(); _fxRaf=requestAnimationFrame(fxEmbTick) } }
+function fxEmbTick(now){ const dt=Math.min(.05,(now-_fxLast)/1000); _fxLast=now; if(!FXC||!FXC.isConnected){ FXP=[]; _fxRaf=0; return }
+  const g=FXC.getContext('2d'), d=FXC._d; g.clearRect(0,0,FXC.width,FXC.height); g.globalCompositeOperation='lighter';
+  for(let i=FXP.length-1;i>=0;i--){ const p=FXP[i]; p.life+=dt; if(p.life>=p.max){ FXP.splice(i,1); continue }
+    p.vy+=40*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; const k=1-p.life/p.max, r=p.r*(.6+.4*k)*d;
+    g.fillStyle=`rgba(${p.c},${(.35*k).toFixed(3)})`; g.beginPath(); g.arc(p.x*d,p.y*d,r*2.4,0,6.3); g.fill();
+    g.fillStyle=`rgba(255,240,200,${(.9*k).toFixed(3)})`; g.beginPath(); g.arc(p.x*d,p.y*d,r*.8,0,6.3); g.fill() }
+  if(FXP.length) _fxRaf=requestAnimationFrame(fxEmbTick); else { _fxRaf=0; FXC.remove(); FXC=null } }
 function castDragon(){ if(ultStacks()<1||C.state!=='fight') return; P_.ult.c=0; saveP(); renderUlt();
   const list0=alive().slice(); if(!list0.length) return;
   popup(DRAGON.name+'!','rage',heroX()+40,arena.clientHeight-heroEl.offsetTop+24); sfxRage();
@@ -6627,7 +6678,8 @@ function dragonFire(){ const h=C.hero, list=alive().slice(); camRelease(true); i
   const tr=drgTier(), np=DRAGON.pulses+(tr>=2?1:0);   // v0.244: PROMOTE II = încă un val (fiecare val = 1/3 din focul de bază)
   for(let w=0;w<np;w++) setTimeout(()=>{ if(C.state!=='fight') return;
     list.forEach(t=>{ if(t.dead) return; const crit=Math.random()<h.crit; hitEnemy(t,Math.round(h.atk*DRAGON.mult*drgMul()/DRAGON.pulses*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true) });
-    sfxHit(true); if(w===np-1) list.forEach(t=>{ if(!t.dead) burnOn(t,tr>=1?{dur:6,mul:1.6}:null) }) },delay+w*(tr>=2?330:420));
+    sfxHit(true); list.forEach(t=>{ if(!t.dead&&t.el){ const cx=t.x+(t.knock||0)+elW(t)*.5, cy=t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45; for(let n=0;n<7;n++) fxEmber(cx+rnd(-.3,.3)*elW(t),cy+rnd(-.2,.25)*t.el.offsetHeight,true) } });   // v0.265: scântei la fiecare val
+    if(w===np-1) list.forEach(t=>{ if(!t.dead) burnOn(t,tr>=1?{dur:6,mul:1.6}:null) }) },delay+w*(tr>=2?330:420));
   drgTierAfter(list,delay+np*(tr>=2?330:420)+250) }   // v0.244: PROMOTE III-V   // v0.159: loviturile întinse pe durata jetului
 document.getElementById('ultBtn').onclick=()=>{ if(ultStacks()<1){ toast(`Charging · ${Math.round(P_.ult.c%100)}%`); return } castDragon() };
 document.getElementById('ultAuto').onclick=()=>{ P_.ult.auto=!P_.ult.auto; saveP(); renderUlt(); sfxClick(); toast(P_.ult.auto?'Auto ultimate ON · casts at ×3, or right away on boss stages':'Auto ultimate OFF') };

@@ -5,7 +5,9 @@
 - BURN: flăcările de pe monștri amestecate pe rAF (`BURN_LIVE` / `burnVis`); intervalul vechi ține doar damage-ul (balanța neschimbată).
 - POWER SAVE / calitate LOW (`lowFx`) = exact ca înainte.
 - Testat: filmat la 60 fps EXACT cu `tools/rec_skill.py` (nou: Playwright clock oprit, timpul avansează câte 1/60 s între poze) cu salvarea avansată, vechi vs nou – 0 erori; `perf_phone.py story`: 53,1 fps / 4,09 ms (main: 50,6 fps / 3,93 ms – la fel). Filmuleț înainte/după trimis lui Marius.
-- ⏭ După OK: merge în `main`, `git pull` + versiune mai mare decât main (main = 0.264.0), build, test 360 px, push. Apoi aceeași metodă la: skill-ul eroului (Dragonfire Wrath), Berserk, pet, dronă, tanc, Lumi. 🖼 Nu lipsesc poze.
+- **Actualizare (Marius: „vreau o bătălie cu boss înainte și după, eroul, pet-urile, tot”)**: amestecul între cadre e acum pe TOT ce are cadre în luptă – eroul (`fxB(heroBody…)` în `combatStep`), monștrii și boșii (`g.img`), petul (`petImg`), drona (`droneImg`, plutire + atac), Lumi, tancul (`opTk`). Helper generic `fxB(el,poziția A,poziția B,k)`; la atac `fxK` ține cadrul clar ~30 % din timp și abia apoi îl topește (lovitura rămâne „tare”); idle / mers = amestec continuu.
+- Filmat cu `tools/rec_battle.py` (nou): bossul cap. 8 (The Abyssal Sovereign), salvarea avansată, eroul nemuritor, 12 s + dragonul la secunda 6, vechi vs nou + încetinit ×0.4 – 0 erori. `perf_phone.py story`: 46,8 fps / 4,88 ms / Layout 0,52 (main: 50,6 fps / 3,93 ms) → ~1 ms în plus pe cadru, sub ținta de 8 ms; pe LOW / POWER SAVE nimic în plus.
+- ⏭ După OK: merge în `main`, `git pull` + versiune mai mare decât main (main = 0.264.0), build, test 360 px (cont nou + avansat, `ff_test`), push, fișa Ember (nu e nevoie – doar vizual). 🖼 Nu lipsesc poze.
 
 ## v0.264.0 LIVE (3 dec 2026, Marius: „ok go live”) – RUNE FORGE: AUTO ×2 + EXIT CU RUNDA SALVATĂ (Marius: „bagă și aici auto X2” + „să putem ieși… să nu pierdem șansa și dacă intru iar să nu fie altă șansă la puncte, să rămână același joc”)
 - Butoane noi sub bara de mutări: **EXIT** (stânga) și **AUTO ×2** (dreapta, stilul Egg Merge; alegerea ținută în `P_.rf.auto`).

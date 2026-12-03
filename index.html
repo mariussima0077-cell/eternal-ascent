@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.244.0';
+window.EA_VER='0.245.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.244.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -6242,13 +6243,10 @@ function drgPromoHtml(){ const d=drgInit(), tr=d.tier|0, T=DRG_TIER[tr];
 function drgPromote(){ const d=drgInit(), T=DRG_TIER[d.tier|0]; if(!T) return;
   if(d.lv<T.lv){ toast(`Dragon Lv.${T.lv} needed`); return } if((P_.wyrm|0)<T.cost){ toast(`${T.cost} Wyrm Shards needed – play EGG MERGE`); return }
   P_.wyrm-=T.cost; d.tier=(d.tier|0)+1; saveP(); drgDots(); drgPromoAnim(d.tier); openDragon(); if(!cscreen.hidden) renderChar() }
-/* animația PROMOTE: întuneric, dragonul crește și se aprinde, creasta treptei cade ca o ștampilă, raze + scântei, numele skillului nou */
-function drgPromoAnim(tr){ const T=DRG_TIER[tr-1], F=DRAGON_FX, C_=drgCol(), el=document.createElement('div'); el.className='dp-cer'; el.style.setProperty('--dc',C_.c);
-  el.innerHTML=`<i class="dp-rays"></i><i class="dp-drg" style="background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat;background-position:${gridPos(11,F.cols,F.rows)};filter:${C_.f}"></i>
-    <i class="dp-big" style="background-image:url(${tierImg(tr)})"></i>${Array.from({length:14},(_,i)=>`<i class="dp-sp" style="--a:${i*25.7}deg;--d:${900+(i%4)*70}ms"></i>`).join('')}
-    <b>PROMOTE ${DRG_TN[tr]}</b><span>NEW SKILL · ${T.n}</span><em>tap to continue</em>`;
-  document.body.appendChild(el); try{ sfxRage() }catch(e){} setTimeout(()=>{ try{ sfxShield() }catch(e){} },900);
-  const close=()=>{ el.classList.add('out'); setTimeout(()=>el.remove(),400) }; el.onclick=close; setTimeout(close,4200) }
+/* animația PROMOTE = aceeași animație de EVOLVE ca tot jocul (evoFx, v0.244.0): creasta veche (sau dragonul) → creasta nouă, numele skillului nou */
+function drgPromoAnim(tr){ const T=DRG_TIER[tr-1], F=DRAGON_FX, C_=drgCol();
+  const drg=`<i class="evfx-drg" style="background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat;background-position:${gridPos(11,F.cols,F.rows)};filter:${C_.f}"></i>`, crest=k=>`<i class="evfx-crest" style="background-image:url(${tierImg(k)})"></i>`;
+  if(typeof evoFx==='function') evoFx({a:tr>1?crest(tr-1):drg,b:crest(tr),t:'DRAGON PROMOTED!',n:`PROMOTE ${DRG_TN[tr]} · ${T.n}`,s:`${T.d} Dragon fire <em>+${tr*15}%</em>.`,c:C_.c}) }
 /* ---- în luptă ---- */
 const METEOR={sheet:'assets/fx_meteor.webp',cols:4,rows:2,fd:.05}, FBOOM={sheet:'assets/fx_fboom.webp',cols:4,rows:2,fd:.065};
 function fxSheet(S,x,y,w,cls,onEnd){ const el=document.createElement('div'); el.className='dpfx '+(cls||''); const h=w*512/384;
@@ -6282,22 +6280,9 @@ function drgAegis(){ if(drgTier()<4||!C.hero) return; const h=C.hero; h.shield=M
 .dp-r b{display:block;font:900 11px/1.1 var(--display);color:#f3e6c8}.dp-r span{font:600 10.5px/1.3 var(--body,serif);color:#c9b998}.dp-r u{text-decoration:none;color:#8ff09a;font:900 14px/1 var(--display)}
 .dp-need{display:flex;justify-content:space-between;gap:6px;margin:8px 0 6px;font:700 11px/1.2 var(--body,serif);color:#ff8a7a}.dp-need .ok{color:#8ff09a}.dp-need span{display:flex;align-items:center;gap:4px}
 .dp-wy{display:inline-block;width:20px;height:20px;background:center/contain no-repeat}
-.dp-cer{position:fixed;inset:0;z-index:10000;background:radial-gradient(circle at 50% 38%,rgba(70,24,8,.97),rgba(0,0,0,.99) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:dpBg .4s ease-out both;overflow:hidden}
-.dp-cer.out{animation:dpBg .35s ease-in reverse forwards}@keyframes dpBg{from{opacity:0}}
-.dp-rays{position:absolute;left:50%;top:34%;width:150vmax;height:150vmax;margin:-75vmax;background:repeating-conic-gradient(from 0deg,rgba(255,200,90,.16) 0 6deg,transparent 6deg 18deg);border-radius:50%;animation:dpRot 9s linear infinite,dpRays 1s .8s ease-out both}
-@keyframes dpRot{to{transform:rotate(360deg)}}@keyframes dpRays{from{opacity:0;transform:scale(.3)}}
-.dp-drg{position:relative;display:block;width:min(78vw,360px);aspect-ratio:384/310;animation:dpDrg 1.1s cubic-bezier(.2,1.3,.4,1) both,dpGlow 1.6s 1s ease-in-out infinite alternate}
-@keyframes dpDrg{0%{transform:translate(-70%,10%) scale(.5);opacity:0}100%{transform:none;opacity:1}}
-@keyframes dpGlow{to{filter:brightness(1.35) drop-shadow(0 0 18px var(--dc))}}
-.dp-big{position:relative;z-index:2;width:140px;height:140px;margin-top:6px;background:center/contain no-repeat;animation:dpStamp .55s .85s cubic-bezier(.3,1.7,.5,1) both}
-@keyframes dpStamp{0%{transform:scale(3.2) rotate(-18deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
-.dp-sp{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4px;border-radius:50%;background:#fff3b0;box-shadow:0 0 10px 4px var(--dc);opacity:0;animation:dpSp .9s var(--d) ease-out both}
-@keyframes dpSp{0%{transform:rotate(var(--a)) translateY(0);opacity:1}100%{transform:rotate(var(--a)) translateY(-160px);opacity:0}}
-.dp-cer b{position:relative;margin-top:10px;font:900 30px/1 var(--display);color:#ffd36a;text-shadow:0 3px 0 #000,0 0 18px var(--dc);animation:dpTx .5s 1.2s ease-out both}
-.dp-cer span{position:relative;margin-top:8px;padding:6px 14px;border-radius:99px;background:rgba(6,4,16,.85);border:1px solid var(--dc);font:900 13px/1 var(--display);color:#fff;letter-spacing:.06em;animation:dpTx .5s 1.45s ease-out both}
-.dp-cer em{position:relative;margin-top:18px;font:600 11px/1 var(--body,serif);color:#a89878;animation:dpTx .5s 2.2s ease-out both}
-@keyframes dpTx{from{opacity:0;transform:translateY(12px)}}
+
 .dpfx.big{z-index:63}
+.evfx-crest{display:block;width:78%;aspect-ratio:1;background:center/contain no-repeat}
 .dp-note{margin:6px 0 0;font:600 11px/1.4 var(--body,serif);color:#c9b998;text-align:center}.dp-note em{color:#ffd36a;font-style:normal}`; document.head.appendChild(st) })();
 /* v0.217 (Discord, Sisyphus: „bosses don't really drop the embers”): mini boșii (★, Spire Warden) dau și ei 1 ember; popup-ul apare imediat */
 function drgDrop(t){ const rk=t.rank||''; if(rk!=='boss'&&rk!=='mini') return; if(t.inf) return; try{ rfBoss() }catch(e){} /* v0.228: mini bosses also give a Rune Forge try */ const first=!DG&&battle>=(P_.best||1); let n=rk==='boss'?(first?2:1)+Math.floor(Math.random()*3):1;

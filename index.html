@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.242.0';
+window.EA_VER='0.243.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.242.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5512,7 +5513,7 @@ function rlReveal(list,title){ const p=document.createElement('div'); p.classNam
 /* v0.215 (Discord, Sisyphus 2 dec: „red dot when we have enough food and a tutorial abt the dragon”): ghid DRAGON o singură dată (P_.tutDrg),
    după primul Dragon Ember (sau la pornire pentru cine are deja embers / dragon Lv.2+). Punct roșu pe CHARACTER și pe iconița dragonului când FEED e posibil. */
 const DRG_TUT=[
-  {t:'YOUR DRAGON',d:'New bosses drop <em>2-4 Dragon Embers</em>, new mini bosses <em>1</em>; replayed bosses give up to <em>20 a day</em>. Embers are the <em>food</em> of your dragon. His max level grows with your chapter.'},
+  {t:'YOUR DRAGON',d:'New bosses drop <em>2-4 Dragon Embers</em>, new mini bosses <em>1</em>; replayed bosses give up to <em>30 a day</em>. Embers are the <em>food</em> of your dragon. His max level grows with your chapter.'},
   {el:'tabChar',t:'FEED THE DRAGON',d:'Open <em>CHARACTER</em> and tap the <em>dragon skill</em> (first round icon), then press <em>FEED</em>.'},
   {t:'STRONGER FIRE',d:'Every dragon level gives <em>+3% dragon fire</em>. Every 10 levels the dragon gets a <em>new color</em>. A <em>red dot</em> means you can feed him!'}];
 function drgTut(){ if(P_.tutDrg||!P_.tut) return; if(tutEl||DG||xOpen()||!wrapEl.hidden||switching){ setTimeout(drgTut,3000); return }
@@ -6049,7 +6050,7 @@ const drgCost=lv=>5+2*lv;
 /* v0.232 (Marius, 3 dec: „trebuie corectat cum luăm embers – farmăm boss-ul din capitolul 1 câteva ore și dragonul e maxat”):
    (1) PLAFON după progres: dragonul urcă până la Lv. 3 + 2 × capitolul atins (cap. 1 = Lv.5 … cap. 29+ = Lv.60). Cine e deja peste rămâne cum e.
    (2) PRIMA trecere a unui boss = 2-4 embers (mini boss 1); boss-ii jucați DIN NOU (farm, dungeons) dau tot 1-3 / 1, dar max DEM_FARM pe zi. */
-const DEM_FARM=20;
+const DEM_FARM=30;   // v0.243: 20 → 30 (dragonul creștea prea încet)
 const drgCap=()=>Math.min(DRG_MAX,3+2*bestCh());
 function demFarm(){ const d=dayNum(); if(!P_.demD||P_.demD.d!==d) P_.demD={d,n:0}; return P_.demD }
 function drgColOk(i){ return drgLv()>=DRG_COL[i].lv }
@@ -6347,7 +6348,7 @@ renderTop(false);
 /* ===================== v55: AFK REWARDS =====================
    While the game is closed the hero keeps fighting at the last stage you cleared: gold, XP and equipment only.
    Counted up to 6 hours. The rewards are added the moment you come back and shown in a small window. */
-const AFK_MAX=6*3600, AFK_MIN=120, AFK_IPH=2; const AFK_KPM=()=>BAL.afk;   // max 6 h · from 2 min away · 2.5 monster-kills of loot per minute · 2 items per hour
+const AFK_MAX=6*3600, AFK_MIN=120, AFK_IPH=2; const AFK_KPM=()=>BAL.afk*4;   // v0.243: AFK ×4 (era ~6 % din jocul activ → ~24 %); folosit și la Power Save cu browserul minimizat   // max 6 h · from 2 min away · 2.5 monster-kills of loot per minute · 2 items per hour
 /* v0.191 (Discord, Sisyphus): AFK-ul farmează etapa ținută cu FARM ↻ (P_.hold), nu sare pe ultima etapă trecută */
 function afkStage(){ const h=+P_.hold||0; if(h>0&&h<(P_.best||1)) return posOf(h); return posOf(Math.max(1,Math.min(totalStages(),(P_.best||1)-1))) }
 function afkGrant(sec){ sec=Math.max(0,Math.min(window.__v61?afkMax():AFK_MAX,sec)); const p=afkStage(), CHD=chapterOf(p.ch);
@@ -7265,7 +7266,7 @@ function dgCleared(){ const d=DG, ch=storyCh(); if(d.sp){ dgEnd(true); return }
   if(d.kind==='spire'){ const f=d.floor;
     if(f>(P_.spire||0)){ const g=0;   /* v0.129: fără gems */ P_.spire=f;
       const fc=1+Math.floor((f-1)/10);   // v55: rewards straight away, no boxes
-      if(f%10===0) addRes(resGift(BOX_K,fc),d.earn);
+      if(f%10===0) addRes(resGift(2*BOX_K,fc),d.earn);
       if(f%50===0){ P_.bag.push(rollItem(pick(SLOTS),rollRar('itemL'),fc)); d.items=(d.items||0)+1 }
       if(f%100===0){ P_.bag.push(rollItem(pick(SLOTS),rollRar('itemX'),fc)); d.items=(d.items||0)+1 }
       if(f%50===0) asgSweep(true);
@@ -7274,15 +7275,15 @@ function dgCleared(){ const d=DG, ch=storyCh(); if(d.sp){ dgEnd(true); return }
     if(f>=SPIRE_MAX){ toast('THE ETERNAL SPIRE IS CONQUERED!'); setTimeout(()=>{ if(DG===d) dgEnd(true) },900) } return }
   if(d.kind==='rush'){ d.n++; const h=C.hero; d.hp=h?Math.min(h.maxHp,h.hp+h.maxHp*.25):null; if(d.n>(P_.rush||0)) P_.rush=d.n;
     if(d.n>=RUSH_MAX){ toast('BOSS RUSH COMPLETE: 500 STAGES!'); setTimeout(()=>{ if(DG===d) dgEnd(true) },900) }
-    if(d.n%3===0) addRes(resGift(BOX_K,ch),d.earn); return }
+    if(d.n%3===0) addRes(resGift(BOX_K/3,ch),d.earn); return }
   d.n++; if(d.n>=5) dgEnd(true) }
 function dgLoot(t){ const d=DG, ch=dgCh(), rank=t.rank||'normal'; if(d.sp) return; if(d.kind==='comp') return cgLoot(t);
-  const cs=d.kind==='spire'?incOf((d.floor-1)/10):d.kind==='rush'?incOf(Math.max(ch-1,d.n/10)):incOf(ch-1), mul=d.kind==='res'?(t.inf?6:2.2):d.kind==='rush'?(rank==='boss'?1.5:.6):1;
+  const cs=d.kind==='spire'?incOf((d.floor-1)/10):d.kind==='rush'?incOf(Math.max(ch-1,d.n/10)):incOf(ch-1), mul=d.kind==='res'?(t.inf?6:2.2):d.kind==='rush'?(rank==='boss'?.5:.2):d.kind==='spire'?2:1;   // v0.243 (verificarea completă, Marius „tot go live”): Rush ÷3 (dădea ~17× jocul normal pe minut), Spire ×2
   const base={normal:[20,12],mini:[200,120],boss:[600,400],minion:[6,3]}[rank];
   const xp=Math.round(base[0]*cs*mul); let gold=Math.round(base[1]*cs*mul);
   let stones=rank==='boss'?3+Math.floor(Math.random()*3):rank==='mini'?1+Math.floor(Math.random()*2):(rank==='normal'&&Math.random()<.03?1:0), es=0, pe=0;
   if(d.kind==='rush'&&rank==='boss') stones+=Math.floor(Math.min(d.n,60)*.3);
-  if(stones) stones=Math.max(1,Math.round(stones*Math.pow(1.3,(d.kind==='spire'?(1+Math.floor((d.floor-1)/10)):ch)-1)));
+  if(stones) stones=Math.max(1,Math.round(stones*Math.pow(1.3,(d.kind==='spire'?(1+Math.floor((d.floor-1)/10)):ch)-1)*(d.kind==='rush'?1/3:1)));
   if(d.kind==='res'&&rank!=='minion'){ es=0; pe=Math.round(rnd(10,22)*(1+.3*(ch-1))) }
   let dg=0, ac=0;   // v51: Drone Gears in the Resource Dungeon, Awakening Crystals from Boss Rush and Spire bosses
   if(d.kind==='res'&&rank!=='minion') dg=Math.round(rnd(8,16)*(1+.3*(ch-1)));

@@ -1,3 +1,13 @@
+## v0.243.0 (3 dec 2026) – ECHILIBRARE după verificarea completă (salvare avansată Lv.78 cap. 8, timp accelerat) – Marius: „tot go live”
+| | Înainte | Acum |
+|---|---|---|
+| Boss Rush, 1 min | 87k gold · 142k XP · 267 stones | 29k gold · 47k XP · 100 stones (mul boss 1,5→0,5, minioni 0,6→0,2, stones ÷3, cutia la 3 boși ÷3) |
+| Spire, 1 min (etaj 12) | 650 gold · 1,4k XP | 1,3k gold · 2,8k XP (mul ×2, cutia la 10 etaje ×2) |
+| AFK, 1 oră (cap. 8) | 19k gold · 31k XP (~6 % din jocul activ) | 76k gold · 126k XP (~24 %), `AFK_KPM` ×4 – și la Power Save minimizat |
+| Embers din boși rejucați / zi | 20 | 30 (`DEM_FARM`) |
+| Forge | – | neschimbat (+0→+40 ≈ 246k gold pe slot; gold-ul „ieftin” venea din Boss Rush) |
+Referință: jocul normal la cap. 8 ≈ 5k gold + 8,4k XP pe minut; level up la Lv.78 = 494k gold + 1,02M XP.
+- Testat: `tools/ff_test.py` cu `tools/adv_save.js`, 0 erori. 🖼 Nu lipsesc poze.
 ## v0.242.0 (3 dec 2026) – LUMI mai repede + ghid; SYNTHESIS reparat (Marius)
 - **LUMI** (Marius: „Lumi support pet să vină mai repede cu un mic tutorial”): `LUMI.unlock` 50 → **Pet Lv.10**. Ghid în 3 pași o dată (`LUMI_TUT`, `lumiTut`, `P_.tutLumi`): la UPGRADE când petul trece de Lv.10 (pasul 2 arată butonul LUMI din PETS); la pornire pentru cine are deja pet Lv.10-49; cine avea Lumi (Lv.50+) nu-l mai vede.
 - **SYNTHESIS** (poza lui Marius, „visual bug”): X-ul acoperea titlul, primul loc și „?” erau tăiate, NORMAL / LEGENDARY ieșeau din tab → titlu mai mic cu loc pentru X, locurile 12,4cqw, tab-uri 2cqw.

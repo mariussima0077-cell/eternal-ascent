@@ -311,6 +311,7 @@ window.EA_VER='0.245.0';
 
 
 
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Eternal Ascent</title>
@@ -6283,7 +6284,8 @@ function drgAegis(){ if(drgTier()<4||!C.hero) return; const h=C.hero; h.shield=M
 
 .dpfx.big{z-index:63}
 .evfx-crest{display:block;width:78%;aspect-ratio:1;background:center/contain no-repeat}
-.dp-note{margin:6px 0 0;font:600 11px/1.4 var(--body,serif);color:#c9b998;text-align:center}.dp-note em{color:#ffd36a;font-style:normal}`; document.head.appendChild(st) })();
+.dp-box .dp-note{margin:6px 0 0!important;font:600 11px/1.4 var(--body,serif)!important;color:#c9b998;text-align:center}
+.dp-box #drgPromo{display:block;width:70%;margin:4px auto 0;min-height:40px}.dp-note em{color:#ffd36a;font-style:normal}`; document.head.appendChild(st) })();
 /* v0.217 (Discord, Sisyphus: „bosses don't really drop the embers”): mini boșii (★, Spire Warden) dau și ei 1 ember; popup-ul apare imediat */
 function drgDrop(t){ const rk=t.rank||''; if(rk!=='boss'&&rk!=='mini') return; if(t.inf) return; try{ rfBoss() }catch(e){} /* v0.228: mini bosses also give a Rune Forge try */ const first=!DG&&battle>=(P_.best||1); let n=rk==='boss'?(first?2:1)+Math.floor(Math.random()*3):1;
   if(!first){ const F=demFarm(); n=Math.min(n,DEM_FARM-F.n); if(n<=0) return; F.n+=n } P_.dem=(P_.dem|0)+n;

@@ -29,9 +29,9 @@ async def main():
         await ctx.route('http://ea.test/**',serve); await ctx.route(lambda u: not u.startswith('http://ea.test/') and u.startswith('http'),lambda r: r.abort())
         pg=await ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
         await pg.goto('http://ea.test/index.html'); await pg.wait_for_timeout(6000)
-        print(await pg.evaluate(ADV)); await pg.evaluate("try{enterGame()}catch(e){String(e)}"); await pg.wait_for_timeout(16000)
+        print(await pg.evaluate(ADV)); await pg.evaluate("try{P_.tut=1}catch(e){}"); await pg.evaluate("try{enterGame()}catch(e){String(e)}"); await pg.wait_for_timeout(16000)
         await pg.evaluate(CLOSE)
-        cdp=await ctx.new_cdp_session(pg); await cdp.send('Emulation.setCPUThrottlingRate',{'rate':4})
+        cdp=await ctx.new_cdp_session(pg); await cdp.send('Emulation.setCPUThrottlingRate',{'rate':float(os.environ.get('CPU','4'))})
         frames=[]
         def on(f):
             frames.append((f['metadata']['timestamp'],f['data'])); asyncio.ensure_future(cdp.send('Page.screencastFrameAck',{'sessionId':f['sessionId']}))
@@ -51,6 +51,12 @@ async def main():
             final=m[-1] if m else 0; dips=[(k,round(v,1)) for k,v in enumerate(m) if k>0 and v<final*.6 and v<m[0]*.8]
             d=os.path.join(OUT,name); os.makedirs(d,exist_ok=True)
             for k,(t,data) in enumerate(fr): open(f'{d}/{k:03d}.jpg','wb').write(base64.b64decode(data))
+            # v0.257: „apare încă o dată” – după ce a ajuns la imaginea finală, nu mai are voie să se schimbe mult (re-intrare)
+            o_=next((k for k,v in enumerate(m) if abs(v-m[0])>4),None); reent=0
+            if o_ is not None:
+                mm=m[o_:]; r_=next((i for i,x in enumerate(mm) if abs(x-mm[-1])<3),None)
+                if r_ is not None: reent=max(abs(x-mm[-1]) for x in mm[r_:])
+            if reent>6: print('   RE-INTRARE! pagina mai apare o dată (abatere',round(reent),')')
             report[name]={'n':len(fr),'mean':[round(x) for x in m],'dips':dips[:8],'open':next((k for k,v in enumerate(m) if abs(v-m[0])>4),None)}
             o=report[name]['open']; print(name,len(fr),'deschis la cadrul',o,'(~%d ms)'%(o*16) if o else '','min după deschidere',min(m[o:]) if o else '-','dips',dips[:4])
             # închiderea: fără cadre negre / goale (fantoma se stinge peste joc)
@@ -65,5 +71,5 @@ async def main():
             ghosts=await pg.evaluate("document.querySelectorAll('.pgghost').length")
             if ghosts: print('   ATENȚIE: au rămas',ghosts,'fantome')
             await pg.wait_for_timeout(300)
-        print('timp până intră pagina (ms, CPU x4):',await pg.evaluate('JSON.stringify(window.__pgT||[])')); json.dump(report,open(os.path.join(OUT,'report.json'),'w')); print('JS ERRORS:',errs[:8] or 'none'); await br.close()
+        print('timp până intră pagina (ms):',await pg.evaluate('JSON.stringify(window.__pgT||[])'),'poze întârziate:',await pg.evaluate('JSON.stringify(window.__pgLate||[])')); json.dump(report,open(os.path.join(OUT,'report.json'),'w')); print('JS ERRORS:',errs[:8] or 'none'); await br.close()
 asyncio.run(main())

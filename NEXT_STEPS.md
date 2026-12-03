@@ -1,3 +1,14 @@
+## v0.232.0 (3 dec 2026) – retururi Discord (Sisyphus) + Marius
+- **DRAGON EMBERS** (Marius: „farmăm boss-ul cap. 1 câteva ore și dragonul e maxat”): plafon `drgCap()` = 3 + 2 × capitolul atins (cap. 1 = Lv.5 … cap. 29 = Lv.60; cine e peste rămâne). Boss nou = 2-4, mini nou = 1; boși rejucați (farm / dungeons) 1-3 / 1 dar max `DEM_FARM`=20 pe zi (`P_.demD`). Fereastra dragonului: LOCKED + „Reach chapter X”.
+- **Bara dragonului +25 %** (`ULT_GAIN` 1.25 în `chargeUlt`).
+- **INDOMITABLE SHIELD**: o lovitură mortală → 1 HP + scutul pornește (`shSave`, o dată pe luptă), popup UNBREAKABLE!.
+- **POWER SAVE / browser minimizat**: `EA_LF` = ultimul cadru real; gol ≥ 2 min → `afkCheck` (în Power Save recompensele intră direct, rând OFFLINE). Intervalul de 20 s nu mai mută `afkT` dacă jocul nu desenează.
+- **Settings → AUTO POWER SAVE** on/off (`S.psave`, rândul 7); SHOW FPS mutat ca „SHOW: ON/OFF” pe rândul FRAME RATE.
+- **AUTO SALVAGE în BAG** (`P_.asg`, OFF / NORMAL / ≤ RARE / ≤ EPIC / ≤ LEGENDARY): itemele noi de gradul ales, care nu sunt ▲, devin gold + Forge Dust (și la AFK).
+- **Descrieri**: atingi o statistică (HP, ATK, DEF, CRIT, CRIT DMG, SPEED) sau o resursă (XP, GOLD, PROMOTION) pe CHARACTER → fereastră scurtă (`INFO`, `openInfo`).
+- **FORGE** (Marius: „+5 costa 40k, după cap. 6 150k”): prețul depindea de nivelul EROULUI. Acum doar de + slotului: `goldCost(1+0,8n)×(.25+.025n)` → +5 ≈ 240, +20 ≈ 1,4k, +40 ≈ 10k, +60 ≈ 62k, +99 ≈ 1,6M.
+- Preset-uri rune: NU (Marius). Discord: botul nu mai pune 👀, reacțiile vechi scoase. Fișa lui Ember actualizată.
+- Testat pe 360 px (dragon, settings, bag, info, scut, power save), 0 erori JS. 🖼 Nu lipsesc poze.
 ## v0.231.0 (2 dec 2026) – RUNE FORGE: ghid în 5 pași (Discord: „a lil tutorial on the rune forge… i still don't know what is the relic dust”) – la prima deschidere (`P_.tutRf`), butonul ? îl arată iar (`RF_TUT`, `rfTut`); în RELICS sub dust: „Earned by playing RUNE FORGE · 50 dust = 1 relic”.
 ## v0.230.0 (2 dec 2026) – RUNE FORGE: 20 MUTĂRI în loc de 60 s (Marius). Doar mutările bune consumă; combo ×4 = +1 mutare (în loc de +2 s); ultimele 5 = sunet + roșu; final „NO MOVES LEFT!”. Recompensele rescalate pentru 20 de mutări (`rfRewards`: dust sc/80, gold u=sc/1700, pet/drone sc/480, embers 3000/6000). Boții din ranking: scoruri Rune Forge ×0,5 (server).
 ## v0.229.0 (2 dec 2026) – RELICS cu toate pozele lui Marius + RANKING RUNE FORGE (pasul 3)

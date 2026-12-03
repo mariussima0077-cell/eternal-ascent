@@ -125,6 +125,7 @@
 .hp1 .slot3:active{transform:scale(.95)}
 .hp1 .slot3.better .s3plus{animation:hpPlus 1.2s ease-in-out infinite}@keyframes hpPlus{50%{transform:scale(1.3);filter:brightness(1.4)}}
 .hp-stats{left:8.2%;top:62.5%;width:83.6%;height:6.3%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);column-gap:5cqw;align-items:center}
+.hp-st,.hp-rc{cursor:pointer}.panel.inf .inf-tx{font:500 16px/1.5 var(--body);color:#e8dcc0;text-align:center;margin:6px 4px 14px}.panel.inf .inf-tx em{color:#ffd84a;font-style:normal;font-weight:700}
 .hp-st{display:flex;align-items:center;gap:1.6cqw;min-width:0;font:700 2.7cqw/1 var(--display);color:#d8c8a6}
 .hp-st i{width:3.6cqw;height:3.6cqw;flex:none}.hp-st i.hs-ic{width:3.8cqw;height:3.8cqw;background:center/contain no-repeat}.hp-st i svg{width:100%;height:100%}
 .hp-st em{font-style:normal;font:900 2.4cqw/1 var(--display);width:4.2cqw;text-align:center;color:#ffd36a;text-shadow:0 0 .8cqw #ff8a2a}
@@ -251,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.231.0';
+window.EA_VER='0.232.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -277,6 +278,7 @@ window.EA_VER='0.231.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -1991,6 +1993,7 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .st2-sw.r7{left:75.21%;top:88.60%;width:13.56%;height:3.36%}
 .st2-vol{left:40.78%;top:24.90%;width:48.09%;height:1.91%}
 .st2-l.t1{left:10.59%;top:40.71%;width:78.39%;height:3.43%}
+.st2-fs{left:66%;top:40.5%;width:23%;height:3.8%;border:0;padding:0;background:none;cursor:pointer;font:900 2.9cqw var(--display);letter-spacing:.06em;color:#a898b8;text-shadow:0 .3cqw .4cqw #000;text-align:right}.st2-fs b{color:#a898b8}.st2-fs[aria-checked="true"] b{color:#fff3cf}
 .st2-l.t2{left:10.59%;top:50.33%;width:78.39%;height:3.43%}
 .st2-l.t3{left:10.59%;top:59.82%;width:78.39%;height:3.43%}
 .st2-sg.t1 button:nth-child(1){left:11.65%;top:44.33%;width:14.51%;height:3.62%}
@@ -3102,7 +3105,7 @@ button.ex-slot{cursor:pointer}
 .bg4 .b4-f i{width:78%;height:78%;background-size:contain;background-repeat:no-repeat;background-position:center;filter:brightness(.75) saturate(.8)}
 .bg4 .b4-f b{font:900 3.4cqw/1 var(--display);color:#d8c9a0}
 .bg4 .b4-f.on{box-shadow:0 0 0 .6cqw #ffd36a,0 0 3cqw rgba(255,200,90,.9)}.bg4 .b4-f.on i{filter:none}.bg4 .b4-f.on b{color:#fff3cf}
-.bg4 .b4-grid{position:absolute;left:7%;top:25%;width:86%;height:59%;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(5,1fr);gap:2.4cqw;align-content:start;padding:1cqw}
+.bg4 .b4-grid{position:absolute;left:7%;top:25%;width:86%;height:55.4%;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(5,1fr);gap:2.4cqw;align-content:start;padding:1cqw}
 .bg4 .b4-grid .pick{position:relative;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer}
 .bg4 .b4-grid .pick .ibox{width:100%;height:100%}
 .bg4 .b4-grid .pick .up{position:absolute;right:-6%;top:-6%;width:34%;height:34%;border-radius:20%;display:grid;place-items:center;font:900 3cqw/1 sans-serif;font-style:normal;color:#fff;background:linear-gradient(180deg,#56e46a,#139a2a)}
@@ -3110,6 +3113,8 @@ button.ex-slot{cursor:pointer}
 .bg4 .b4-sell,.bg4 .b4-aeq{top:85.1%;height:2.9%;width:25%;font-weight:800;font-size:2.8cqw;letter-spacing:.04em;color:#ffe4a8;border-radius:1.6cqw;background:linear-gradient(180deg,#4a2c12,#1e1108);box-shadow:0 0 0 .4cqw #c9973f,0 .6cqw 1cqw rgba(0,0,0,.6)}
 .bg4 .b4-sell{left:9%}.bg4 .b4-sell.arm{color:#fff;background:#8a1d14;box-shadow:0 0 0 .4cqw #ffb36a}
 .bg4 .b4-aeq{left:37.5%}.bg4 .b4-aeq.on{color:#eaffea;background:linear-gradient(180deg,#2f8f3a,#16521d);box-shadow:0 0 0 .4cqw #8be07a}
+.bg4 .b4-asg{left:9%;top:81.2%;width:82%;height:2.9%;font-weight:800;font-size:2.8cqw;letter-spacing:.06em;color:#ffe4a8;border-radius:1.6cqw;background:linear-gradient(180deg,#4a2c12,#1e1108);box-shadow:0 0 0 .4cqw #c9973f,0 .6cqw 1cqw rgba(0,0,0,.6)}
+.bg4 .b4-asg b{margin-left:1.4cqw;color:#fff3d6}.bg4 .b4-asg.on{background:linear-gradient(180deg,#8a3a10,#3e1606);box-shadow:0 0 0 .4cqw #ffb36a,0 .6cqw 1cqw rgba(0,0,0,.6)}.bg4 .b4-asg.on b{color:#ffd84a}
 .bg4 .b4-odds{left:66%;top:85.1%;width:25%;height:2.9%;font-weight:800;font-size:2.8cqw;letter-spacing:.04em;color:#ffe4a8;background:none;box-shadow:none}
 .bg4 .b4-close{left:26%;top:92.3%;width:48%;height:4.9%;border-radius:3cqw;font-weight:900;font-size:5.6cqw;letter-spacing:.14em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6);background:none;box-shadow:none}
 
@@ -3601,7 +3606,7 @@ document.getElementById('backdrop').style.backgroundImage=`url(${ART})`;
 const store={get(k,d){try{const v=localStorage.getItem('ea_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
              set(k,v){if(window.__noSave) return; try{localStorage.setItem('ea_'+k,JSON.stringify(v))}catch(e){}}};
 const S={music:store.get('music',true),vol:store.get('vol',0.7),sfx:store.get('sfx',true),motion:store.get('motion',true),
-  fps:store.get('fps',60),q:store.get('q','high'),sharp:store.get('sharp',false),shake:store.get('shake',true),dmg:store.get('dmg',true),fpsShow:store.get('fpsShow',false)};
+  fps:store.get('fps',60),q:store.get('q','high'),sharp:store.get('sharp',false),shake:store.get('shake',true),dmg:store.get('dmg',true),fpsShow:store.get('fpsShow',false),psave:store.get('psave',true)};
 document.body.classList.toggle('calm',!S.motion);
 /* v57: graphics quality. low = canvases at 1x, no glow / drop-shadow filters, fewer effects (best for weak phones)
    medium = 1.5x canvases · high = up to 2x canvases (crisp particles and fire on HD screens), all effects */
@@ -3782,17 +3787,18 @@ function openSettings(){ sfxClick();
   <span class="st2-l r2">VOLUME</span><i class="st2-fill" style="--v:${S.vol*100}%"></i><input class="st2-vol" type="range" id="vol" min="0" max="1" step="0.05" value="${S.vol}" style="--v:${S.vol*100}%" aria-label="Volume">
   ${row('r3','SOUND EFFECTS','swSfx','sfx')}
   <b class="st2-rb b">GRAPHICS</b>
-  <span class="st2-l t1">FRAME RATE (FPS)</span>${seg('sgFps','fps','t1',[[30,'30'],[60,'60'],[90,'90'],[120,'120'],[0,'MAX']])}
+  <span class="st2-l t1">FRAME RATE (FPS)</span><button class="st2-fs" id="swFps" role="switch" aria-checked="${S.fpsShow}" aria-label="Show FPS">SHOW: <b>${S.fpsShow?'ON':'OFF'}</b></button>${seg('sgFps','fps','t1',[[30,'30'],[60,'60'],[90,'90'],[120,'120'],[0,'MAX']])}
   <span class="st2-l t2">QUALITY</span>${seg('sgQ','q','t2',[['low','LOW'],['medium','MEDIUM'],['high','HIGH']])}
   <span class="st2-l t3">CHARACTERS</span>${seg('sgSharp','sharp','t3',[[false,'SMOOTH'],[true,'SHARP']])}
   ${row('r4','ANIMATIONS','swMotion','motion')}
   ${row('r5','SCREEN SHAKE','swShake','shake')}
   ${row('r6','DAMAGE NUMBERS','swDmg','dmg')}
-  ${row('r7','SHOW FPS','swFps','fpsShow')}</div>`,'prof');
+  ${row('r7','AUTO POWER SAVE','swPsave','psave')}</div>`,'prof');
   document.getElementById('st2X').onclick=closePanel;
   const sw=(id,key,fn)=>{const b=document.getElementById(id);b.onclick=()=>{S[key]=!S[key];b.setAttribute('aria-checked',S[key]);store.set(key,S[key]);fn&&fn();sfxClick()}};
   sw('swMusic','music',applyMusic); sw('swSfx','sfx'); sw('swMotion','motion',()=>document.body.classList.toggle('calm',!S.motion));
-  sw('swShake','shake'); sw('swDmg','dmg'); sw('swFps','fpsShow',applyGfx);
+  sw('swShake','shake'); sw('swDmg','dmg'); sw('swPsave','psave');
+  { const fb=document.getElementById('swFps'); fb.onclick=()=>{ S.fpsShow=!S.fpsShow; store.set('fpsShow',S.fpsShow); fb.setAttribute('aria-checked',S.fpsShow); fb.querySelector('b').textContent=S.fpsShow?'ON':'OFF'; applyGfx(); sfxClick() } }
   [['sgFps','fps'],['sgQ','q'],['sgSharp','sharp']].forEach(([id,key])=>document.getElementById(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{
     S[key]=JSON.parse(b.dataset.v); store.set(key,S[key]); b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); applyGfx(); sfxClick() }));
   document.getElementById('vol').oninput=e=>{S.vol=+e.target.value;e.target.style.setProperty('--v',S.vol*100+'%');document.querySelector('.st2-fill').style.setProperty('--v',S.vol*100+'%');store.set('vol',S.vol);applyMusic()};
@@ -4501,6 +4507,11 @@ function promoCost(cls){ // cost to go from class cls to cls+1
   const x=lvX(cls*20);
   return {stones:rnd2(BAL.ps*Math.pow(1.3,x)*(1+.15*cls)),gold:rnd2(goldCost(cls*20)*BAL.pg)} }
 const SHIELD_AT=.10;   // v0.142: scutul vine o dată, sub 10 % HP
+/* v0.232 (Discord, Sisyphus: „am murit de multe ori dintr-o lovitură de peste 10 % fără să pornească scutul”): dacă o lovitură te-ar omorî
+   și scutul n-a fost folosit în lupta asta, eroul rămâne cu 1 HP și scutul pornește atunci (tot o singură dată pe luptă). */
+function shSave(h){ if(h.hp>0||C.shUsed||C.state!=='fight') return; h.hp=1; C.shUsed=true; sfxShield(); shDomeStart();
+  h.shield=Math.max(h.shield,h.shieldMax); shieldColor();
+  popup('UNBREAKABLE!','block',heroX(),arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.05) }
 function skillShield(lv=P_.level,cls=P_.cls){ const gs=gearTotals().shield||0;
   return {pct:Math.min(.75,.35+.001*(lv-1)+.01*(cls-1)+gs),cdMin:0,cdMax:0} }
 function heroStats(lv=P_.level,cls=P_.cls,gear=true){const k=1+.06*(lv-1), m=Math.pow(1.2,cls-1);
@@ -4758,7 +4769,7 @@ function poisonStep(dt){ const p=C.poison,h=C.hero; if(!p||!h||C.state!=='fight'
   p.t-=dt; p.acc+=dt;
   if(p.acc>=1){ p.acc-=1; let d=p.dps;
     if(h.shield>0){ const a=Math.min(h.shield,d); h.shield-=a; d-=a }
-    if(d>0){ h.hp-=d; checkBerserk(); popup('-'+d,'heal',heroX()+6,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.2) }
+    if(d>0){ h.hp-=d; shSave(h); checkBerserk(); popup('-'+d,'heal',heroX()+6,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.2) }
     updateBars();
     if(h.hp<=0){ C.state='lost'; heroEl.classList.add('dead'); heroKO(); toast('Defeated. Try again'); setTimeout(()=>{ if(C.state==='lost') nextBattle(false,'lost') },1600) } }
   if(p.t<=0){ C.poison=null; heroEl.classList.remove('poisoned') } }
@@ -4776,7 +4787,7 @@ function blindHero(sec){ if(ccBlocked()) return; C.blind=Math.max(C.blind||0,sec
 function stunHero(sec){ if(ccBlocked()) return; sec*=1-(C.hero?C.hero.res:0); C.stun=Math.max(C.stun||0,sec); heroEl.classList.add('stunned'); document.getElementById('stun').hidden=false; play('idle') }
 function hurtHero(dmg,cls){ const h=C.hero; if(!h||C.state!=='fight') return; const hx=heroX(); chargeUlt(ULT.perHurt);
   if(h.shield>0){ const a=Math.min(h.shield,dmg); h.shield-=a; dmg-=a; popup('-'+a,'block',hx-14,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.35) }
-  if(dmg>0){ h.hp-=dmg; checkBerserk(); popup('-'+dmg,cls||'enemy',hx+10,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.25);
+  if(dmg>0){ h.hp-=dmg; shSave(h); checkBerserk(); popup('-'+dmg,cls||'enemy',hx+10,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.25);
     heroEl.classList.add('hurt'); setTimeout(()=>heroEl.classList.remove('hurt'),110); heroFlinch() }
   updateBars();
   if(h.hp<=0){ C.state='lost'; heroEl.classList.add('dead'); heroKO(); toast('Defeated. Try again'); setTimeout(()=>{ if(C.state==='lost') nextBattle(false,'lost') },1600) } }
@@ -4786,7 +4797,7 @@ function goblinHit(g,heavy){ const h=C.hero; if(!h||C.state!=='fight') return; c
   if(C.dwDr>0){ dmg=Math.max(1,Math.round(dmg*.7)); if(C.dwRf){ const back=Math.max(1,Math.round(dmg*C.dwRf)); setTimeout(()=>{ if(!g.dead&&C.state==='fight') hitEnemy(g,back,false,false,'dot') },110) } }   // v60 Aegis of Dawn
   if(C.dr>0){ const s=awS(); dmg=Math.max(1,Math.round(dmg*(1-s.dr))); if(s.rf){ const back=Math.max(1,Math.round(dmg*s.rf)); setTimeout(()=>{ if(!g.dead&&C.state==='fight') hitEnemy(g,back,false,false,'dot') },100) } }
   if(h.shield>0){ const a=Math.min(h.shield,dmg); h.shield-=a; dmg-=a; popup('-'+a,'block',hx-14,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.35); sfxBlock(); }
-  if(dmg>0){ h.hp-=dmg; checkBerserk(); popup('-'+dmg,'enemy',hx+10,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.25);
+  if(dmg>0){ h.hp-=dmg; shSave(h); checkBerserk(); popup('-'+dmg,'enemy',hx+10,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.25);
     heroEl.classList.add('hurt'); setTimeout(()=>heroEl.classList.remove('hurt'),110); heroFlinch(); }
   { const bb=g.el&&g.el.classList.contains('bb'); C.hstop=Math.max(C.hstop||0,heavy===true?.1:bb?.06:.035); C.hk=Math.max(C.hk||0,heavy===true?16:bb?11:6) }   // v0.175.0: HIT-STOP (armele grele mai lung) + eroul împins puțin înapoi
   updateBars();
@@ -4932,7 +4943,12 @@ function combatStep(dt){
 function microShake(){ addTrauma(.3) }
 
 const SLOWMO=.72;      // v52: the whole fight runs at 72% speed so every attack and skill can be seen
+/* v0.232 (Discord, Sisyphus: „minimized the browser 30 min in POWER SAVE → only 5 wins”): un browser minimizat oprește jocul, dar uneori
+   rămâne „visible”, așa că timpul nu se număra ca AFK. Acum: ultimul cadru real (EA_LF); dacă jocul a stat oprit ≥ 2 min → recompensele AFK
+   pentru tot timpul ăsta (în POWER SAVE se adaugă direct, fără fereastră). */
+window.EA_LF=Date.now();
 function loop(now){ if(gameEl.hidden){loopOn=false;C.last=0;TRAUMA=0;shakeTick(0);camReset();return}
+  { const w=Date.now(), gap=w-window.EA_LF; window.EA_LF=w; if(gap>=AFK_MIN*1000) setTimeout(afkCheck,50) }
   const dt=Math.min((now-(C.last||now))/1000,.05); C.last=now; shakeTick(dt); camTick(dt); if(C.state==='fight') trailTick(dt); else if(CAM.on&&CAM.tz!==1) camRelease(true);
   if(C.hstop>0){ C.hstop-=dt }   // v0.166: HIT-STOP – la impactul atacului de bază totul îngheață ~55 ms (crit ~85 ms), lovitura „se simte”
   else if(!tutEl){ _lf++; _inLoop=true; try{ combatStep(dt*SLOWMO*(window.__v61?vipSpeedNow():1)*CAM.ts) } finally{ _inLoop=false } }   // v52: slight slow motion   // v0.179 (Marius): lupta merge și cu paginile / meniurile deschise (doar tutorialul o oprește)
@@ -5438,12 +5454,12 @@ function rlReveal(list,title){ const p=document.createElement('div'); p.classNam
 /* v0.215 (Discord, Sisyphus 2 dec: „red dot when we have enough food and a tutorial abt the dragon”): ghid DRAGON o singură dată (P_.tutDrg),
    după primul Dragon Ember (sau la pornire pentru cine are deja embers / dragon Lv.2+). Punct roșu pe CHARACTER și pe iconița dragonului când FEED e posibil. */
 const DRG_TUT=[
-  {t:'YOUR DRAGON',d:'Bosses drop <em>1-3 Dragon Embers</em>, mini bosses (★ stages, Spire Wardens) drop <em>1</em>. Embers are the <em>food</em> of your dragon.'},
+  {t:'YOUR DRAGON',d:'New bosses drop <em>2-4 Dragon Embers</em>, new mini bosses <em>1</em>; replayed bosses give up to <em>20 a day</em>. Embers are the <em>food</em> of your dragon. His max level grows with your chapter.'},
   {el:'tabChar',t:'FEED THE DRAGON',d:'Open <em>CHARACTER</em> and tap the <em>dragon skill</em> (first round icon), then press <em>FEED</em>.'},
   {t:'STRONGER FIRE',d:'Every dragon level gives <em>+3% dragon fire</em>. Every 10 levels the dragon gets a <em>new color</em>. A <em>red dot</em> means you can feed him!'}];
 function drgTut(){ if(P_.tutDrg||!P_.tut) return; if(tutEl||DG||xOpen()||!wrapEl.hidden||switching){ setTimeout(drgTut,3000); return }
   tutL=DRG_TUT; tutK='tutDrg'; tutOpen() }
-function drgAlert(){ const d=drgInit(); return d.lv<DRG_MAX&&(P_.dem|0)>=drgCost(d.lv) }
+function drgAlert(){ const d=drgInit(); return d.lv<drgCap()&&(P_.dem|0)>=drgCost(d.lv) }
 function drgDots(){ const a=drgAlert(), c=document.getElementById('charDot'); if(c) c.hidden=!a;
   const b=document.getElementById('drgDot'); if(b) b.hidden=!a }
 function enterGame(){
@@ -5563,7 +5579,10 @@ function enhLv(it){ return it&&it.r>=R_LEG?slotE(it.s):0 }
 const FORGE_MAX=100;
 function slotF(s){ return (P_.sf&&P_.sf[s])|0 }
 function forgeCap(){ return Math.min(FORGE_MAX,10*storyCh()) }
-function forgeCost(s){ const n=slotF(s); return {gold:rnd2(goldCost(Math.max(1,P_.level))*(.25+.025*n)),fd:4+2*n} }
+/* v0.232 (Marius: „forge +5 costa ~40k, după cap. 6 a sărit la 150k pe nivel”): prețul NU mai urmează nivelul eroului (care sare la fiecare level up),
+   ci doar nivelul FORGE al slotului: ca un level up la Lv. 1 + 0,8 × n (n = +-ul slotului). +5 ≈ 0,3k · +20 ≈ 1,5k · +40 ≈ 10k · +60 ≈ 65k · +100 ≈ 1,8M. */
+const forgeRefLv=n=>1+Math.round(.8*n);
+function forgeCost(s){ const n=slotF(s); return {gold:rnd2(goldCost(forgeRefLv(n))*(.25+.025*n)),fd:4+2*n} }
 function forgeUp(s){ const c=forgeCost(s); if(slotF(s)>=forgeCap()||P_.gold<c.gold||(P_.fd|0)<c.fd) return false; P_.gold-=c.gold; P_.fd=(P_.fd|0)-c.fd; P_.sf=P_.sf||{}; P_.sf[s]=slotF(s)+1; _gt=null; saveP(); renderTop(true); renderPowerChip(); if(C.hero) refreshHeroStats(); return true }
 /* v0.200 (Marius: „ca la Torque Empire, cu tot cu bonus”): la fiecare +5 pe slot se deblochează un BONUS – +5,+15,+25… = Bonus stats +4 %, +10,+20,+30… = Main stat +5 % (20 bonusuri până la +100). */
 function forgeMs(e){ return {m:Math.floor(e/10), s:Math.floor((e+5)/10)} }
@@ -5602,7 +5621,12 @@ function dropItems(t,ch,mix){
 }
 const PITY_N=10;
 /* v0.159: un item nou intră în BAG: ▲ dacă e mai bun, AUTO EQUIP (dacă e pornit), BAG plin → întâi vinde itemele slabe, apoi gold */
+/* v0.232 (Discord, Sisyphus: „inventory fills up fast… auto salvage or grade selection”): AUTO SALVAGE în BAG – OFF / NORMAL / ≤ RARE / ≤ EPIC / ≤ LEGENDARY.
+   Itemele noi de gradul ales sau mai mic se topesc imediat în gold + Forge Dust, DOAR dacă nu sunt mai bune (▲) decât ce porți. P_.asg (−1 = OFF). */
+const ASG_N=['OFF','NORMAL','≤ RARE','≤ EPIC','≤ LEGENDARY'];
+function asgOn(it){ const a=P_.asg??-1; return a>=0&&it.r<=a&&it.r<LTD&&!(deltaFor(it)>0) }
 function gearIn(it,x,y){
+  if(asgOn(it)){ const g=salvageValue(it); P_.gold+=g.gold; P_.fd=(P_.fd|0)+g.fd; if(x!=null) popup(`${RAR[it.r].n} → +${fmt(g.gold)} gold`,'stone',x,y); return false }
   if((P_.bag||[]).length>=BAG_MAX) sellWeak(true);
   if((P_.bag||[]).length>=BAG_MAX){ const g=salvageValue(it); P_.gold+=g.gold; P_.fd=(P_.fd|0)+g.fd; if(x!=null) popup(`${RAR[it.r].n} → +${fmt(g.gold)} gold`,'stone',x,y); return false }
   P_.bag.push(it); const up=deltaFor(it)>0;
@@ -5883,6 +5907,7 @@ if(!P_.rw155){ const re=it=>{ if(!it||it.g===155) return it; const n=rollItem(it
    it keeps filling up to 3 charges and carries over between stages until the chapter ends.
    Casting uses every charge: damage to ALL enemies = ATK × 6 × charges, then RAGE (+30% ATK, +43% attack speed) for 4s + 2s per charge.
    AUTO casts at 3 charges, or at once on mini boss / mega boss stages. */
+const ULT_GAIN=1.25;   // v0.232 (Discord, Sisyphus + Marius: „bara dragonului să se umple puțin mai repede”): +25 %
 const ULT={perHit:4,perHurt:3,max:1,mult:4,frames:16,fd:.13,hitFrame:9,cut:0};   // v0.142: bara vizibilă = ULTIMATE-ul nou (dragonul), o singură încărcare
 /* v0.142 (Marius): DRAGONFIRE WRATH (fostul ultimate) devine skill: vine singur la câteva secunde – o bară invizibilă
    care se umple din loviturile date / primite + puțin cu timpul. Doar damage, fără BURN, fără RAGE. */
@@ -5907,28 +5932,36 @@ function drgInit(){ if(!P_.drg||typeof P_.drg!=='object') P_.drg={lv:1,col:0}; P
 const drgLv=()=>drgInit().lv;
 const drgMul=()=>(1+.03*(drgLv()-1))*(1+(rlTotals().dragonDmg||0));   // v0.225: + RELICS (set FIRE 4)
 const drgCost=lv=>5+2*lv;
+/* v0.232 (Marius, 3 dec: „trebuie corectat cum luăm embers – farmăm boss-ul din capitolul 1 câteva ore și dragonul e maxat”):
+   (1) PLAFON după progres: dragonul urcă până la Lv. 3 + 2 × capitolul atins (cap. 1 = Lv.5 … cap. 29+ = Lv.60). Cine e deja peste rămâne cum e.
+   (2) PRIMA trecere a unui boss = 2-4 embers (mini boss 1); boss-ii jucați DIN NOU (farm, dungeons) dau tot 1-3 / 1, dar max DEM_FARM pe zi. */
+const DEM_FARM=20;
+const drgCap=()=>Math.min(DRG_MAX,3+2*bestCh());
+function demFarm(){ const d=dayNum(); if(!P_.demD||P_.demD.d!==d) P_.demD={d,n:0}; return P_.demD }
 function drgColOk(i){ return drgLv()>=DRG_COL[i].lv }
 function drgCol(){ const d=drgInit(); let i=d.col|0; if(!drgColOk(i)) i=0; return DRG_COL[i] }
 function drgApply(){ document.documentElement.style.setProperty('--drgf',drgCol().f) }
 /* v0.217 (Discord, Sisyphus: „bosses don't really drop the embers”): mini boșii (★, Spire Warden) dau și ei 1 ember; popup-ul apare imediat */
-function drgDrop(t){ const rk=t.rank||''; if(rk!=='boss'&&rk!=='mini') return; if(t.inf) return; try{ rfBoss() }catch(e){} /* v0.228: mini bosses also give a Rune Forge try */ const n=rk==='boss'?1+Math.floor(Math.random()*3):1; P_.dem=(P_.dem|0)+n;
+function drgDrop(t){ const rk=t.rank||''; if(rk!=='boss'&&rk!=='mini') return; if(t.inf) return; try{ rfBoss() }catch(e){} /* v0.228: mini bosses also give a Rune Forge try */ const first=!DG&&battle>=(P_.best||1); let n=rk==='boss'?(first?2:1)+Math.floor(Math.random()*3):1;
+  if(!first){ const F=demFarm(); n=Math.min(n,DEM_FARM-F.n); if(n<=0) return; F.n+=n } P_.dem=(P_.dem|0)+n;
   const x=t.x+(t.el?t.el.offsetWidth/2:0), y=arena.clientHeight-(t.el?t.el.offsetTop:0)-50; popup(`+${n} DRAGON EMBER${n>1?'S':''}`,'drop r3',x,y); drgDots(); if(!P_.tutDrg) setTimeout(drgTut,2500) }
-function drgFeed(){ const d=drgInit(); if(d.lv>=DRG_MAX) return 0; let n=0;
-  while(d.lv<DRG_MAX&&P_.dem>=drgCost(d.lv)){ P_.dem-=drgCost(d.lv); d.lv++; n++; const k=DRG_COL.findIndex(c=>c.lv===d.lv); if(k>0) d.col=k }
+function drgFeed(){ const d=drgInit(), cap=drgCap(); if(d.lv>=cap) return 0; let n=0;
+  while(d.lv<cap&&P_.dem>=drgCost(d.lv)){ P_.dem-=drgCost(d.lv); d.lv++; n++; const k=DRG_COL.findIndex(c=>c.lv===d.lv); if(k>0) d.col=k }
   if(n){ saveP(); drgApply() } drgDots(); return n }
 function openDragon(){ drgInit();
-  const d=P_.drg, C_=drgCol(), cost=drgCost(d.lv), nxt=DRG_COL.find(c=>c.lv>d.lv), F=DRAGON_FX;
+  const d=P_.drg, C_=drgCol(), cost=drgCost(d.lv), nxt=DRG_COL.find(c=>c.lv>d.lv), F=DRAGON_FX, cap=drgCap(), capped=d.lv>=cap&&d.lv<DRG_MAX, ok=P_.dem>=cost&&d.lv<cap, fm=demFarm();
   openPanel(`<div class="drg-p">
     <h2><i class="drg-emb"></i>THE DRAGON</h2>
     <div class="drg-show" style="--dc:${C_.c}"><i class="drg-img" style="background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat;background-position:${gridPos(11,F.cols,F.rows)};filter:${C_.f}"></i></div>
-    <div class="drg-lv"><b>Lv.${d.lv}</b><span>/ ${DRG_MAX}</span><em style="color:${C_.c}">${C_.n} Dragon</em></div>
+    <div class="drg-lv"><b>Lv.${d.lv}</b><span>/ ${Math.max(d.lv,cap)}</span><em style="color:${C_.c}">${C_.n} Dragon</em></div>
     <p class="drg-tx">Dragon's Inferno deals <em>+${Math.round((drgMul()-1)*100)}%</em> damage. Every level <em>+3%</em>.${nxt?` At <em>Lv.${nxt.lv}</em> it turns <b style="color:${nxt.c}">${nxt.n}</b>.`:''}</p>
     <div class="drg-cols">${DRG_COL.map((c,i)=>`<button class="drg-c ${(d.col|0)===i&&drgColOk(i)?'on':''} ${drgColOk(i)?'':'lock'}" data-dc="${i}" style="--dc:${c.c}" aria-label="${c.n}"><i></i><small>${drgColOk(i)?c.n:'Lv.'+c.lv}</small></button>`).join('')}</div>
     <div class="drg-feed"><span><i class="drg-em"></i> Dragon Embers: <b class="${P_.dem>=cost?'':'short'}">${fmt(P_.dem|0)}</b>${d.lv<DRG_MAX?` / ${cost}`:''}</span>
-      <button class="cg-b ${P_.dem>=cost&&d.lv<DRG_MAX?'gold':'off'}" id="drgFeed" ${P_.dem>=cost&&d.lv<DRG_MAX?'':'disabled'}>${d.lv>=DRG_MAX?'MAX':'FEED'}</button></div>
-    <p class="drg-note">Dragon Embers: <em>1-3</em> from every boss, <em>1</em> from every mini boss (★ stages, Spire Wardens).</p></div>`,'drg');
+      <button class="cg-b ${ok?'gold':'off'}" id="drgFeed" ${ok?'':'disabled'}>${d.lv>=DRG_MAX?'MAX':capped?'LOCKED':'FEED'}</button></div>
+    ${capped?`<p class="drg-note">Max level for now: <em>Lv.${cap}</em>. Reach <em>chapter ${bestCh()+1}</em> to raise it by 2.</p>`:''}
+    <p class="drg-note">Dragon Embers: a <em>new</em> boss gives <em>2-4</em>, a new mini boss <em>1</em>. Bosses you replay (farm, dungeons) give 1-3, up to <em>${DEM_FARM} a day</em> (today ${fm.n}/${DEM_FARM}).</p></div>`,'drg');
   const p=document.querySelector('.drg-p'); if(!p) return;
-  p.querySelector('#drgFeed').onclick=()=>{ const n=drgFeed(); if(n){ sfxShield(); toast(`Dragon Lv.${P_.drg.lv}`); if(!cscreen.hidden) renderChar() } openDragon() };
+  p.querySelector('#drgFeed').onclick=()=>{ if(P_.drg.lv>=drgCap()){ toast(`Reach chapter ${bestCh()+1} to raise the dragon's max level`); return } const n=drgFeed(); if(n){ sfxShield(); toast(`Dragon Lv.${P_.drg.lv}`); if(!cscreen.hidden) renderChar() } openDragon() };
   p.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.dc; if(!drgColOk(i)){ toast(`Unlocks at Dragon Lv.${DRG_COL[i].lv}`); return } sfxClick(); P_.drg.col=i; saveP(); drgApply(); openDragon() }) }
    // v57: no cut-in picture any more: the hero's own ultimate animation starts at once (name shown on top)
 const ULT_BOX={w:1.1010,h:1.2151,x:-0.0560,y:-0.1302};
@@ -5936,7 +5969,7 @@ P_.ult=Object.assign({c:0,auto:false,ch:0},P_.ult||{}); P_.ult.auto=true; P_.ult
 const ultEl=document.getElementById('heroUlt');
 ultEl.style.cssText=`width:${ULT_BOX.w*100}%;height:${ULT_BOX.h*100}%;left:${ULT_BOX.x*100}%;top:${ULT_BOX.y*100}%;display:none;transform-origin:${(HERO_CX-ULT_BOX.x)/ULT_BOX.w*100}% ${(.97-ULT_BOX.y)/ULT_BOX.h*100}%;background-image:none`;
 function ultStacks(){ return Math.min(ULT.max,Math.floor(P_.ult.c/100)) }
-function chargeUlt(v){ if(C.state!=='fight'||C.ultT>0) return; C.skc=Math.min(100,(C.skc||0)+v*SKILL.k); const before=ultStacks(); P_.ult.c=Math.min(ULT.max*100,P_.ult.c+v);
+function chargeUlt(v){ if(C.state!=='fight'||C.ultT>0) return; C.skc=Math.min(100,(C.skc||0)+v*SKILL.k); const before=ultStacks(); P_.ult.c=Math.min(ULT.max*100,P_.ult.c+v*ULT_GAIN);
   if(ultStacks()>before){ document.getElementById('ultBtn').classList.remove('ready'); void document.getElementById('ultBtn').offsetWidth; document.getElementById('ultBtn').classList.add('ready'); sfxBlock() }
   renderUlt() }
 function renderUlt(){ const n=ultStacks(), part=n>=ULT.max?100:P_.ult.c%100;
@@ -6209,6 +6242,7 @@ function afkGrant(sec){ sec=Math.max(0,Math.min(window.__v61?afkMax():AFK_MAX,se
   let n=Math.floor(sec/3600*AFK_IPH); if(Math.random()<(sec/3600*AFK_IPH)%1) n++;
   if((P_.bag||[]).length+n>BAG_MAX) sellWeak(true);   // v0.159: întâi pleacă itemele vechi mai slabe
   for(let i=0;i<n;i++){ const it=rollItem(pick(SLOTS),rollRar('item'),p.ch);
+    if(asgOn(it)){ const g=salvageValue(it); salv.gold+=g.gold; P_.fd=(P_.fd|0)+g.fd; continue }   // v0.232: AUTO SALVAGE și la AFK
     if((P_.bag||[]).length>=BAG_MAX){   /* v0.128: fără auto-salvage; doar când BAG e plin itemul nou devine gold */ const g=salvageValue(it); salv.es+=g.es; salv.gold+=g.gold } else { P_.bag.push(it); items.push(it) } }
   P_.xp+=xp; P_.gold+=gold+salv.gold; P_.es=(P_.es||0)+salv.es; return {sec,xp,gold,items,salv,p} }
 const afkIt=L=>L.map(it=>`<button class="pick" data-sw="${it.id}" aria-label="${it.name}">${iconHtml(it)}${isEquipped(it)?'<em class="up">E</em>':deltaFor(it)>0?'<em class="up">▲</em>':''}</button>`).join('');
@@ -6216,6 +6250,7 @@ const afkTxt=sec=>{ const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60); ret
 function afkCheck(){ if(gameEl.hidden) return; const now=Date.now(), last=+P_.afkT||0;
   if(!last){ P_.afkT=now; saveP(); return }
   const sec=(now-last)/1000; if(sec<AFK_MIN){ P_.afkT=now; saveP(); return }
+  if(window.EA_SLEEP){ P_.afkT=now; const r3=afkGrant(sec); saveP(); renderTop(true); try{ window.eaSleepAfk(r3) }catch(e){} return }
   if(AKL&&!wrapEl.hidden&&panel.classList.contains('afk3')){ P_.afkT=now; const r2=afkGrant(sec); saveP(); renderTop(true);   // v0.212: pagina AFK încă deschisă → noile recompense intră în aceeași pagină
     AKL.gold+=r2.gold+r2.salv.gold; AKL.xp+=r2.xp; AKL.g=P_.gold||0; AKL.x=P_.xp||0; r2.items.forEach(it=>{ AKL.seen.add(it.id); AKL.items.push(it) }); akLive(); return }
   if(!wrapEl.hidden||switching||xOpen()){ setTimeout(afkCheck,2500); return }   // wait until no window is open
@@ -6257,7 +6292,7 @@ function akLive(){ if(!AKL) return; if(wrapEl.hidden||!panel.classList.contains(
     if(tray){ tray.innerHTML=`<div class="ak-items" id="afkItems">${afkIt(L)}</div>`; AKL.bind() }
     const eb=panel.querySelector('.ak3-eq'); if(eb&&eb.disabled&&L.some(it=>deltaFor(it)>0)){ eb.disabled=false; eb.id='afkEq'; eb.textContent='EQUIP BEST ▲'; akEqBind(eb) } } }
 setInterval(akLive,1000);
-setInterval(()=>{ if(!gameEl.hidden&&document.visibilityState==='visible'){ P_.afkT=Date.now(); saveP() } },20000);   // playing = not AFK
+setInterval(()=>{ if(!gameEl.hidden&&document.visibilityState==='visible'&&Date.now()-(window.EA_LF||0)<15000){ P_.afkT=Date.now(); saveP() } },20000);   // playing = not AFK (v0.232: only if the game really drew frames)
 document.addEventListener('visibilitychange',()=>{ if(gameEl.hidden) return;
   if(document.visibilityState==='hidden'){ P_.afkT=Date.now(); saveP() } else afkCheck() });
 
@@ -6265,7 +6300,7 @@ document.addEventListener('visibilitychange',()=>{ if(gameEl.hidden) return;
    După 3 min fără nicio atingere (jocul deschis), ecranul devine negru cu un rezumat simplu; lupta merge mai departe NORMAL
    (aceeași etapă, aceeași viteză), dar: FPS 20 (bucla are pasul max .05 s → viteza luptei rămâne aceeași), nimic nu se mai desenează
    sub ecranul negru (visibility:hidden), efecte ca la QUALITY LOW, sunetul oprit. O atingere oriunde → jocul revine. */
-(function(){ const IDLE=180000; let lastIn=Date.now(), on=false, ov=null, t0=0, g0=0, w0=0, l0=0, iv=0, fps0=60;
+(function(){ const IDLE=180000; let lastIn=Date.now(), on=false, ov=null, t0=0, g0=0, w0=0, l0=0, iv=0, fps0=60, off=0, offW=0;
   const st=document.createElement('style'); st.textContent=`
 #eaSleep{position:fixed;inset:0;z-index:2147483000;background:#000;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;color:#cdbd9c;font:600 14px var(--body);touch-action:none;user-select:none;-webkit-user-select:none}
 #eaSleep h3{margin:0;font:900 22px var(--display);letter-spacing:.24em;color:#f0cf86;text-shadow:0 0 12px rgba(240,200,120,.35)}
@@ -6277,10 +6312,10 @@ body.eaSleep>*:not(#eaSleep){visibility:hidden!important}`; document.head.append
   const txt=sec=>{ const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s_=Math.floor(sec%60); return h?h+'h '+m+'m':m?m+'m '+s_+'s':s_+'s' };
   function draw(){ if(!ov) return; const p=posOf(typeof battle!=='undefined'&&battle?battle:(P_.battle||1));
     ov.innerHTML=`<h3>POWER SAVE</h3><div class="sl-st">STAGE <b>${p.ch}-${p.st}</b>${P_.hold?' · FARM ↻':''}</div>
-      <div class="sl-g"><span>TIME</span><b>${txt((Date.now()-t0)/1000)}</b><span>WINS</span><b>+${fmt((P_.wins||0)-w0)}</b><span>GOLD</span><b>+${fmt((P_.gold||0)-g0)}</b><span>LEVEL</span><b>${P_.level||1}${(P_.level||1)>l0?' (+'+((P_.level||1)-l0)+')':''}</b></div>
+      <div class="sl-g"><span>TIME</span><b>${txt((Date.now()-t0)/1000)}</b><span>WINS</span><b>+${fmt((P_.wins||0)-w0+offW)}</b>${off?`<span>OFFLINE</span><b>${txt(off)}</b>`:''}<span>GOLD</span><b>+${fmt((P_.gold||0)-g0)}</b><span>LEVEL</span><b>${P_.level||1}${(P_.level||1)>l0?' (+'+((P_.level||1)-l0)+')':''}</b></div>
       <em>Tap anywhere to wake up</em>` }
   function sleep(){ if(on||gameEl.hidden||document.visibilityState!=='visible'||(typeof tutEl!=='undefined'&&tutEl)) return;
-    on=true; window.EA_SLEEP=1; t0=Date.now(); g0=P_.gold||0; w0=P_.wins||0; l0=P_.level||1;
+    on=true; window.EA_SLEEP=1; t0=Date.now(); g0=P_.gold||0; w0=P_.wins||0; l0=P_.level||1; off=0; offW=0;
     fps0=window.EA_FPS; window.EA_FPS=20; document.body.classList.add('eaSleep','lowfx');
     ov=document.createElement('div'); ov.id='eaSleep'; document.body.appendChild(ov); draw(); iv=setInterval(draw,1000);
     try{ if(A.ctx&&A.ctx.state==='running') A.ctx.suspend() }catch(e){} }
@@ -6289,8 +6324,9 @@ body.eaSleep>*:not(#eaSleep){visibility:hidden!important}`; document.head.append
     try{ if(A.ctx&&A.ctx.state==='suspended') A.ctx.resume() }catch(e){} }
   ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,e=>{ if(on){ e.preventDefault(); e.stopPropagation(); wake() } else lastIn=Date.now() },{capture:true,passive:false}));
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') lastIn=Date.now() });
-  setInterval(()=>{ if(!on&&Date.now()-lastIn>=IDLE) sleep() },5000);
+  setInterval(()=>{ if(!on&&S.psave!==false&&Date.now()-lastIn>=IDLE) sleep() },5000);   // v0.232: AUTO POWER SAVE on/off (Settings)
   window.eaSleepNow=sleep; window.eaWake=wake;   // pentru teste
+  window.eaSleepAfk=r=>{ off+=r.sec; offW+=Math.round(r.sec/60*AFK_KPM()/4); draw() };   // v0.232: timpul cu browserul minimizat (≈ 4 kills = 1 win, doar pe ecran)
 })();
 
 /* ---------- character page ---------- */
@@ -6324,7 +6360,7 @@ function renderChar(){
   const se=document.getElementById('csStars'); se.innerHTML=''; se.setAttribute('aria-label',`Class ${P_.cls} of ${CLASSES.length}`);
   document.getElementById('csPower').textContent=fmt(heroPower(st));
   document.getElementById('csRes').innerHTML=[['xp','XP',P_.xp],['gold','Gold',P_.gold],['stone','Promotion',P_.stones||0]]   /* v0.103: pagina nouă – iconiță + număr pe plăcile goale */
-    .map(r=>{ const t=fmt(r[2]); return `<div class="hp-rc" role="img" aria-label="${r[1]}: ${t}"><i class="uimg u-hi_${r[0]==='stone'?'promo':r[0]}"></i><b class="${t.length>7?'sm':''}">${t}</b></div>` }).join('');
+    .map(r=>{ const t=fmt(r[2]); return `<div class="hp-rc" role="button" tabindex="0" data-inf="${r[0]}" aria-label="${r[1]}: ${t}, what is it?"><i class="uimg u-hi_${r[0]==='stone'?'promo':r[0]}"></i><b class="${t.length>7?'sm':''}">${t}</b></div>` }).join('');
   hpExtra(st);
   renderSlots();
   const A=document.getElementById('csAct'), sh_=(h,n)=>h>=n?'':'short';
@@ -6353,11 +6389,24 @@ const HS_IC={hp:'hp',atk:'atk',def:'def',crit:'crit',x2:'cdmg',x3:'spd'};   // v
 function hpExtra(st){
   const pct=v=>(v*100).toFixed(v<.1?1:0)+'%';
   const rows=[['hp','HP',fmt(st.maxHp)],['atk','ATK',fmt(st.atk)],['def','DEF',fmt(st.def)],['crit','CRIT',pct(st.crit)],['x2','CRIT DMG',pct(st.critDmg)],['x3','SPEED',(1/st.aspd).toFixed(2)+'/s']];
-  document.getElementById('csStats').innerHTML=[0,3,1,4,2,5].map(k=>{ const r=rows[k]; return `<div class="hp-st"><i class="hs-ic" style="background-image:url(assets/ui/hero/hs_${HS_IC[r[0]]}.webp)"></i><span>${r[1]}</span><b>${r[2]}</b></div>` }).join('');
+  document.getElementById('csStats').innerHTML=[0,3,1,4,2,5].map(k=>{ const r=rows[k]; return `<div class="hp-st" role="button" tabindex="0" data-inf="${r[0]}" aria-label="${r[1]} ${r[2]}, what is it?"><i class="hs-ic" style="background-image:url(assets/ui/hero/hs_${HS_IC[r[0]]}.webp)"></i><span>${r[1]}</span><b>${r[2]}</b></div>` }).join('');
   const sk=document.getElementById('csSk'); if(!sk.children.length){
     sk.innerHTML=[['sk_dinf',"Dragon's Inferno",'ult'],['sk_ult','Dragonfire Wrath',''],['sk_berserk','Bloodfire Berserk',''],['sk_shield','Indomitable Shield','']].map(([ic,n,c],i)=>`<button class="uimg u-${ic} ${c}" style="left:${[18.36,39.65,60.6,81.8][i]}%" aria-label="${n}"></button>`).join('')+'<b class="nbadge" id="drgDot" hidden>!</b>';
     sk.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{ sfxClick(); if(i===0) openDragon(); else openPanel(skillsSheet()) }) }   // v0.197: dragonul → pagina DRAGON
   drgDots(); hpHero() }
+/* v0.232 (Discord, Sisyphus: „a lil description on resources and stats when we click them… speed: movement, atk or skill?”) */
+const INFO={
+  hp:['HP','Your hero\'s <em>health</em>. At 0 HP the battle is lost. <em>Bloodfire Berserk</em> wakes up at 30% HP and <em>Indomitable Shield</em> saves you once per battle.'],
+  atk:['ATK','The damage of every <em>basic attack</em>. All skills are counted from ATK too: Dragonfire Wrath, the dragon, Berserk, and part of the pet and drone damage.'],
+  def:['DEF','Lowers the damage you <em>take</em> from every monster hit. Stronger monsters need more DEF for the same effect.'],
+  crit:['CRIT','The <em>chance</em> that a hit is critical. It works on basic attacks, skills, the dragon and the drone.'],
+  x2:['CRIT DMG','How hard a <em>critical</em> hit is: 200% = double damage.'],
+  x3:['SPEED','<em>Basic attacks per second</em>. Only the attack speed: it does NOT change how fast the hero walks. More hits also charge <em>Dragonfire Wrath</em> and the <em>dragon bar</em> faster.'],
+  xp:['XP','Used to <em>level up</em> your hero (LEVEL UP below). Earned from every monster, AFK rewards and dungeons.'],
+  gold:['GOLD','Used for <em>level ups</em> and the <em>FORGE</em> (slot +). From monsters, AFK rewards, salvage and dungeons.'],
+  stone:['PROMOTION STONES','Used to <em>promote</em> your hero to the next class (when the level is maxed). Bosses, dungeons and Rune Forge drop them.']};
+function openInfo(k){ const I=INFO[k]; if(!I) return; sfxClick(); openPanel(`<h2>${I[0]}</h2><p class="inf-tx">${I[1]}</p>`,'inf') }
+document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('#csStats [data-inf],#csRes [data-inf]'); if(t) openInfo(t.dataset.inf) });
 function hpHero(){ const S=HERO_SKINS[FORM_SKIN[0]], e=document.getElementById('csHero'), fr=S.idle||[0];
   e.style.backgroundImage=`url(${S.sheet})`; e.style.backgroundSize=`${S.cols*100}% ${S.rows*100}%`;
   e.style.backgroundPosition=gridPos(fr[hpF%fr.length],S.cols,S.rows) }
@@ -6371,7 +6420,7 @@ function skillsSheet(){ const st=heroStats(), SK=skillShield(), sh=Math.round(st
     ${row('sk_dinf',"Dragon's Inferno",'ULTIMATE',`When the bar is full, your <em>Lv.${drgLv()} ${drgCol().n} dragon</em> breathes fire on <em>all enemies</em> for <em>${fmt(st.atk*DRAGON.mult*drgMul())}</em> and leaves them <em>burning</em> for ${BURN.dur}s.`)}
     ${row('sk_ult','Dragonfire Wrath','SKILL',`Every few seconds: hits <em>all enemies</em> for <em>${fmt(st.atk*SKILL.mult)}</em>. Charges faster as you hit and get hit.`)}
     ${row('sk_berserk','Bloodfire Berserk','PASSIVE',bskText(st))}
-    ${row('sk_shield','Indomitable Shield','PASSIVE',`Once per battle, below <em>10% HP</em>: shield of <em>${(SK.pct*100).toFixed(1)}%</em> Max HP <em>(${fmt(sh)})</em>.`)}
+    ${row('sk_shield','Indomitable Shield','PASSIVE',`Once per battle, below <em>10% HP</em> (or on a killing blow: you survive with 1 HP): shield of <em>${(SK.pct*100).toFixed(1)}%</em> Max HP <em>(${fmt(sh)})</em>.`)}
     ${row('sk_sword','Basic Attack','',`Hits for <em>${fmt(st.atk)}</em> every ${st.aspd.toFixed(2)}s. Crits deal <em>${fmtPct(st.critDmg)}</em>.`)}` }
 function statsPanel(){ const st=heroStats(), SK=skillShield();
   const rows=[['hp','Health',fmt(st.maxHp)],['atk','Attack',fmt(st.atk)],['def','Defense',fmt(st.def)],['spd','Speed',st.spd],['crit','Crit Rate',fmtPct(st.crit)],['critDmg','Crit Damage',fmtPct(st.critDmg)],['res','Resist',fmtPct(st.res)],['shield','Shield',(SK.pct*100).toFixed(1)+'%']];
@@ -6670,11 +6719,14 @@ function renderBag(){
     <button class="hit3 b4t b4-sell" id="bgSell">SALVAGE OLD</button>
     <button class="hit3 b4t b4-aeq ${P_.aeq!==false?'on':''}" id="bgAeq" aria-pressed="${P_.aeq!==false}">AUTO: ${P_.aeq!==false?'ON':'OFF'}</button>
     <button class="hit3 b4t b4-odds" id="bgOdds">DROP RATES %</button>
+    <button class="hit3 b4t b4-asg ${(P_.asg??-1)>=0?'on':''}" id="bgAsg">AUTO SALVAGE: <b>${ASG_N[(P_.asg??-1)+1]}</b></button>
     <button class="hit3 b4t b4-close" id="bgClose" aria-label="Close">CLOSE</button>`;
   const q=id=>document.getElementById(id), close=()=>{ sfxClick(); xHide(bagscreen); if(!cscreen.hidden) renderChar() };
   q('bgAuto').onclick=()=>{ sfxClick(); autoEquip(); renderBag() };
   q('bgClose').onclick=close; q('bgX').onclick=close;
   q('bgOdds').onclick=()=>{ sfxClick(); openOdds() };
+  q('bgAsg').onclick=()=>{ sfxClick(); const a=(P_.asg??-1)+1; P_.asg=a>3?-1:a; saveP(); renderBag();
+    if(P_.asg>=0) toast(`New ${['Normal','Normal and Rare','Epic and lower','Legendary and lower'][P_.asg]} items that are not better (▲) are salvaged at once`) };
   q('bgAeq').onclick=()=>{ sfxClick(); P_.aeq=P_.aeq===false; saveP(); if(P_.aeq) autoEquip(); renderBag() };
   { let arm=false; q('bgSell').onclick=()=>{ sfxClick(); const n=weakItems().length; if(!n){ toast('No old items: everything in the bag is better than what you wear'); return }
     if(!arm){ arm=true; q('bgSell').textContent=`SALVAGE ${n}?`; q('bgSell').classList.add('arm'); return } sellWeak(); renderBag() } }

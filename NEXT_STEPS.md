@@ -1,3 +1,10 @@
+## v0.251.0 (3 dec 2026) – DUNGEONS: banda REWARDS înainte de intrare (Marius: „la dungeon înainte să intrăm poți pune ce rewards primim”)
+- Pe vitrina fiecărui dungeon (pagina DUNGEONS), sus: `dgRw` / `dgRwHtml` – cifrele vin din aceleași funcții ca recompensele reale, deci se schimbă cu nivelul ales:
+  - ETERNAL SPIRE: recompensa următorului etaj x10 (`resGift(2*BOX_K)`: XP, Promotion, Essence, Gears) + „gold & XP every floor · Legendary/Mythic item at floor N”.
+  - BOSS RUSH: cutia la fiecare 3 boși (`resGift(BOX_K/3)`) + „gold, XP & Promotion Stones from every boss”.
+  - RESOURCE: pe nivel de golem la MINE LV. ales (`resLvGift`) – XP, Gold, Essence, Gears + Promotion la 3 nivele; se schimbă cu ◀ ▶.
+  - COMPANION: la bossul final, TRIAL LV. ales: Companion Gear (1+lv/3), Orbs (1+lv/4), XP, Gold + gradul maxim care poate cădea și % de gear pe monstru. Blocat → doar ce dă.
+- Testat 360 px cu salvarea avansată (toate 4 taburile, MINE LV. 8→7, intrare în Resource + lupta) și cu cont nou, 0 erori. 🖼 Nu lipsesc poze. ✅ Fișa lui Ember actualizată.
 ## v0.250.0 (3 dec 2026) – EGG MERGE: AUTO ×2 (Marius: „mod automat ×2 în caz că cineva nu vrea manual”)
 - Buton AUTO ×2 sub BEST (`#egAuto`, ținut minte în `P_.egg.auto`): ouăle cad singure, fizica merge de 2 ori pe cadru. `egBotX()` alege locul: ou la fel dedesubt (+), ou la fel lângă (+), cel mai jos, nu acoperi ouă mai mici cu unul mare, evită linia roșie. Pas nou în ghid.
 - Test: AUTO a făcut ~21k scor în ~100 s → gold-ul din Egg Merge plafonat la scor 10k (`u` max 5, la fel ca Promotion Stones). Wyrm Shards erau deja max 15 (+3 / hatch), Embers max 2.

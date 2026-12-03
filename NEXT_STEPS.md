@@ -3,7 +3,7 @@
 - MARE: PROMOTED (rang vechi → nou, înlocuiește `promoFx`), PET EVOLVED, DRONE EVOLVED, DRAGON EVOLVED (culoare nouă la Lv.10/20/…), Companion Gear UPGRADED (sinteză cu grad nou). MIC: level up erou / pet / dronă / dragon / Companion Gear, orb pus în slot, sinteză SAME GRADE. FORGE își păstrează efectul de la v0.200.
 - Reparat tot aici: `pwFloat` („POWER ▲/▼”) ieșea ca o cutie uriașă peste PETS / DRONES / GEAR → nu mai apare cât e deschisă o pagină.
 - **+ ANIMAȚII DE INTERFAȚĂ** (Marius: „la fiecare click pe butoane… când deschidem pagini noi, la jucători le place”): orice buton se apasă (`button:active` scale .94) + inel auriu cu 6 scântei unde atingi (`tapFx`, listener `pointerdown`); orice pagină `*screen` sau fereastră (`panelWrap`) intră cu zoom .9→1 (`pgIn`, MutationObserver pe `hidden`; conținutul pornește după primul cadru desenat, fundalul paginii rămâne – fără ecran negru). Perf story neschimbat (57,5 fps, js 2,3 ms/cadru).
-- Testat pe 360 px cu salvarea avansată (toate cazurile + 4 min joc accelerat), 0 erori. 2 filmulețe trimise lui Marius.
+- Testat pe 360 px cu salvarea avansată (toate cazurile + 4 min joc accelerat), 0 erori. 2 filmulețe trimise lui Marius. LIVE ca v0.244.0; fișa lui Ember actualizată (secțiunea Animations).
 ## v0.243.0 (3 dec 2026) – ECHILIBRARE după verificarea completă (salvare avansată Lv.78 cap. 8, timp accelerat) – Marius: „tot go live”
 | | Înainte | Acum |
 |---|---|---|
@@ -18,7 +18,7 @@ Referință: jocul normal la cap. 8 ≈ 5k gold + 8,4k XP pe minut; level up la 
 - **LUMI** (Marius: „Lumi support pet să vină mai repede cu un mic tutorial”): `LUMI.unlock` 50 → **Pet Lv.10**. Ghid în 3 pași o dată (`LUMI_TUT`, `lumiTut`, `P_.tutLumi`): la UPGRADE când petul trece de Lv.10 (pasul 2 arată butonul LUMI din PETS); la pornire pentru cine are deja pet Lv.10-49; cine avea Lumi (Lv.50+) nu-l mai vede.
 - **SYNTHESIS** (poza lui Marius, „visual bug”): X-ul acoperea titlul, primul loc și „?” erau tăiate, NORMAL / LEGENDARY ieșeau din tab → titlu mai mic cu loc pentru X, locurile 12,4cqw, tab-uri 2cqw.
 - Testat pe 360 px, 0 erori. 🖼 Nu lipsesc poze.
-- ⚠ De făcut: fișa lui Ember (`discord/kb/eternal-ascent.md`, repo Torque Empire) – „Lumi la Pet Lv.10” (repo-ul nu era accesibil din sesiunea asta).
+- ✅ Fișa lui Ember: „Lumi la Pet Lv.10” – făcut odată cu v0.244.
 ## v0.241.0 (3 dec 2026) – RESOURCE DUNGEON: recompensa după MINĂ, nu după nivelul golemului (Discord, Sisyphus: „the mechanic is inversed”)
 - Înainte: nivelul L al golemului dădea L unități, Essence/Gears creșteau doar liniar cu mina → MINE 1 (golem Lv.27) dădea ~8× mai mult decât MINE 7 (golem Lv.6).
 - Acum `resLvGift`: `RES_U(L)` = 2,5 unități până la golem Lv.10, 0,75 după; XP/gold ×1,5 pe nivel de mină, Essence/Gears/Forge Dust ×1,4 (`M`). Ex.: mina 1 → Lv.27 ≈ 330 Essence; mina 7 → Lv.6 ≈ 850 Essence. Textul din DUNGEONS explică asta.

@@ -1,3 +1,8 @@
+## v0.259 PREVIEW (actualizare 2, 3 dec 2026) – TANCUL CREȘTE CU DRONA, FĂRĂ IRON CORES (Marius: „așa vreau și tancul” – ca Lumi cu petul; „dai delete la resursa nouă și scoți din joc”)
+- Scos: Iron Cores (`P_.ic`, `opDrop`, `opCost`, `opCap`, `opFarm`, iconița `ic_core`), butonul UPGRADE, nivelul propriu al tancului (`P_.op`).
+- Acum: tancul apare la **Drone Lv.20** (ghid o dată, `P_.tutOp`); damage = `3 × droneAtkPct()` × [1; 1,1; 1,2; 1,35; 1,5] (nivelul dronei + DRONE DMG din Companion Gear); tanc nou la **Drone Lv.20 / 50 / 90 / 130 / 170** (Cannon, Laser, Rocket, Plasma, Titan) cu „TANK EVOLVED!” singur când drona trece pragul; heal 3 / 4 / 5 / 6 / 7,5 % max HP la 8 s; Titan + RUNE SHIELD.
+- Pagina TANK (butonul de pe pagina DRONE) = doar informații, ca pagina lui Lumi.
+- Testat 360 px cu salvarea avansată: ghidul, evoluția la Drone Lv.50, pagina, Titan la Lv.175 – 0 erori.
 ## v0.259 PREVIEW (actualizare, 3 dec 2026) – BAZA SCOASĂ, doar TANCUL (Marius: „baza nu îmi place, dai delete, lasă doar tankul, scoți tot ce ține de bază, fă tankul puțin mai mare, pet helper și el puțin mai mare, restul e ok”)
 - Scos: baza din luptă (`.opw`), aterizarea/decolarea dronei (`opLaunch/opLand/opDroneTick`), pozele `op_base.webp`, `ic_outpost.webp`, #OP1. Pagina se cheamă acum după tanc (butonul **TANK** pe pagina DRONE, iconița `ic_cannon`), formele = cele 5 tancuri, evoluția „TANK EVOLVED!”, ghidul „NEW: BATTLE TANK”.
 - Tancul mai mare: `OP.th` .5 → .66 × cellh, stă chiar în spatele eroului (`opPlace`). Lumi mai mare: `LUMI.h` .5 → .6.

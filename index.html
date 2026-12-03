@@ -3434,6 +3434,56 @@ button.ex-slot{cursor:pointer}
 .fgFx b{position:absolute;left:-40px;width:80px;top:-34px;text-align:center;font:900 15px var(--display);color:#ffd54a;text-shadow:0 0 8px #ff9100,0 2px 2px #000;animation:fgBon .9s ease-out forwards}
 @keyframes fgSpk{0%{transform:translate(0,0) scale(1.4);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
 @keyframes fgBon{0%{transform:translateY(8px) scale(.6);opacity:0}25%{transform:none;opacity:1}100%{transform:translateY(-14px);opacity:0}}
+/* v0.244: EVOLVE – o singură animație pentru tot ce crește (Discord: „a little animation when things evolve… literally everything”).
+   MARE (evoFx): formă / culoare / grad / rang nou – înainte → după, tap = continuă. MIC (evoMini): level up – inel + scântei + „LV.N”. Doar pe pagini, nu în bucla de luptă. */
+.evfx{--ec:#ffc84a;position:fixed;inset:0;z-index:2150;display:grid;place-items:center;align-content:center;gap:1.2vh;overflow:hidden;cursor:pointer;font-family:var(--display);color:#fff3cf;text-align:center;
+  background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--ec) 26%,rgba(22,8,30,.86)),rgba(0,0,0,.92) 72%);animation:rkin .3s ease-out}
+.evfx.out{opacity:0;transition:opacity .45s}
+.evfx-rays{position:absolute;left:50%;top:40%;width:150vmin;height:150vmin;margin:-75vmin 0 0 -75vmin;border-radius:50%;opacity:0;
+  background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--ec) 40%,transparent) 0 7deg,transparent 7deg 20deg);
+  mask:radial-gradient(circle,#000 10%,transparent 58%);-webkit-mask:radial-gradient(circle,#000 10%,transparent 58%);animation:rkspin 10s linear infinite,evIn .5s .6s forwards}
+.evfx-stage{position:relative;width:min(60vw,32vh);aspect-ratio:1;margin-bottom:1vh}
+.evfx-glow{position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ec) 75%,transparent) 0,transparent 62%);opacity:0;animation:evGlow 3.2s .05s ease-out forwards}
+.evfx-pic{position:absolute;inset:0;display:grid;place-items:center}
+.evfx-pic>*{max-width:100%;max-height:100%}
+.evfx-pic .petsprite,.evfx-pic .dsprite{width:100%;height:auto;max-height:100%}
+.evfx-pic .ibox.big,.evfx-pic .ibox{width:62%;height:auto;aspect-ratio:1;font-size:min(4vw,2.2vh)}
+.evfx-pic .rkb.big{font-size:min(5vw,2.6vh)}
+.evfx-drg{display:block;width:100%;aspect-ratio:384/310}
+.evfx-a{animation:evA .62s ease-in forwards}
+.evfx-b{opacity:0;animation:evB .75s .6s cubic-bezier(.2,1.5,.4,1) forwards}
+.evfx-flash{position:absolute;inset:-70%;background:radial-gradient(circle,#fff 0,color-mix(in srgb,var(--ec) 70%,transparent) 16%,transparent 44%);opacity:0;animation:evFlash .6s .55s ease-out forwards}
+.evfx-ring{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;margin:-15% 0 0 -15%;border-radius:50%;border:1vmin solid var(--ec);box-shadow:0 0 4vmin var(--ec),inset 0 0 3vmin var(--ec);opacity:0;animation:evRing .75s .58s ease-out forwards}
+.evfx-ring.r2{animation-delay:.72s;border-width:.5vmin}
+.evfx-sp i{position:absolute;left:50%;top:50%;width:1.7vmin;height:1.7vmin;margin:-.85vmin 0 0 -.85vmin;border-radius:50%;background:#fff;box-shadow:0 0 1.6vmin var(--ec),0 0 .5vmin #fff;opacity:0;animation:evSp 1s .6s cubic-bezier(.1,.7,.3,1) forwards}
+.evfx-t{position:relative;font-size:min(8.4vw,4.4vh);letter-spacing:.16em;background:linear-gradient(180deg,#fff6dc,#f0cf86 55%,#c9973f);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:rkpop .55s .85s both}
+.evfx-n{position:relative;font-size:min(5.2vw,2.8vh);letter-spacing:.08em;color:var(--ec);text-shadow:0 2px 0 #000,0 0 12px color-mix(in srgb,var(--ec) 60%,transparent);opacity:0;animation:evUp .45s 1s both}
+.evfx-s{position:relative;font:700 min(4vw,2.1vh)/1.4 var(--body);letter-spacing:.04em;color:#f3e9dc;opacity:0;animation:evUp .45s 1.12s both;max-width:86vw}
+.evfx-s em{font-style:normal;color:#7dff9a}
+.evfx-tap{position:absolute;left:0;right:0;bottom:7vh;font-size:11px;letter-spacing:.24em;opacity:0;animation:evTap 1.6s 1.5s ease-in-out infinite}
+@keyframes evA{0%{transform:scale(1)}20%{transform:scale(1.04) translateX(-1%)}40%{transform:scale(1.06) translateX(1.2%)}60%{transform:scale(1.08) translateX(-1.2%)}85%{transform:scale(1.1);opacity:1}100%{transform:scale(.55);opacity:0}}
+@keyframes evB{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+@keyframes evFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+@keyframes evRing{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(4.2)}}
+@keyframes evGlow{0%{opacity:0;transform:scale(.5)}18%{opacity:.9;transform:scale(1)}30%{opacity:.55}100%{opacity:.45;transform:scale(1.1)}}
+@keyframes evSp{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+@keyframes evIn{to{opacity:1}}
+@keyframes evUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes evTap{0%,100%{opacity:.25}50%{opacity:.7}}
+.evmini{--ec:#ffd76a;--sz:90px;position:fixed;z-index:2140;width:0;height:0;pointer-events:none}
+.evmini b{position:absolute;left:calc(var(--sz)*-.5);top:calc(var(--sz)*-.5);width:var(--sz);height:var(--sz);border-radius:50%;border:4px solid var(--ec);box-shadow:0 0 16px var(--ec),inset 0 0 12px var(--ec);opacity:0;animation:evMiniR .8s ease-out forwards}
+.evmini b.b2{border-width:2px;animation-delay:.16s}
+@keyframes evMiniR{0%{opacity:1;transform:scale(.25)}100%{opacity:0;transform:scale(1.9)}}
+.evmini i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--ec),0 0 4px var(--ec);opacity:0;animation:evSp .9s .05s cubic-bezier(.1,.7,.3,1) forwards}
+.evmini u{position:absolute;left:calc(var(--sz)*-.7);top:calc(var(--sz)*-.7);width:calc(var(--sz)*1.4);height:calc(var(--sz)*1.4);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ec) 70%,transparent),transparent 65%);opacity:0;animation:evMiniG 1s ease-out forwards}
+@keyframes evMiniG{0%{opacity:0;transform:scale(.5)}20%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+.evmini em{position:absolute;left:-110px;width:220px;white-space:nowrap;top:calc(var(--sz)*-.3);text-align:center;font:900 22px/1 var(--display);font-style:normal;letter-spacing:.06em;color:#fff6dc;
+  text-shadow:0 0 10px var(--ec),0 0 18px var(--ec),0 2px 0 #000,0 0 3px #000;animation:evMiniT 1.4s ease-out forwards}
+
+.evmini em small{font-size:.62em;opacity:.85}
+@keyframes evMiniT{0%{opacity:0;transform:translateY(12px) scale(.5)}18%{opacity:1;transform:translateY(0) scale(1.18)}30%{transform:scale(1)}75%{opacity:1;transform:translateY(-14px)}100%{opacity:0;transform:translateY(-38px)}}
+.evpop{animation:evPop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes evPop{0%{scale:1}35%{scale:1.1}100%{scale:1}}
 </style>
 
 <div class="loader" id="loader" role="progressbar" aria-label="Loading game files" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -5807,7 +5857,7 @@ let bagFilter='all';
 let PW_last=null, PW_shown=null, PW_raf=0, PW_sum=0, PW_t=0;
 function pwText(v){ const t=fmt(Math.round(v)); return `<b class="${t.length>7?'sm':''}">${t}</b>` }
 function renderPowerChip(){ const e=document.getElementById('tbPow'); if(!e) return; const p=heroPower(heroStats());
-  const live=PW_last!=null&&p!==PW_last&&!document.body.classList.contains('charopen')&&!document.getElementById('game').hidden;
+  const live=PW_last!=null&&p!==PW_last&&!document.body.classList.contains('charopen')&&!document.body.classList.contains('petopen')&&!(typeof xOpen==='function'&&xOpen())&&!document.getElementById('game').hidden;   // v0.244: nici pe PETS / DRONES / GEAR (cutia ieșea uriașă peste pagină)
   if(!live){ if(!PW_raf) e.innerHTML=pwText(p); PW_last=p; PW_shown=p; return }
   const from=PW_shown??PW_last; PW_sum=(Date.now()-PW_t<1600?PW_sum:0)+(p-PW_last); PW_t=Date.now(); PW_last=p; pwFloat(e,PW_sum);
   cancelAnimationFrame(PW_raf); const t0=performance.now(), D=650;
@@ -6076,7 +6126,10 @@ function openDragon(){ drgInit();
     ${capped?`<p class="drg-note">Max level for now: <em>Lv.${cap}</em>. Reach <em>chapter ${bestCh()+1}</em> to raise it by 2.</p>`:''}
     <p class="drg-note">Dragon Embers: a <em>new</em> boss gives <em>2-4</em>, a new mini boss <em>1</em>. Bosses you replay (farm, dungeons) give 1-3, up to <em>${DEM_FARM} a day</em> (today ${fm.n}/${DEM_FARM}).</p></div>`,'drg');
   const p=document.querySelector('.drg-p'); if(!p) return;
-  p.querySelector('#drgFeed').onclick=()=>{ if(P_.drg.lv>=drgCap()){ toast(`Reach chapter ${bestCh()+1} to raise the dragon's max level`); return } const n=drgFeed(); if(n){ sfxShield(); toast(`Dragon Lv.${P_.drg.lv}`); if(!cscreen.hidden) renderChar() } openDragon() };
+  p.querySelector('#drgFeed').onclick=()=>{ if(P_.drg.lv>=drgCap()){ toast(`Reach chapter ${bestCh()+1} to raise the dragon's max level`); return } const c0=drgCol(), n=drgFeed(), c1=drgCol(); if(n){ toast(`Dragon Lv.${P_.drg.lv}`); if(!cscreen.hidden) renderChar() } openDragon();
+    if(n&&c1!==c0){ const F=DRAGON_FX, im=c=>`<i class="evfx-drg" style="background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat;background-position:${gridPos(11,F.cols,F.rows)};filter:${c.f}"></i>`;
+      evoFx({a:im(c0),b:im(c1),t:'DRAGON EVOLVED!',n:`${c1.n.toUpperCase()} DRAGON`,s:`Lv.${P_.drg.lv} · Dragon's Inferno <em>+${Math.round((drgMul()-1)*100)}%</em> damage`,c:c1.c}) }
+    else if(n) evoMini('.drg-show',evoLvTxt(n,P_.drg.lv),c1.c) };
   p.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.dc; if(!drgColOk(i)){ toast(`Unlocks at Dragon Lv.${DRG_COL[i].lv}`); return } sfxClick(); P_.drg.col=i; saveP(); drgApply(); openDragon() }) }
    // v57: no cut-in picture any more: the hero's own ultimate animation starts at once (name shown on top)
 const ULT_BOX={w:1.1010,h:1.2151,x:-0.0560,y:-0.1302};
@@ -6306,12 +6359,12 @@ function reward(stage,chapter,first=true){   // stage clear bonus: gems on boss 
 function canLevel(){ const L=P_.level; return L<levelCap() && L<MAX_LEVEL && P_.xp>=xpCost(L) && P_.gold>=goldCost(L) }
 function levelUp(max){ let n=0;
   while(canLevel() && (max||n===0)){ P_.xp-=xpCost(P_.level); P_.gold-=goldCost(P_.level); P_.level++; n++ }
-  if(n){ saveP(); renderTop(true); sfxShield(); flashChar('lvl'); toast(n>1?`+${n} levels · Lv.${P_.level}`:`Level up! Lv.${P_.level}`) }
-  renderChar(); return n }
+  if(n){ saveP(); renderTop(true); flashChar('lvl'); toast(n>1?`+${n} levels · Lv.${P_.level}`:`Level up! Lv.${P_.level}`) }
+  renderChar(); if(n) evoMini('#csHero',evoLvTxt(n,P_.level)); return n }
 function canPromote(){ const c=promoCost(P_.cls); return P_.cls<CLASSES.length && P_.level>=levelCap() && P_.stones>=c.stones && P_.gold>=c.gold }
 function promote(){ if(!canPromote()) return; const c=promoCost(P_.cls);
-  P_.stones-=c.stones; P_.gold-=c.gold; P_.cls++; saveP(); renderTop(true); sfxStart(); flashChar('promo');
-  promoFx(P_.cls); renderChar() }
+  P_.stones-=c.stones; P_.gold-=c.gold; P_.cls++; saveP(); renderTop(true); flashChar('promo');
+  evoFx({a:rkBadge(P_.cls-1,'big'),b:rkBadge(P_.cls,'big'),t:'PROMOTED!',s:`New rank <em>${P_.cls} / ${CLASSES.length}</em> · level cap <em>Lv.${levelCap()}</em>`,c:'#ffc84a'}); renderChar() }
 document.getElementById('tbPlusGems').onclick=document.getElementById('tbPlusGold').onclick=()=>{sfxClick();toast('The shop opens in a later update')};
 /* v0.181 (#PF1): fereastra pe poza lui Marius. v0.180 (Discord, Sisyphus: „when we click the character icon we have this” – poza veche profile_bg era ștearsă): PROFILUL refăcut,
    aceeași temă (plăci mov-negre cu ramă aurie) + numele se poate schimba (RENAME). Provizoriu din cod până vine poza #PF1. */
@@ -6898,11 +6951,11 @@ function renderPets(){ const pt=P_.pet, f=pt.f, F=PET_FORMS[f], cap=petCap(), vi
   q('psLumi').onclick=()=>{ sfxClick(); openLumi() };
   psBox.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{ sfxClick(); petView=+b.dataset.ev; renderPets() });
   const up=n=>{ let k=0; while(canPetUp()&&(n===0||k<n)){ P_.pe-=petLvCost(P_.pet.lv); P_.pet.lv++; k++ }
-    if(k){ saveP(); sfxShield(); renderPowerChip(); toast(k>1?`Pet +${k} levels · Lv.${P_.pet.lv}`:`Pet Lv.${P_.pet.lv}`); if(C.hero) refreshHeroStats() } renderPets(); if(k&&P_.pet.lv>=LUMI.unlock&&P_.pet.lv-k<LUMI.unlock) setTimeout(()=>lumiTut(),250) };
+    if(k){ saveP(); renderPowerChip(); toast(k>1?`Pet +${k} levels · Lv.${P_.pet.lv}`:`Pet Lv.${P_.pet.lv}`); if(C.hero) refreshHeroStats() } renderPets(); if(k) evoMini('#psBox .p3-big',evoLvTxt(k,P_.pet.lv),EVO_C[P_.pet.f+1]); if(k&&P_.pet.lv>=LUMI.unlock&&P_.pet.lv-k<LUMI.unlock) setTimeout(()=>lumiTut(),250) };
   q('ppUp').onclick=()=>up(1); q('ppMax').onclick=()=>up(0);
   const ev=q('ppEvo'); if(ev) ev.onclick=()=>{ if(!canEvolve()) return; const c=PET_EVO[P_.pet.f];
-    P_.pe-=c.pe; P_.gold-=c.gold; P_.pet.f++; petView=null; saveP(); renderTop(true); petSync(); sfxStart(); if(C.hero) refreshHeroStats();
-    toast(`Evolved into ${PET_FORMS[P_.pet.f].n}!`); renderPets() };
+    P_.pe-=c.pe; P_.gold-=c.gold; P_.pet.f++; petView=null; saveP(); renderTop(true); petSync(); if(C.hero) refreshHeroStats();
+    const f=P_.pet.f; renderPets(); evoFx({a:petSprite(f-1,true),b:petSprite(f,true),t:'EVOLVED!',n:PET_FORMS[f].n.toUpperCase(),s:`${PET_FORMS[f-1].n} » <em>${PET_FORMS[f].n}</em> · ${'★'.repeat(PET_FORMS[f].stars||1)}`,c:EVO_C[f+1]}) };
   egRender('pet');
 }
 const pskscreen=document.getElementById('pskscreen'), pskBox=document.getElementById('pskBox');
@@ -7090,12 +7143,13 @@ function cgPopBind(){ const c=cgInit(), it=c.items.find(x=>x.id===cgPop.id); if(
   q('cgpX').onclick=()=>{ sfxClick(); cgPop=null; renderCG() };
   cgBox.querySelector('.cg-pop').onclick=e=>{ if(e.target.classList.contains('cg-pop')){ cgPop=null; renderCG() } };
   q('cgpEq').onclick=()=>{ sfxClick(); if(cgIsEq(it)) delete c.eq[it.s]; else c.eq[it.s]=it.id; cgChanged(); renderCG() };
-  q('cgpUp').onclick=()=>{ const n=cgFeed(it); if(n){ sfxShield(); cgChanged(); toast(`${cgName(it)} Lv.${it.lv}`) } renderCG() };
+  q('cgpUp').onclick=()=>{ const l0=it.lv, n=cgFeed(it); if(n){ cgChanged(); toast(`${cgName(it)} Lv.${it.lv}`) } renderCG(); if(n) evoMini('.cg-ph .ibox',it.lv>=CG_LVMAX?'MAX!':evoLvTxt(it.lv-l0,it.lv),RAR[it.g].c) };
   q('cgpLk').onclick=()=>{ sfxClick(); it.lk=it.lk?0:1; saveP(); renderCG() };
   cgBox.querySelectorAll('[data-so]').forEach(b=>b.onclick=()=>{ sfxClick(); const i=+b.dataset.so, o=it.so[i];
     if(o){ o.id=c.nid++; c.orbs.push(o); it.so[i]=null; cgPop.pick=null; if(cgIsEq(it)) cgChanged(); else saveP() } else cgPop.pick=cgPop.pick===i?null:i; renderCG() });
   cgBox.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{ sfxShield(); const o=c.orbs.find(x=>x.id===+b.dataset.op); if(!o||cgPop.pick==null) return;
-    c.orbs=c.orbs.filter(x=>x!==o); it.so[cgPop.pick]={t:o.t,g:o.g}; cgPop.pick=null; if(cgIsEq(it)) cgChanged(); else saveP(); renderCG() }) }
+    c.orbs=c.orbs.filter(x=>x!==o); const si=cgPop.pick; it.so[si]={t:o.t,g:o.g}; cgPop.pick=null; if(cgIsEq(it)) cgChanged(); else saveP(); renderCG();
+    evoMini(`.cg-pop [data-so="${si}"] .cg-orb`,`${CG_STAT[o.t][0]} +${cgFmt(o.t,ORB_V[o.t][o.g])}`,ORB_C[o.t]) }) }
 /* fereastra SINTEZEI */
 function cgSynHtml(){ const c=cgInit(), g=cgSyn.g, R=c.items.filter(x=>x.g===g&&cgSynthOk(x)), sel=cgSyn.sel.filter(id=>R.some(x=>x.id===id)); cgSyn.sel=sel;
   const cnt=gg=>c.items.filter(x=>x.g===gg&&cgSynthOk(x)).length;
@@ -7114,7 +7168,9 @@ function cgSynBind(){ const c=cgInit(), q=id=>document.getElementById(id);
   cgBox.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{ sfxClick(); const id=+b.dataset.sp, s=cgSyn.sel; if(s.includes(id)) cgSyn.sel=s.filter(x=>x!==id); else if(s.length<3) s.push(id); renderCG() });
   cgBox.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{ sfxClick(); cgSyn.sel.splice(+b.dataset.ts,1); renderCG() });
   q('cgsAuto').onclick=()=>{ sfxClick(); const R=c.items.filter(x=>x.g===cgSyn.g&&cgSynthOk(x)).sort((a,b)=>a.s.localeCompare(b.s)); cgSyn.sel=R.slice(0,3).map(x=>x.id); renderCG() };
-  q('cgsGo').onclick=()=>{ const L=cgSyn.sel.map(id=>c.items.find(x=>x.id===id)); const r=cgSynth(L); if(!r) return; sfxStart(); cgChanged(); cgSyn.sel=[]; cgSyn.res=r; renderCG() };
+  q('cgsGo').onclick=()=>{ const L=cgSyn.sel.map(id=>c.items.find(x=>x.id===id)); const r=cgSynth(L); if(!r) return; cgChanged(); cgSyn.sel=[]; cgSyn.res=r; renderCG();
+    if(r.up){ const g=r.it.g; evoFx({a:cgIc(Object.assign({},r.it,{g:g-1,lv:CG_LVMAX}),'big'),b:cgIc(r.it,'big'),t:'UPGRADED!',n:cgName(r.it).toUpperCase(),s:`${RAR[g-1].n} » <em style="color:${RAR[g].c}">${RAR[g].n}</em>${CG_SOCK[g]>CG_SOCK[g-1]?' · new orb slot':''}`,c:RAR[g].c}) }
+    else evoMini('#cgsRes .ibox','',RAR[r.it.g].c) };
   const rs=q('cgsRes'); if(rs) rs.onclick=()=>{ sfxClick(); cgSyn.res=null; renderCG() } }
 window.__cgReady=1;
 if(typeof drgApply==='function') try{ drgInit(); drgApply() }catch(e){}
@@ -7612,12 +7668,12 @@ function renderDrones(){ const d=P_.drone, f=d.f, F=DRONE_FORMS[f], view=droneVi
   const skills=()=>{ sfxClick(); openPanel(`<h2>DRONE SKILLS</h2><div class="dsk-list">${DRONE_SK.map((s,i)=>`<div class="dsk ${P_.drone.f>=i?'':'lock'}"><i class="dn-ic">${DSK_ICON[s.ic]}</i><div><b>${s.n}</b> <small>${P_.drone.f>=i?'ACTIVE':'Unlocks at Lv.'+s.lv}</small><p>${s.t()}</p></div></div>`).join('')}</div>`,'dskp') };
   dnBox.querySelectorAll('[data-dsk]').forEach(b=>b.onclick=skills);
   const up=n=>{ if(atCap&&!atMax){ if(!canDroneEvo()){ sfxClick(); toast(`Evolve needs ${fmt(evo.dg)} Drone Gears and ${fmt(evo.gold)} gold`); return }
-      P_.dg-=evo.dg; P_.gold-=evo.gold; P_.drone.f++; droneView=null; saveP(); renderTop(true); droneSync(); sfxStart(); if(C.hero) refreshHeroStats(); renderPowerChip();
-      toast(`Upgraded into ${DRONE_FORMS[P_.drone.f].n}!`); renderDrones(); return }
+      P_.dg-=evo.dg; P_.gold-=evo.gold; P_.drone.f++; droneView=null; saveP(); renderTop(true); droneSync(); if(C.hero) refreshHeroStats(); renderPowerChip();
+      const f=P_.drone.f; renderDrones(); evoFx({a:droneSprite(f-1),b:droneSprite(f),t:'EVOLVED!',n:DRONE_FORMS[f].n.toUpperCase(),s:`${DRONE_FORMS[f-1].n} » <em>${DRONE_FORMS[f].n}</em> · ${'★'.repeat(DRONE_FORMS[f].stars||1)}`,c:EVO_C[f+1]}); return }
     let k=0; while(canDroneUp()&&(n===0||k<n)){ P_.dg-=droneLvCost(P_.drone.lv); P_.drone.lv++; k++ }
-    if(k){ saveP(); sfxShield(); renderPowerChip(); toast(k>1?`Drone +${k} levels · Lv.${P_.drone.lv}`:`Drone Lv.${P_.drone.lv}`); if(C.hero) refreshHeroStats() }
+    if(k){ saveP(); renderPowerChip(); toast(k>1?`Drone +${k} levels · Lv.${P_.drone.lv}`:`Drone Lv.${P_.drone.lv}`); if(C.hero) refreshHeroStats() }
     else { sfxClick(); if(!atMax) toast('Not enough Drone Gears. Get them in the Resource Dungeon and Resource Boxes') }
-    renderDrones() };
+    renderDrones(); if(k) evoMini('#dnBox .dn-big',evoLvTxt(k,P_.drone.lv),EVO_C[P_.drone.f+1]) };
   q('dnUp').onclick=()=>up(1); q('dnMax').onclick=()=>up(0); egRender('drone') }
 XS.push(awkscreen,awskscreen,dronescreen,evscreen,rankscreen,svscreen);
 addEventListener('keydown',e=>{ if(e.key!=='Escape'||!wrapEl.hidden) return;
@@ -9722,6 +9778,31 @@ function eaFetchLater(){ const q=EA_LATER.slice(); EA_LATER=[]; const step=()=>{
     requestAnimationFrame(frame) }
   requestAnimationFrame(frame);
 })();
+
+/* ===================== v0.244: EVOLVE FX – aceeași animație pentru erou, pet, dronă, dragon, orburi, Companion Gear =====================
+   evoFx({a,b,t,n,s,c}) = MARE: a (înainte) se încarcă → flash + inele + scântei → b (după) sare, titlu + detalii. Tap = continuă (după .35 s), singur după 3,4 s.
+   evoMini(el,txt,c)    = MIC: inel + scântei + text pe elementul care a crescut (level up). */
+const EVO_C=['#c3c9d1','#3d8bff','#b25cff','#ffb82e','#ff3b3b','#ff4fd8'];
+const EVO_SP=Array.from({length:16},(_,i)=>{ const a=i/16*Math.PI*2+.2, r=24+(i%3)*8; return `<i style="--dx:${(Math.cos(a)*r).toFixed(1)}vmin;--dy:${(Math.sin(a)*r).toFixed(1)}vmin;animation-delay:${(.58+(i%4)*.035).toFixed(3)}s"></i>` }).join('');
+const EVO_SPM=Array.from({length:14},(_,i)=>{ const a=i/14*Math.PI*2+.3, r=58+(i%3)*16; return `<i style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;animation-delay:${(i%3)*.05}s"></i>` }).join('');
+function sfxEvo(){ if(!sfxOk()) return; tone(196,784,.55,'sawtooth',.035); noise(.55,250,2600,.05);
+  setTimeout(()=>{ if(!sfxOk()) return; tone(523,523,.55,'triangle',.11); tone(659,659,.6,'triangle',.08); tone(784,784,.7,'triangle',.07); tone(1046,1568,.8,'sine',.05); noise(.4,5000,800,.07) },580) }
+function sfxEvoMini(){ if(!sfxOk()) return; tone(660,1320,.18,'triangle',.08); setTimeout(()=>{ if(sfxOk()) tone(990,1980,.24,'sine',.06) },90) }
+function evoFx(o){ document.querySelectorAll('.evfx').forEach(x=>x.remove());
+  const d=document.createElement('div'); d.className='evfx'; d.style.setProperty('--ec',o.c||'#ffc84a'); d.setAttribute('role','dialog'); d.setAttribute('aria-label',(o.t||'EVOLVED')+' '+(o.n||''));
+  d.innerHTML=`<i class="evfx-rays"></i><div class="evfx-stage"><i class="evfx-glow"></i><div class="evfx-pic evfx-a">${o.a}</div><i class="evfx-flash"></i><i class="evfx-ring"></i><i class="evfx-ring r2"></i><div class="evfx-sp">${EVO_SP}</div><div class="evfx-pic evfx-b">${o.b}</div></div>
+    <b class="evfx-t">${o.t||'EVOLVED!'}</b>${o.n?`<b class="evfx-n">${o.n}</b>`:''}${o.s?`<small class="evfx-s">${o.s}</small>`:''}<small class="evfx-tap">TAP TO CONTINUE</small>`;
+  document.body.appendChild(d); sfxEvo(); try{ navigator.vibrate&&navigator.vibrate([18,70,45]) }catch(e){}
+  const t0=Date.now(); let gone=0; const end=()=>{ if(gone) return; gone=1; d.classList.add('out'); setTimeout(()=>d.remove(),460) };
+  d.onclick=()=>{ if(Date.now()-t0>350) end() }; setTimeout(end,3400); return d }
+function evoMini(el,txt,c){ if(typeof el==='string') el=document.querySelector(el); if(!el||!el.getBoundingClientRect) return; const r=el.getBoundingClientRect(); if(!r.width||!r.height) return;
+  const m=document.createElement('div'); m.className='evmini';
+  m.style.cssText=`left:${(r.left+r.width/2).toFixed(0)}px;top:${(r.top+r.height/2).toFixed(0)}px;--ec:${c||'#ffd76a'};--sz:${Math.round(Math.max(56,Math.min(150,Math.min(r.width,r.height)*.85)))}px`;
+  m.innerHTML=`<u></u><b></b><b class="b2"></b>${EVO_SPM}${txt?`<em>${txt}</em>`:''}`; document.body.appendChild(m); setTimeout(()=>m.remove(),1500);
+  const pe=el.classList.contains('ibox')?el:el.querySelector('.petsprite,.dsprite,.drg-img');   // pop pe poză (containerul are deja animații / filtre proprii)
+  if(pe){ pe.classList.remove('evpop'); void pe.offsetWidth; pe.classList.add('evpop'); pe.addEventListener('animationend',()=>pe.classList.remove('evpop'),{once:true}) } sfxEvoMini() }
+function evoLvTxt(k,lv){ return k>1?`LV.${lv} <small>+${k}</small>`:`LV.${lv}` }
+
 </script>
 
 </body></html>

@@ -1,3 +1,10 @@
+## v0.252.0 (3 dec 2026) – ACHIEVEMENTS LIVE (preview arătat, Marius: „go live”)
+- `ACH`: 11 categorii × 5 stele (CONQUEROR stage, SLAYER monștri `P_.ach.k`, BOSS HUNTER `P_.ach.b`, ASCENSION nivel, DRAGON LORD, DRAGON TAMER promote, SET COLLECTOR seturi de 4 văzute `P_.ach.sets`, FORGEMASTER, RUNE MASTER, EGG MASTER, COMPANIONS pet+dronă). Contoarele noi în `loot()` (`achKill`) – pornesc de la 0 pentru toți.
+- CLAIM pe stea: gold `goldCost(nivel)×(.15+.1×stea)` + Promotion Stones `(2+2×stea)×1,3^(cap-1)`; ★3 = titlu, ★5 = titlu legendar animat (`TITLES`, clase `tt-glow/fire/ice/venom/arcane/gold/rainbow` – prefix `tt-` pentru că `.glow` exista deja în joc). Total pe tot jocul ≈ 25 de level-up-uri în gold.
+- `FRAMES`: 8 rame de avatar (#AC1 → `assets/ui/ach/fr_N.webp`), deblocate din stele (5 / 40 stele totale, ★3/★4/★5 la anumite categorii); Golden Dragon + Celestial animate. Rama aleasă în jurul `#tbAvatar` (`achAvatar`), titlul în cadrul de sus lângă nume (`#tbTitle`, `fitLine`).
+- Pagina: buton ACHIEV. pe hero page (`#csAch`, punct roșu `#achDot`), 3 taburi ACHIEVEMENTS / TITLES / FRAMES, animația `evoFx` la titlu / ramă nouă. Iconițe #AC2 → `assets/ui/ach/ic_N.webp`.
+- Ranking: `lbProf().ac = [titlu, ramă]`; serverul (`server/ea.js` în repo-ul Torque Empire, `cleanProf`) păstrează `ac`; fișa eroului arată titlul. Fișa lui Ember actualizată.
+- Testat pe 360 px (salvare avansată + 2 min accelerat), 0 erori. 🖼 Nu lipsesc poze. (Alt chat a pus v0.251 – Dungeons REWARDS – în paralel; rebase făcut.)
 ## v0.251.0 (3 dec 2026) – DUNGEONS: banda REWARDS înainte de intrare (Marius: „la dungeon înainte să intrăm poți pune ce rewards primim”)
 - Pe vitrina fiecărui dungeon (pagina DUNGEONS), sus: `dgRw` / `dgRwHtml` – cifrele vin din aceleași funcții ca recompensele reale, deci se schimbă cu nivelul ales:
   - ETERNAL SPIRE: recompensa următorului etaj x10 (`resGift(2*BOX_K)`: XP, Promotion, Essence, Gears) + „gold & XP every floor · Legendary/Mythic item at floor N”.

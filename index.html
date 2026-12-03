@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.252.0';
+window.EA_VER='0.253.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.252.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -698,9 +699,9 @@ body.ingame .wrap,body.ingame .backdrop,body.ingame #btnSound{display:none}
 .gob.scorp .tag,.gob.magma .tag,.gob.phoenix .tag{left:50%;top:calc(2% - 16px)}
 .gob.reborn .gimg{animation:reborn 1.6s ease-out}
 /* chapters 7 + 8 */
-.gob.lizard .gbar,.gob.stalker .gbar,.gob.maw .gbar,.gob.geode .gbar,.gob.prowler .gbar,.gob.coral .gbar,.gob.levi .gbar,.gob.sover .gbar{left:50%;width:44%;top:2%}
-.gob.lizard .tag,.gob.stalker .tag,.gob.maw .tag,.gob.geode .tag,.gob.prowler .tag,.gob.coral .tag,.gob.levi .tag,.gob.sover .tag{left:50%;top:calc(2% - 16px)}
-.gob.lizard .gimg,.gob.stalker .gimg,.gob.maw .gimg,.gob.geode .gimg,.gob.prowler .gimg,.gob.coral .gimg,.gob.levi .gimg,.gob.sover .gimg{image-rendering:auto}
+.gob.lizard .gbar,.gob.stalker .gbar,.gob.maw .gbar,.gob.geode .gbar,.gob.prowler .gbar,.gob.coral .gbar,.gob.levi .gbar,.gob.sover .gbar,.gob.skel .gbar,.gob.wraith .gbar,.gob.bknight .gbar,.gob.lich .gbar{left:50%;width:44%;top:2%}
+.gob.lizard .tag,.gob.stalker .tag,.gob.maw .tag,.gob.geode .tag,.gob.prowler .tag,.gob.coral .tag,.gob.levi .tag,.gob.sover .tag,.gob.skel .tag,.gob.wraith .tag,.gob.bknight .tag,.gob.lich .tag{left:50%;top:calc(2% - 16px)}
+.gob.lizard .gimg,.gob.stalker .gimg,.gob.maw .gimg,.gob.geode .gimg,.gob.prowler .gimg,.gob.coral .gimg,.gob.levi .gimg,.gob.sover .gimg,.gob.skel .gimg,.gob.wraith .gimg,.gob.bknight .gimg,.gob.lich .gimg{image-rendering:auto}
 .gob.gemshell::after{background:radial-gradient(ellipse,rgba(200,110,255,0) 55%,rgba(210,120,255,.4) 72%,rgba(230,180,255,0) 78%)}
 .arena .knight.silenced .body{filter:var(--charf) saturate(.6) drop-shadow(0 0 6px rgba(200,90,255,.95))}
 .arena .knight.blinded .body{filter:var(--charf) brightness(.55) saturate(.7) drop-shadow(0 0 6px rgba(40,60,140,.95))}
@@ -4176,6 +4177,11 @@ const FIELDS=[
   sparkle:[{x:50,y:66,w:80,h:24}],
   sway:[{x:4,y:24,rx:4,ry:9,ox:4,oy:16},{x:95,y:24,rx:4,ry:9,ox:95,oy:16}],
   air:{bubbles:{n:26},motes:{n:18,c:['120,220,255','200,250,255']}}}
+ ,
+ /* ---- v0.252 chapter 9: The Crypt of the Dead (9-1~9-4 / 9-5 / 9-6~9-10) – harta #M12 ---- */
+ {id:'crypt1',ch:9,name:'Haunted Graveyard',sub:'THE CRYPT OF THE DEAD',img:"assets/map8.jpg",air:{motes:{n:30,c:['200,120,255','150,240,255','230,180,255']}}},
+ {id:'crypt2',ch:9,name:'Hall of Coffins',sub:'THE CRYPT OF THE DEAD',img:"assets/map8.jpg",air:{motes:{n:32,c:['200,120,255','150,240,255','230,180,255']}}},
+ {id:'crypt3',ch:9,name:"The Lich King's Gate",sub:'THE CRYPT OF THE DEAD',img:"assets/map8.jpg",air:{motes:{n:36,c:['200,120,255','150,240,255','230,180,255']}}}
 ,
  /* ---- dungeons (v47) ---- */
  {id:'spire',dg:1,name:'The Eternal Spire',sub:'INFINITE TOWER',img:"assets/f_spire.jpg",
@@ -4232,6 +4238,12 @@ NEW_MAPS.gem1=NEW_MAPS.gem2=NEW_MAPS.gem3=NEW_MAPS.gem;
 NEW_MAPS.sea={img:"assets/map7.jpg",bgs:"100% 106%",ownAir:1,rays:{x:28,y:8,w:44,h:34},fall:[{x:51.5,y:46,w:4,h:5},{x:51.5,y:55.5,w:4,h:4}],
   sparkle:[{x:5,y:68,w:90,h:12},{x:58,y:36,w:14,h:9}]};
 NEW_MAPS.sea1=NEW_MAPS.sea2=NEW_MAPS.sea3=NEW_MAPS.sea;
+/* v0.252 (3 dec): harta #M12 Crypt of the Dead (cap. 9). Dalele 59-87 % din poză → întinsă 106 % (aliniată sus). Flăcările mov din mangale, poarta Lich King-ului, luna. */
+NEW_MAPS.crypt={img:"assets/map8.jpg",bgs:"100% 106%",ownAir:1,
+  glow:[{x:5,y:39,w:10,h:8,c:'200,90,255',a:'flick'},{x:95,y:39,w:10,h:8,c:'200,90,255',a:'flick'},{x:38,y:46,w:6,h:5,c:'200,90,255',a:'flick'},{x:62,y:46,w:6,h:5,c:'200,90,255',a:'flick'},
+        {x:50,y:44,w:20,h:16,c:'220,80,255',a:'slowpulse'},{x:44,y:14,w:22,h:12,c:'200,220,255',a:'slowpulse'},{x:50,y:57,w:80,h:6,c:'170,90,255',a:'slowpulse'}],
+  sparkle:[{x:50,y:62,w:90,h:14},{x:50,y:40,w:30,h:10}]};
+NEW_MAPS.crypt1=NEW_MAPS.crypt2=NEW_MAPS.crypt3=NEW_MAPS.crypt;
 /* v0.82 (1 dec): dungeon-urile primesc și ele hărți noi (doar cele din NEW_MAPS; restul își păstrează poza veche).
    #M8 Eternal Spire: podeaua 57-90 % din poză → fără întindere. Cercul magic = ring, flăcările mov = glow. */
 NEW_MAPS.spire={img:"assets/map_spire.jpg",ownAir:1,ring:{x:50,y:65,w:72,h:7,c:'210,110,255'},
@@ -4278,6 +4290,7 @@ const FIELD_LIGHT={
   spire:{f:'brightness(.9) saturate(.95) drop-shadow(-1px -1px 1px rgba(210,120,255,.6)) drop-shadow(1px 0 1px rgba(255,170,80,.25))',shade:'18,4,34',haze:'linear-gradient(0deg,rgba(140,60,230,.18),transparent)'},
   rush:{f:'brightness(.9) saturate(1.05) drop-shadow(1px -1px 1px rgba(255,90,40,.6)) drop-shadow(-1px 0 1px rgba(190,90,255,.3))',shade:'34,4,0',haze:'linear-gradient(0deg,rgba(255,60,10,.16),transparent)'},
   comp:{f:'brightness(.92) saturate(.95) drop-shadow(-1px -1px 1px rgba(150,200,255,.6)) drop-shadow(1px 0 1px rgba(200,140,255,.3))',shade:'8,10,34',haze:'linear-gradient(0deg,rgba(80,120,255,.16),transparent)'},
+  crypt:{f:'brightness(.88) saturate(.95) drop-shadow(-1px -1px 1px rgba(200,120,255,.6)) drop-shadow(1px 0 1px rgba(120,220,255,.3))',shade:'16,4,30',haze:'linear-gradient(0deg,rgba(150,70,230,.18),transparent)'},
   resdg:{f:'brightness(.9) saturate(.95) drop-shadow(-1px -1px 1px rgba(130,180,255,.5)) drop-shadow(1px 0 1px rgba(255,180,80,.35))',shade:'10,8,26',haze:'linear-gradient(0deg,rgba(90,70,200,.14),transparent)'},
   swamp:{f:'brightness(.84) saturate(.92) drop-shadow(-1px -1px 1px rgba(150,255,120,.45)) drop-shadow(1px 0 1px rgba(255,180,80,.22))',shade:'4,22,8',haze:'linear-gradient(0deg,rgba(60,150,60,.18),transparent)'}
 };
@@ -4437,7 +4450,10 @@ const CHAPTERS=[
    mini:{type:'maw',hp:3.9,atk:1.8,tag:'THE RESONANCE MAW'},boss:{type:'geode',hp:7.2,atk:2.2,tag:'THE HOLLOW GEODE'}},
   {n:8,title:'The Sunken Ruins',fields:['sea1','sea2','sea3'],stageField:['sea1','sea1','sea1','sea1','sea2','sea3','sea3','sea3','sea3','sea3'],
    normal:'prowler',normals:['prowler','coral'],
-   mini:{type:'levi',hp:4,atk:1.85,tag:'TIDAL LEVIATHAN'},boss:{type:'sover',hp:7.4,atk:2.25,tag:'THE ABYSSAL SOVEREIGN'}}
+   mini:{type:'levi',hp:4,atk:1.85,tag:'TIDAL LEVIATHAN'},boss:{type:'sover',hp:7.4,atk:2.25,tag:'THE ABYSSAL SOVEREIGN'}},
+  {n:9,title:'The Crypt of the Dead',fields:['crypt1','crypt2','crypt3'],stageField:['crypt1','crypt1','crypt1','crypt1','crypt2','crypt3','crypt3','crypt3','crypt3','crypt3'],
+   normal:'skel',normals:['skel','wraith'],
+   mini:{type:'bknight',hp:4.1,atk:1.9,tag:'THE BONE KNIGHT'},boss:{type:'lich',hp:7.6,atk:2.3,tag:'THE LICH KING'}}
 ];
 /* every 5th chapter (5, 10, 15 ...) is a GAUNTLET: a mix of every chapter before it.
    Normal stages mix their standard monsters; x-5 brings 2 mini bosses and x-10 brings 2 mega bosses,
@@ -4504,6 +4520,20 @@ const ENEMY={
     anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.12,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.1,hit:4},skill:{f:[16,17,18,19,19,20,21,22,23],d:.13,hit:6},hurt:{f:[24,25],d:.1},die:{f:[26,27,28,29,30,31],d:.12}},
     skill:{every:8,name:'PHANTOM SHIP',tele:true,hit:g=>{ const h=C.hero; if(h&&h.shield>0){ h.shield=0; updateBars() }
       goblinHit(g,1.5); blindHero(4); shakeField() }}},
+  // chapter 9: The Crypt of the Dead (v0.252, #120-#137)
+  skel:{sheet:"assets/mon_skel.webp",h:.64,frames:1,noflip:true,grid:{cols:8,rows:3,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
+    anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.08,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.08,hit:4},hurt:{f:[16,17],d:.1},die:{f:[18,19,20,21,22,23],d:.12}}},
+  wraith:{sheet:"assets/mon_wraith.webp",h:.66,frames:1,noflip:true,grid:{cols:8,rows:3,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
+    anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.1,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.08,hit:4},hurt:{f:[16,17],d:.1},die:{f:[18,19,20,21,22,23],d:.12}}},
+  // mini boss: BONE SPIKES every ~7 s — the greatsword goes into the ground, bone spikes burst under the hero: heavy hit + stun 1 s
+  bknight:{sheet:"assets/mon_bknight.webp",h:1.0,frames:1,noflip:true,grid:{cols:8,rows:4,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
+    anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.13,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.1,hit:4},skill:{f:[16,17,18,19,20,21,21,22,23],d:.13,hit:5},hurt:{f:[24,25],d:.1},die:{f:[26,27,28,29,30,31],d:.12}},
+    skill:{every:7,name:'BONE SPIKES',tele:true,hit:g=>{ goblinHit(g,1.5); stunHero(1); shakeField() }}},
+  // mega boss: SOUL STORM every ~8 s — heavy hit and the souls heal him for 6 % of his max HP.
+  // Passive RISE, MY SERVANTS: the first time he drops below 50% HP, two Grave Walkers climb out of the ground.
+  lich:{sheet:"assets/mon_lich.webp",h:1.25,frames:1,noflip:true,grid:{cols:8,rows:4,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
+    anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.13,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.1,hit:4},skill:{f:[16,17,18,19,19,20,21,22,23],d:.13,hit:6},hurt:{f:[24,25],d:.1},die:{f:[26,27,28,29,30,31],d:.12}},
+    skill:{every:8,name:'SOUL STORM',tele:true,hit:g=>{ goblinHit(g,1.6); if(!g.dead){ const a=Math.round(g.max*.06); g.hp=Math.min(g.max,g.hp+a); g.bar.style.transform=`scaleX(${g.hp/g.max})`; popup('+'+fmt(a),'heal',g.x+elW(g)/2,topOf(g.el)+10) } shakeField() }}},
   // chapter 8: The Sunken Ruins
   /* v0.211 (#100-#103): Abyss Prowler NOU */
   prowler:{sheet:"assets/mon_prowler.webp",h:.62,frames:1,noflip:true,grid:{cols:8,rows:3,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
@@ -4731,7 +4761,7 @@ function startBattle(ch,st,sp){
   C.state='fight'; play('idle'); petBattleReset(); droneReset(); if(window.__v60){ dwReset(); C.ft=0; C.dmgSum=0 } C.dr=0; C.ccImm=0; heroEl.classList.remove('dragonguard');
 }
 /* monștrii care au poze noi (ceilalți devin goblin / orc / boss până vin pozele) – adaugă aici tipul când e gata */
-const MON_OK={goblin:1,orc:1,boss:1,crawler:1,troll:1,bogking:1,dwarf:1,cking:1,golem:1,scorp:1,magma:1,phoenix:1,sentinel:1,warden:1,archon:1,wolf:1,igolem:1,queen:1,lgolem:1,demon:1,pirate:1,coral:1,levi:1,sover:1,prowler:1,lizard:1,stalker:1,maw:1,geode:1};
+const MON_OK={goblin:1,orc:1,boss:1,crawler:1,troll:1,bogking:1,dwarf:1,cking:1,golem:1,scorp:1,magma:1,phoenix:1,sentinel:1,warden:1,archon:1,wolf:1,igolem:1,queen:1,lgolem:1,demon:1,pirate:1,coral:1,levi:1,sover:1,prowler:1,lizard:1,stalker:1,maw:1,geode:1,skel:1,wraith:1,bknight:1,lich:1};
 function spawnEnemy(d,i,x0,front){ const k=C.k;
     if(!MON_OK[d.type]){ const t=d.rank==='boss'?'boss':d.rank==='mini'?'orc':'goblin'; d={...d,type:t}; if(d.tag) d.tag=t==='boss'?'BLOODAXE WARLORD':t==='orc'?'ORC WARCHIEF':d.tag }   /* v0.129: monștrii vechi scoși – până vin cei noi, toate capitolele / dungeon-urile au goblin / orc / boss (capitolul 1) */
     const T=ENEMY[d.type], el=document.createElement('div'), bb=d.rank==='boss'||d.rank==='mini'; el.className='gob '+d.type+(bb?' bb':'');
@@ -5048,6 +5078,9 @@ function combatStep(dt){
     if(g.reflect>0){ g.reflect-=dt; if(g.reflect<=0){ g.reflect=0; g.el.classList.remove('ward'); g.el.querySelectorAll('.ragetag.ward').forEach(e=>e.remove()) } }
     if(g.type==='geode' && !g.reshell && g.hp<g.max*.5 && C.state==='fight'){ g.reshell=true; g.shieldHp=Math.round(g.max*.25); g.el.classList.add('barrier','gemshell');
       popup('GEODE SHELL!','block',g.x+elW(g)/2,topOf(g.el)+4); sfxShield() }
+    if(g.type==='lich' && !g.called && g.hp<g.max*.5 && C.state==='fight'){ g.called=true; shakeField(); sfxRage();
+      for(let j=0;j<2;j++){ const m=spawnEnemy({type:'skel',scale:.9,hp:.6,atk:.7,rank:'minion'},0,g.x+elW(g)*.2+j*24,true); m.summoned=true; m.anim={n:'idle',i:0,t:0}; m.cd=rnd(.6,1.2); m.el.classList.add('rise') }
+      popup('RISE, MY SERVANTS!','enemy',g.x+elW(g)/2,topOf(g.el)+4) }
     if(g.type==='sover' && !g.called && g.hp<g.max*.5 && C.state==='fight'){ g.called=true; shakeField(); sfxRage();
       for(let j=0;j<2;j++){ const m=spawnEnemy({type:'prowler',scale:.9,hp:.6,atk:.7,rank:'minion'},0,g.x+elW(g)*.2+j*24,true); m.summoned=true; m.anim={n:'idle',i:0,t:0}; m.cd=rnd(.6,1.2); m.el.classList.add('rise') }
       popup('CALL OF THE DEEP!','enemy',g.x+elW(g)/2,topOf(g.el)+4) }
@@ -5795,55 +5828,56 @@ const PITY_N=10;
    Piesele de set cad doar din MINI BOSS (20 %) și BOSS (35 %) ai capitolului, Rare sau mai bune; au statisticile normale ale capitolului.
    2 piese = bonus de statistici, 4 piese = bonusul ×2 + un efect special în luptă. Cu 8 sloturi poți purta 2 seturi de câte 4.
    Seturile din capitolele mai mari sunt mai puternice. Save: it.set = 0..6 (indexul setului). Emblemele = poza #SE1 (assets/ui/set/set_N.webp). */
-const GSET=[
-  {n:'Warlord',ch:1,c:'#ff4a3a',b:{atkPct:.05},fx:'BLOODLUST',d:'<em>+20%</em> damage to <em>bosses</em> and mini bosses'},
-  {n:'Bogborn',ch:2,c:'#6fd04a',b:{hpPct:.07},fx:'REGROWTH',d:'every <em>kill</em> heals <em>3%</em> Max HP'},
-  {n:'Amethyst',ch:3,c:'#b06bff',b:{defPct:.12},fx:'CRYSTAL WARD',d:'every <em>8s</em> a crystal blocks the <em>next hit</em>'},
-  {n:'Phoenix',ch:4,c:'#ff9a2a',b:{crit:.04},fx:'PHOENIX FIRE',d:'<em>crits</em> set enemies on <em>fire</em> (30%), burns deal <em>+50%</em>'},
-  {n:'Frostbound',ch:6,c:'#6fd8ff',b:{hpPct:.09,atkPct:.04},fx:'ICE ARMOR',d:'take <em>15% less</em> damage'},
-  {n:'Resonance',ch:7,c:'#3ff0d0',b:{critDmg:.22},fx:'ECHO STRIKE',d:'every <em>5th</em> basic attack echoes for <em>150%</em> ATK'},
-  {n:'Abyssal',ch:8,c:'#4a6bff',b:{atkPct:.08,hpPct:.08},fx:'ABYSSAL TIDE',d:'<em>Dragon\'s Inferno +40%</em>, dragon bar <em>+20%</em> faster'}];
+/* v0.250 (Marius, 3 dec: „prea multe seturi – doar unul, fiecare cu mai multă putere”): UN SINGUR SET, ASCENDANT.
+   Fiecare piesă are puterea capitolului din care a căzut (it.ch). Bonusul de 2 / 4 piese se ia după piesa cea mai slabă
+   dintre cele mai bune 2 / 4 (2× cap. 3 + 2× cap. 7 → bonusul de 4 = nivel cap. 3). Gauntlet dă același set, cu capitolul lui.
+   2 piese: ATK % + HP % (după a 2-a cea mai bună piesă). 4 piese: încă o dată ATK % + HP % (după a 4-a piesă) + SOUL ECHO (al 5-lea atac de bază = ecou, crește cu capitolul). */
+const GSET=[{n:'Ascendant',c:'#c08bff',fx:'SOUL ECHO'}];
 const SET_P={boss:.35,mini:.20};
-const setImg=k=>`assets/ui/set/set_${k+1}.webp`;
-/* capitolul (SEQ) → setul lui; Gauntlet = un set la întâmplare din capitolele de dinainte */
-function setOfCh(ch){ const C_=chapterOf(ch); if(!C_) return -1; if(C_.mix){ const L=GSET.map((s,i)=>i).filter(i=>GSET[i].ch<ch); return L.length?pick(L):-1 } return GSET.findIndex(s=>s.ch===C_.n) }
+const setImg=k=>`assets/ui/set/set_asc.webp`;
+const setV=t=>.04+.005*(Math.max(1,t)-1);          // 2 piese: ATK % și HP % (cap. 1 = 4 %, cap. 9 = 8 %, cap. 50 = 28,5 %)
+const setEchoK=t=>1+.05*Math.max(1,t);              // SOUL ECHO: % din ATK (cap. 1 = 105 %, cap. 9 = 145 %, cap. 50 = 350 %)
+function setOfCh(ch){ return chapterOf(ch)?0:-1 }
 function setRoll(it,t,ch){ if(DG||!t||it.r<1||it.r===LTD) return it; const p=SET_P[t.rank]; if(!p||Math.random()>=p) return it;
-  const k=setOfCh(ch); if(k<0) return it; it.set=k; it.name=`${GSET[k].n} ${it.name.split(' ').slice(1).join(' ')}`; return it }
-function setCounts(eq){ const n=GSET.map(()=>0), E=eq||(typeof P_!=='undefined'&&P_.eq); if(E) Object.values(E).forEach(it=>{ if(it&&it.set!=null&&GSET[it.set]) n[it.set]++ }); return n }
-function setOn(k,n=4){ return setCounts()[k]>=n }
-function setStats(){ const o={}, n=setCounts(); n.forEach((c,k)=>{ if(c<2) return; const m=c>=4?2:1; for(const s in GSET[k].b) o[s]=(o[s]||0)+GSET[k].b[s]*m }); return o }
-const SET_TXT={atkPct:'ATK',hpPct:'HP',defPct:'DEF',crit:'CRIT',critDmg:'CRIT DMG'};
-function setBTxt(k,m=1){ const b=GSET[k].b; return Object.keys(b).map(s=>`${SET_TXT[s]} <em>+${Math.round(b[s]*m*100)}%</em>`).join(', ') }
-function setHtml(k,cnt,small){ const S=GSET[k], c=cnt|0;
-  return `<div class="gs-row ${c>=2?'on2':''} ${c>=4?'on4':''}" style="--sc:${S.c}"><i class="gs-em" style="background-image:url(${setImg(k)})"></i>
-    <div class="gs-tx"><b>${S.n.toUpperCase()} SET <small>${c}/4</small></b>${small?'':`<span class="gs-src">Chapter ${S.ch} bosses</span>`}
-    <span class="gs-b ${c>=2?'on':''}"><u>2</u> ${setBTxt(k)}</span><span class="gs-b ${c>=4?'on':''}"><u>4</u> ${setBTxt(k,2)} · <strong>${S.fx}</strong>: ${S.d}</span></div></div>` }
-function setBtn(){ const n=setCounts(); let k=0; n.forEach((c,i)=>{ if(c>n[k]) k=i }); const b=document.getElementById('csSets'); if(!b) return;
-  b.style.setProperty('--sc',n[k]?GSET[k].c:'#c9a96a'); document.getElementById('csSetsI').style.backgroundImage=`url(${setImg(k)})`; b.classList.toggle('on',n[k]>=2); b.classList.toggle('off',!n[k]);
-  document.getElementById('csSetsN').textContent=n[k]?n[k]+'/4':'' }
+  it.set=0; it.name=`${GSET[0].n} ${it.name.split(' ').slice(1).join(' ')}`; return it }
+function setTiers(eq){ const E=eq||(typeof P_!=='undefined'&&P_.eq), L=[]; if(E) Object.values(E).forEach(it=>{ if(it&&it.set!=null) L.push(Math.max(1,it.ch|0)) }); return L.sort((a,b)=>b-a) }
+function setCounts(eq){ return [setTiers(eq).length] }
+function setOn(k,n=4){ return !k&&setCounts()[0]>=n }
+function setLvT(n,L){ L=L||setTiers(); return L.length>=n?L[n-1]:0 }   // piesa cea mai slabă dintre cele mai bune n
+function setStats(){ const L=setTiers(), o={}; let v=0; if(L.length>=2) v+=setV(L[1]); if(L.length>=4) v+=setV(L[3]); if(v){ o.atkPct=v; o.hpPct=v } return o }   // 4 piese = bonusul de 2 (cele mai bune 2) + încă unul (după a 4-a piesă)
+const SET_TXT={atkPct:'ATK',hpPct:'HP'};
+const setPc=v=>(Math.round(v*1000)/10)+'%';
+function setBTxt(k,m=1,t){ const v=setV(t||1)*m; return `ATK <em>+${setPc(v)}</em>, HP <em>+${setPc(v)}</em>` }
+function setHtml(k,cnt,small){ const S=GSET[0], L=setTiers(), c=L.length, t2=setLvT(2,L)||Math.max(1,storyCh()), t4=setLvT(4,L)||Math.max(1,storyCh());
+  return `<div class="gs-row ${c>=2?'on2':''} ${c>=4?'on4':''}" style="--sc:${S.c}"><i class="gs-em" style="background-image:url(${setImg(0)})"></i>
+    <div class="gs-tx"><b>${S.n.toUpperCase()} SET <small>${Math.min(c,4)}/4</small></b>${small?'':`<span class="gs-src">Bosses & mini bosses of every chapter</span>`}
+    <span class="gs-b ${c>=2?'on':''}"><u>2</u> ${setBTxt(0,1,t2)} <i class="gs-t">Ch.${t2}</i></span><span class="gs-b ${c>=4?'on':''}"><u>4</u> another ${setBTxt(0,1,t4)} · <strong>${S.fx}</strong>: every <em>5th</em> attack echoes for <em>${Math.round(setEchoK(t4)*100)}%</em> ATK <i class="gs-t">Ch.${t4}</i></span></div></div>` }
+function setBtn(){ const c=setCounts()[0], b=document.getElementById('csSets'); if(!b) return;
+  b.style.setProperty('--sc',c?GSET[0].c:'#c9a96a'); document.getElementById('csSetsI').style.backgroundImage=`url(${setImg(0)})`; b.classList.toggle('on',c>=2); b.classList.toggle('off',!c);
+  document.getElementById('csSetsN').textContent=c?Math.min(c,4)+'/4':'' }
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#csSets')){ sfxClick(); openSets() } });
-function openSets(){ const n=setCounts(), order=GSET.map((s,i)=>i).sort((a,b)=>n[b]-n[a]||a-b);
-  openPanel(`<div class="gs-p"><h2>GEAR SETS</h2><p class="gs-in">Set pieces drop from the <em>mini boss</em> and the <em>boss</em> of each chapter (Rare or better). Wear <em>2</em> pieces for a bonus, <em>4</em> for the full power. 8 slots = up to <em>2 full sets</em>.</p>
-    ${order.map(k=>setHtml(k,n[k])).join('')}</div>`,'gsets') }
-/* animația când se activează 2 / 4 piese: emblema intră mare, inel de lumină, scânteile culorii setului */
+function openSets(){ const L=setTiers(), row=t=>`<tr><td>Ch.${t}</td><td>+${setPc(setV(t))}</td><td>+${setPc(setV(t)*2)}</td><td>${Math.round(setEchoK(t)*100)}%</td></tr>`;
+  openPanel(`<div class="gs-p"><h2>ASCENDANT SET</h2><p class="gs-in">One set for the whole journey. Pieces drop from the <em>mini boss</em> and the <em>boss</em> of every chapter (Rare or better) and are as strong as their <em>chapter</em>. Pieces from different chapters work together, but each bonus follows your <em>weakest</em> piece.</p>
+    ${setHtml(0,L.length)}
+    <div class="gs-pcs">${L.length?L.map((t,i)=>`<span class="${i<4?'on':''}">Ch.${t}</span>`).join(''):'<i>No set pieces equipped yet</i>'}</div>
+    <table class="gs-tb"><tr><th>Pieces from</th><th>2 pcs</th><th>4 pcs</th><th>Echo</th></tr>${[1,5,9,20,35,50].map(row).join('')}</table></div>`,'gsets') }
+/* animația când se activează 2 / 4 piese */
 let _setPrev=null;
-function setCheck(){ try{ achSetSeen(); achDot() }catch(e){} const n=setCounts(); if(!_setPrev){ _setPrev=n.slice(); return } const p=_setPrev; _setPrev=n.slice();
-  n.forEach((c,k)=>{ const a=c>=4?4:c>=2?2:0, b=p[k]>=4?4:p[k]>=2?2:0; if(a>b) setBanner(k,a) }) }
-function setBanner(k,lv){ const S=GSET[k], el=document.createElement('div'); el.className='gs-ban'; el.style.setProperty('--sc',S.c);
-  el.innerHTML=`<i class="gs-ring"></i><i class="gs-em big" style="background-image:url(${setImg(k)})"></i>${Array.from({length:10},(_,i)=>`<i class="gs-sp" style="--a:${i*36}deg;--d:${(i%3)*60}ms"></i>`).join('')}<b>${S.n.toUpperCase()} SET</b><span>${lv} PIECES · ${lv>=4?S.fx:'BONUS'} ACTIVATED!</span>`;
+function setCheck(){ try{ achSetSeen(); achDot() }catch(e){} const c=setCounts()[0], lv=c>=4?4:c>=2?2:0; if(_setPrev==null){ _setPrev=lv; return } const p=_setPrev; _setPrev=lv; if(lv>p) setBanner(0,lv) }
+function setBanner(k,lv){ const S=GSET[0], el=document.createElement('div'); el.className='gs-ban'; el.style.setProperty('--sc',S.c);
+  el.innerHTML=`<i class="gs-ring"></i><i class="gs-em big" style="background-image:url(${setImg(0)})"></i>${Array.from({length:10},(_,i)=>`<i class="gs-sp" style="--a:${i*36}deg;--d:${(i%3)*60}ms"></i>`).join('')}<b>${S.n.toUpperCase()} SET</b><span>${lv} PIECES · ${lv>=4?S.fx:'BONUS'} ACTIVATED!</span>`;
   document.body.appendChild(el); try{ sfxShield() }catch(e){} setTimeout(()=>el.classList.add('out'),2100); setTimeout(()=>el.remove(),2600) }
-/* efectele de 4 piese în luptă (cârlige în hitEnemy, heroHit, hurtHero, goblinHit, burnOn, drgMul, chargeUlt) */
-function setDmgIn(t,dmg,src){ if(src==='dot') return dmg; if(setOn(0)&&(t.rank==='boss'||t.rank==='mini')) dmg=Math.round(dmg*1.2); return dmg }
-function setKill(t){ if(!setOn(1)||!C.hero) return; const a=bskHeal(C.hero.maxHp*.03), now=performance.now(); if(a>0&&now>(C.rgT||0)){ C.rgT=now+1500; popup('REGROWTH','heal setheal',heroX()-16,arena.clientHeight-heroEl.offsetTop-heroH()*.1) } }
-function setWard(){ if(!setOn(2)||C.state!=='fight') return false; const now=performance.now(); if(now<(C.cwT||0)) return false; C.cwT=now+8000;
-  popup('CRYSTAL WARD','block setward',heroX(),arena.clientHeight-heroEl.offsetTop-heroH()*.55); sparks(heroX()+cellW()*.15,heroEl.offsetTop+heroH()*.45,10,GSET[2].c); try{ sfxBlock() }catch(e){} return true }
-function setHurt(dmg){ return setOn(4)?Math.max(1,Math.round(dmg*.85)):dmg }
-function setCrit(t){ if(setOn(3)&&!t.dead&&Math.random()<.3){ burnOn(t); popup('IGNITE!','setfire',t.x+elW(t)/2,topOf(t.el)-24) } }
-const setBurnMul=()=>setOn(3)?1.5:1;
-function setEcho(t){ if(!setOn(5)||!t||t.dead) return; C.echo=(C.echo|0)+1; if(C.echo%5) return; const h=C.hero;
-  setTimeout(()=>{ if(t.dead||C.state!=='fight') return; const crit=Math.random()<h.crit; hitEnemy(t,Math.round(h.atk*1.5*(crit?h.critDmg:1)*rnd(.95,1.05)),crit,false);
-    popup('ECHO!','setecho',t.x+elW(t)/2,topOf(t.el)-28); sparks(t.x+elW(t)*.4,t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45,12,GSET[5].c) },170) }
-const setDrgMul=()=>setOn(6)?1.4:1, setUltGain=()=>setOn(6)?1.2:1;
+/* cârligele vechilor efecte (cele 7 seturi) rămân, dar nu mai fac nimic; doar SOUL ECHO */
+function setDmgIn(t,dmg){ return dmg }
+function setKill(){}
+function setWard(){ return false }
+function setHurt(dmg){ return dmg }
+function setCrit(){}
+const setBurnMul=()=>1;
+function setEcho(t){ if(!setOn(0)||!t||t.dead) return; C.echo=(C.echo|0)+1; if(C.echo%5) return; const h=C.hero, k=setEchoK(setLvT(4));
+  setTimeout(()=>{ if(t.dead||C.state!=='fight') return; const crit=Math.random()<h.crit; hitEnemy(t,Math.round(h.atk*k*(crit?h.critDmg:1)*rnd(.95,1.05)),crit,false);
+    popup('SOUL ECHO!','setecho',t.x+elW(t)/2,topOf(t.el)-28); sparks(t.x+elW(t)*.4,t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45,12,GSET[0].c) },170) }
+const setDrgMul=()=>1, setUltGain=()=>1;
 (function(){ const st=document.createElement('style'); st.textContent=`
 .iset{position:absolute;left:-4%;top:-4%;width:38%;height:38%;background:center/contain no-repeat;z-index:3;filter:drop-shadow(0 1px 2px #000);pointer-events:none;animation:isetGl 2.4s ease-in-out infinite}
 @keyframes isetGl{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
@@ -5857,7 +5891,7 @@ const setDrgMul=()=>setOn(6)?1.4:1, setUltGain=()=>setOn(6)?1.2:1;
 .gs-tx{display:flex;flex-direction:column;gap:3px;min-width:0}.gs-tx b{font:900 13px/1 var(--display);color:var(--sc);letter-spacing:.04em}.gs-tx b small{color:#e8d8b8;margin-left:6px}
 .gs-src{font:600 10px/1 var(--body,serif);color:#a89878}
 .gs-b{font:600 11px/1.35 var(--body,serif);color:#8f8270}.gs-b.on{color:#f3e6c8}.gs-b u{display:inline-block;width:15px;height:15px;border-radius:50%;text-align:center;text-decoration:none;font:900 10px/15px var(--display);background:#3a2a18;color:#c9a96a;margin-right:4px}
-.gs-b.on u{background:var(--sc);color:#120a04}.gs-b strong{color:var(--sc)}
+.gs-b.on u{background:var(--sc);color:#120a04}.gs-t{font-style:normal;font:900 9px/1 var(--display);color:#120a04;background:#c9a96a;border-radius:6px;padding:2px 5px;margin-left:4px}.gs-pcs{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:4px 0 10px}.gs-pcs span{font:900 10px/1 var(--display);padding:4px 7px;border-radius:8px;background:rgba(0,0,0,.45);color:#8f8270;border:1px solid #4a3a28}.gs-pcs span.on{color:#fff;border-color:var(--sc,#c08bff);box-shadow:0 0 8px -2px #c08bff}.gs-pcs i{font:600 11px var(--body,serif);color:#a89878}.gs-tb{width:100%;border-collapse:collapse;font:700 11px/1.5 var(--body,serif);color:#e8d8b8;text-align:center}.gs-tb th{font:900 10px var(--display);color:#ffd36a;border-bottom:1px solid #4a3a28}.gs-tb td{border-bottom:1px solid rgba(255,255,255,.05)}.gs-b strong{color:var(--sc)}
 .is-set{margin:8px 0 0}
 .gs-ban{position:fixed;left:50%;top:30%;z-index:9999;transform:translate(-50%,-50%);width:260px;text-align:center;pointer-events:none;animation:gsIn .5s cubic-bezier(.2,1.5,.4,1) both}
 .gs-ban.out{animation:gsOut .45s ease-in forwards}
@@ -6539,6 +6573,8 @@ if((P_.rv||1)<2){ const M=[0,0,1,2,3,4,7];
 if((P_.rv||2)<3){ P_.se=P_.se||{}; [...(P_.bag||[]),...Object.values(P_.eq||{})].forEach(it=>{ if(it&&it.e){ P_.se[it.s]=Math.max(P_.se[it.s]||0,it.e); it.e=0 } });
   P_.rv=3; store.set('player',P_) }
 if(!P_.se) P_.se={};
+// v0.250: cele 7 seturi devin UN set (Ascendant); puterea piesei = capitolul ei (it.ch)
+if(!P_.set1){ [...(P_.bag||[]),...Object.values(P_.eq||{})].forEach(it=>{ if(it&&it.set!=null){ it.set=0; it.name=`Ascendant ${String(it.name).split(' ').slice(1).join(' ')}` } }); P_.set1=1; store.set('player',P_) }
 // v48: chapters got longer (10, 20, 30, 40, 50 stages). Keep the same chapter, same stage number.
 if((P_.rv||3)<4){ const conv=b=>{ if(!b||b<1) return b; const ch=1+Math.floor((b-1)/10), st=(b-1)%10+1; return chStart(ch)+Math.min(st,chLen(ch)) };
   P_.battle=conv(P_.battle); P_.best=conv(P_.best); P_.rv=4; store.set('player',P_) }
@@ -10180,7 +10216,7 @@ const ACH=[
   {id:'asc',n:'ASCENSION',d:'Reach hero level',t:[20,50,100,150,200],v:()=>P_.level|0,tt:['Ascendant','Eternal One']},
   {id:'drgl',n:'DRAGON LORD',d:'Reach dragon level',t:[5,15,30,45,60],v:()=>drgLv(),tt:['Dragon Friend','Dragon Lord']},
   {id:'drgt',n:'DRAGON TAMER',d:'Promote your dragon',t:[1,2,3,4,5],v:()=>drgTier(),tt:['Wyrm Tamer','Inferno Sovereign']},
-  {id:'sets',n:'SET COLLECTOR',d:'Complete different 4-piece sets',t:[1,2,3,5,7],v:()=>(achI().sets||[]).length,tt:['Collector','Armory Legend']},
+  {id:'sets',n:'SET COLLECTOR',d:'Wear a full 4-piece Ascendant set (its chapter = your weakest piece)',t:[1,3,6,9,15],v:()=>Math.max(achI().setT||0,(achI().sets||[]).length),tt:['Collector','Armory Legend']},
   {id:'forge',n:'FORGEMASTER',d:'Forge a slot to',t:[10,25,50,75,100],v:()=>Math.max(0,...SLOTS.map(slotF)),tt:['Smith','Forgemaster']},
   {id:'rune',n:'RUNE MASTER',d:'Rune Forge best score',t:[2000,5000,10000,15000,25000],v:()=>(P_.rf&&P_.rf.best)|0,tt:['Runecaller','Rune Master']},
   {id:'egg',n:'EGG MASTER',d:'Egg Merge best score',t:[2000,5000,10000,20000,40000],v:()=>(P_.egg&&P_.egg.best)|0,tt:['Egg Keeper','Dragon Mother']},
@@ -10205,7 +10241,7 @@ function titleOk(id){ const c=id.slice(0,-1), t=+id.slice(-1); return achGot(c)>
 function achRw(a,tier){ const ch=Math.max(1,bestCh()); return {gold:rnd2(goldCost(Math.max(5,P_.level|0))*(.15+tier*.1)),stones:Math.round((2+tier*2)*Math.pow(1.3,Math.min(ch,20)-1))} }
 /* contoare: în loot() (doar story, nu dungeons) */
 function achKill(t){ const A=achI(); A.k=(A.k|0)+1; if(t.rank==='boss'||t.rank==='mini') A.b=(A.b|0)+1; if(A.k%25===0||t.rank) achDot() }
-function achSetSeen(){ const A=achI(), n=setCounts(); n.forEach((c,k)=>{ if(c>=4&&!A.sets.includes(k)) A.sets.push(k) }) }
+function achSetSeen(){ const A=achI(), t=setLvT(4); if(t>(A.setT||0)) A.setT=t }   // v0.253: un singur set – progresul = capitolul setului complet (piesa cea mai slabă)
 function achDot(){ const d=document.getElementById('achDot'); if(d) d.hidden=!achAny(); const c=document.getElementById('charDot'); if(c&&achAny()) c.hidden=false }
 function achClaim(i){ const a=ACH[i]; if(!achCan(a)) return; const A=achI(), tier=achGot(a.id)+1, rw=achRw(a,tier), fr0=FRAMES.map((f,k)=>frOk(k));
   A.got[a.id]=tier; P_.gold+=rw.gold; P_.stones=(P_.stones||0)+rw.stones; saveP(); renderTop(true); achDot(); sfxShield();
@@ -10295,7 +10331,7 @@ document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#c
 FRAMES.forEach((f,k)=>{ if(k){ const i=new Image(); i.src=frImg(k) } }); ACH.forEach((a,i)=>{ const im=new Image(); im.src=achIc(i) });
 setTimeout(()=>{ try{ achI(); P_.title=achI().t||''; achAvatar(); tbXp(); achDot() }catch(e){} },1500);
 
-const EA_ASSETS=["assets/fx_meteor.webp","assets/fx_fboom.webp","assets/ui/set/set_1.webp","assets/ui/set/set_2.webp","assets/ui/set/set_3.webp","assets/ui/set/set_4.webp","assets/ui/set/set_5.webp","assets/ui/set/set_6.webp","assets/ui/set/set_7.webp","assets/ui/drg/tier_1.webp","assets/ui/drg/tier_2.webp","assets/ui/drg/tier_3.webp","assets/ui/drg/tier_4.webp","assets/ui/drg/tier_5.webp","assets/ui/drg/wyrm.webp","assets/ui/egg/btn_egg.webp","assets/ui/rk/rk_bg.webp","assets/ui/rk/btn_rank.webp","assets/ui/rk/md1.webp","assets/ui/rk/md2.webp","assets/ui/rk/md3.webp","assets/ui/ui199/lock.webp","assets/ui/ui199/check.webp","assets/ui/ui199/bolt.webp","assets/ui/ui199/eqb.webp","assets/ui/ui199/close.webp","assets/ui/ui199/ring.webp","assets/ui/ui199/row.webp","assets/ui/ui199/box.webp","assets/ui/ui199/bar.webp","assets/ui/ui199/fill.webp","assets/ui/ui199/socket.webp","assets/ui/ui199/tab_dark.webp","assets/ui/ui199/tab_gold.webp","assets/ui/ui198/ui_frame.webp","assets/ui/ui198/btn_gold.webp","assets/ui/ui198/btn_dark.webp","assets/ui/ui198/btn_red.webp","assets/ui/cg/cg_bg.webp","assets/ui/dg_bg4.webp","assets/ui/cp_bg.webp","assets/ui/cp_stamp.webp","assets/ui/st_on.webp","assets/ui/st_knob.webp","assets/ui/st_sel.webp","assets/ui/st_bar.webp","assets/ui/st_bg.webp","assets/ui/rank/rk1.webp","assets/ui/rank/rk2.webp","assets/ui/rank/rk3.webp","assets/ui/rank/rk4.webp","assets/ui/rank/rk5.webp","assets/ui/rank/rk6.webp","assets/ui/rank/rk7.webp","assets/ui/rank/rk8.webp","assets/ui/rank/rk9.webp","assets/ui/rank/rk10.webp","assets/ui/rank/rk11.webp","assets/ui/rank/rk12.webp","assets/ui/rank/rk13.webp","assets/ui/rank/rk14.webp","assets/ui/rank/rk15.webp","assets/ui/pf_bg2.webp","assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp", "assets/mon_wolf.webp", "assets/mon_igolem.webp", "assets/mon_queen.webp","assets/mon_lgolem.webp","assets/mon_lizard.webp","assets/mon_stalker.webp","assets/mon_maw.webp","assets/mon_geode.webp","assets/mon_demon.webp","assets/mon_pirate.webp","assets/mon_coral.webp","assets/mon_levi.webp","assets/mon_sover.webp","assets/mon_prowler.webp"];
+const EA_ASSETS=["assets/fx_meteor.webp","assets/fx_fboom.webp","assets/ui/drg/tier_1.webp","assets/ui/drg/tier_2.webp","assets/ui/drg/tier_3.webp","assets/ui/drg/tier_4.webp","assets/ui/drg/tier_5.webp","assets/ui/drg/wyrm.webp","assets/ui/egg/btn_egg.webp","assets/ui/rk/rk_bg.webp","assets/ui/rk/btn_rank.webp","assets/ui/rk/md1.webp","assets/ui/rk/md2.webp","assets/ui/rk/md3.webp","assets/ui/ui199/lock.webp","assets/ui/ui199/check.webp","assets/ui/ui199/bolt.webp","assets/ui/ui199/eqb.webp","assets/ui/ui199/close.webp","assets/ui/ui199/ring.webp","assets/ui/ui199/row.webp","assets/ui/ui199/box.webp","assets/ui/ui199/bar.webp","assets/ui/ui199/fill.webp","assets/ui/ui199/socket.webp","assets/ui/ui199/tab_dark.webp","assets/ui/ui199/tab_gold.webp","assets/ui/ui198/ui_frame.webp","assets/ui/ui198/btn_gold.webp","assets/ui/ui198/btn_dark.webp","assets/ui/ui198/btn_red.webp","assets/ui/cg/cg_bg.webp","assets/ui/dg_bg4.webp","assets/ui/cp_bg.webp","assets/ui/cp_stamp.webp","assets/ui/st_on.webp","assets/ui/st_knob.webp","assets/ui/st_sel.webp","assets/ui/st_bar.webp","assets/ui/st_bg.webp","assets/ui/rank/rk1.webp","assets/ui/rank/rk2.webp","assets/ui/rank/rk3.webp","assets/ui/rank/rk4.webp","assets/ui/rank/rk5.webp","assets/ui/rank/rk6.webp","assets/ui/rank/rk7.webp","assets/ui/rank/rk8.webp","assets/ui/rank/rk9.webp","assets/ui/rank/rk10.webp","assets/ui/rank/rk11.webp","assets/ui/rank/rk12.webp","assets/ui/rank/rk13.webp","assets/ui/rank/rk14.webp","assets/ui/rank/rk15.webp","assets/ui/pf_bg2.webp","assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp","assets/ui/hero_pg2.webp","assets/ui/hero_pg.webp","assets/ui/hero/hi_pets.webp","assets/ui/hero/hi_drones.webp","assets/ui/hero/hi_bag.webp","assets/ui/hero/hi_xp.webp","assets/ui/hero/hi_gold.webp","assets/ui/hero/hi_promo.webp","assets/fx_dchain.webp","assets/fx_dhit.webp","assets/fx_dbolt.webp","assets/drone_f1.webp","assets/ui/drone/dsk_bolt.webp","assets/ui/drone/dsk_chain.webp","assets/ui/drone/dsk_lens.webp","assets/ui/drone/dsk_beam.webp","assets/ui/drone_poster2.webp","assets/ui/pet/psk_page.webp","assets/ui/pet/psk_claw.webp","assets/ui/pet/psk_barrier.webp","assets/ui/pet/psk_bond.webp","assets/ui/pet/psk_twin.webp","assets/ui/pet/psk_heal.webp","assets/ui/pet/psk_star.webp","assets/ui/drone_bg2.webp","assets/drone_f2.webp","assets/drone_f3.webp","assets/drone_f4.webp","assets/fx_petbarrier.webp","assets/fx_petclaw.webp","assets/pet1_f1.webp","assets/hero_f1.webp","assets/mon_goblin.webp","assets/ui/st_burn.webp","assets/fx_burn.webp","assets/fx_dragonfire.webp","assets/fx_dragon.webp","assets/fx_dstream.webp","assets/hero_f1_ult.webp","assets/map1.jpg","assets/map2.jpg","assets/map3.jpg","assets/map4.jpg","assets/map6.jpg","assets/map7.jpg","assets/ui/it_amulet.webp","assets/ui/it_armor.webp","assets/ui/it_boots.webp","assets/ui/it_cape.webp","assets/ui/it_gloves.webp","assets/ui/it_helm.webp","assets/ui/it_ring.webp","assets/ui/it_weapon.webp","assets/ui/pet_bg2.webp","assets/ui/pet_poster.webp","assets/ui/sk_berserk.webp","assets/ui/sk_shield.webp","assets/ui/sk_ult.webp","assets/ui/sk_dinf.webp","assets/ui/ult_icon.webp","assets/map5.jpg","assets/map_spire.jpg","assets/map_rush.jpg","assets/map_resdg.jpg","assets/mon_boss1.webp","assets/pet4_f4.webp","assets/fx_bskaura.webp","assets/fx_shdome.webp","assets/mon_orc.webp","assets/pet3_f3.webp","assets/pet2_f2.webp","assets/ui/av_hero.webp","assets/ui/hb_ult_fill.webp","assets/ui/hb_ult_frame.webp","assets/ui/pet_bg3.webp","assets/ui/hero/hs_cdmg.webp","assets/ui/hero/hs_def.webp","assets/ui/hero/hs_spd.webp","assets/ui/hero/hs_hp.webp","assets/ui/hero/hs_atk.webp","assets/ui/hero/hs_crit.webp","assets/ui/ic_pet.webp","assets/ui/ic_gear.webp","assets/ui/btn_char2.webp","assets/ui/btn_dung2.webp","assets/ui/sk_sword.webp","assets/ui/hud_top.webp","assets/ui/hud_stage.webp","assets/ui/hud_hero.webp","assets/ui/hud_mob.webp","assets/ui/hud_boss.webp","assets/ui/av_round.webp","assets/ui/loading2.webp","assets/ui/fr_0.webp","assets/ui/fr_1.webp","assets/ui/fr_2.webp","assets/ui/fr_3.webp","assets/ui/fr_4.webp","assets/ui/fr_5.webp","assets/ui/fr_6.webp","assets/ui/bag_bg.webp","assets/ui/dg_bg3.webp","assets/ui/is_bg2.webp","assets/ui/dg_res.webp","assets/ui/dg_leave.webp","assets/ui/dg_floor.webp","assets/mon_crawler.webp","assets/mon_troll.webp","assets/mon_bogking.webp","assets/mon_sentinel.webp","assets/mon_warden.webp","assets/mon_archon.webp","assets/ui/kill_double.webp","assets/ui/kill_triple.webp","assets/ui/kill_quad.webp","assets/ui/kill_penta.webp","assets/mon_dwarf.webp","assets/mon_cking.webp","assets/mon_golem.webp","assets/mon_scorp.webp","assets/mon_magma.webp","assets/mon_phoenix.webp","assets/mon_wolf.webp","assets/mon_igolem.webp","assets/mon_queen.webp","assets/mon_lgolem.webp","assets/mon_lizard.webp","assets/mon_stalker.webp","assets/mon_maw.webp","assets/mon_geode.webp","assets/mon_demon.webp","assets/mon_pirate.webp","assets/mon_coral.webp","assets/mon_levi.webp","assets/mon_sover.webp","assets/mon_prowler.webp","assets/ui/set/set_asc.webp","assets/map8.jpg","assets/mon_skel.webp","assets/mon_wraith.webp","assets/mon_bknight.webp","assets/mon_lich.webp"];
 /* v0.182 (cercetarea despre animații, 2 dec): foile monștrilor ocupă ~600 MB decodate (3840 px lățime fiecare).
    La pornire decodăm doar monștrii capitolului curent + ai capitolului 1; restul se încarcă după intrare, pe rând, fără decodare.
    La fiecare luptă nouă, capitolul curent și următorul sunt decodați dinainte și ținuți în memorie (EA_PIN), ca monstrul nou să apară fără sacadare. */

@@ -180,7 +180,7 @@
 /* v0.175.0 (Marius: „iconițele sunt pătrate dar cadrele rotunde”): iconița tăiată rotund, exact în gaura ramei */
 .hp-sk>button{width:16.6cqw!important;height:17.6cqw!important;background-size:132% 128%;background-position:50% 50%;clip-path:ellipse(48.5% 46% at 50% 47%);filter:none}.hp-sk>button.ult{animation:none}
 .hp-rail{left:3.61%;top:81.47%;width:92.19%;height:4.44%}
-.hp1 .c4-lt{left:22.95%;top:89.43%}
+.hp1 .c4-lt{left:22.95%;top:89.43%;max-width:36%;overflow:hidden;text-overflow:clip}
 .hp1 .c4-lvbtn{left:41.41%;top:89.66%;width:27.34%;height:3.66%}
 .hp1 .hp-cost{left:5.86%;top:90.58%;width:34.18%;height:3.43%}
 .hp1 .c4-max{left:73.24%;top:88.29%;width:23.44%;height:5.03%}
@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.245.0';
+window.EA_VER='0.246.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.245.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2531,7 +2532,7 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .dronew{bottom:calc(var(--ground) + var(--cellh) * .44)!important}
 /* health bars from the artwork: frame + fill revealed from the left (--p = 0..1) */
 .hbf{position:absolute;inset:0;background:0 0/100% 100% no-repeat;pointer-events:none;
-  clip-path:inset(0 calc((100 - (var(--x0) + (var(--x1) - var(--x0)) * var(--p,1))) * 1%) 0 0);transition:clip-path .25s ease-out}
+  clip-path:inset(0 calc((100 - (var(--x0) + (var(--x1) - var(--x0)) * var(--p,1))) * 1%) 0 calc(var(--x0) * 1%));   /* v0.246: și din stânga – bara goală nu mai iese roșie pe lângă ramă */transition:clip-path .25s ease-out}
 .hb2{position:relative;width:100%;background:0 0/100% 100% no-repeat}
 .hb2.hbh{aspect-ratio:2169/716;background-image:url(assets/ui/hb_hero_frame.webp)}
 .hb2.hbh .hp{background-image:url(assets/ui/hb_hero_hp.webp);--x0:28.95;--x1:92.67}
@@ -4722,8 +4723,9 @@ function slotX(i,g){ // left edge of goblin i in the queue
 const SLOT_Y=[0,-14,10,-26,20];      // depth offsets so a crowd spreads up and down a little
 function slotY(i){return SLOT_Y[i%SLOT_Y.length]*heroH()/180}
 function updateBars(){const h=C.hero; if(!h) return;
-  hpFill.style.setProperty('--p',(Math.max(h.hp,0)/h.maxHp).toFixed(4));
-  shFill.style.setProperty('--p',Math.min(1,Math.max(0,h.shield)/(h.shieldMax||1)).toFixed(4)); document.getElementById('shBar').hidden=h.shield<=0;
+  const vis=v=>v>0?Math.max(.035,v):0;   // v0.246: puțin HP / scut rămâne vizibil (nu dispare sub marginea ramei)
+  hpFill.style.setProperty('--p',vis(Math.max(h.hp,0)/h.maxHp).toFixed(4));
+  shFill.style.setProperty('--p',vis(Math.min(1,Math.max(0,h.shield)/(h.shieldMax||1))).toFixed(4)); document.getElementById('shBar').hidden=h.shield<=0;
   const on=h.shield>0&&lowFx(); orbitEl.style.opacity=on?1:0; auraEl.style.opacity=on?(.35+.65*h.shield/h.shieldMax):0;}   // v0.119: domul #U6 în loc (vechiul scut doar pe low FX)
 function popup(text,cls,x,y){ const tx=String(text).trim(), num=/^[+\-]?[\d,.]+!?$/.test(tx);
   if(num && tx[0]!=='+' && !/xp|gold|stone/.test(cls||'')) return fireNum(tx,cls,x,y);   // v52: damage dealt / taken = fire digits
@@ -4737,7 +4739,8 @@ function fireNum(tx,cls,x,y){ if(!S.dmg) return; cls=cls||''; let n=parseInt(tx.
   const k=/crit/.test(cls)||/!$/.test(tx)?'crit':/block/.test(cls)?'blk':/enemy|heal|rage/.test(cls)?'in':/pet/.test(cls)?'pet':/drone/.test(cls)?'drone':/dot/.test(cls)?'dot':'';
   const d=document.createElement('div'); d.className='fdmg '+k; d.setAttribute('aria-hidden','true');
   d.innerHTML=`<b>${n}${suf}</b>`;   /* v0.129: cifrele vechi (digits.webp) șterse – cifre din cod */
-  x=Math.max(30,Math.min(arena.clientWidth-30,x)); d.style.left=x+'px'; d.style.bottom=y+'px'; d.style.setProperty('--dx',rnd(-16,16).toFixed(0)+'px'); arena.appendChild(d); setTimeout(()=>d.remove(),k==='crit'?1250:1000) }
+  { const h=k==='crit'?25:k==='dot'?13:k==='blk'?15:(k==='pet'||k==='drone'||k==='in')?16:19, half=(String(n).length+(suf?1:0))*h*.62*(k==='crit'?1.4:1.15)/2+6, W=vw();   // v0.246: cifra întreagă rămâne pe ecran (și cu animația mărită)
+    x=Math.max(half,Math.min(W-half,x)) } d.style.left=x+'px'; d.style.bottom=y+'px'; d.style.setProperty('--dx',rnd(-16,16).toFixed(0)+'px'); arena.appendChild(d); setTimeout(()=>d.remove(),k==='crit'?1250:1000) }
 
  // bottom of sprites in px from top
 function topOf(el){return arena.clientHeight-(el.offsetTop)}  // distance from bottom to the element's top
@@ -5969,7 +5972,7 @@ let bagFilter='all';
 let PW_last=null, PW_shown=null, PW_raf=0, PW_sum=0, PW_t=0;
 function pwText(v){ const t=fmt(Math.round(v)); return `<b class="${t.length>7?'sm':''}">${t}</b>` }
 function renderPowerChip(){ const e=document.getElementById('tbPow'); if(!e) return; const p=heroPower(heroStats());
-  const live=PW_last!=null&&p!==PW_last&&!document.body.classList.contains('charopen')&&!document.body.classList.contains('petopen')&&!(typeof xOpen==='function'&&xOpen())&&!document.getElementById('game').hidden;   // v0.244: nici pe PETS / DRONES / GEAR (cutia ieșea uriașă peste pagină)
+  const live=PW_last!=null&&p!==PW_last&&!document.body.classList.contains('charopen')&&!document.body.classList.contains('petopen')&&!(typeof xOpen==='function'&&xOpen())&&!document.getElementById('game').hidden&&!(typeof wrapEl!=='undefined'&&!wrapEl.hidden);   // v0.246: nici peste ferestre (DRAGON etc.)   // v0.244: nici pe PETS / DRONES / GEAR (cutia ieșea uriașă peste pagină)
   if(!live){ if(!PW_raf) e.innerHTML=pwText(p); PW_last=p; PW_shown=p; return }
   const from=PW_shown??PW_last; PW_sum=(Date.now()-PW_t<1600?PW_sum:0)+(p-PW_last); PW_t=Date.now(); PW_last=p; pwFloat(e,PW_sum);
   cancelAnimationFrame(PW_raf); const t0=performance.now(), D=650;
@@ -6733,6 +6736,7 @@ function renderChar(){
   const db=document.querySelector('.rl[data-d="drones"]'); db.classList.toggle('locked',!droneOn()); db.querySelector('.nbadge').hidden=!droneAlert();
   const pw=document.getElementById('csPower'); pw.className=pw.textContent.length>7?'sm':'';
   if(hpLastPow!=null && hpLastPow!==pw.textContent){ void pw.offsetWidth; pw.classList.add('pop') } hpLastPow=pw.textContent;
+  requestAnimationFrame(()=>fitLine(A.querySelector('.c4-lt'),6));   // v0.246: PROMOTE · BLOOD TEMPLAR ieșea din ramă
   const cost=A.querySelector('.c4-cost'); if(cost){ const d=document.createElement('div'); d.className='hp-cost'; d.innerHTML='<span>'+cost.innerHTML.split(/<u>\/<\/u>/).join('</span><span>')+'</span>'; cost.remove(); A.appendChild(d) }
 }
 /* v0.103: pagina eroului nouă – statistici, skilluri, eroul animat pe piedestal */

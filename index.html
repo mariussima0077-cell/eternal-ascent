@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.254.0';
+window.EA_VER='0.255.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.254.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -964,6 +965,7 @@ body.ingame .wrap,body.ingame .backdrop,body.ingame #btnSound{display:none}
 @keyframes rise{to{background-position:0 -61px,0 -86px}}
  /* the game behind the Character page is hidden and paused, so the page has the GPU to itself */
 body.charopen #game,body.petopen #game{visibility:hidden}
+body.pgwait #game{visibility:visible!important}   /* v0.255: lupta rămâne vizibilă cât pagina nouă se încarcă / intră (altfel ecran negru) */
 body.charopen #game *{animation-play-state:paused!important}
 .cscreen{transform:translateZ(0);contain:layout paint}
 .cs-portrait .halo{position:absolute;left:10%;right:10%;bottom:4%;height:16%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,210,90,.55),rgba(255,160,40,0) 70%);
@@ -3532,11 +3534,19 @@ button:active,.hit3:active,[role=button]:active{scale:.94}
 .tapfx i{position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:#fff3c4;box-shadow:0 0 6px #ffb84a;animation:evSp .45s cubic-bezier(.1,.7,.3,1) forwards}
 @keyframes tapR{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(1.35)}}
 @keyframes tapG{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.2)}}
-.pgpre{opacity:0}
+.pgpre{opacity:0!important}
 .pgfade{animation:pgFade .22s ease-out}
 .pgpop{animation:pgPop .34s cubic-bezier(.2,1.25,.4,1)}
 @keyframes pgFade{from{opacity:0}}
-@keyframes pgPop{0%{opacity:0;scale:.9}60%{opacity:1}100%{opacity:1;scale:1}}
+.pgghost{pointer-events:none!important;animation:pgOut .2s ease-in forwards!important}
+@keyframes pgOut{to{opacity:0;scale:.96}}
+@keyframes pgPop{0%{opacity:0;scale:.9;translate:0 16px}55%{opacity:1;scale:1.015;translate:0 -2px}100%{opacity:1;scale:1;translate:0 0}}
+/* v0.255: o lumină aurie trece o dată pe diagonală peste pagina nouă (ca la jocurile mari) */
+.pgsweep{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden}
+.pgsweep::before{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:45%;rotate:18deg;
+  background:linear-gradient(90deg,rgba(255,220,140,0),rgba(255,226,160,.16) 40%,rgba(255,244,210,.32) 50%,rgba(255,226,160,.16) 60%,rgba(255,220,140,0));
+  mix-blend-mode:screen;animation:pgSweep .62s cubic-bezier(.3,.1,.3,1) .1s both}
+@keyframes pgSweep{from{translate:0 0}to{translate:330% 0}}
 </style>
 
 <div class="loader" id="loader" role="progressbar" aria-label="Loading game files" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -10412,13 +10422,59 @@ function evoMini(el,txt,c){ if(typeof el==='string') el=document.querySelector(e
 const TAP_SP=Array.from({length:6},(_,i)=>{ const a=i/6*Math.PI*2+.5; return `<i style="--dx:${(Math.cos(a)*30).toFixed(0)}px;--dy:${(Math.sin(a)*30).toFixed(0)}px"></i>` }).join('');
 addEventListener('pointerdown',e=>{ const t=e.target&&e.target.closest&&e.target.closest('button,.hit3,[role=button]'); if(!t||t.disabled||e.clientX==null) return;
   const m=document.createElement('div'); m.className='tapfx'; m.style.left=e.clientX+'px'; m.style.top=e.clientY+'px'; m.innerHTML='<u></u><b></b>'+TAP_SP; document.body.appendChild(m); setTimeout(()=>m.remove(),480) },{capture:true,passive:true});
-function pgIn(el){ if(!el) return; const box=el.id==='panelWrap'?document.getElementById('panel'):el.firstElementChild;
-  const pw=el.id==='panelWrap', L=[[pw?el:null,'pgfade'],[box,'pgpop']].filter(z=>z[0]);   // paginile mari: fundalul rămâne (fără ecran negru), doar conținutul sare
-  L.forEach(([x,c])=>{ x.classList.remove(c); if(c==='pgpop') x.classList.add('pgpre') });
-  // pornește după ce pagina e desenată (pozele mari se decodează întâi – altfel animația se termina înainte să se vadă)
-  let go=0; const run=()=>{ if(go) return; go=1; L.forEach(([x,c])=>{ x.classList.remove('pgpre'); void x.offsetWidth; x.classList.add(c); x.addEventListener('animationend',ev=>{ if(ev.target===x) x.classList.remove(c) },{once:true}) }) };
-  requestAnimationFrame(()=>requestAnimationFrame(run)); setTimeout(run,700) }
-new MutationObserver(L=>{ for(const r of L){ const el=r.target; if(r.oldValue===null||el.hidden) continue;   // era ascuns → acum se vede
+/* v0.255 (Marius: „când deschid pagini pâlpâie ceva”) – FĂRĂ FLASH, ca la Torque Empire: pagina / fereastra stă invizibilă (pgpre)
+   până când pozele ei sunt decodate (max 0,26 s), apoi intră toată odată (fade + zoom). Înainte: fundalul gol apărea întâi, conținutul sărea
+   după, iar la ferestre fundalul încețoșat apărea, dispărea și apoi intra din nou. Pozele paginilor rămân decodate în memorie
+   (EA_UIPIN, max ~90 MB, cele vechi ies primele), deci a doua deschidere e instantă. */
+const EA_UIPIN=new Map(); let EA_UIPX=0;
+function uiPin(u){ let im=EA_UIPIN.get(u);
+  if(im){ EA_UIPIN.delete(u); EA_UIPIN.set(u,im); return im._p }   // folosit acum → la coadă (LRU)
+  im=new Image(); im.decoding='async'; im.src=u;
+  im._p=(im.decode?im.decode():new Promise((r,j)=>{ im.onload=r; im.onerror=j })).then(()=>{ EA_UIPX+=im.naturalWidth*im.naturalHeight*4;
+    for(const [k,o] of EA_UIPIN){ if(EA_UIPX<=94e6) break; if(o===im) continue; EA_UIPX-=(o.naturalWidth*o.naturalHeight*4)||0; EA_UIPIN.delete(k) } },()=>{});
+  EA_UIPIN.set(u,im); return im._p }
+function uiUrls(el){ const out=new Set(), add=v=>{ if(!v||v==='none') return; v.replace(/url\(["']?([^"')]+)["']?\)/g,(m,u)=>{ out.add(u) }) };
+  const L=[el,...el.querySelectorAll('*')], seen=new Set(), t0=performance.now(); for(let i=0;i<L.length&&i<900;i++){ const n=L[i]; if((i&31)===31&&performance.now()-t0>30) break;   // max 30 ms
+    if(n.tagName==='IMG'){ if(n.currentSrc||n.src) out.add(n.currentSrc||n.src); continue }
+    const sig=n.tagName+'|'+n.className+'|'+(n.getAttribute('style')||''); if(seen.has(sig)) continue; seen.add(sig);   // celulele la fel (bag) se citesc o singură dată
+    const cs=getComputedStyle(n); if(cs.display==='none') continue; add(cs.backgroundImage); add(cs.borderImageSource);
+    for(const ps of ['::before','::after']){ const p=getComputedStyle(n,ps); if(p.content!=='none') add(p.backgroundImage) } }   // ramele paginilor stau des în ::before / ::after
+  return [...out] }
+/* încălzire: după intrarea în joc, pozele de fundal ale paginilor principale se decodează pe rând (1 la 0,3 s), ca prima deschidere să fie instantă */
+function uiWarm(){ const S=new Set(), OLD=/news_bg|exp_bg|exr_bg|salv_bg|art_bg|rel_bg|awk2_bg|ev_roulette/;
+  try{ document.querySelectorAll('[id$=screen],#panelWrap').forEach(sc=>[sc,...sc.querySelectorAll('*')].forEach(n=>{ const v=[getComputedStyle(n).backgroundImage,getComputedStyle(n,'::before').backgroundImage,getComputedStyle(n,'::after').backgroundImage].join(' ');
+    if(v) v.replace(/url\(["']?([^"')]+)["']?\)/g,(m,u)=>{ if(!OLD.test(u)) S.add(u) }) })) }catch(e){ return }
+  const q=[...S]; const step=()=>{ const u=q.shift(); if(!u) return; uiPin(u).finally(()=>setTimeout(step,300)) }; step() }
+setTimeout(uiWarm,9000);
+function pgIn(el){ if(!el) return; const pw=el.id==='panelWrap', box=pw?document.getElementById('panel'):el.firstElementChild;
+  const pf=document.getElementById('pwFloat'); if(pf) pf.classList.remove('on');
+  const L=[[el,'pgfade'],[box,'pgpop']].filter(z=>z[0]);   // toată pagina intră odată (fundal + conținut)
+  if(el._pg) clearTimeout(el._pg.t);
+  L.forEach(([x,c])=>x.classList.remove(c)); el.classList.add('pgpre'); if(!pw){ document.body.classList.add('pgwait'); clearTimeout(pgIn._w) }
+  const tok={t0:performance.now()}; el._pg=tok; let go=0;
+  const run=()=>{ if(go||el._pg!==tok) return; go=1; clearTimeout(tok.t); el.classList.remove('pgpre'); const T_=window.__pgT||(window.__pgT=[]); T_.push([el.id,Math.round(performance.now()-tok.t0)]); if(T_.length>30) T_.shift();   // timpul de intrare (pentru tools/flash_test.py)
+    pgIn._w=setTimeout(()=>document.body.classList.remove('pgwait'),pw?0:300);
+    if(el.hidden) return;
+    if(!pw&&!(typeof S!=='undefined'&&S.motion===false)){ const w=document.createElement('i'); w.className='pgsweep'; w.setAttribute('aria-hidden','true'); el.appendChild(w); setTimeout(()=>w.remove(),800) }
+    L.forEach(([x,c])=>{ void x.offsetWidth; x.classList.add(c); x.addEventListener('animationend',ev=>{ if(ev.target===x) x.classList.remove(c) },{once:true}) }) };
+  let urls=[]; try{ urls=uiUrls(el) }catch(e){}
+  tok.t=setTimeout(run,260);                                   // niciodată blocat: după 0,26 s intră oricum (pozele mici rămase apar singure)
+  Promise.all(urls.map(uiPin)).then(()=>requestAnimationFrame(run),()=>requestAnimationFrame(run)) }
+/* v0.255: ÎNCHIDERE lină – pagina nu mai dispare dintr-odată: o copie a ei („fantoma”, fără clicuri) se micșorează și se stinge în 0,2 s
+   peste joc. Pozele sunt deja decodate (EA_UIPIN), canvasurile se copiază, poziția de scroll se păstrează (el._st). */
+addEventListener('scroll',e=>{ const t=e.target; if(t&&t.nodeType===1) t._st=t.scrollTop },{capture:true,passive:true});
+function pgOut(el){ if(el.id==='cmpscreen'||document.hidden||(typeof S!=='undefined'&&S.motion===false)) return; try{   // cmpscreen are deja animația ei de ieșire
+  const g=el.cloneNode(true); g.hidden=false; g.removeAttribute('id'); g.classList.remove('pgpre','pgfade','pgpop'); g.classList.add('pgghost'); g.setAttribute('aria-hidden','true'); g.inert=true; g.querySelectorAll('.pgsweep').forEach(x=>x.remove());
+  if(el.id==='panelWrap') g.id='';
+  el.after(g);
+  const A=[el,...el.querySelectorAll('*')], B=[g,...g.querySelectorAll('*')];
+  for(let k=0;k<A.length&&k<B.length;k++){ const a=A[k], b=B[k];
+    if(a._st) b.scrollTop=a._st;
+    if(a.tagName==='CANVAS'&&a.width&&a.height){ try{ b.getContext('2d').drawImage(a,0,0) }catch(e){} } }
+  g.addEventListener('animationend',ev=>{ if(ev.target===g) g.remove() }); setTimeout(()=>g.remove(),700) }catch(e){} }   // dispare la finalul animației (nu la mijloc)
+new MutationObserver(L=>{ for(const r of L){ const el=r.target; if(!(el.id==='panelWrap'||/screen$/.test(el.id||''))) continue;
+    if(r.oldValue===null&&el.hidden){ pgOut(el); continue }        // era deschisă → acum se închide
+    if(r.oldValue===null||el.hidden) continue;   // era ascuns → acum se vede
     if(el.id==='panelWrap'||/screen$/.test(el.id||'')) pgIn(el) } }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
 function evoLvTxt(k,lv){ return k>1?`LV.${lv} <small>+${k}</small>`:`LV.${lv}` }
 

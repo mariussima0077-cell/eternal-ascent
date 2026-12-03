@@ -3627,6 +3627,7 @@ button:active,.hit3:active,[role=button]:active{scale:.94}
     <button id="tabDung" class="uimg u-btn_dung" aria-label="Dungeons"><b class="tdot" id="dungDot" hidden>!</b></button>
     <button id="tabRank" aria-label="Ranking"></button>
     <button id="tabRune" aria-label="Rune Forge"><b class="tdot" id="rfDot" hidden>!</b></button>
+    <button id="tabEgg" aria-label="Egg Merge"><b class="tdot" id="egDot" hidden>!</b></button>
     <button id="tabArena" class="uimg u-btn_arena" aria-label="Arena"><b class="tdot" id="arDot" hidden>!</b></button>
     <button id="tabGuild" class="uimg u-btn_guild" aria-label="Guild"><b class="tdot" id="gdDot" hidden>!</b></button>
   </div>
@@ -3656,6 +3657,7 @@ button:active,.hit3:active,[role=button]:active{scale:.94}
     <div class="hp-stats" id="csStats"></div>
     <div class="hp-sk" id="csSk"></div>
     <nav class="hp-rail" id="csRail" aria-label="Character menu"></nav>
+    <button class="hp-sets" id="csSets" aria-label="Gear sets"><i id="csSetsI"></i><b id="csSetsN"></b><span>SETS</span></button>
     <div class="hp-lv" id="csAct"></div>
     <div id="csPortrait" hidden></div>
   </div>
@@ -4741,8 +4743,9 @@ function topOf(el){return arena.clientHeight-(el.offsetTop)}  // distance from b
 function heroHit(mul){ const t=alive()[0]; if(!t) return; const h=C.hero; mul=mul||1;
   if(C.blind>0 && Math.random()<.5){ popup('MISS','block',t.x+elW(t)/2,topOf(t.el)-10); return }
   const crit=Math.random()<h.crit+(C.bers>0?C.bsk.crit:0), dmg=Math.round(h.atk*(C.rage>0?1.3:1)*(crit?h.critDmg:1)*mul*rnd(.9,1.1));
-  chargeUlt(ULT.perHit); if(crit) C.hstop=Math.max(C.hstop||0,.085); hitEnemy(t,dmg,crit); if(crit) critProc(t); if(C.bers>0) bskLeech(dmg) }
+  chargeUlt(ULT.perHit); if(crit) C.hstop=Math.max(C.hstop||0,.085); hitEnemy(t,dmg,crit); if(crit) critProc(t); if(C.bers>0) bskLeech(dmg); if(crit) setCrit(t); setEcho(t) }   // v0.244: PHOENIX 4, RESONANCE 4
 function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
+  dmg=setDmgIn(t,dmg,src);   // v0.244: WARLORD 4
   if((src==='pet'||src==='drone')&&window.__arOK){ dmg=Math.round(dmg*(1+compBonus()[src])) }
   if(src==='pet'||src==='drone'){ const cb=cgTotals()[src+'Dmg']; if(cb) dmg=Math.round(dmg*(1+cb)); const rb=rlTotals()[src+'Dmg']; if(rb) dmg=Math.round(dmg*(1+rb)) }   // v0.225: + RELICS   // v0.194: Companion Gear (PET DMG / DRONE DMG)   // v55: artifacts, relics, collection
   if(t.vuln&&t.vuln.t>0) dmg=Math.round(dmg*(1+t.vuln.v));
@@ -4765,7 +4768,7 @@ function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
     if(DA&&t.img){ let i=0; t.el.querySelector('.gbar')&&(t.el.querySelector('.gbar').style.opacity=0);
       const st=()=>{ if(i<DA.f.length){ t.img.style.backgroundPosition=gridPos(DA.f[i++],t.T.grid.cols,t.T.grid.rows); setTimeout(st,DA.d*1000) } else { t.el.classList.add('dead'); setTimeout(()=>t.el.remove(),650) } }; st() }
     else { t.el.classList.add('dead'); setTimeout(()=>t.el.remove(),650) }
-    loot(t);
+    loot(t); setKill(t);   // v0.244: BOGBORN 4
     if(DG&&DG.kind==='rush'){ DG.kills=(DG.kills||0)+1; killBanner(DG.kills) }
     if(!alive().length){ C.state='won'; setTimeout(()=>{ if(C.state==='won') nextBattle(true) },1000) } }
 }
@@ -4910,7 +4913,7 @@ function scorchHero(sec){ C.scorch=Math.max(C.scorch||0,sec*(1-(C.hero?C.hero.re
 function silenceHero(sec){ if(ccBlocked()) return; C.silence=Math.max(C.silence||0,sec*(1-(C.hero?C.hero.res:0))); heroEl.classList.add('silenced'); popup('SILENCED','enemy',heroX(),arena.clientHeight-heroEl.offsetTop+4) }
 function blindHero(sec){ if(ccBlocked()) return; C.blind=Math.max(C.blind||0,sec*(1-(C.hero?C.hero.res:0))); heroEl.classList.add('blinded'); popup('BLINDED','enemy',heroX(),arena.clientHeight-heroEl.offsetTop+4) }
 function stunHero(sec){ if(ccBlocked()) return; sec*=1-(C.hero?C.hero.res:0); C.stun=Math.max(C.stun||0,sec); heroEl.classList.add('stunned'); document.getElementById('stun').hidden=false; play('idle') }
-function hurtHero(dmg,cls){ const h=C.hero; if(!h||C.state!=='fight') return; const hx=heroX(); chargeUlt(ULT.perHurt);
+function hurtHero(dmg,cls){ const h=C.hero; if(!h||C.state!=='fight') return; const hx=heroX(); chargeUlt(ULT.perHurt); if(setWard()) return; dmg=setHurt(dmg);   // v0.244: AMETHYST 4, FROSTBOUND 4
   if(h.shield>0){ const a=Math.min(h.shield,dmg); h.shield-=a; dmg-=a; popup('-'+a,'block',hx-heroEl.offsetWidth*.32,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.78) }
   if(dmg>0){ h.hp-=dmg; shSave(h); checkBerserk(); popup('-'+dmg,cls||'enemy',hx-heroEl.offsetWidth*.3,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.72);
     heroEl.classList.add('hurt'); setTimeout(()=>heroEl.classList.remove('hurt'),110); heroFlinch() }
@@ -4918,7 +4921,7 @@ function hurtHero(dmg,cls){ const h=C.hero; if(!h||C.state!=='fight') return; co
   if(h.hp<=0){ C.state='lost'; heroEl.classList.add('dead'); heroKO(); toast('Defeated. Try again'); setTimeout(()=>{ if(C.state==='lost') nextBattle(false,'lost') },1600) } }
 function goblinHit(g,heavy){ const h=C.hero; if(!h||C.state!=='fight') return; chargeUlt(ULT.perHurt);
   let dmg=Math.round(g.atk*(g.raging>0?1.5:1)*(heavy===true?2.4:(heavy||1))*rnd(.85,1.15)); const hx=heroX(), top=topOf(heroEl)+0;
-  dmg=Math.max(1,Math.round(dmg*BAL.dk*C.k/(BAL.dk*C.k+h.def*(C.melt>0?.5:1))));   // v53: DEF vs the monster's strength (halved while melted)
+  dmg=Math.max(1,Math.round(dmg*BAL.dk*C.k/(BAL.dk*C.k+h.def*(C.melt>0?.5:1)))); if(setWard()) return; dmg=setHurt(dmg);   // v0.244: AMETHYST 4, FROSTBOUND 4   // v53: DEF vs the monster's strength (halved while melted)
   if(C.dwDr>0){ dmg=Math.max(1,Math.round(dmg*.7)); if(C.dwRf){ const back=Math.max(1,Math.round(dmg*C.dwRf)); setTimeout(()=>{ if(!g.dead&&C.state==='fight') hitEnemy(g,back,false,false,'dot') },110) } }   // v60 Aegis of Dawn
   if(C.dr>0){ const s=awS(); dmg=Math.max(1,Math.round(dmg*(1-s.dr))); if(s.rf){ const back=Math.max(1,Math.round(dmg*s.rf)); setTimeout(()=>{ if(!g.dead&&C.state==='fight') hitEnemy(g,back,false,false,'dot') },100) } }
   if(h.shield>0){ const a=Math.min(h.shield,dmg); h.shield-=a; dmg-=a; popup('-'+a,'block',hx-heroEl.offsetWidth*.32,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.78); sfxBlock(); }
@@ -5584,7 +5587,7 @@ const DRG_TUT=[
   {t:'STRONGER FIRE',d:'Every dragon level gives <em>+3% dragon fire</em>. Every 10 levels the dragon gets a <em>new color</em>. A <em>red dot</em> means you can feed him!'}];
 function drgTut(){ if(P_.tutDrg||!P_.tut) return; if(tutEl||DG||xOpen()||!wrapEl.hidden||switching){ setTimeout(drgTut,3000); return }
   tutL=DRG_TUT; tutK='tutDrg'; tutOpen() }
-function drgAlert(){ const d=drgInit(); return d.lv<drgCap()&&(P_.dem|0)>=drgCost(d.lv) }
+function drgAlert(){ const d=drgInit(); return (d.lv<drgCap()&&(P_.dem|0)>=drgCost(d.lv))||drgCanPromo() }
 function drgDots(){ const a=drgAlert(), c=document.getElementById('charDot'); if(c) c.hidden=!a;
   const b=document.getElementById('drgDot'); if(b) b.hidden=!a }
 function enterGame(){
@@ -5723,12 +5726,13 @@ function itemStats(it){ const o={}, e=slotF(it.s), em=forgeMain(it.s), es=forgeS
 let _gt=null;
 function gearTotals(){ if(_gt) return _gt; const o={};
   if(typeof P_!=='undefined' && P_.eq) Object.values(P_.eq).forEach(it=>{ if(!it) return; const s=itemStats(it); for(const k in s) o[k]=(o[k]||0)+s[k] });
+  if(typeof GSET!=='undefined'){ const sb=setStats(); for(const k in sb) o[k]=(o[k]||0)+sb[k] }   // v0.244: GEAR SETS (2 / 4 piese)
   return _gt=o }
-function gearChanged(){ _gt=null; saveP(); renderPowerChip(); if(!cscreen.hidden) renderChar() }
+function gearChanged(){ _gt=null; try{ setCheck() }catch(e){} saveP(); renderPowerChip(); if(!cscreen.hidden) renderChar() }
 function powerWith(eq){ const keep=P_.eq; P_.eq=eq; _gt=null; const p=heroPower(heroStats()); P_.eq=keep; _gt=null; return p }
 function fmtStat(k,v){ return STAT[k][1] ? (v*100).toFixed(v<.1?1:0).replace(/\.0$/,'')+'%' : fmt(Math.round(v)) }
 
-function iconHtml(it,extra=''){ return `<span class="ibox r${it.r} ${extra}" style="--rc:${RAR[it.r].c}"><i class="ic uimg u-it_${it.s}"></i><i class="ifr uimg u-fr_${frameOf(it.r)}"></i>${isEquipped(it)?forgeBadge(slotF(it.s),'sm'):''}<i class="ich">${it.r===LTD?'LTD':'Ch.'+it.ch}</i></span>` }
+function iconHtml(it,extra=''){ return `<span class="ibox r${it.r} ${extra}" style="--rc:${RAR[it.r].c}"><i class="ic uimg u-it_${it.s}"></i><i class="ifr uimg u-fr_${frameOf(it.r)}"></i>${it.set!=null&&GSET[it.set]?`<i class="iset" style="background-image:url(${setImg(it.set)})"></i>`:''}${isEquipped(it)?forgeBadge(slotF(it.s),'sm'):''}<i class="ich">${it.r===LTD?'LTD':'Ch.'+it.ch}</i></span>` }
 
 /* drops */
 const DROP={normal:{p:.10,w:[80,14,4,1.5,.4,.08,.02]},minion:{p:.03,w:[95,4.5,.5,0,0,0,0]},mini:{p:1,w:[15,42,28,10,3.5,1,.5]},boss:{p:1,w:[0,22,40,25,9,3,1]}};   // v0.156: toate gradele pot cădea din capitolul 1 (Marius)
@@ -5741,10 +5745,99 @@ function dropItems(t,ch,mix){
   for(let i=0;i<n;i++){ let r=wpick(w);
     if(boss&&i===0){ P_.pity=(P_.pity||0)+1; if(P_.pity>=PITY_N&&r<R_LEG) r=R_LEG }   // v0.159: PITY – al 10-lea boss fără Legendary dă sigur Legendary+
     if(boss&&r>=R_LEG) P_.pity=0;
-    const it=rollItem(pick(SLOTS),r,ch);
+    const it=setRoll(rollItem(pick(SLOTS),r,ch),t,ch);   // v0.244: piesă de set (mini boss / boss)
     setTimeout(()=>{ gearIn(it,x,arena.clientHeight-t.el.offsetTop-30); saveP(); if(!cscreen.hidden) renderChar() },650+i*350) }
 }
 const PITY_N=10;
+/* ===================== v0.244: GEAR SETS (Marius, 3 dec: „setul îmi place” – un set pe chapter) =====================
+   7 seturi = cele 7 capitole cu temă (cap. 1, 2, 3, 4, 6, 7, 8; capitolele Gauntlet dau seturi din capitolele de dinainte).
+   Piesele de set cad doar din MINI BOSS (20 %) și BOSS (35 %) ai capitolului, Rare sau mai bune; au statisticile normale ale capitolului.
+   2 piese = bonus de statistici, 4 piese = bonusul ×2 + un efect special în luptă. Cu 8 sloturi poți purta 2 seturi de câte 4.
+   Seturile din capitolele mai mari sunt mai puternice. Save: it.set = 0..6 (indexul setului). Emblemele = poza #SE1 (assets/ui/set/set_N.webp). */
+const GSET=[
+  {n:'Warlord',ch:1,c:'#ff4a3a',b:{atkPct:.05},fx:'BLOODLUST',d:'<em>+20%</em> damage to <em>bosses</em> and mini bosses'},
+  {n:'Bogborn',ch:2,c:'#6fd04a',b:{hpPct:.07},fx:'REGROWTH',d:'every <em>kill</em> heals <em>3%</em> Max HP'},
+  {n:'Amethyst',ch:3,c:'#b06bff',b:{defPct:.12},fx:'CRYSTAL WARD',d:'every <em>8s</em> a crystal blocks the <em>next hit</em>'},
+  {n:'Phoenix',ch:4,c:'#ff9a2a',b:{crit:.04},fx:'PHOENIX FIRE',d:'<em>crits</em> set enemies on <em>fire</em> (30%), burns deal <em>+50%</em>'},
+  {n:'Frostbound',ch:6,c:'#6fd8ff',b:{hpPct:.09,atkPct:.04},fx:'ICE ARMOR',d:'take <em>15% less</em> damage'},
+  {n:'Resonance',ch:7,c:'#3ff0d0',b:{critDmg:.22},fx:'ECHO STRIKE',d:'every <em>5th</em> basic attack echoes for <em>150%</em> ATK'},
+  {n:'Abyssal',ch:8,c:'#4a6bff',b:{atkPct:.08,hpPct:.08},fx:'ABYSSAL TIDE',d:'<em>Dragon\'s Inferno +40%</em>, dragon bar <em>+20%</em> faster'}];
+const SET_P={boss:.35,mini:.20};
+const setImg=k=>`assets/ui/set/set_${k+1}.webp`;
+/* capitolul (SEQ) → setul lui; Gauntlet = un set la întâmplare din capitolele de dinainte */
+function setOfCh(ch){ const C_=chapterOf(ch); if(!C_) return -1; if(C_.mix){ const L=GSET.map((s,i)=>i).filter(i=>GSET[i].ch<ch); return L.length?pick(L):-1 } return GSET.findIndex(s=>s.ch===C_.n) }
+function setRoll(it,t,ch){ if(DG||!t||it.r<1||it.r===LTD) return it; const p=SET_P[t.rank]; if(!p||Math.random()>=p) return it;
+  const k=setOfCh(ch); if(k<0) return it; it.set=k; it.name=`${GSET[k].n} ${it.name.split(' ').slice(1).join(' ')}`; return it }
+function setCounts(eq){ const n=GSET.map(()=>0), E=eq||(typeof P_!=='undefined'&&P_.eq); if(E) Object.values(E).forEach(it=>{ if(it&&it.set!=null&&GSET[it.set]) n[it.set]++ }); return n }
+function setOn(k,n=4){ return setCounts()[k]>=n }
+function setStats(){ const o={}, n=setCounts(); n.forEach((c,k)=>{ if(c<2) return; const m=c>=4?2:1; for(const s in GSET[k].b) o[s]=(o[s]||0)+GSET[k].b[s]*m }); return o }
+const SET_TXT={atkPct:'ATK',hpPct:'HP',defPct:'DEF',crit:'CRIT',critDmg:'CRIT DMG'};
+function setBTxt(k,m=1){ const b=GSET[k].b; return Object.keys(b).map(s=>`${SET_TXT[s]} <em>+${Math.round(b[s]*m*100)}%</em>`).join(', ') }
+function setHtml(k,cnt,small){ const S=GSET[k], c=cnt|0;
+  return `<div class="gs-row ${c>=2?'on2':''} ${c>=4?'on4':''}" style="--sc:${S.c}"><i class="gs-em" style="background-image:url(${setImg(k)})"></i>
+    <div class="gs-tx"><b>${S.n.toUpperCase()} SET <small>${c}/4</small></b>${small?'':`<span class="gs-src">Chapter ${S.ch} bosses</span>`}
+    <span class="gs-b ${c>=2?'on':''}"><u>2</u> ${setBTxt(k)}</span><span class="gs-b ${c>=4?'on':''}"><u>4</u> ${setBTxt(k,2)} · <strong>${S.fx}</strong>: ${S.d}</span></div></div>` }
+function setBtn(){ const n=setCounts(); let k=0; n.forEach((c,i)=>{ if(c>n[k]) k=i }); const b=document.getElementById('csSets'); if(!b) return;
+  b.style.setProperty('--sc',n[k]?GSET[k].c:'#c9a96a'); document.getElementById('csSetsI').style.backgroundImage=`url(${setImg(k)})`; b.classList.toggle('on',n[k]>=2); b.classList.toggle('off',!n[k]);
+  document.getElementById('csSetsN').textContent=n[k]?n[k]+'/4':'' }
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#csSets')){ sfxClick(); openSets() } });
+function openSets(){ const n=setCounts(), order=GSET.map((s,i)=>i).sort((a,b)=>n[b]-n[a]||a-b);
+  openPanel(`<div class="gs-p"><h2>GEAR SETS</h2><p class="gs-in">Set pieces drop from the <em>mini boss</em> and the <em>boss</em> of each chapter (Rare or better). Wear <em>2</em> pieces for a bonus, <em>4</em> for the full power. 8 slots = up to <em>2 full sets</em>.</p>
+    ${order.map(k=>setHtml(k,n[k])).join('')}</div>`,'gsets') }
+/* animația când se activează 2 / 4 piese: emblema intră mare, inel de lumină, scânteile culorii setului */
+let _setPrev=null;
+function setCheck(){ const n=setCounts(); if(!_setPrev){ _setPrev=n.slice(); return } const p=_setPrev; _setPrev=n.slice();
+  n.forEach((c,k)=>{ const a=c>=4?4:c>=2?2:0, b=p[k]>=4?4:p[k]>=2?2:0; if(a>b) setBanner(k,a) }) }
+function setBanner(k,lv){ const S=GSET[k], el=document.createElement('div'); el.className='gs-ban'; el.style.setProperty('--sc',S.c);
+  el.innerHTML=`<i class="gs-ring"></i><i class="gs-em big" style="background-image:url(${setImg(k)})"></i>${Array.from({length:10},(_,i)=>`<i class="gs-sp" style="--a:${i*36}deg;--d:${(i%3)*60}ms"></i>`).join('')}<b>${S.n.toUpperCase()} SET</b><span>${lv} PIECES · ${lv>=4?S.fx:'BONUS'} ACTIVATED!</span>`;
+  document.body.appendChild(el); try{ sfxShield() }catch(e){} setTimeout(()=>el.classList.add('out'),2100); setTimeout(()=>el.remove(),2600) }
+/* efectele de 4 piese în luptă (cârlige în hitEnemy, heroHit, hurtHero, goblinHit, burnOn, drgMul, chargeUlt) */
+function setDmgIn(t,dmg,src){ if(src==='dot') return dmg; if(setOn(0)&&(t.rank==='boss'||t.rank==='mini')) dmg=Math.round(dmg*1.2); return dmg }
+function setKill(t){ if(!setOn(1)||!C.hero) return; const a=bskHeal(C.hero.maxHp*.03), now=performance.now(); if(a>0&&now>(C.rgT||0)){ C.rgT=now+1500; popup('REGROWTH','heal setheal',heroX()-16,arena.clientHeight-heroEl.offsetTop-heroH()*.1) } }
+function setWard(){ if(!setOn(2)||C.state!=='fight') return false; const now=performance.now(); if(now<(C.cwT||0)) return false; C.cwT=now+8000;
+  popup('CRYSTAL WARD','block setward',heroX(),arena.clientHeight-heroEl.offsetTop-heroH()*.55); sparks(heroX()+cellW()*.15,heroEl.offsetTop+heroH()*.45,10,GSET[2].c); try{ sfxBlock() }catch(e){} return true }
+function setHurt(dmg){ return setOn(4)?Math.max(1,Math.round(dmg*.85)):dmg }
+function setCrit(t){ if(setOn(3)&&!t.dead&&Math.random()<.3){ burnOn(t); popup('IGNITE!','setfire',t.x+elW(t)/2,topOf(t.el)-24) } }
+const setBurnMul=()=>setOn(3)?1.5:1;
+function setEcho(t){ if(!setOn(5)||!t||t.dead) return; C.echo=(C.echo|0)+1; if(C.echo%5) return; const h=C.hero;
+  setTimeout(()=>{ if(t.dead||C.state!=='fight') return; const crit=Math.random()<h.crit; hitEnemy(t,Math.round(h.atk*1.5*(crit?h.critDmg:1)*rnd(.95,1.05)),crit,false);
+    popup('ECHO!','setecho',t.x+elW(t)/2,topOf(t.el)-28); sparks(t.x+elW(t)*.4,t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45,12,GSET[5].c) },170) }
+const setDrgMul=()=>setOn(6)?1.4:1, setUltGain=()=>setOn(6)?1.2:1;
+(function(){ const st=document.createElement('style'); st.textContent=`
+.iset{position:absolute;left:-4%;top:-4%;width:38%;height:38%;background:center/contain no-repeat;z-index:3;filter:drop-shadow(0 1px 2px #000);pointer-events:none;animation:isetGl 2.4s ease-in-out infinite}
+@keyframes isetGl{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.slot3 .iset{width:36%;height:36%;left:3%;top:3%}
+.gs-p h2{text-align:center}.gs-in{font:600 12px/1.45 var(--body,serif);color:#e8d8b8;margin:0 0 10px;text-align:center}.gs-in em,.gs-b em{color:#ffd36a;font-style:normal}
+.gs-row{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;padding:8px 10px;margin:0 0 7px;border-radius:10px;background:rgba(0,0,0,.38);border:1px solid rgba(201,138,58,.35);position:relative;overflow:hidden}
+.gs-row.on2{border-color:var(--sc);box-shadow:0 0 10px -3px var(--sc) inset}.gs-row.on4{box-shadow:0 0 14px -2px var(--sc),0 0 12px -4px var(--sc) inset}
+.gs-row.on4::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);transform:translateX(-100%);animation:gsShine 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes gsShine{60%,100%{transform:translateX(100%)}}
+.gs-em{display:block;width:52px;height:52px;background:center/contain no-repeat}.gs-row:not(.on2) .gs-em{opacity:.55}
+.gs-tx{display:flex;flex-direction:column;gap:3px;min-width:0}.gs-tx b{font:900 13px/1 var(--display);color:var(--sc);letter-spacing:.04em}.gs-tx b small{color:#e8d8b8;margin-left:6px}
+.gs-src{font:600 10px/1 var(--body,serif);color:#a89878}
+.gs-b{font:600 11px/1.35 var(--body,serif);color:#8f8270}.gs-b.on{color:#f3e6c8}.gs-b u{display:inline-block;width:15px;height:15px;border-radius:50%;text-align:center;text-decoration:none;font:900 10px/15px var(--display);background:#3a2a18;color:#c9a96a;margin-right:4px}
+.gs-b.on u{background:var(--sc);color:#120a04}.gs-b strong{color:var(--sc)}
+.is-set{margin:8px 0 0}
+.gs-ban{position:fixed;left:50%;top:30%;z-index:9999;transform:translate(-50%,-50%);width:260px;text-align:center;pointer-events:none;animation:gsIn .5s cubic-bezier(.2,1.5,.4,1) both}
+.gs-ban.out{animation:gsOut .45s ease-in forwards}
+.gs-ban .gs-em.big{width:120px;height:120px;margin:0 auto;position:relative;z-index:2;animation:gsPop .6s cubic-bezier(.2,1.6,.4,1) both}
+.gs-ban .gs-ring{position:absolute;left:50%;top:60px;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:4px solid var(--sc);box-shadow:0 0 24px var(--sc),0 0 24px var(--sc) inset;animation:gsRing .9s ease-out both}
+.gs-ban .gs-sp{position:absolute;left:50%;top:60px;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px var(--sc);transform:rotate(var(--a)) translateY(0);animation:gsSp .9s var(--d) ease-out both}
+.gs-ban b{display:block;margin-top:8px;font:900 22px/1 var(--display);color:var(--sc);text-shadow:0 2px 0 #000,0 0 12px var(--sc)}
+.gs-ban span{display:inline-block;margin-top:6px;padding:5px 12px;border-radius:99px;background:rgba(6,4,16,.85);border:1px solid var(--sc);font:900 11px/1 var(--display);color:#fff;letter-spacing:.06em}
+@keyframes gsIn{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes gsOut{to{opacity:0;transform:translate(-50%,-60%) scale(.9)}}
+@keyframes gsPop{0%{transform:scale(2.2) rotate(-25deg);opacity:0}70%{transform:scale(.92) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes gsRing{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.1);opacity:0}}
+@keyframes gsSp{0%{transform:rotate(var(--a)) translateY(0);opacity:1}100%{transform:rotate(var(--a)) translateY(-110px);opacity:0}}
+.dmg.setheal{color:#8ff09a}.dmg.setward{color:#d6b0ff}.dmg.setfire{color:#ffa040}.dmg.setecho{color:#5ff7dc}
+.hp-sets{position:absolute;left:22.2%;top:22.6%;width:13cqw;height:15cqw;z-index:5;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.hp-sets i{display:block;width:12cqw;height:12cqw;background:center/contain no-repeat;filter:drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.8))}
+.hp-sets.off i{filter:grayscale(1) brightness(.75) drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.8))}
+.hp-sets.on i{animation:hsGlow 1.8s ease-in-out infinite alternate}@keyframes hsGlow{to{filter:drop-shadow(0 0 2cqw var(--sc)) brightness(1.15)}}
+.hp-sets b{position:absolute;right:-1cqw;top:-1cqw;font:900 2.6cqw/1 var(--display);color:#120a04;background:var(--sc);padding:.6cqw 1cqw;border-radius:99px}.hp-sets b:empty{display:none}
+.hp-sets span{margin-top:-1.2cqw;font:900 2.8cqw/1 var(--display);letter-spacing:.08em;color:#ffe7b0;text-shadow:0 .3cqw .3cqw #000;background:rgba(6,4,16,.75);padding:.5cqw 1.4cqw;border-radius:99px}
+.gs-ban b{color:#fff!important}`; document.head.appendChild(st) })();
 /* v0.159: un item nou intră în BAG: ▲ dacă e mai bun, AUTO EQUIP (dacă e pornit), BAG plin → întâi vinde itemele slabe, apoi gold */
 /* v0.232 (Discord, Sisyphus: „inventory fills up fast… auto salvage or grade selection”): AUTO SALVAGE în BAG – OFF / NORMAL / ≤ RARE / ≤ EPIC / ≤ LEGENDARY.
    Itemele noi de gradul ales sau mai mic se topesc imediat în gold + Forge Dust, DOAR dacă nu sunt mai bune (▲) decât ce porți. P_.asg (−1 = OFF). */
@@ -5814,6 +5907,7 @@ function renderSlots(){
     b.querySelector('.s3fr').className='s3fr uimg'+(it?' u-fr_'+frameOf(it.r):'');
     b.querySelector('.s3stars').innerHTML=it?'★'.repeat(frameOf(it.r)+1):'';
     { const fe=b.querySelector('.s3fg'), v=slotF(k), h=it?forgeBadge(v,_fgPop===k?'pop':''):''; if(fe.innerHTML!==h||_fgPop===k) fe.innerHTML=h; } if(_fgPop===k) _fgPop=null;
+    { let se=b.querySelector('.iset'); const on=it&&it.set!=null&&GSET[it.set]; if(on){ if(!se){ se=document.createElement('i'); se.className='iset'; b.appendChild(se) } se.style.backgroundImage=`url(${setImg(it.set)})` } else if(se) se.remove() }   // v0.244: emblema setului
     b.setAttribute('aria-label',it?`${n}: ${it.name}, ${RAR[it.r].n}`:`${n} slot, empty`);
     b.classList.toggle('better',P_.bag.some(x=>x.s===k&&deltaFor(x)>0)) });
 }
@@ -6111,7 +6205,7 @@ const DRG_COL=[
   {n:'Celestial',lv:60,f:'hue-rotate(175deg) saturate(.55) brightness(1.55)',c:'#bff6ff'}];
 function drgInit(){ if(!P_.drg||typeof P_.drg!=='object') P_.drg={lv:1,col:0}; P_.dem=P_.dem|0; return P_.drg }
 const drgLv=()=>drgInit().lv;
-const drgMul=()=>(1+.03*(drgLv()-1))*(1+(rlTotals().dragonDmg||0));   // v0.225: + RELICS (set FIRE 4)
+const drgMul=()=>(1+.03*(drgLv()-1))*(1+(rlTotals().dragonDmg||0))*setDrgMul()*drgTierMul();   // v0.244: ABYSSAL 4 + PROMOTE   // v0.225: + RELICS (set FIRE 4)
 const drgCost=lv=>5+2*lv;
 /* v0.232 (Marius, 3 dec: „trebuie corectat cum luăm embers – farmăm boss-ul din capitolul 1 câteva ore și dragonul e maxat”):
    (1) PLAFON după progres: dragonul urcă până la Lv. 3 + 2 × capitolul atins (cap. 1 = Lv.5 … cap. 29+ = Lv.60). Cine e deja peste rămâne cum e.
@@ -6122,6 +6216,89 @@ function demFarm(){ const d=dayNum(); if(!P_.demD||P_.demD.d!==d) P_.demD={d,n:0
 function drgColOk(i){ return drgLv()>=DRG_COL[i].lv }
 function drgCol(){ const d=drgInit(); let i=d.col|0; if(!drgColOk(i)) i=0; return DRG_COL[i] }
 function drgApply(){ document.documentElement.style.setProperty('--drgf',drgCol().f) }
+/* ===================== v0.244: DRAGON PROMOTE (Marius, 3 dec: „la dragon… promote la skills, trece la skilluri mai bune”) =====================
+   5 trepte (P_.drg.tier 0-5). Fiecare treaptă cere un nivel al dragonului + WYRM SHARDS (P_.wyrm – din mini-jocul EGG MERGE).
+   Fiecare treaptă: focul +15 % și un skill nou al dragonului, păstrându-le pe cele de dinainte:
+   I SEARING BREATH (burn-ul dragonului 6 s, +60 %) · II TWIN BLAST (încă un val de foc) · III METEOR RAIN (meteoriți #DP2 + explozii #DP3)
+   IV DRAGON AEGIS (scut 15 % HP + vindecare 10 % când vine dragonul) · V INFERNO ASCENDED (dragon mai mare, jet mai gros, explozia finală pe toți). */
+const DRG_TIER=[
+  {n:'SEARING BREATH',lv:10,cost:15,d:'The dragon\'s <em>burn</em> lasts <em>6s</em> and deals <em>+60%</em>.'},
+  {n:'TWIN BLAST',lv:20,cost:30,d:'One more <em>wave of fire</em> (4 waves instead of 3).'},
+  {n:'METEOR RAIN',lv:30,cost:50,d:'After the breath, <em>meteors</em> fall on the enemies and <em>explode</em>.'},
+  {n:'DRAGON AEGIS',lv:40,cost:80,d:'When the dragon comes: <em>shield 15%</em> Max HP and <em>heal 10%</em>.'},
+  {n:'INFERNO ASCENDED',lv:50,cost:120,d:'A <em>bigger dragon</em>, a thicker jet and a final <em>INFERNO</em> blast on all enemies.'}];
+const DRG_TN=['','I','II','III','IV','V'];
+function drgTier(){ return drgInit().tier|0 }
+function drgTierMul(){ return 1+.15*drgTier() }
+const tierImg=k=>`assets/ui/drg/tier_${k}.webp`, WYRM_IMG='assets/ui/drg/wyrm.webp';
+function drgCanPromo(){ const d=drgInit(), T=DRG_TIER[d.tier|0]; return !!T&&d.lv>=T.lv&&(P_.wyrm|0)>=T.cost }
+function drgPromoHtml(){ const d=drgInit(), tr=d.tier|0, T=DRG_TIER[tr];
+  return `<div class="dp-box"><div class="dp-head">${tr?`<i class="dp-crest" style="background-image:url(${tierImg(tr)})"></i>`:'<i class="dp-crest none"></i>'}
+      <div><b>PROMOTE ${tr?DRG_TN[tr]:'—'}<small> / V</small></b><span>Dragon fire <em>+${tr*15}%</em> from promotes</span></div></div>
+    <div class="dp-list">${DRG_TIER.map((x,i)=>`<div class="dp-r ${i<tr?'on':i===tr?'nx':''}"><i style="background-image:url(${tierImg(i+1)})"></i><div><b>${DRG_TN[i+1]} · ${x.n}</b><span>${x.d}</span></div>${i<tr?'<u>✓</u>':''}</div>`).join('')}</div>
+    ${T?`<div class="dp-need"><span class="${d.lv>=T.lv?'ok':''}">Dragon <em>Lv.${T.lv}</em></span><span class="${(P_.wyrm|0)>=T.cost?'ok':''}"><i class="dp-wy" style="background-image:url(${WYRM_IMG})"></i><em>${fmt(P_.wyrm|0)} / ${T.cost}</em> Wyrm Shards</span></div>
+      <button class="cg-b ${drgCanPromo()?'gold':'off'}" id="drgPromo">PROMOTE</button>
+      <p class="dp-note">Wyrm Shards: play <em>EGG MERGE</em> (the egg button) – bigger eggs, more shards.</p>`:'<p class="dp-note">Your dragon reached the <em>highest promote</em>!</p>'}</div>` }
+function drgPromote(){ const d=drgInit(), T=DRG_TIER[d.tier|0]; if(!T) return;
+  if(d.lv<T.lv){ toast(`Dragon Lv.${T.lv} needed`); return } if((P_.wyrm|0)<T.cost){ toast(`${T.cost} Wyrm Shards needed – play EGG MERGE`); return }
+  P_.wyrm-=T.cost; d.tier=(d.tier|0)+1; saveP(); drgDots(); drgPromoAnim(d.tier); openDragon(); if(!cscreen.hidden) renderChar() }
+/* animația PROMOTE: întuneric, dragonul crește și se aprinde, creasta treptei cade ca o ștampilă, raze + scântei, numele skillului nou */
+function drgPromoAnim(tr){ const T=DRG_TIER[tr-1], F=DRAGON_FX, C_=drgCol(), el=document.createElement('div'); el.className='dp-cer'; el.style.setProperty('--dc',C_.c);
+  el.innerHTML=`<i class="dp-rays"></i><i class="dp-drg" style="background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat;background-position:${gridPos(11,F.cols,F.rows)};filter:${C_.f}"></i>
+    <i class="dp-big" style="background-image:url(${tierImg(tr)})"></i>${Array.from({length:14},(_,i)=>`<i class="dp-sp" style="--a:${i*25.7}deg;--d:${900+(i%4)*70}ms"></i>`).join('')}
+    <b>PROMOTE ${DRG_TN[tr]}</b><span>NEW SKILL · ${T.n}</span><em>tap to continue</em>`;
+  document.body.appendChild(el); try{ sfxRage() }catch(e){} setTimeout(()=>{ try{ sfxShield() }catch(e){} },900);
+  const close=()=>{ el.classList.add('out'); setTimeout(()=>el.remove(),400) }; el.onclick=close; setTimeout(close,4200) }
+/* ---- în luptă ---- */
+const METEOR={sheet:'assets/fx_meteor.webp',cols:4,rows:2,fd:.05}, FBOOM={sheet:'assets/fx_fboom.webp',cols:4,rows:2,fd:.065};
+function fxSheet(S,x,y,w,cls,onEnd){ const el=document.createElement('div'); el.className='dpfx '+(cls||''); const h=w*512/384;
+  el.style.cssText=`position:absolute;z-index:60;pointer-events:none;width:${w}px;height:${h}px;left:${x-w/2}px;top:${y-h*.85}px;background:url(${S.sheet}) 0 0/${S.cols*100}% ${S.rows*100}% no-repeat`;
+  arena.appendChild(el); let i=0; const n=S.cols*S.rows; const st=()=>{ if(!el.isConnected) return; if(i>=n){ el.remove(); if(onEnd) onEnd(); return } el.style.backgroundPosition=gridPos(i++,S.cols,S.rows); setTimeout(st,S.fd*1000) }; st(); return el }
+function meteorAt(t,dmg,delay){ setTimeout(()=>{ if(t.dead||C.state!=='fight'||!t.el) return; const w=cellW()*.9, h=w*512/384;
+    const tx=t.x+elW(t)*.5+(t.knock||0), ty=t.el.offsetTop+t.el.offsetHeight*.85, sx=tx-vw()*.32, sy=-h*.4;
+    const el=document.createElement('div'); el.className='dpfx meteor'; el.style.cssText=`position:absolute;z-index:60;pointer-events:none;width:${w}px;height:${h}px;left:0;top:0;background:url(${METEOR.sheet}) 0 0/400% 200% no-repeat`;
+    arena.appendChild(el); const T0=performance.now(), dur=420; let f=0;
+    const tick=now=>{ if(!el.isConnected) return; const k=Math.min(1,(now-T0)/dur), e=k*k; const x=sx+(tx-sx)*e-w*.6, y=sy+(ty-sy)*e-h*.62;
+      el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; el.style.backgroundPosition=gridPos((f++>>1)%8,4,2);
+      if(k<1) requestAnimationFrame(tick); else { el.remove(); fxSheet(FBOOM,tx,ty,cellW()*1.25); microShake(); sfxHit(true);
+        if(!t.dead&&C.state==='fight'){ const crit=Math.random()<C.hero.crit; hitEnemy(t,Math.round(dmg*(crit?C.hero.critDmg:1)*rnd(.92,1.08)),crit,true) } } };
+    requestAnimationFrame(tick) },delay) }
+function drgTierAfter(list,delay){ const tr=drgTier(), h=C.hero; if(tr<3||!h) return;
+  const base=h.atk*DRAGON.mult*drgMul(); const alive_=list.filter(t=>!t.dead); if(!alive_.length) return;
+  const nM=tr>=4?5:4; for(let i=0;i<nM;i++) meteorAt(alive_[i%alive_.length],base*.12,delay+i*170);
+  if(tr>=5) setTimeout(()=>{ if(C.state!=='fight') return; const L=alive().slice(); if(!L.length) return; bigShake(); C.hstop=Math.max(C.hstop||0,.12);
+    popup('INFERNO!','rage',vw()*.6,arena.clientHeight*.55); L.forEach((t,i)=>{ const tx=t.x+elW(t)*.5+(t.knock||0), ty=t.el.offsetTop+t.el.offsetHeight*.9;
+      setTimeout(()=>fxSheet(FBOOM,tx,ty,cellW()*1.9,'big'),i*60); const crit=Math.random()<h.crit; hitEnemy(t,Math.round(base*.35*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true) }); sfxRage() },delay+nM*170+500) }
+function drgAegis(){ if(drgTier()<4||!C.hero) return; const h=C.hero; h.shield=Math.max(h.shield||0,Math.round(h.maxHp*.15)); bskHeal(h.maxHp*.10); try{ shieldColor() }catch(e){} updateBars();
+  popup('DRAGON AEGIS','block',heroX(),arena.clientHeight-heroEl.offsetTop-heroH()*.5); sparks(heroX(),heroEl.offsetTop+heroH()*.5,14,'#ffd36a') }
+(function(){ const st=document.createElement('style'); st.textContent=`
+.dp-box{margin:10px 0 6px;padding:10px;border-radius:12px;background:rgba(0,0,0,.38);border:1px solid rgba(201,138,58,.45)}
+.dp-head{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;margin-bottom:8px}.dp-crest{display:block;width:64px;height:64px;background:center/contain no-repeat;animation:dpFloat 2.6s ease-in-out infinite}
+.dp-crest.none{border:2px dashed rgba(201,138,58,.5);border-radius:50%;animation:none;width:52px;height:52px;margin:6px}
+@keyframes dpFloat{50%{transform:translateY(-3px) scale(1.04)}}
+.dp-head b{display:block;font:900 16px/1 var(--display);color:#ffd36a}.dp-head b small{color:#a89878;font-size:11px}.dp-head span{font:600 11px/1.3 var(--body,serif);color:#e8d8b8}.dp-head em,.dp-r em,.dp-need em{color:#ffd36a;font-style:normal}
+.dp-list{display:flex;flex-direction:column;gap:4px}.dp-r{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,.3);opacity:.5}
+.dp-r i{display:block;width:34px;height:34px;background:center/contain no-repeat;filter:grayscale(1)}.dp-r.on,.dp-r.nx{opacity:1}.dp-r.on i{filter:none}.dp-r.nx{border:1px solid rgba(255,211,106,.5)}
+.dp-r b{display:block;font:900 11px/1.1 var(--display);color:#f3e6c8}.dp-r span{font:600 10.5px/1.3 var(--body,serif);color:#c9b998}.dp-r u{text-decoration:none;color:#8ff09a;font:900 14px/1 var(--display)}
+.dp-need{display:flex;justify-content:space-between;gap:6px;margin:8px 0 6px;font:700 11px/1.2 var(--body,serif);color:#ff8a7a}.dp-need .ok{color:#8ff09a}.dp-need span{display:flex;align-items:center;gap:4px}
+.dp-wy{display:inline-block;width:20px;height:20px;background:center/contain no-repeat}
+.dp-cer{position:fixed;inset:0;z-index:10000;background:radial-gradient(circle at 50% 38%,rgba(70,24,8,.97),rgba(0,0,0,.99) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:dpBg .4s ease-out both;overflow:hidden}
+.dp-cer.out{animation:dpBg .35s ease-in reverse forwards}@keyframes dpBg{from{opacity:0}}
+.dp-rays{position:absolute;left:50%;top:34%;width:150vmax;height:150vmax;margin:-75vmax;background:repeating-conic-gradient(from 0deg,rgba(255,200,90,.16) 0 6deg,transparent 6deg 18deg);border-radius:50%;animation:dpRot 9s linear infinite,dpRays 1s .8s ease-out both}
+@keyframes dpRot{to{transform:rotate(360deg)}}@keyframes dpRays{from{opacity:0;transform:scale(.3)}}
+.dp-drg{position:relative;display:block;width:min(78vw,360px);aspect-ratio:384/310;animation:dpDrg 1.1s cubic-bezier(.2,1.3,.4,1) both,dpGlow 1.6s 1s ease-in-out infinite alternate}
+@keyframes dpDrg{0%{transform:translate(-70%,10%) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+@keyframes dpGlow{to{filter:brightness(1.35) drop-shadow(0 0 18px var(--dc))}}
+.dp-big{position:relative;z-index:2;width:140px;height:140px;margin-top:6px;background:center/contain no-repeat;animation:dpStamp .55s .85s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes dpStamp{0%{transform:scale(3.2) rotate(-18deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.dp-sp{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4px;border-radius:50%;background:#fff3b0;box-shadow:0 0 10px 4px var(--dc);opacity:0;animation:dpSp .9s var(--d) ease-out both}
+@keyframes dpSp{0%{transform:rotate(var(--a)) translateY(0);opacity:1}100%{transform:rotate(var(--a)) translateY(-160px);opacity:0}}
+.dp-cer b{position:relative;margin-top:10px;font:900 30px/1 var(--display);color:#ffd36a;text-shadow:0 3px 0 #000,0 0 18px var(--dc);animation:dpTx .5s 1.2s ease-out both}
+.dp-cer span{position:relative;margin-top:8px;padding:6px 14px;border-radius:99px;background:rgba(6,4,16,.85);border:1px solid var(--dc);font:900 13px/1 var(--display);color:#fff;letter-spacing:.06em;animation:dpTx .5s 1.45s ease-out both}
+.dp-cer em{position:relative;margin-top:18px;font:600 11px/1 var(--body,serif);color:#a89878;animation:dpTx .5s 2.2s ease-out both}
+@keyframes dpTx{from{opacity:0;transform:translateY(12px)}}
+.dpfx.big{z-index:63}
+.dp-note{margin:6px 0 0;font:600 11px/1.4 var(--body,serif);color:#c9b998;text-align:center}.dp-note em{color:#ffd36a;font-style:normal}`; document.head.appendChild(st) })();
 /* v0.217 (Discord, Sisyphus: „bosses don't really drop the embers”): mini boșii (★, Spire Warden) dau și ei 1 ember; popup-ul apare imediat */
 function drgDrop(t){ const rk=t.rank||''; if(rk!=='boss'&&rk!=='mini') return; if(t.inf) return; try{ rfBoss() }catch(e){} /* v0.228: mini bosses also give a Rune Forge try */ const first=!DG&&battle>=(P_.best||1); let n=rk==='boss'?(first?2:1)+Math.floor(Math.random()*3):1;
   if(!first){ const F=demFarm(); n=Math.min(n,DEM_FARM-F.n); if(n<=0) return; F.n+=n } P_.dem=(P_.dem|0)+n;
@@ -6137,11 +6314,13 @@ function openDragon(){ drgInit();
     <div class="drg-lv"><b>Lv.${d.lv}</b><span>/ ${Math.max(d.lv,cap)}</span><em style="color:${C_.c}">${C_.n} Dragon</em></div>
     <p class="drg-tx">Dragon's Inferno deals <em>+${Math.round((drgMul()-1)*100)}%</em> damage. Every level <em>+3%</em>.${nxt?` At <em>Lv.${nxt.lv}</em> it turns <b style="color:${nxt.c}">${nxt.n}</b>.`:''}</p>
     <div class="drg-cols">${DRG_COL.map((c,i)=>`<button class="drg-c ${(d.col|0)===i&&drgColOk(i)?'on':''} ${drgColOk(i)?'':'lock'}" data-dc="${i}" style="--dc:${c.c}" aria-label="${c.n}"><i></i><small>${drgColOk(i)?c.n:'Lv.'+c.lv}</small></button>`).join('')}</div>
+    ${drgPromoHtml()}
     <div class="drg-feed"><span><i class="drg-em"></i> Dragon Embers: <b class="${P_.dem>=cost?'':'short'}">${fmt(P_.dem|0)}</b>${d.lv<DRG_MAX?` / ${cost}`:''}</span>
       <button class="cg-b ${ok?'gold':'off'}" id="drgFeed" ${ok?'':'disabled'}>${d.lv>=DRG_MAX?'MAX':capped?'LOCKED':'FEED'}</button></div>
     ${capped?`<p class="drg-note">Max level for now: <em>Lv.${cap}</em>. Reach <em>chapter ${bestCh()+1}</em> to raise it by 2.</p>`:''}
     <p class="drg-note">Dragon Embers: a <em>new</em> boss gives <em>2-4</em>, a new mini boss <em>1</em>. Bosses you replay (farm, dungeons) give 1-3, up to <em>${DEM_FARM} a day</em> (today ${fm.n}/${DEM_FARM}).</p></div>`,'drg');
   const p=document.querySelector('.drg-p'); if(!p) return;
+  { const pb=p.querySelector('#drgPromo'); if(pb) pb.onclick=()=>{ sfxClick(); drgPromote() } }   // v0.244.1: PROMOTE
   p.querySelector('#drgFeed').onclick=()=>{ if(P_.drg.lv>=drgCap()){ toast(`Reach chapter ${bestCh()+1} to raise the dragon's max level`); return } const c0=drgCol(), n=drgFeed(), c1=drgCol(); if(n){ toast(`Dragon Lv.${P_.drg.lv}`); if(!cscreen.hidden) renderChar() } openDragon();
     if(n&&c1!==c0){ const F=DRAGON_FX, im=c=>`<i class="evfx-drg" style="background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat;background-position:${gridPos(11,F.cols,F.rows)};filter:${c.f}"></i>`;
       evoFx({a:im(c0),b:im(c1),t:'DRAGON EVOLVED!',n:`${c1.n.toUpperCase()} DRAGON`,s:`Lv.${P_.drg.lv} · Dragon's Inferno <em>+${Math.round((drgMul()-1)*100)}%</em> damage`,c:c1.c}) }
@@ -6153,7 +6332,7 @@ P_.ult=Object.assign({c:0,auto:false,ch:0},P_.ult||{}); P_.ult.auto=true; P_.ult
 const ultEl=document.getElementById('heroUlt');
 ultEl.style.cssText=`width:${ULT_BOX.w*100}%;height:${ULT_BOX.h*100}%;left:${ULT_BOX.x*100}%;top:${ULT_BOX.y*100}%;display:none;transform-origin:${(HERO_CX-ULT_BOX.x)/ULT_BOX.w*100}% ${(.97-ULT_BOX.y)/ULT_BOX.h*100}%;background-image:none`;
 function ultStacks(){ return Math.min(ULT.max,Math.floor(P_.ult.c/100)) }
-function chargeUlt(v){ if(C.state!=='fight'||C.ultT>0) return; C.skc=Math.min(100,(C.skc||0)+v*SKILL.k); const before=ultStacks(); P_.ult.c=Math.min(ULT.max*100,P_.ult.c+v*ULT_GAIN);
+function chargeUlt(v){ if(C.state!=='fight'||C.ultT>0) return; C.skc=Math.min(100,(C.skc||0)+v*SKILL.k); const before=ultStacks(); P_.ult.c=Math.min(ULT.max*100,P_.ult.c+v*ULT_GAIN*setUltGain());
   if(ultStacks()>before){ document.getElementById('ultBtn').classList.remove('ready'); void document.getElementById('ultBtn').offsetWidth; document.getElementById('ultBtn').classList.add('ready'); sfxBlock() }
   renderUlt() }
 function renderUlt(){ const n=ultStacks(), part=n>=ULT.max?100:P_.ult.c%100;
@@ -6192,11 +6371,11 @@ function ultFxOn(t){ const F=ULTFX[P_.awk||0]; if(!F||!t.el) return 0;
   return F.impact*F.fd*1000 }
 /* v0.70 BURN (ca la Torque): după ultimate, monștrii lovați ard 4 s – flăcările lui Marius pe monstru (buclă 8 cadre) + 25 % ATK pe secundă */
 const BURN={sheet:"assets/fx_burn.webp",cols:4,rows:2,frames:8,fd:.09,dur:4,tick:.25};
-function burnOn(t){ if(t.dead||!t.el) return; const h=C.hero; t.burnT=BURN.dur;
+function burnOn(t,o){ if(t.dead||!t.el) return; const h=C.hero; t.burnT=Math.max(t.burnT||0,(o&&o.dur)||BURN.dur); if(o&&o.mul) t.burnK=Math.max(t.burnK||1,o.mul);   // v0.244: PROMOTE I (dur / mul)
   if(!t.burnEl){ const el=document.createElement('div'); el.className='burnfx'; el.innerHTML='<i class="burnico"></i>'; el.style.backgroundImage=`url(${BURN.sheet})`; el.style.backgroundSize=`${BURN.cols*100}% ${BURN.rows*100}%`; t.el.appendChild(el); t.burnEl=el;
-    let i=0, k=0; const anim=setInterval(()=>{ if(t.dead||!t.burnEl||t.burnT<=0){ clearInterval(anim); if(t.burnEl){ t.burnEl.remove(); t.burnEl=null } return }
+    let i=0, k=0; const anim=setInterval(()=>{ if(t.dead||!t.burnEl||t.burnT<=0){ clearInterval(anim); t.burnK=1; if(t.burnEl){ t.burnEl.remove(); t.burnEl=null } return }
       t.burnEl.style.backgroundPosition=gridPos(i++%BURN.frames,BURN.cols,BURN.rows);
-      if(++k%Math.round(1/BURN.fd)===0){ t.burnT-=1; if(C.state==='fight') hitEnemy(t,Math.max(1,Math.round(h.atk*BURN.tick*rnd(.95,1.05))),false,false) } },BURN.fd*1000) } }
+      if(++k%Math.round(1/BURN.fd)===0){ t.burnT-=1; if(C.state==='fight') hitEnemy(t,Math.max(1,Math.round(h.atk*BURN.tick*setBurnMul()*(t.burnK||1)*rnd(.95,1.05))),false,false) } },BURN.fd*1000) } }
 function ultVolley(){ const h=C.hero, n=C.ultN, list=alive().slice(), per=3+n;
   let delay=0; list.forEach(t=>{ if(!t.dead) delay=Math.max(delay,ultFxOn(t)) });
   const rest=Math.max(.3,ultLen(ULT.hitFrame)/SLOWMO), gap=rest*1000*.8/per;
@@ -6225,7 +6404,7 @@ const DRAGON_FX={sheet:"assets/fx_dragon.webp",cols:4,rows:4,ar:310/384,w:1.25,f
 /* v0.157 (Marius: „tot nu scoate nimic… dacă dă din spate și trece peste erou, no problem”): dragonul stă ÎN SPATELE eroului, la înălțimea capului,
    și suflă un jet LUNG și GROS aproape orizontal, peste erou, până după ultimul monstru, ~1,5 s (înainte: jet aproape vertical, 0,4 s – nu se vedea). */
 function dragonFly(onFire){ const F=DRAGON_FX, el=document.createElement('div'); el.className='dragonfx';
-  const w=cellW()*F.w, hh=w*F.ar, hx=heroX(), hTop=heroEl.offsetTop;
+  const w=cellW()*F.w*(drgTier()>=5?1.25:1), hh=w*F.ar, hx=heroX(), hTop=heroEl.offsetTop;
   const x1=Math.max(-w*.2,hx-cellW()*.25-w*F.mx), y=hTop+heroEl.offsetHeight*.12-hh*F.my;   // gura puțin în spatele eroului, la înălțimea capului
   el.style.cssText=`position:absolute;z-index:61;pointer-events:none;width:${w}px;height:${hh}px;top:${y}px;left:0;background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat`;
   arena.appendChild(el);
@@ -6253,7 +6432,7 @@ function dragonStream(getMouth){ const D=DSTREAM, el=document.createElement('div
   const place=()=>{ const [mx,my]=getMouth(), L=alive().filter(g=>g.el); if(L.length){ const far=L.reduce((a,g)=>g.x>a.x?g:a,L[0]), near=L[0];
       tx=far.x+(far.knock||0)+elW(far)*.8; ty=near.el.offsetTop+(near.y||0)+near.el.offsetHeight*.5 }
     if(tx==null){ tx=mx+vw()*.5; ty=my }
-    const dx=tx-mx, dy=ty-my, len=Math.max(cellW()*1.5,Math.hypot(dx,dy)/(1-D.ox*1.1)), ang=Math.atan2(dy,dx), hh=cellW()*D.h;
+    const dx=tx-mx, dy=ty-my, len=Math.max(cellW()*1.5,Math.hypot(dx,dy)/(1-D.ox*1.1)), ang=Math.atan2(dy,dx), hh=cellW()*D.h*(drgTier()>=5?1.3:1);
     el.style.width=len+'px'; el.style.height=hh+'px'; el.style.left=(mx-len*D.ox)+'px'; el.style.top=(my-hh/2)+'px'; el.style.transform=`rotate(${ang}rad)` };
   const step=()=>{ if(!el.isConnected) return; if(C.state!=='fight'){ el.remove(); return }
     let f; if(k<D.start.length) f=D.start[k]; else if(!ending) f=D.loop[(k-D.start.length)%D.loop.length]; else { if(i>=D.end.length){ el.remove(); return } f=D.end[i++] }
@@ -6263,12 +6442,14 @@ function dragonStream(getMouth){ const D=DSTREAM, el=document.createElement('div
 function castDragon(){ if(ultStacks()<1||C.state!=='fight') return; P_.ult.c=0; saveP(); renderUlt();
   const list0=alive().slice(); if(!list0.length) return;
   popup(DRAGON.name+'!','rage',heroX()+40,arena.clientHeight-heroEl.offsetTop+24); sfxRage();
-  camPunch(1.14,2.2,.3); dragonFly(()=>dragonFire()) }   /* v0.189: zoom + încetinitor cât vine dragonul, eliberat la foc */
+  camPunch(1.14,2.2,.3); drgAegis(); dragonFly(()=>dragonFire()) }   // v0.244: PROMOTE IV   /* v0.189: zoom + încetinitor cât vine dragonul, eliberat la foc */
 function dragonFire(){ const h=C.hero, list=alive().slice(); camRelease(true); if(!list.length||C.state!=='fight') return; bigShake(); C.hstop=Math.max(C.hstop||0,.09);   // v0.176.0: hit-stop când pornește focul
   let delay=0; list.forEach(t=>{ if(!t.dead) delay=Math.max(delay,ultFxOn(t)) });
-  for(let w=0;w<DRAGON.pulses;w++) setTimeout(()=>{ if(C.state!=='fight') return;
+  const tr=drgTier(), np=DRAGON.pulses+(tr>=2?1:0);   // v0.244: PROMOTE II = încă un val (fiecare val = 1/3 din focul de bază)
+  for(let w=0;w<np;w++) setTimeout(()=>{ if(C.state!=='fight') return;
     list.forEach(t=>{ if(t.dead) return; const crit=Math.random()<h.crit; hitEnemy(t,Math.round(h.atk*DRAGON.mult*drgMul()/DRAGON.pulses*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true) });
-    sfxHit(true); if(w===DRAGON.pulses-1) list.forEach(t=>{ if(!t.dead) burnOn(t) }) },delay+w*420) }   // v0.159: loviturile întinse pe durata jetului
+    sfxHit(true); if(w===np-1) list.forEach(t=>{ if(!t.dead) burnOn(t,tr>=1?{dur:6,mul:1.6}:null) }) },delay+w*(tr>=2?330:420));
+  drgTierAfter(list,delay+np*(tr>=2?330:420)+250) }   // v0.244: PROMOTE III-V   // v0.159: loviturile întinse pe durata jetului
 document.getElementById('ultBtn').onclick=()=>{ if(ultStacks()<1){ toast(`Charging · ${Math.round(P_.ult.c%100)}%`); return } castDragon() };
 document.getElementById('ultAuto').onclick=()=>{ P_.ult.auto=!P_.ult.auto; saveP(); renderUlt(); sfxClick(); toast(P_.ult.auto?'Auto ultimate ON · casts at ×3, or right away on boss stages':'Auto ultimate OFF') };
 renderUlt();
@@ -6546,7 +6727,7 @@ function renderChar(){
   document.getElementById('csRes').innerHTML=[['xp','XP',P_.xp],['gold','Gold',P_.gold],['stone','Promotion',P_.stones||0]]   /* v0.103: pagina nouă – iconiță + număr pe plăcile goale */
     .map(r=>{ const t=fmt(r[2]); return `<div class="hp-rc" role="button" tabindex="0" data-inf="${r[0]}" aria-label="${r[1]}: ${t}, what is it?"><i class="uimg u-hi_${r[0]==='stone'?'promo':r[0]}"></i><b class="${t.length>7?'sm':''}">${t}</b></div>` }).join('');
   hpExtra(st);
-  renderSlots();
+  renderSlots(); try{ setBtn() }catch(e){}   // v0.244: butonul GEAR SETS
   const A=document.getElementById('csAct'), sh_=(h,n)=>h>=n?'':'short';
   const maxBtn=on=>`<button class="c4-max" id="btnLvMax" ${on?'':'disabled'} aria-label="Level up as many times as possible"></button>`;
   if(L>=MAX_LEVEL) A.innerHTML=`<div class="c4-lt">MAX LEVEL</div><div class="c4-lvbtn" aria-disabled="true"><b class="c4-big">LEGEND</b><span class="c4-cost"><em>A legend of the Eternal Tower</em></span></div>${maxBtn(false)}`;
@@ -6596,7 +6777,7 @@ function hpHero(){ const S=HERO_SKINS[FORM_SKIN[0]], e=document.getElementById('
   e.style.backgroundPosition=gridPos(fr[hpF%fr.length],S.cols,S.rows) }
 function hpAnim(on){ clearInterval(hpTimer); if(!on) return; const S=HERO_SKINS[FORM_SKIN[0]];
   hpTimer=setInterval(()=>{ if(cscreen.hidden){ clearInterval(hpTimer); return } hpF++; const fr=S.idle||[0]; document.getElementById('csHero').style.backgroundPosition=gridPos(fr[hpF%fr.length],S.cols,S.rows) },(S.idleD||.15)*1000) }
-const RAIL=[['pets','Pets'],['drones','Drones'],['bag','Bag']];   // v0.99: doar Pets, Drones, Bag (Marius)
+const RAIL=[['pets','Pets'],['drones','Drones'],['bag','Bag']];   // v0.99: doar Pets, Drones, Bag (Marius)   // v0.99: doar Pets, Drones, Bag (Marius)
 document.getElementById('csRail').innerHTML=RAIL.map(([k,n,soon])=>`<button class="rl ${soon?'locked soon':''}" data-d="${k}" aria-label="${n}${soon?', coming soon':''}"><i class="uimg u-hi_${k}"></i><span>${n}</span><b class="nbadge" hidden>!</b>${soon?'<em class="rsoon">SOON</em>':''}</button>`).join('');
 function skillsSheet(){ const st=heroStats(), SK=skillShield(), sh=Math.round(st.maxHp*SK.pct);
   const row=(ic,name,tag,txt)=>`<div class="sk3-row"><i class="sk3-ic uimg u-${ic}"></i><div class="sk3-tx"><div class="sk3-n">${name}</div>${tag?`<span class="sk3-tag">${tag}</span>`:''}<p>${txt}</p></div></div>`;
@@ -6614,6 +6795,7 @@ document.querySelectorAll('.rl').forEach(b=>b.onclick=()=>{ sfxClick(); const d=
   if(b.classList.contains('soon')){ toast(`${b.querySelector('span').textContent} arrives in a later update`); return }
   if(d==='pets'){ if(!petOn()){ toast('Clear Stage 1-1 to meet your first pet'); return } openPets(); return }
   if(d==='drones'){ if(!droneOn()){ toast('Clear Chapter 1 to unlock your drone'); return } openDrones(); return }
+  if(d==='sets'){ openSets(); return }   // v0.244
   if(d==='awaken'){ openAwaken(); return }
   if(d==='artefacts'){ openArts(); return }
   if(d==='relics'){ openRelics(); return }
@@ -6820,6 +7002,7 @@ function renderItemSheet(it){
       ${(()=>{ const ms=forgeMs(f), nx=f<FORGE_MAX?(Math.floor(f/5)+1)*5:0; return `<div class="fgMs"><span class="${ms.m?'on':''}">Main stat <em>+${ms.m*5}%</em> <small>${ms.m}/10</small></span><span class="${ms.s?'on':''}">Bonus stats <em>+${ms.s*4}%</em> <small>${ms.s}/10</small></span>${nx?`<span class="nx">Next BONUS at <b>+${nx}</b>: ${forgeMsTxt(nx)}</span>`:''}</div>` })()}
       <small>Every +5 = a BONUS. Stays on the slot when you change the item. Forge Dust: <em>SALVAGE OLD</em> in the bag.</small></div>
       ${f<cap?`<button class="cg-b gold" id="isForge"><i class="cg-bi" style="background-image:url(assets/ui/cg/cgi_forge.webp)"></i>FORGE</button>`:''}</div>` }
+  if(it.set!=null&&GSET[it.set]) ex=`<div class="is-set">${setHtml(it.set,setCounts()[it.set],true)}</div>`+ex;   // v0.244: setul itemului
   const others=P_.bag.filter(x=>x.s===it.s && x!==it).map(x=>({x,d:deltaFor(x)})).sort((a,b)=>b.d-a.d).slice(0,12);
   if(eqd && others.length) ex+=`<div class="is-swap"><b>SWAP WITH</b><div class="swaprow">${others.map(({x,d})=>`<button class="pick" data-sw="${x.id}" aria-label="${x.name}">${iconHtml(x)}${d>0?'<em class="up">▲</em>':''}</button>`).join('')}</div></div>`;
   isExtra.innerHTML=ex;
@@ -9748,7 +9931,172 @@ for(const n of ['renderDivine','renderArena','renderGuild','renderExp','openExpR
 /* ===================== v52: LOADING SCREEN =====================
    Every picture of the game is downloaded and decoded while this page is up; the bar shows the real progress.
    At 100% the battle starts by itself. Music starts with the first tap (phones only allow sound after a touch). */
-const EA_ASSETS=["assets/ui/rk/rk_bg.webp","assets/ui/rk/btn_rank.webp","assets/ui/rk/md1.webp","assets/ui/rk/md2.webp","assets/ui/rk/md3.webp","assets/ui/ui199/lock.webp","assets/ui/ui199/check.webp","assets/ui/ui199/bolt.webp","assets/ui/ui199/eqb.webp","assets/ui/ui199/close.webp","assets/ui/ui199/ring.webp","assets/ui/ui199/row.webp","assets/ui/ui199/box.webp","assets/ui/ui199/bar.webp","assets/ui/ui199/fill.webp","assets/ui/ui199/socket.webp","assets/ui/ui199/tab_dark.webp","assets/ui/ui199/tab_gold.webp","assets/ui/ui198/ui_frame.webp","assets/ui/ui198/btn_gold.webp","assets/ui/ui198/btn_dark.webp","assets/ui/ui198/btn_red.webp","assets/ui/cg/cg_bg.webp","assets/ui/dg_bg4.webp","assets/ui/cp_bg.webp","assets/ui/cp_stamp.webp","assets/ui/st_on.webp","assets/ui/st_knob.webp","assets/ui/st_sel.webp","assets/ui/st_bar.webp","assets/ui/st_bg.webp","assets/ui/rank/rk1.webp","assets/ui/rank/rk2.webp","assets/ui/rank/rk3.webp","assets/ui/rank/rk4.webp","assets/ui/rank/rk5.webp","assets/ui/rank/rk6.webp","assets/ui/rank/rk7.webp","assets/ui/rank/rk8.webp","assets/ui/rank/rk9.webp","assets/ui/rank/rk10.webp","assets/ui/rank/rk11.webp","assets/ui/rank/rk12.webp","assets/ui/rank/rk13.webp","assets/ui/rank/rk14.webp","assets/ui/rank/rk15.webp","assets/ui/pf_bg2.webp","assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp", "assets/mon_wolf.webp", "assets/mon_igolem.webp", "assets/mon_queen.webp","assets/mon_lgolem.webp","assets/mon_lizard.webp","assets/mon_stalker.webp","assets/mon_maw.webp","assets/mon_geode.webp","assets/mon_demon.webp","assets/mon_pirate.webp","assets/mon_coral.webp","assets/mon_levi.webp","assets/mon_sover.webp","assets/mon_prowler.webp"];
+/* ===================== v0.244: EGG MERGE (Marius, 3 dec: „mini-joc cu ouă… Egg Merge”, bilete zilnice) =====================
+   Mini-joc fizic (ca Suika): arunci ouă în cuib, 2 ouă la fel se unesc într-unul mai mare: Pebble → Moss → Sky → Coral → Amber →
+   Amethyst → Frost → Ember → Golden → DRAGON EGG. 2 ouă de dragon = HATCH (puiul de dragon zboară, +3 Wyrm Shards).
+   Pierzi când un ou stă peste linia roșie ~1,5 s. 3 BILETE pe zi (P_.egg.t, max 3). Scor liber.
+   Recompense: WYRM SHARDS (pentru DRAGON PROMOTE), gold, Promotion Stones, Dragon Embers la scor mare.
+   Pozele lui Marius: #EG1 ouăle (assets/ui/egg/egg_1..10.webp), #EG2 fundal, #EG3 cuibul, #EG4 explozia de coajă, #EG5 butonul. */
+const EGG_T=[{n:'Pebble',c:'#b9b4ad'},{n:'Moss',c:'#6fd04a'},{n:'Sky',c:'#7fd0ff'},{n:'Coral',c:'#ff8fb8'},{n:'Amber',c:'#ffa53a'},
+  {n:'Amethyst',c:'#b06bff'},{n:'Frost',c:'#bff4ff'},{n:'Ember',c:'#ff5a2a'},{n:'Golden',c:'#ffd23a'},{n:'Dragon',c:'#ff2a3a'}];
+const EGG_R=[.052,.066,.082,.098,.116,.136,.158,.182,.208,.24];   // raza (din lățimea cuibului)
+const EGG_PTS=k=>2*(k+1)*(k+2);   // puncte când se naște oul k (0-9): 4, 12, 24 … 220; HATCH = 600
+const EGG_DAILY=3, EGG_SPAWN=[34,28,20,12,6];
+const EGG_IMG=k=>`assets/ui/egg/egg_${k+1}.webp`;
+function egInit(){ const d=dayNum(); if(!P_.egg||typeof P_.egg!=='object') P_.egg={d:-1,t:0,best:0,bd:0,plays:0,hatch:0};
+  const e=P_.egg; if(e.d!==d){ e.d=d; e.t=EGG_DAILY; e.bd=0 } return e }
+function egDot(){ const e=document.getElementById('egDot'); if(e) e.hidden=!(egInit().t>0) }
+const egEl=document.createElement('div'); egEl.className='rf eg'; egEl.id='egscreen'; egEl.hidden=true; document.body.appendChild(egEl);
+try{ XS.push(egEl) }catch(e){}
+const EGI=EGG_T.map((t,k)=>{ const i=new Image(); i.src=EGG_IMG(k); return i });
+['eg_bg','eg_nest','fx_eburst','btn_egg'].forEach(n=>{ const i=new Image(); i.src=`assets/ui/egg/${n}.webp` });
+let EG=null;
+const EGG_TUT=[
+  {t:'EGG MERGE',d:'Tap or drag to aim, release to <em>drop</em> an egg into the nest. Two <em>same</em> eggs touching <em>merge</em> into a bigger one!'},
+  {el:'egNext',t:'NEXT EGG',d:'This is the egg that comes after. Plan where it goes.'},
+  {el:'egLine',t:'DANGER LINE',d:'If an egg stays above the <em>red line</em>, the round ends. Merge fast to make room!'},
+  {t:'DRAGON EGG',d:'Two <em>Dragon Eggs</em> = <em>HATCH!</em> Bigger eggs give more <em>Wyrm Shards</em> – you need them to <em>PROMOTE</em> your dragon.'}];
+function egTut(force){ if(!force&&P_.tutEg) return; if(tutEl) return; tutL=EGG_TUT; tutK='tutEg'; tutOpen() }
+function openEgg(){ egInit(); xShow(egEl); egMenu() }
+function egClose(){ if(EG&&EG.on) return; EG=null; xHide(egEl); egDot() }
+function egRewards(sc,hatch){ const ch=Math.max(1,posOf(Math.max(P_.best||1,1)).ch), u=sc/2000;
+  return {wyrm:Math.min(15,Math.floor(sc/400))+3*(hatch|0), gold:Math.round(300*incOf(ch-1)*u*goldMul()), stones:Math.round(Math.min(3,u)*2*Math.pow(1.3,ch-1)), dem:sc>=5000?2:sc>=3000?1:0} }
+function egMenu(){ const e=egInit();
+  egEl.innerHTML=`<div class="rf-card eg-card"><button class="rf-x" id="egX" aria-label="Close" style="right:8px;top:8px">✕</button><button class="rf-x rf-q" id="egQ" aria-label="How it works">?</button><h2>EGG MERGE</h2>
+    <div class="eg-row">${EGG_T.map((t,k)=>`<i style="background-image:url(${EGG_IMG(k)});--s:${.55+k*.05}"></i>`).join('')}</div>
+    <p>Drop eggs into the nest. Two <em>same</em> eggs merge into a <em>bigger</em> one, up to the <em>DRAGON EGG</em>. Two Dragon Eggs = <em>HATCH!</em></p>
+    <p style="opacity:.85">Rewards: <em>Wyrm Shards</em> (dragon PROMOTE), gold, Promotion Stones and Dragon Embers.</p>
+    <div class="rf-rw"><div>TICKETS<b>${e.t} / ${EGG_DAILY}</b></div><div>BEST<b>${fmt(e.best|0)}</b></div><div>TODAY<b>${fmt(e.bd|0)}</b></div><div>WYRM SHARDS<b>${fmt(P_.wyrm|0)}</b></div></div>
+    <p style="font-size:11px;opacity:.7">${EGG_DAILY} tickets every day. Hatched dragons: ${e.hatch|0}.</p>
+    <button class="rf-btn ${e.t>0?'':'rf-off'}" id="egPlay">${e.t>0?'PLAY':'NO TICKETS – COME BACK TOMORROW'}</button><button class="rf-btn rf-dk" id="egDrg">THE DRAGON</button></div>`;
+  egEl.querySelector('#egX').onclick=()=>{ sfxClick(); egClose() };
+  egEl.querySelector('#egQ').onclick=()=>{ sfxClick(); egTut(true) };
+  egEl.querySelector('#egPlay').onclick=()=>{ if(egInit().t<=0) return; sfxClick(); egStart() };
+  egEl.querySelector('#egDrg').onclick=()=>{ sfxClick(); egClose(); openDragon() } }
+/* ---------- joc ---------- */
+function egStart(){ const e=egInit(); if(e.t<=0) return; e.t--; e.plays=(e.plays|0)+1; saveP(); egDot();
+  egEl.innerHTML=`<div class="eg-top"><div><div class="rf-lbl">SCORE</div><div class="rf-sc" id="egSc">0</div></div><div class="eg-nx" id="egNext"><div class="rf-lbl">NEXT</div><i id="egNi"></i></div>
+    <div class="eg-bst"><div class="rf-lbl">BEST</div><b>${fmt(e.best|0)}</b></div></div>
+    <div class="eg-wrap" id="egWrap"><i class="eg-nest"></i><canvas id="egCv"></canvas><i class="eg-line" id="egLine"></i><div class="eg-fx" id="egFx"></div></div>`;
+  const wrap=egEl.querySelector('#egWrap'), cv=egEl.querySelector('#egCv'), dpr=Math.min(2,devicePixelRatio||1);
+  const r=wrap.getBoundingClientRect(); /* interiorul cuibului (poza #EG3, măsurat): x 176-848 din 1024, y 250-1282 din 1536 */
+  const W=r.width*672/1024, H=r.height*(1282-250)/1536; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); cv.style.width=W+'px'; cv.style.height=H+'px';
+  EG={on:true,wrap,cv,ctx:cv.getContext('2d'),dpr,W,H,b:[],score:0,cur:egRnd(),nxt:egRnd(),aim:W/2,drop:0,line:H*.16,over:0,cmb:0,cmbT:0,hatch:0,best:k=>0,maxK:0,t0:performance.now(),last:performance.now(),id:0,fx:egEl.querySelector('#egFx'),shake:0};
+  EG.ctx.scale(dpr,dpr); egEl.querySelector('#egLine').style.top=`calc(${250/1536*100}% + ${EG.line}px)`;
+  egNext(); egInput(); requestAnimationFrame(egTick); setTimeout(()=>egTut(),400) }
+function egRnd(){ return wpick(EGG_SPAWN) }
+function egRad(k){ return EG.W*EGG_R[k] }
+function egNext(){ const n=egEl.querySelector('#egNi'); if(n){ n.style.backgroundImage=`url(${EGG_IMG(EG.nxt)})`; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop') } }
+function egInput(){ const cv=EG.cv; const pos=ev=>{ const r=cv.getBoundingClientRect(); return Math.max(0,Math.min(EG.W,(ev.clientX-r.left))) };
+  egEl.onpointerdown=ev=>{ if(!EG||!EG.on||tutEl) return; if(ev.target.closest('.eg-top')) return; EG.drag=true; EG.aim=pos(ev) };
+  egEl.onpointermove=ev=>{ if(EG&&EG.drag) EG.aim=pos(ev) };
+  egEl.onpointerup=ev=>{ if(!EG||!EG.drag) return; EG.drag=false; EG.aim=pos(ev); egDrop() } }
+function egDrop(){ if(!EG.on||EG.drop>0) return; const k=EG.cur, rr=egRad(k), x=Math.max(rr,Math.min(EG.W-rr,EG.aim));
+  EG.b.push({id:++EG.id,k,x,y:rr+2,px:x,py:rr+1,r:rr,a:0,va:0,sq:0,born:performance.now(),land:false,pop:0});
+  EG.cur=EG.nxt; EG.nxt=egRnd(); egNext(); EG.drop=.45; rfTone(330,.08,'triangle',.08,.7) }
+function egTick(now){ if(!EG||!EG.on) return; const dt=Math.min(.033,(now-EG.last)/1000); EG.last=now; EG.drop=Math.max(0,EG.drop-dt);
+  const SUB=4, h=dt/SUB, g=EG.H*2.6;
+  for(let s=0;s<SUB;s++){
+    const VM=EG.H*.012; for(const o of EG.b){ let vx=(o.x-o.px)*.995, vy=(o.y-o.py)*.995; vx=Math.max(-VM,Math.min(VM,vx)); vy=Math.max(-VM,Math.min(VM*1.6,vy)); if(vy<-VM*.35) vy=-VM*.35; o.px=o.x; o.py=o.y; o.x+=vx; o.y+=vy+g*h*h }   // viteza limitată: unirile nu mai „aruncă” ouăle în sus
+    for(let it=0;it<3;it++){ const B=EG.b;
+      for(let i=0;i<B.length;i++){ const a=B[i]; if(a.dead) continue;
+        for(let j=i+1;j<B.length;j++){ const c=B[j]; if(c.dead) continue; const dx=c.x-a.x, dy=c.y-a.y, d2=dx*dx+dy*dy, rs=a.r+c.r; if(d2>=rs*rs||d2===0) continue;
+          if(a.k===c.k&&!a.m&&!c.m){ a.m=c; c.m=a; continue }
+          const d=Math.sqrt(d2), ov=(rs-d)/2, nx=dx/d, ny=dy/d, ma=c.r*c.r/(a.r*a.r+c.r*c.r), mc=1-ma;
+          a.x-=nx*ov*2*ma; a.y-=ny*ov*2*ma; c.x+=nx*ov*2*mc; c.y+=ny*ov*2*mc;
+          const imp=Math.abs((c.y-c.py)-(a.y-a.py)); if(imp>EG.H*.004){ if(!a.land) egLand(a,imp); if(!c.land) egLand(c,imp) } } }
+      for(const o of B){ if(o.dead) continue; if(o.x<o.r){ o.x=o.r } if(o.x>EG.W-o.r){ o.x=EG.W-o.r }
+        if(o.y>EG.H-o.r){ const v=o.y-o.py; o.y=EG.H-o.r; if(!o.land) egLand(o,v); o.px+= (o.x-o.px)*.04 } } }
+  }
+  /* unirile */
+  for(const a of EG.b){ if(a.dead||!a.m) continue; const c=a.m; if(c.dead){ a.m=null; continue } egMerge(a,c) }
+  EG.b=EG.b.filter(o=>!o.dead);
+  for(const o of EG.b){ o.a+=(o.x-o.px)/o.r; o.sq=Math.max(0,o.sq-dt*4); o.pop=Math.max(0,o.pop-dt*3.5) }
+  /* linia roșie */
+  const hi=EG.b.some(o=>o.land&&now-o.born>900&&o.y-o.r<EG.line); EG.over=hi?EG.over+dt:Math.max(0,EG.over-dt*2);
+  const ln=egEl.querySelector('#egLine'); if(ln) ln.classList.toggle('warn',EG.over>0||EG.b.some(o=>o.land&&o.y-o.r<EG.line+EG.H*.08));
+  if(EG.over>1.5) return egEnd();
+  if(EG.cmbT>0){ EG.cmbT-=dt; if(EG.cmbT<=0) EG.cmb=0 }
+  egDraw(now); requestAnimationFrame(egTick) }
+function egLand(o,v){ o.land=true; o.sq=Math.min(1,v/(EG.H*.02)); if(v>EG.H*.01) rfTone(160+o.k*12,.05,'sine',.05,.8) }
+function egMerge(a,c){ a.dead=c.dead=true; const k=a.k, x=(a.x+c.x)/2, y=(a.y+c.y)/2; EG.cmb++; EG.cmbT=1.1;
+  if(k>=9){ return egHatch(x,y) }
+  const n={id:++EG.id,k:k+1,x,y,px:x,py:y,r:egRad(k+1),a:0,va:0,sq:0,born:performance.now(),land:true,pop:1};
+  EG.b.push(n); EG.maxK=Math.max(EG.maxK,k+1);
+  const pts=EGG_PTS(k+1)*(1+Math.min(4,EG.cmb-1)*.25); egScore(pts,x,y);
+  egBurst(x,y,n.r*2.6,EGG_T[k+1].c); rfPopS(k+2); if(k+1>=6){ EG.shake=.25; egShake() }
+  if(EG.cmb>=3) egCombo(EG.cmb);
+  if(k+1>=7) egBig(EGG_T[k+1].n.toUpperCase()+' EGG!',EGG_T[k+1].c) }
+function egHatch(x,y){ EG.hatch++; egScore(600,x,y); egBurst(x,y,EG.W*.9,'#ffd36a'); egBurst(x,y,EG.W*.6,'#ff3a1a'); egShake(); rfBoom(.6,1200);
+  egBig('HATCHED!','#ff5a2a'); const F=DRAGON_FX, d=document.createElement('i'); d.className='eg-baby';
+  d.style.cssText=`left:${x+EG.cv.offsetLeft}px;top:${y+EG.cv.offsetTop}px;background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat`;
+  EG.wrap.appendChild(d); let f=0; const iv=setInterval(()=>{ if(!d.isConnected){ clearInterval(iv); return } d.style.backgroundPosition=gridPos(F.fly[f++%F.fly.length],F.cols,F.rows) },55); setTimeout(()=>{ clearInterval(iv); d.remove() },1800);
+  setTimeout(()=>{ rfTone(523,.15,'triangle',.12,1); rfTone(784,.25,'triangle',.12,1.01) },200) }
+function egScore(p,x,y){ p=Math.round(p); EG.score+=p; const e=egEl.querySelector('#egSc'); if(e){ e.textContent=fmt(EG.score); e.classList.remove('rf-bump'); void e.offsetWidth; e.classList.add('rf-bump') }
+  const d=document.createElement('div'); d.className='rf-pts'; d.textContent='+'+p; d.style.left=(x+EG.cv.offsetLeft)+'px'; d.style.top=(y+EG.cv.offsetTop)+'px'; EG.fx.appendChild(d); setTimeout(()=>d.remove(),850) }
+function egBurst(x,y,s,col){ const d=document.createElement('i'); d.className='eg-burst'; d.style.cssText=`left:${x+EG.cv.offsetLeft-s/2}px;top:${y+EG.cv.offsetTop-s*.667}px;width:${s}px;height:${s*1.333}px;--ec:${col}`; EG.fx.appendChild(d); setTimeout(()=>d.remove(),600);
+  for(let i=0;i<7;i++){ const p=document.createElement('i'); p.className='eg-sh'; const an=Math.random()*Math.PI*2, dd=s*(.35+Math.random()*.35);
+    p.style.cssText=`left:${x+EG.cv.offsetLeft}px;top:${y+EG.cv.offsetTop}px;--dx:${Math.cos(an)*dd}px;--dy:${Math.sin(an)*dd-s*.2}px;--ec:${col};--r:${Math.random()*360}deg`; EG.fx.appendChild(p); setTimeout(()=>p.remove(),700) } }
+function egShake(){ EG.wrap.classList.remove('rf-shk'); void EG.wrap.offsetWidth; EG.wrap.classList.add('rf-shk') }
+function egCombo(n){ EG.wrap.querySelectorAll('.rf-cmb').forEach(e=>e.remove()); const c=document.createElement('div'); c.className='rf-cmb'; c.innerHTML=`<b>COMBO ×${n}</b><span>${n>=6?'LEGENDARY!':n>=5?'AMAZING!':n>=4?'GREAT!':'NICE!'}</span>`; EG.wrap.appendChild(c); setTimeout(()=>c.remove(),900) }
+function egBig(t,col){ const c=document.createElement('div'); c.className='rf-cmb eg-big'; c.style.setProperty('--ec',col); c.innerHTML=`<b>${t}</b>`; EG.wrap.appendChild(c); setTimeout(()=>c.remove(),900) }
+function egDraw(now){ const X=EG.ctx, W=EG.W, H=EG.H; X.clearRect(0,0,W,H);
+  /* ghidul + oul de aruncat */
+  if(EG.drop<=0){ const k=EG.cur, rr=egRad(k), x=Math.max(rr,Math.min(W-rr,EG.aim));
+    X.save(); X.globalAlpha=.35; X.strokeStyle='#ffe9b0'; X.setLineDash([4,6]); X.lineWidth=2; X.beginPath(); X.moveTo(x,rr*1.1); X.lineTo(x,H); X.stroke(); X.restore();
+    const bob=Math.sin(now/220)*2, cy=rr+2+bob; X.drawImage(EGI[k],x-rr*1.08,cy-rr*1.08,rr*2.16,rr*2.16) }
+  for(const o of EG.b){ const s=1+o.pop*.18*Math.sin(o.pop*Math.PI), sx=s*(1+o.sq*.14), sy=s*(1-o.sq*.14), rr=o.r*1.08;
+    X.save(); X.translate(o.x,o.y+o.sq*o.r*.1); X.scale(sx,sy); X.rotate(o.a);
+    if(o.k>=7){ X.shadowColor=EGG_T[o.k].c; X.shadowBlur=10+Math.sin(now/200+o.id)*4 }
+    X.drawImage(EGI[o.k],-rr,-rr,rr*2,rr*2); X.restore() } }
+function egEnd(){ EG.on=false; const sc=EG.score, e=egInit(), nb=sc>(e.best|0); e.best=Math.max(e.best|0,sc); e.bd=Math.max(e.bd|0,sc); e.hatch=(e.hatch|0)+EG.hatch;
+  const rw=egRewards(sc,EG.hatch); P_.wyrm=(P_.wyrm|0)+rw.wyrm; P_.gold+=rw.gold; P_.stones=(P_.stones||0)+rw.stones; if(rw.dem) P_.dem=(P_.dem|0)+rw.dem;
+  saveP(); renderTop(true); try{ drgDots() }catch(x){} egDot();
+  /* animația de final: ouăle cad / se sparg pe rând, apoi fereastra */
+  egBig('NEST FULL!','#ff5a3a'); rfBoom(.4,700);
+  const B=EG.b.slice().sort((a,b)=>a.y-b.y); B.forEach((o,i)=>setTimeout(()=>{ if(EG) egBurst(o.x,o.y,o.r*2.2,EGG_T[o.k].c) },120+i*40));
+  setTimeout(()=>egResult(sc,nb,rw),700+B.length*40) }
+function egResult(sc,nb,rw){ const e=egInit(), row=(n,v,ic)=>v?`<div>${ic?`<i class="eg-ic" style="background-image:url(${ic})"></i>`:''}${n}<b>+${fmt(v)}</b></div>`:'';
+  egEl.innerHTML=`<div class="rf-card eg-card"><h2>EGG MERGE</h2><div class="rf-lbl">SCORE</div><div class="rf-big">${fmt(sc)}</div>${nb?'<span class="rf-nb">NEW BEST!</span>':`<p>Best: <em>${fmt(e.best)}</em></p>`}
+    ${EG&&EG.hatch?`<p class="eg-h">🐉 Dragons hatched: <em>${EG.hatch}</em></p>`:''}
+    <div class="rf-rw">${row('WYRM SHARDS',rw.wyrm,WYRM_IMG)}${row('GOLD',rw.gold)}${row('PROMO STONES',rw.stones)}${row('DRAGON EMBERS',rw.dem)}</div>
+    <p style="font-size:11px;opacity:.75">Wyrm Shards: <em>${fmt(P_.wyrm|0)}</em> – spend them to <em>PROMOTE</em> your dragon.</p>
+    <button class="rf-btn ${e.t>0?'':'rf-off'}" id="egAgain">${e.t>0?`PLAY AGAIN (${e.t})`:'NO TICKETS LEFT'}</button><button class="rf-btn rf-dk" id="egBack">CLOSE</button></div>`;
+  rfTone(523,.15,'triangle',.12,1); setTimeout(()=>rfTone(659,.15,'triangle',.12,1),140); setTimeout(()=>rfTone(784,.3,'triangle',.14,1.01),280);
+  EG=null; egEl.querySelector('#egAgain').onclick=()=>{ if(egInit().t<=0) return; sfxClick(); egStart() };
+  egEl.querySelector('#egBack').onclick=()=>{ sfxClick(); egClose() } }
+(function(){ const st=document.createElement('style'); st.textContent=`
+.rf.eg{background:url(assets/ui/egg/eg_bg.webp) center/cover no-repeat,#1a0c08}
+.eg-card .eg-row{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:4px 0 6px}.eg-card .eg-row i{width:calc(26px*var(--s));aspect-ratio:1;background:center/contain no-repeat;animation:egBob 1.6s ease-in-out infinite;animation-delay:calc(var(--s)*-3s)}
+@keyframes egBob{50%{transform:translateY(-4px)}}
+.eg-top{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(94vw,420px);gap:8px}
+.eg-top>div:first-child{text-align:left}.eg-bst{text-align:right}.eg-bst b{font:900 18px/1 var(--display);color:#ffd36a}
+.eg-nx{display:flex;flex-direction:column;align-items:center;padding:4px 10px;border-radius:12px;background:rgba(0,0,0,.45);border:1px solid rgba(201,138,58,.5)}
+.eg-nx i{width:38px;height:38px;background:center/contain no-repeat}.eg-nx i.pop{animation:egPop .35s cubic-bezier(.2,1.7,.4,1)}
+@keyframes egPop{from{transform:scale(.3)}}
+.eg-wrap{position:relative;width:min(94vw,calc((100dvh - 120px)*1024/1536),440px);aspect-ratio:1024/1536;margin-top:2px;touch-action:none}
+.eg-wrap.rf-shk{animation:rfshk .32s}
+.eg-nest{position:absolute;inset:0;background:url(assets/ui/egg/eg_nest.webp) center/100% 100% no-repeat;pointer-events:none;z-index:2;filter:drop-shadow(0 8px 16px rgba(0,0,0,.7))}
+.eg-wrap canvas{position:absolute;left:${176/1024*100}%;top:${250/1536*100}%;z-index:1}
+.eg-line{position:absolute;left:${176/1024*100}%;right:${176/1024*100}%;height:3px;z-index:3;background:repeating-linear-gradient(90deg,#ff3a2a 0 10px,transparent 10px 16px);opacity:.35;pointer-events:none}
+.eg-line.warn{opacity:1;animation:egWarn .4s ease-in-out infinite alternate;box-shadow:0 0 10px #ff2a1a}
+@keyframes egWarn{to{opacity:.4}}
+.eg-fx{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:visible}
+.eg-burst{position:absolute;background:url(assets/ui/egg/fx_eburst.webp) 0 0/400% 200% no-repeat;animation:egB .5s steps(1) forwards}
+@keyframes egB{0%{background-position:0 0}12.5%{background-position:33.33% 0}25%{background-position:66.67% 0}37.5%{background-position:100% 0}50%{background-position:0 100%}62.5%{background-position:33.33% 100%}75%{background-position:66.67% 100%}87.5%,100%{background-position:100% 100%;opacity:0}}
+.eg-sh{position:absolute;width:7px;height:9px;margin:-4px;border-radius:50% 50% 40% 40%;background:#fff6e0;box-shadow:0 0 6px var(--ec);animation:egSh .65s ease-out forwards}
+@keyframes egSh{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.eg-big b{background:linear-gradient(180deg,#fff,var(--ec));-webkit-background-clip:text;background-clip:text}
+.eg-baby{position:absolute;z-index:5;width:46%;aspect-ratio:384/310;margin:-12% 0 0 -23%;pointer-events:none;filter:var(--drgf,none);animation:egBaby 1.8s ease-in forwards}
+@keyframes egBaby{0%{transform:scale(.2);opacity:0}15%{transform:scale(1);opacity:1}100%{transform:translate(60vw,-90vh) scale(.6);opacity:.9}}
+.eg-h{font-weight:800}.eg-ic{display:inline-block;width:16px;height:16px;background:center/contain no-repeat;vertical-align:-3px;margin-right:3px}
+#tabEgg{background:url(assets/ui/egg/btn_egg.webp) center/100% no-repeat!important;border-radius:50%!important;box-shadow:0 3px 8px rgba(0,0,0,.7)!important}
+#tabEgg::before{display:none}
+#tabEgg::after{content:attr(aria-label);position:absolute;left:50%;bottom:2px;transform:translateX(-50%);white-space:nowrap;font:900 8px/1 var(--display);letter-spacing:.04em;color:#ffe9b0;padding:2px 4px;border-radius:99px;background:rgba(6,4,16,.8);text-shadow:0 1px 2px #000;text-transform:uppercase}`; document.head.appendChild(st) })();
+document.getElementById('tabEgg').onclick=()=>{ sfxClick(); openEgg() };
+egDot();
+
+const EA_ASSETS=["assets/fx_meteor.webp","assets/fx_fboom.webp","assets/ui/set/set_1.webp","assets/ui/set/set_2.webp","assets/ui/set/set_3.webp","assets/ui/set/set_4.webp","assets/ui/set/set_5.webp","assets/ui/set/set_6.webp","assets/ui/set/set_7.webp","assets/ui/drg/tier_1.webp","assets/ui/drg/tier_2.webp","assets/ui/drg/tier_3.webp","assets/ui/drg/tier_4.webp","assets/ui/drg/tier_5.webp","assets/ui/drg/wyrm.webp","assets/ui/egg/btn_egg.webp","assets/ui/rk/rk_bg.webp","assets/ui/rk/btn_rank.webp","assets/ui/rk/md1.webp","assets/ui/rk/md2.webp","assets/ui/rk/md3.webp","assets/ui/ui199/lock.webp","assets/ui/ui199/check.webp","assets/ui/ui199/bolt.webp","assets/ui/ui199/eqb.webp","assets/ui/ui199/close.webp","assets/ui/ui199/ring.webp","assets/ui/ui199/row.webp","assets/ui/ui199/box.webp","assets/ui/ui199/bar.webp","assets/ui/ui199/fill.webp","assets/ui/ui199/socket.webp","assets/ui/ui199/tab_dark.webp","assets/ui/ui199/tab_gold.webp","assets/ui/ui198/ui_frame.webp","assets/ui/ui198/btn_gold.webp","assets/ui/ui198/btn_dark.webp","assets/ui/ui198/btn_red.webp","assets/ui/cg/cg_bg.webp","assets/ui/dg_bg4.webp","assets/ui/cp_bg.webp","assets/ui/cp_stamp.webp","assets/ui/st_on.webp","assets/ui/st_knob.webp","assets/ui/st_sel.webp","assets/ui/st_bar.webp","assets/ui/st_bg.webp","assets/ui/rank/rk1.webp","assets/ui/rank/rk2.webp","assets/ui/rank/rk3.webp","assets/ui/rank/rk4.webp","assets/ui/rank/rk5.webp","assets/ui/rank/rk6.webp","assets/ui/rank/rk7.webp","assets/ui/rank/rk8.webp","assets/ui/rank/rk9.webp","assets/ui/rank/rk10.webp","assets/ui/rank/rk11.webp","assets/ui/rank/rk12.webp","assets/ui/rank/rk13.webp","assets/ui/rank/rk14.webp","assets/ui/rank/rk15.webp","assets/ui/pf_bg2.webp","assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp", "assets/mon_wolf.webp", "assets/mon_igolem.webp", "assets/mon_queen.webp","assets/mon_lgolem.webp","assets/mon_lizard.webp","assets/mon_stalker.webp","assets/mon_maw.webp","assets/mon_geode.webp","assets/mon_demon.webp","assets/mon_pirate.webp","assets/mon_coral.webp","assets/mon_levi.webp","assets/mon_sover.webp","assets/mon_prowler.webp"];
 /* v0.182 (cercetarea despre animații, 2 dec): foile monștrilor ocupă ~600 MB decodate (3840 px lățime fiecare).
    La pornire decodăm doar monștrii capitolului curent + ai capitolului 1; restul se încarcă după intrare, pe rând, fără decodare.
    La fiecare luptă nouă, capitolul curent și următorul sunt decodați dinainte și ținuți în memorie (EA_PIN), ca monstrul nou să apară fără sacadare. */

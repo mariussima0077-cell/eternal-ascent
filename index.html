@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.253.0';
+window.EA_VER='0.254.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.253.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5831,11 +5832,14 @@ const PITY_N=10;
 /* v0.250 (Marius, 3 dec: „prea multe seturi – doar unul, fiecare cu mai multă putere”): UN SINGUR SET, ASCENDANT.
    Fiecare piesă are puterea capitolului din care a căzut (it.ch). Bonusul de 2 / 4 piese se ia după piesa cea mai slabă
    dintre cele mai bune 2 / 4 (2× cap. 3 + 2× cap. 7 → bonusul de 4 = nivel cap. 3). Gauntlet dă același set, cu capitolul lui.
-   2 piese: ATK % + HP % (după a 2-a cea mai bună piesă). 4 piese: încă o dată ATK % + HP % (după a 4-a piesă) + SOUL ECHO (al 5-lea atac de bază = ecou, crește cu capitolul). */
+   v0.254 (Marius: „set la fiecare capitol, nu sărite; glow când punem piese; de la prima piesă până la final”): FIECARE piesă purtată (1-8) dă ATK % + HP %
+   după capitolul ei (setP); 4 piese = SOUL ECHO (al 5-lea atac), 8 piese = SOUL ECHO la fiecare al 3-lea atac. Piesele purtate strălucesc (mai tare cu cât sunt mai multe). */
 const GSET=[{n:'Ascendant',c:'#c08bff',fx:'SOUL ECHO'}];
 const SET_P={boss:.35,mini:.20};
 const setImg=k=>`assets/ui/set/set_asc.webp`;
-const setV=t=>.04+.005*(Math.max(1,t)-1);          // 2 piese: ATK % și HP % (cap. 1 = 4 %, cap. 9 = 8 %, cap. 50 = 28,5 %)
+const setV=t=>.04+.005*(Math.max(1,t)-1);          // 2 piese din același capitol (cap. 1 = 4 %, cap. 9 = 8 %, cap. 50 = 28,5 %)
+const setP=t=>setV(t)/2;                            // v0.254: o piesă (cap. 1 = 2 %, cap. 9 = 4 %, cap. 50 = 14,25 %)
+const SET_MAX=8;
 const setEchoK=t=>1+.05*Math.max(1,t);              // SOUL ECHO: % din ATK (cap. 1 = 105 %, cap. 9 = 145 %, cap. 50 = 350 %)
 function setOfCh(ch){ return chapterOf(ch)?0:-1 }
 function setRoll(it,t,ch){ if(DG||!t||it.r<1||it.r===LTD) return it; const p=SET_P[t.rank]; if(!p||Math.random()>=p) return it;
@@ -5844,28 +5848,31 @@ function setTiers(eq){ const E=eq||(typeof P_!=='undefined'&&P_.eq), L=[]; if(E)
 function setCounts(eq){ return [setTiers(eq).length] }
 function setOn(k,n=4){ return !k&&setCounts()[0]>=n }
 function setLvT(n,L){ L=L||setTiers(); return L.length>=n?L[n-1]:0 }   // piesa cea mai slabă dintre cele mai bune n
-function setStats(){ const L=setTiers(), o={}; let v=0; if(L.length>=2) v+=setV(L[1]); if(L.length>=4) v+=setV(L[3]); if(v){ o.atkPct=v; o.hpPct=v } return o }   // 4 piese = bonusul de 2 (cele mai bune 2) + încă unul (după a 4-a piesă)
+function setStats(){ const L=setTiers().slice(0,SET_MAX), o={}; const v=L.reduce((a,t)=>a+setP(t),0); if(v){ o.atkPct=v; o.hpPct=v } return o }   // v0.254: fiecare piesă își dă bonusul (capitolul ei)
 const SET_TXT={atkPct:'ATK',hpPct:'HP'};
 const setPc=v=>(Math.round(v*1000)/10)+'%';
 function setBTxt(k,m=1,t){ const v=setV(t||1)*m; return `ATK <em>+${setPc(v)}</em>, HP <em>+${setPc(v)}</em>` }
-function setHtml(k,cnt,small){ const S=GSET[0], L=setTiers(), c=L.length, t2=setLvT(2,L)||Math.max(1,storyCh()), t4=setLvT(4,L)||Math.max(1,storyCh());
-  return `<div class="gs-row ${c>=2?'on2':''} ${c>=4?'on4':''}" style="--sc:${S.c}"><i class="gs-em" style="background-image:url(${setImg(0)})"></i>
-    <div class="gs-tx"><b>${S.n.toUpperCase()} SET <small>${Math.min(c,4)}/4</small></b>${small?'':`<span class="gs-src">Bosses & mini bosses of every chapter</span>`}
-    <span class="gs-b ${c>=2?'on':''}"><u>2</u> ${setBTxt(0,1,t2)} <i class="gs-t">Ch.${t2}</i></span><span class="gs-b ${c>=4?'on':''}"><u>4</u> another ${setBTxt(0,1,t4)} · <strong>${S.fx}</strong>: every <em>5th</em> attack echoes for <em>${Math.round(setEchoK(t4)*100)}%</em> ATK <i class="gs-t">Ch.${t4}</i></span></div></div>` }
+function setHtml(k,cnt,small){ const S=GSET[0], L=setTiers().slice(0,SET_MAX), c=L.length, st=setStats(), now=st.atkPct||0, t4=setLvT(4,L)||Math.max(1,storyCh()), t8=setLvT(8,L)||t4;
+  return `<div class="gs-row ${c>=1?'on2':''} ${c>=4?'on4':''}" style="--sc:${S.c}"><i class="gs-em" style="background-image:url(${setImg(0)})"></i>
+    <div class="gs-tx"><b>${S.n.toUpperCase()} SET <small>${c}/${SET_MAX}</small></b>${small?'':`<span class="gs-src">Bosses & mini bosses of every chapter</span>`}
+    <span class="gs-b ${c>=1?'on':''}"><u>1+</u> every piece: ATK & HP <em>+${setPc(setP(Math.max(1,storyCh())))}</em> (Ch.${Math.max(1,storyCh())} piece) · now <em>+${setPc(now)}</em></span>
+    <span class="gs-b ${c>=4?'on':''}"><u>4</u> <strong>${S.fx}</strong>: every <em>5th</em> attack echoes for <em>${Math.round(setEchoK(t4)*100)}%</em> ATK <i class="gs-t">Ch.${t4}</i></span>
+    <span class="gs-b ${c>=8?'on':''}"><u>8</u> <strong>${S.fx} II</strong>: every <em>3rd</em> attack echoes <i class="gs-t">Ch.${t8}</i></span></div></div>` }
 function setBtn(){ const c=setCounts()[0], b=document.getElementById('csSets'); if(!b) return;
   b.style.setProperty('--sc',c?GSET[0].c:'#c9a96a'); document.getElementById('csSetsI').style.backgroundImage=`url(${setImg(0)})`; b.classList.toggle('on',c>=2); b.classList.toggle('off',!c);
-  document.getElementById('csSetsN').textContent=c?Math.min(c,4)+'/4':'' }
+  document.getElementById('csSetsN').textContent=c?Math.min(c,SET_MAX)+'/'+SET_MAX:'' }
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#csSets')){ sfxClick(); openSets() } });
-function openSets(){ const L=setTiers(), row=t=>`<tr><td>Ch.${t}</td><td>+${setPc(setV(t))}</td><td>+${setPc(setV(t)*2)}</td><td>${Math.round(setEchoK(t)*100)}%</td></tr>`;
-  openPanel(`<div class="gs-p"><h2>ASCENDANT SET</h2><p class="gs-in">One set for the whole journey. Pieces drop from the <em>mini boss</em> and the <em>boss</em> of every chapter (Rare or better) and are as strong as their <em>chapter</em>. Pieces from different chapters work together, but each bonus follows your <em>weakest</em> piece.</p>
+function openSets(){ const L=setTiers(), me=Math.max(1,storyCh()), row=t=>`<tr class="${t===me?'me':''}"><td>Ch.${t}</td><td>+${setPc(setP(t))}</td><td>+${setPc(setP(t)*4)}</td><td>+${setPc(setP(t)*8)}</td><td>${Math.round(setEchoK(t)*100)}%</td></tr>`;
+  openPanel(`<div class="gs-p"><h2>ASCENDANT SET</h2><p class="gs-in">Every chapter has its own Ascendant pieces – they drop from the <em>mini boss</em> and the <em>boss</em> (Rare or better). <em>Every piece you wear</em> adds ATK and HP by its <em>chapter</em>, up to <em>8 pieces</em>. Older pieces still count, but give less.</p>
     ${setHtml(0,L.length)}
-    <div class="gs-pcs">${L.length?L.map((t,i)=>`<span class="${i<4?'on':''}">Ch.${t}</span>`).join(''):'<i>No set pieces equipped yet</i>'}</div>
-    <table class="gs-tb"><tr><th>Pieces from</th><th>2 pcs</th><th>4 pcs</th><th>Echo</th></tr>${[1,5,9,20,35,50].map(row).join('')}</table></div>`,'gsets') }
+    <div class="gs-pcs">${L.length?L.map((t,i)=>`<span class="${i<SET_MAX?'on':''}">Ch.${t}</span>`).join(''):'<i>No set pieces equipped yet</i>'}</div>
+    <div class="gs-tbw"><table class="gs-tb"><tr><th>Chapter</th><th>1 pc</th><th>4 pcs</th><th>8 pcs</th><th>Echo</th></tr>${Array.from({length:CH_MAX},(_,i)=>row(i+1)).join('')}</table></div></div>`,'gsets');
+  setTimeout(()=>{ const r=document.querySelector('.gs-tb tr.me'); r&&r.scrollIntoView({block:'center'}) },60) }
 /* animația când se activează 2 / 4 piese */
 let _setPrev=null;
-function setCheck(){ try{ achSetSeen(); achDot() }catch(e){} const c=setCounts()[0], lv=c>=4?4:c>=2?2:0; if(_setPrev==null){ _setPrev=lv; return } const p=_setPrev; _setPrev=lv; if(lv>p) setBanner(0,lv) }
+function setCheck(){ try{ achSetSeen(); achDot() }catch(e){} const c=Math.min(SET_MAX,setCounts()[0]); if(_setPrev==null){ _setPrev=c; return } const p=_setPrev; _setPrev=c; if(c>p) setBanner(0,c) }
 function setBanner(k,lv){ const S=GSET[0], el=document.createElement('div'); el.className='gs-ban'; el.style.setProperty('--sc',S.c);
-  el.innerHTML=`<i class="gs-ring"></i><i class="gs-em big" style="background-image:url(${setImg(0)})"></i>${Array.from({length:10},(_,i)=>`<i class="gs-sp" style="--a:${i*36}deg;--d:${(i%3)*60}ms"></i>`).join('')}<b>${S.n.toUpperCase()} SET</b><span>${lv} PIECES · ${lv>=4?S.fx:'BONUS'} ACTIVATED!</span>`;
+  el.innerHTML=`<i class="gs-ring"></i><i class="gs-em big" style="background-image:url(${setImg(0)})"></i>${Array.from({length:10},(_,i)=>`<i class="gs-sp" style="--a:${i*36}deg;--d:${(i%3)*60}ms"></i>`).join('')}<b>${S.n.toUpperCase()} SET</b><span>${lv}/${SET_MAX} PIECES · ${lv>=8?S.fx+' II':lv>=4?S.fx:'ATK & HP +'+setPc(setStats().atkPct||0)}${lv===4||lv===8?' ACTIVATED!':''}</span>`;
   document.body.appendChild(el); try{ sfxShield() }catch(e){} setTimeout(()=>el.classList.add('out'),2100); setTimeout(()=>el.remove(),2600) }
 /* cârligele vechilor efecte (cele 7 seturi) rămân, dar nu mai fac nimic; doar SOUL ECHO */
 function setDmgIn(t,dmg){ return dmg }
@@ -5874,7 +5881,7 @@ function setWard(){ return false }
 function setHurt(dmg){ return dmg }
 function setCrit(){}
 const setBurnMul=()=>1;
-function setEcho(t){ if(!setOn(0)||!t||t.dead) return; C.echo=(C.echo|0)+1; if(C.echo%5) return; const h=C.hero, k=setEchoK(setLvT(4));
+function setEcho(t){ if(!setOn(0)||!t||t.dead) return; C.echo=(C.echo|0)+1; if(C.echo%(setCounts()[0]>=SET_MAX?3:5)) return; const h=C.hero, k=setEchoK(setLvT(4));
   setTimeout(()=>{ if(t.dead||C.state!=='fight') return; const crit=Math.random()<h.crit; hitEnemy(t,Math.round(h.atk*k*(crit?h.critDmg:1)*rnd(.95,1.05)),crit,false);
     popup('SOUL ECHO!','setecho',t.x+elW(t)/2,topOf(t.el)-28); sparks(t.x+elW(t)*.4,t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45,12,GSET[0].c) },170) }
 const setDrgMul=()=>1, setUltGain=()=>1;
@@ -5891,7 +5898,7 @@ const setDrgMul=()=>1, setUltGain=()=>1;
 .gs-tx{display:flex;flex-direction:column;gap:3px;min-width:0}.gs-tx b{font:900 13px/1 var(--display);color:var(--sc);letter-spacing:.04em}.gs-tx b small{color:#e8d8b8;margin-left:6px}
 .gs-src{font:600 10px/1 var(--body,serif);color:#a89878}
 .gs-b{font:600 11px/1.35 var(--body,serif);color:#8f8270}.gs-b.on{color:#f3e6c8}.gs-b u{display:inline-block;width:15px;height:15px;border-radius:50%;text-align:center;text-decoration:none;font:900 10px/15px var(--display);background:#3a2a18;color:#c9a96a;margin-right:4px}
-.gs-b.on u{background:var(--sc);color:#120a04}.gs-t{font-style:normal;font:900 9px/1 var(--display);color:#120a04;background:#c9a96a;border-radius:6px;padding:2px 5px;margin-left:4px}.gs-pcs{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:4px 0 10px}.gs-pcs span{font:900 10px/1 var(--display);padding:4px 7px;border-radius:8px;background:rgba(0,0,0,.45);color:#8f8270;border:1px solid #4a3a28}.gs-pcs span.on{color:#fff;border-color:var(--sc,#c08bff);box-shadow:0 0 8px -2px #c08bff}.gs-pcs i{font:600 11px var(--body,serif);color:#a89878}.gs-tb{width:100%;border-collapse:collapse;font:700 11px/1.5 var(--body,serif);color:#e8d8b8;text-align:center}.gs-tb th{font:900 10px var(--display);color:#ffd36a;border-bottom:1px solid #4a3a28}.gs-tb td{border-bottom:1px solid rgba(255,255,255,.05)}.gs-b strong{color:var(--sc)}
+.gs-b.on u{background:var(--sc);color:#120a04}.gs-t{font-style:normal;font:900 9px/1 var(--display);color:#120a04;background:#c9a96a;border-radius:6px;padding:2px 5px;margin-left:4px}.slot3.setg::before{content:'';position:absolute;inset:-6%;border-radius:22%;z-index:0;pointer-events:none;background:radial-gradient(circle,rgba(192,139,255,calc(.4 + .5*var(--sgn,0))) 30%,rgba(150,80,255,0) 72%);animation:setGl 2s ease-in-out infinite}.slot3.setg .iset{filter:drop-shadow(0 0 4px #c08bff)}@keyframes setGl{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}.gs-tbw{max-height:42vh;overflow:auto;border-radius:8px;background:rgba(0,0,0,.3)}.gs-tb tr.me td{color:#fff;background:rgba(192,139,255,.25);font-weight:900}.gs-tb th{position:sticky;top:0;background:#1a1222}.gs-pcs{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:4px 0 10px}.gs-pcs span{font:900 10px/1 var(--display);padding:4px 7px;border-radius:8px;background:rgba(0,0,0,.45);color:#8f8270;border:1px solid #4a3a28}.gs-pcs span.on{color:#fff;border-color:var(--sc,#c08bff);box-shadow:0 0 8px -2px #c08bff}.gs-pcs i{font:600 11px var(--body,serif);color:#a89878}.gs-tb{width:100%;border-collapse:collapse;font:700 11px/1.5 var(--body,serif);color:#e8d8b8;text-align:center}.gs-tb th{font:900 10px var(--display);color:#ffd36a;border-bottom:1px solid #4a3a28}.gs-tb td{border-bottom:1px solid rgba(255,255,255,.05)}.gs-b strong{color:var(--sc)}
 .is-set{margin:8px 0 0}
 .gs-ban{position:fixed;left:50%;top:30%;z-index:9999;transform:translate(-50%,-50%);width:260px;text-align:center;pointer-events:none;animation:gsIn .5s cubic-bezier(.2,1.5,.4,1) both}
 .gs-ban.out{animation:gsOut .45s ease-in forwards}
@@ -5982,7 +5989,8 @@ function renderSlots(){
     b.querySelector('.s3fr').className='s3fr uimg'+(it?' u-fr_'+frameOf(it.r):'');
     b.querySelector('.s3stars').innerHTML=it?'★'.repeat(frameOf(it.r)+1):'';
     { const fe=b.querySelector('.s3fg'), v=slotF(k), h=it?forgeBadge(v,_fgPop===k?'pop':''):''; if(fe.innerHTML!==h||_fgPop===k) fe.innerHTML=h; } if(_fgPop===k) _fgPop=null;
-    { let se=b.querySelector('.iset'); const on=it&&it.set!=null&&GSET[it.set]; if(on){ if(!se){ se=document.createElement('i'); se.className='iset'; b.appendChild(se) } se.style.backgroundImage=`url(${setImg(it.set)})` } else if(se) se.remove() }   // v0.244: emblema setului
+    { let se=b.querySelector('.iset'); const on=it&&it.set!=null&&GSET[it.set]; if(on){ if(!se){ se=document.createElement('i'); se.className='iset'; b.appendChild(se) } se.style.backgroundImage=`url(${setImg(it.set)})` } else if(se) se.remove();
+      b.classList.toggle('setg',!!on); b.style.setProperty('--sgn',Math.min(SET_MAX,setCounts()[0])/SET_MAX); }   // v0.254: piesele de set purtate strălucesc (mai tare cu mai multe piese)   // v0.244: emblema setului
     b.setAttribute('aria-label',it?`${n}: ${it.name}, ${RAR[it.r].n}`:`${n} slot, empty`);
     b.classList.toggle('better',P_.bag.some(x=>x.s===k&&deltaFor(x)>0)) });
 }

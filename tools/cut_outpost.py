@@ -84,7 +84,7 @@ def fx(src, dst):
             out.paste(Image.fromarray(np.dstack([rgb, alp]).clip(0, 255).astype(np.uint8), 'RGBA').resize((192, 256), Image.LANCZOS), (c * 192, r * 256))
     out.save(dst, quality=88, method=6); print(os.path.basename(dst), 'ok')
 
-what = sys.argv[1:] or ['base', 'icons', 'fx']
+what = sys.argv[1:] or ['icons', 'fx']   # 'base' (#OP1) scos: Marius nu a vrut baza
 if 'base' in what:
     fr = objcells(A('art/outpost/OP1_bases.png'), 3, 2, 5)
     im, fw, fh = strip(fr, 300); im.save(A('assets/op_base.webp'), quality=90, method=6); print('op_base', fw, fh, 'ar', round(fw / fh, 4))

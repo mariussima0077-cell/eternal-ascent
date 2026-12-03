@@ -1,5 +1,7 @@
 # OUTPOST – baza dronei + mini-tancul (preview, 3 dec 2026)
 
+> ⚠ Actualizare 3 dec: Marius a scos BAZA (#OP1 nefolosit, șters) – rămâne doar TANCUL (#OP2-#OP10).
+
 Marius (3 dec): „o mică bază în spatele eroului, de acolo iese drona în luptă, și un mini tanc care trage foarte tare și dă heal la erou cu o rază; baza se face upgrade, la fiecare upgrade tanc diferit și skills mai bune și diferite, cu lasere etc.” → „ai acces la Google și ChatGPT să faci animații fluide”.
 Decizii (propuse de Claude, „cum propui tu”): resursă nouă **Iron Cores**, deblocare la **Drone Lv.20**, **5 forme** (tier). Lucrul pe ramura **`preview-outpost`**, NU pe live până nu vede Marius.
 

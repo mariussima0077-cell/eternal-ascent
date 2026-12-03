@@ -3484,6 +3484,21 @@ button.ex-slot{cursor:pointer}
 @keyframes evMiniT{0%{opacity:0;transform:translateY(12px) scale(.5)}18%{opacity:1;transform:translateY(0) scale(1.18)}30%{transform:scale(1)}75%{opacity:1;transform:translateY(-14px)}100%{opacity:0;transform:translateY(-38px)}}
 .evpop{animation:evPop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes evPop{0%{scale:1}35%{scale:1.1}100%{scale:1}}
+/* v0.244: ANIMAȚII DE INTERFAȚĂ (Marius: „la fiecare click pe butoane ceva animații, când deschidem pagini noi”)
+   – fiecare buton se apasă (scale .94) + un inel auriu cu scântei unde atingi (tapFx);
+   – fiecare pagină / fereastră nouă intră cu fade + zoom (pgIn, prin MutationObserver pe [hidden]). */
+button:active,.hit3:active,[role=button]:active{scale:.94}
+.tapfx{position:fixed;z-index:2200;width:0;height:0;pointer-events:none}
+.tapfx b{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:2px solid #ffd77a;box-shadow:0 0 10px rgba(255,200,90,.8),inset 0 0 6px rgba(255,200,90,.6);animation:tapR .42s ease-out forwards}
+.tapfx u{position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.75),rgba(255,190,80,0) 70%);animation:tapG .3s ease-out forwards}
+.tapfx i{position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:#fff3c4;box-shadow:0 0 6px #ffb84a;animation:evSp .45s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes tapR{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes tapG{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.2)}}
+.pgpre{opacity:0}
+.pgfade{animation:pgFade .22s ease-out}
+.pgpop{animation:pgPop .34s cubic-bezier(.2,1.25,.4,1)}
+@keyframes pgFade{from{opacity:0}}
+@keyframes pgPop{0%{opacity:0;scale:.9}60%{opacity:1}100%{opacity:1;scale:1}}
 </style>
 
 <div class="loader" id="loader" role="progressbar" aria-label="Loading game files" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -9801,6 +9816,18 @@ function evoMini(el,txt,c){ if(typeof el==='string') el=document.querySelector(e
   m.innerHTML=`<u></u><b></b><b class="b2"></b>${EVO_SPM}${txt?`<em>${txt}</em>`:''}`; document.body.appendChild(m); setTimeout(()=>m.remove(),1500);
   const pe=el.classList.contains('ibox')?el:el.querySelector('.petsprite,.dsprite,.drg-img');   // pop pe poză (containerul are deja animații / filtre proprii)
   if(pe){ pe.classList.remove('evpop'); void pe.offsetWidth; pe.classList.add('evpop'); pe.addEventListener('animationend',()=>pe.classList.remove('evpop'),{once:true}) } sfxEvoMini() }
+/* v0.244: ANIMAȚII DE INTERFAȚĂ – inel la fiecare atingere pe buton + pagini / ferestre care intră cu zoom */
+const TAP_SP=Array.from({length:6},(_,i)=>{ const a=i/6*Math.PI*2+.5; return `<i style="--dx:${(Math.cos(a)*30).toFixed(0)}px;--dy:${(Math.sin(a)*30).toFixed(0)}px"></i>` }).join('');
+addEventListener('pointerdown',e=>{ const t=e.target&&e.target.closest&&e.target.closest('button,.hit3,[role=button]'); if(!t||t.disabled||e.clientX==null) return;
+  const m=document.createElement('div'); m.className='tapfx'; m.style.left=e.clientX+'px'; m.style.top=e.clientY+'px'; m.innerHTML='<u></u><b></b>'+TAP_SP; document.body.appendChild(m); setTimeout(()=>m.remove(),480) },{capture:true,passive:true});
+function pgIn(el){ if(!el) return; const box=el.id==='panelWrap'?document.getElementById('panel'):el.firstElementChild;
+  const pw=el.id==='panelWrap', L=[[pw?el:null,'pgfade'],[box,'pgpop']].filter(z=>z[0]);   // paginile mari: fundalul rămâne (fără ecran negru), doar conținutul sare
+  L.forEach(([x,c])=>{ x.classList.remove(c); if(c==='pgpop') x.classList.add('pgpre') });
+  // pornește după ce pagina e desenată (pozele mari se decodează întâi – altfel animația se termina înainte să se vadă)
+  let go=0; const run=()=>{ if(go) return; go=1; L.forEach(([x,c])=>{ x.classList.remove('pgpre'); void x.offsetWidth; x.classList.add(c); x.addEventListener('animationend',ev=>{ if(ev.target===x) x.classList.remove(c) },{once:true}) }) };
+  requestAnimationFrame(()=>requestAnimationFrame(run)); setTimeout(run,700) }
+new MutationObserver(L=>{ for(const r of L){ const el=r.target; if(r.oldValue===null||el.hidden) continue;   // era ascuns → acum se vede
+    if(el.id==='panelWrap'||/screen$/.test(el.id||'')) pgIn(el) } }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
 function evoLvTxt(k,lv){ return k>1?`LV.${lv} <small>+${k}</small>`:`LV.${lv}` }
 
 </script>

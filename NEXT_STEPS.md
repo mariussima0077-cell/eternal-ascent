@@ -1,3 +1,7 @@
+## v0.238.0 (3 dec 2026) – AUTO SALVAGE reparat + FORGE mai scump (Discord, Sisyphus)
+- „Auto salvage isn't working”: topea doar itemele NOI la cădere; itemele deja din bag și cele vechi scoase de AUTO EQUIP rămâneau. Acum `asgSweep()`: la pornirea AUTO SALVAGE (topește imediat bag-ul, cu toast), după fiecare AUTO EQUIP, după AFK și în Spire. Nu atinge LOCK și ▲.
+- „Forge too cheap atm, not as before”: `forgeRefLv` 1+0,8n → 5+n. Gold pe nivel: +20 ≈ 3k · +40 ≈ 31k · +50 ≈ 91k · +60 ≈ 260k · +80 ≈ 2,1M · +99 ≈ 14M (înainte de v0.232 depindea de nivelul eroului: +40 la Lv.78 ≈ 600k).
+- Testat pe 360 px, 0 erori. 🖼 Lipsește încă fundalul Companion Trial (#M11).
 ## v0.237.0 (3 dec 2026) – BOSS RUSH fără sacadare între stage-uri (Marius)
 - Cauza: foile monștrilor din dungeons (3840 px, ~1 MB fiecare) nu erau decodate dinainte (`eaWarm` ține doar capitolele din story) → la fiecare stage nou (alt boss) telefonul decoda poza în mijlocul luptei.
 - Acum: `dgWarm(kind)` la intrare decodează toate foile dungeon-ului (Rush: 3 boși + 3 minioni; Spire: goblin, crawler, sentinel, warden, archon; Resource: golem) și le ține în `EA_DG` cât durează run-ul; `dgUnwarm()` le eliberează la `dgEnd`.

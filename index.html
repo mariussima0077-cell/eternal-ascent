@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.237.0';
+window.EA_VER='0.238.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.237.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5606,7 +5607,7 @@ function slotF(s){ return (P_.sf&&P_.sf[s])|0 }
 function forgeCap(){ return Math.min(FORGE_MAX,10*storyCh()) }
 /* v0.232 (Marius: „forge +5 costa ~40k, după cap. 6 a sărit la 150k pe nivel”): prețul NU mai urmează nivelul eroului (care sare la fiecare level up),
    ci doar nivelul FORGE al slotului: ca un level up la Lv. 1 + 0,8 × n (n = +-ul slotului). +5 ≈ 0,3k · +20 ≈ 1,5k · +40 ≈ 10k · +60 ≈ 65k · +100 ≈ 1,8M. */
-const forgeRefLv=n=>1+Math.round(.8*n);
+const forgeRefLv=n=>5+n;   // v0.238 (Discord, Sisyphus: „too cheap atm, not as before”): era 1+0,8n → acum 5+n (≈ ×3 la +40, ×4 la +60)
 function forgeCost(s){ const n=slotF(s); return {gold:rnd2(goldCost(forgeRefLv(n))*(.25+.025*n)),fd:4+2*n} }
 function forgeUp(s){ const c=forgeCost(s); if(slotF(s)>=forgeCap()||P_.gold<c.gold||(P_.fd|0)<c.fd) return false; P_.gold-=c.gold; P_.fd=(P_.fd|0)-c.fd; P_.sf=P_.sf||{}; P_.sf[s]=slotF(s)+1; _gt=null; saveP(); renderTop(true); renderPowerChip(); if(C.hero) refreshHeroStats(); return true }
 /* v0.200 (Marius: „ca la Torque Empire, cu tot cu bonus”): la fiecare +5 pe slot se deblochează un BONUS – +5,+15,+25… = Bonus stats +4 %, +10,+20,+30… = Main stat +5 % (20 bonusuri până la +100). */
@@ -5649,6 +5650,13 @@ const PITY_N=10;
 /* v0.232 (Discord, Sisyphus: „inventory fills up fast… auto salvage or grade selection”): AUTO SALVAGE în BAG – OFF / NORMAL / ≤ RARE / ≤ EPIC / ≤ LEGENDARY.
    Itemele noi de gradul ales sau mai mic se topesc imediat în gold + Forge Dust, DOAR dacă nu sunt mai bune (▲) decât ce porți. P_.asg (−1 = OFF). */
 const ASG_N=['OFF','NORMAL','≤ RARE','≤ EPIC','≤ LEGENDARY'];
+/* v0.238 (Discord, Sisyphus: „auto salvage isn't working”): nu topea și itemele DEJA din bag și nici cele vechi scoase de AUTO EQUIP
+   (când itemul nou e mai bun, cel vechi intra în bag). asgSweep() topește tot ce e în bag de gradul ales sau mai mic, fără LOCK și fără ▲. */
+function asgSweep(quiet){ const a=P_.asg??-1; if(a<0||!(P_.bag||[]).length) return {n:0,g:0};
+  const L=P_.bag.filter(it=>it.r<=a&&it.r<LTD&&!it.lock&&!(deltaFor(it)>0)); if(!L.length) return {n:0,g:0};
+  let g=0, fd=0; L.forEach(it=>{ const v=salvageValue(it); g+=v.gold; fd+=v.fd }); const set=new Set(L);
+  P_.bag=P_.bag.filter(x=>!set.has(x)); P_.gold+=g; P_.fd=(P_.fd|0)+fd; saveP(); renderTop(true);
+  if(!quiet) toast(`Auto salvage: ${L.length} item${L.length>1?'s':''} → +${fmt(g)} gold · +${fmt(fd)} Forge Dust`); return {n:L.length,g,fd} }
 function asgOn(it){ const a=P_.asg??-1; return a>=0&&it.r<=a&&it.r<LTD&&!(deltaFor(it)>0) }
 function gearIn(it,x,y){
   if(asgOn(it)){ const g=salvageValue(it); P_.gold+=g.gold; P_.fd=(P_.fd|0)+g.fd; if(x!=null) popup(`${RAR[it.r].n} → +${fmt(g.gold)} gold`,'stone',x,y); return false }
@@ -5661,6 +5669,7 @@ function gearIn(it,x,y){
   if(x!=null){ const note=it.r>=R_LEG||(up&&it.r>=2);
     if(note) dropNote(it); else if(up) popup(eqd?'EQUIPPED ▲':'▲ BETTER','drop r'+it.r,x,y);
     if(!note&&up&&it.r>=1) sfxShield() }
+  if(eqd) asgSweep(true);   // v0.238: și itemul vechi scos de AUTO EQUIP
   return true }
 /* v0.159: itemele din BAG mai slabe decât ce porți pe același slot (după puterea itemului) → gold */
 /* v0.213 (Discord, Sisyphus: „auto salvage lasă iteme”): „vechi” = cu el puterea eroului NU crește (aceeași regulă ca AUTO EQUIP și ▲),
@@ -6317,7 +6326,7 @@ function afkGrant(sec){ sec=Math.max(0,Math.min(window.__v61?afkMax():AFK_MAX,se
   for(let i=0;i<n;i++){ const it=rollItem(pick(SLOTS),rollRar('item'),p.ch);
     if(asgOn(it)){ const g=salvageValue(it); salv.gold+=g.gold; P_.fd=(P_.fd|0)+g.fd; continue }   // v0.232: AUTO SALVAGE și la AFK
     if((P_.bag||[]).length>=BAG_MAX){   /* v0.128: fără auto-salvage; doar când BAG e plin itemul nou devine gold */ const g=salvageValue(it); salv.es+=g.es; salv.gold+=g.gold } else { P_.bag.push(it); items.push(it) } }
-  P_.xp+=xp; P_.gold+=gold+salv.gold; P_.es=(P_.es||0)+salv.es; return {sec,xp,gold,items,salv,p} }
+  P_.xp+=xp; P_.gold+=gold+salv.gold; P_.es=(P_.es||0)+salv.es; { const sw=asgSweep(true); salv.gold+=sw.g||0 } return {sec,xp,gold,items:items.filter(it=>P_.bag.includes(it)),salv,p} }
 const afkIt=L=>L.map(it=>`<button class="pick" data-sw="${it.id}" aria-label="${it.name}">${iconHtml(it)}${isEquipped(it)?'<em class="up">E</em>':deltaFor(it)>0?'<em class="up">▲</em>':''}</button>`).join('');
 const afkTxt=sec=>{ const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60); return (h?h+'h ':'')+m+'m' };
 function afkCheck(){ if(gameEl.hidden) return; const now=Date.now(), last=+P_.afkT||0;
@@ -6798,7 +6807,7 @@ function renderBag(){
   q('bgAuto').onclick=()=>{ sfxClick(); autoEquip(); renderBag() };
   q('bgClose').onclick=close; q('bgX').onclick=close;
   q('bgOdds').onclick=()=>{ sfxClick(); openOdds() };
-  q('bgAsg').onclick=()=>{ sfxClick(); const a=(P_.asg??-1)+1; P_.asg=a>3?-1:a; saveP(); renderBag();
+  q('bgAsg').onclick=()=>{ sfxClick(); const a=(P_.asg??-1)+1; P_.asg=a>3?-1:a; saveP(); const sw=asgSweep(); renderBag(); if(sw.n) return;
     if(P_.asg>=0) toast(`New ${['Normal','Normal and Rare','Epic and lower','Legendary and lower'][P_.asg]} items that are not better (▲) are salvaged at once`) };
   q('bgAeq').onclick=()=>{ sfxClick(); P_.aeq=P_.aeq===false; saveP(); if(P_.aeq) autoEquip(); renderBag() };
   { let arm=false; q('bgSell').onclick=()=>{ sfxClick(); const n=weakItems().length; if(!n){ toast('No old items: everything in the bag is better than what you wear'); return }
@@ -7223,6 +7232,7 @@ function dgCleared(){ const d=DG, ch=storyCh(); if(d.sp){ dgEnd(true); return }
       if(f%10===0) addRes(resGift(BOX_K,fc),d.earn);
       if(f%50===0){ P_.bag.push(rollItem(pick(SLOTS),rollRar('itemL'),fc)); d.items=(d.items||0)+1 }
       if(f%100===0){ P_.bag.push(rollItem(pick(SLOTS),rollRar('itemX'),fc)); d.items=(d.items||0)+1 }
+      if(f%50===0) asgSweep(true);
       floorBanner(f) }
     d.floor++; saveP(); renderTop(true);
     if(f>=SPIRE_MAX){ toast('THE ETERNAL SPIRE IS CONQUERED!'); setTimeout(()=>{ if(DG===d) dgEnd(true) },900) } return }

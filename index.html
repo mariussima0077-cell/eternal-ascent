@@ -184,6 +184,38 @@
   font:900 2.55cqw/1 var(--display);letter-spacing:.06em;color:#ffe7a8;text-shadow:0 1px 0 #000,0 0 .8cqw rgba(0,0,0,.9);
   background:linear-gradient(180deg,#3a1d10,#1a0b06);border:.3cqw solid #c99a45;border-radius:1.6cqw;box-shadow:0 0 0 .25cqw rgba(0,0,0,.6),inset 0 .3cqw .6cqw rgba(255,200,120,.18)}
 .hp-sk>.sk-lb.off{color:#b7a690;border-color:#7a6440;filter:saturate(.5)}
+/* v0.259: AWAKENING */
+.hp-sk>button.awnb{background-color:#140a18!important;background-size:92% auto!important;background-position:50% 30%!important}
+.hp-sk>button.awnb.rdy::after{content:"!";position:absolute;right:16%;top:10%;width:3.6cqw;height:3.6cqw;border-radius:50%;background:#e2262a;color:#fff;font:900 2.6cqw/3.6cqw var(--display);text-align:center;box-shadow:0 0 0 .3cqw #2a0a0a}
+.awn-p .awn-stars{display:flex;justify-content:center;gap:6px;margin:2px 0 6px}.awn-st{font:900 26px/1 var(--display);font-style:normal;color:#4a3a52;text-shadow:0 1px 0 #000}
+.awn-st.on{color:#ffd36a;text-shadow:0 0 8px rgba(255,190,70,.8),0 1px 0 #000;animation:awnSt 2.4s ease-in-out infinite}.awn-st.on:nth-child(2){animation-delay:.2s}.awn-st.on:nth-child(3){animation-delay:.4s}.awn-st.on:nth-child(4){animation-delay:.6s}.awn-st.on:nth-child(5){animation-delay:.8s}
+@keyframes awnSt{50%{scale:1.14}}
+.awn-p{min-width:0;max-width:100%;overflow-wrap:anywhere}.awn-p *{box-sizing:border-box;min-width:0}
+.awn-show{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:4px auto 2px;padding:10px 8px 6px;width:100%;max-width:320px;border-radius:14px;
+  background:radial-gradient(ellipse 60% 55% at 50% 70%,color-mix(in srgb,var(--ac) 30%,transparent),transparent 72%),#0d0716;box-shadow:inset 0 0 0 2px #d9a94a,inset 0 0 30px rgba(0,0,0,.6)}
+.awn-hero{display:grid;justify-items:center;gap:2px}.awn-hero img{height:min(36vw,150px);width:auto;display:block}.awn-hero.now img{height:min(30vw,124px)}
+.awn-hero small{font:900 11px/1 var(--display);letter-spacing:.08em;color:#ffd36a}.awn-hero.nx img{animation:awnNx 2.6s ease-in-out infinite}@keyframes awnNx{50%{translate:0 -4px}}
+.awn-arr{font:900 24px/1 var(--display);color:#ffd36a;margin-bottom:40px;animation:awnAr 1.2s ease-in-out infinite}@keyframes awnAr{50%{translate:4px 0}}
+.awn-nh b{display:block;font:900 16px/1.1 var(--display);color:#ffd36a}.awn-nh span{display:block;font:600 11.5px/1.35 var(--body,serif);color:#e8d8b8;margin:3px 0 8px}.awn-nh em{color:#ffd36a;font-style:normal}
+.awn-qs{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;text-align:left}
+.awn-q{position:relative;display:grid;grid-template-columns:20px 1fr auto;gap:6px;align-items:center;padding:6px 8px 9px;border-radius:8px;background:rgba(0,0,0,.35);overflow:hidden}
+.awn-q b{width:18px;height:18px;border-radius:50%;border:1.5px solid #8a7050;display:grid;place-items:center;font:900 12px/1 var(--display);color:#1a0d00}
+.awn-q.ok b{background:#8ff09a;border-color:#c8ffd0}.awn-q span{font:600 12px/1.25 var(--body,serif);color:#e8d8b8}.awn-q span em{color:#ffd36a;font-style:normal}
+.awn-q small{font:900 11px/1 var(--display);color:#c9b998}.awn-q.ok small{color:#8ff09a}
+.awn-q i{position:absolute;left:8px;right:8px;bottom:3px;height:3px;border-radius:2px;background:rgba(255,255,255,.08)}
+.awn-q i::after{content:"";position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,#c9752a,#ffd36a);transform-origin:0 50%;transform:scaleX(var(--p))}
+.awn-q.ok i::after{background:linear-gradient(90deg,#3aa24a,#8ff09a)}
+.awn-next .cg-b{width:100%;max-width:260px;min-height:46px;font-size:15px;margin:0 auto}.awn-max{font-size:15px!important}
+.dp-r i[style*="awn/hero_s"]{background-size:auto 100%!important;filter:none!important}.awn-p .dp-r:not(.on):not(.nx) i{opacity:.45}
+.evfx-pic img.awn-evo{height:100%;width:auto;display:block;margin:0 auto}
+/* aura eroului în luptă (fără filter – gradient + scântei) */
+.knight.awn1 .awkaura,.knight.awn2 .awkaura,.knight.awn3 .awkaura,.knight.awn4 .awkaura,.knight.awn5 .awkaura{display:block}
+.knight.awn1 .awkaura{--awc:rgba(255,70,40,.36)}.knight.awn2 .awkaura{--awc:rgba(255,50,110,.4)}.knight.awn3 .awkaura{--awc:rgba(255,130,40,.44);width:96%}
+.knight.awn4 .awkaura{--awc:rgba(255,170,50,.48);width:110%}.knight.awn5 .awkaura{--awc:rgba(255,226,120,.55);width:122%}
+.knight.awn5 .awkaura i{background:#fff0a0;box-shadow:0 0 6px #ffc040}
+/* sângerare / ardere / stun fără filter pe monstru (regulile luptei clare: își păstrează culorile) */
+.gob.bleeding .gimg,.gob.burning .gimg,.gob.gstun .gimg{filter:var(--charf)!important}
+.gob.bleeding .gbar{box-shadow:0 0 0 1px #d01830,0 0 6px rgba(220,20,50,.8)}.gob.burning .gbar{box-shadow:0 0 0 1px #ff8a20,0 0 6px rgba(255,120,30,.85)}
 .hp-sk>button.lockd{background:radial-gradient(circle at 50% 45%,#3b2a3a 0%,#1d1220 55%,#0c070d 100%)}
 .hp-sk>button.lockd .sk-lk{position:absolute;left:50%;top:44%;width:42%;height:42%;transform:translate(-50%,-50%);background:url(assets/ui/ui199/lock.webp) center/contain no-repeat;opacity:.85}
 .hp-sk>button.lockd.q .sk-lk{background:none;opacity:1;font:900 8cqw/1 var(--display);color:#c99a45;text-shadow:0 0 1.5cqw rgba(255,170,60,.45);display:grid;place-items:center}
@@ -261,7 +293,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.258.0';
+window.EA_VER='0.259.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -287,6 +319,7 @@ window.EA_VER='0.258.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -4731,7 +4764,7 @@ function shSave(h){ if(h.hp>0||C.shUsed||C.state!=='fight') return; h.hp=1; C.sh
   h.shield=Math.max(h.shield,h.shieldMax); shieldColor();
   popup('UNBREAKABLE!','block',heroX(),arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.05) }
 function skillShield(lv=P_.level,cls=P_.cls){ const gs=gearTotals().shield||0;
-  return {pct:Math.min(.75,.35+.001*(lv-1)+.01*(cls-1)+gs),cdMin:0,cdMax:0} }
+  return {pct:Math.min(.83,.35+.001*(lv-1)+.01*(cls-1)+gs+(typeof awnS==='function'&&awnS()>=4?.08:0)),cdMin:0,cdMax:0} }   // v0.259: AWAKENING IV +8%
 function heroStats(lv=P_.level,cls=P_.cls,gear=true){const k=1+.06*(lv-1), m=Math.pow(1.2,cls-1);
   const g=gear?rlAdd(cgAdd(gearTotals())):{}, ab=gear&&window.__arOK?arBonus():{}, sb=gear&&window.__v60?sysBonus():{}, v=x=>(g[x]||0)+(ab[x]||0)+(/^(atk|hp|def)Pct$/.test(x)?0:(sb[x]||0));   // v60: + divine weapons, guild (their ATK/HP/DEF % multiply, see below)   // v54: + artifacts, relics, resonance
   const st={maxHp:Math.round((220+v('hp'))*k*m*(1+v('hpPct'))),atk:Math.round((14+v('atk'))*k*m*(1+v('atkPct'))),
@@ -4739,6 +4772,7 @@ function heroStats(lv=P_.level,cls=P_.cls,gear=true){const k=1+.06*(lv-1), m=Mat
     crit:Math.min(.75,.10+.01*(cls-1)+v('crit')),critDmg:1.5+.002*(lv-1)+.08*(cls-1)+v('critDmg'),res:Math.min(.7,.02*(cls-1)+v('res')),dbl:Math.min(.4,.15+.001*(lv-1)+v('dbl')),tpl:Math.min(.2,.05+.0005*(lv-1)+v('tpl')),dblDmg:v('dblDmg'),tplDmg:v('tplDmg'),normDmg:v('normDmg')};   /* v0.65: Double / Triple Attack chance + Normal ATK DMG, Double / Triple Combo DMG */
   if(gear&&window.__v60){ st.maxHp=Math.round(st.maxHp*(1+(sb.hpPct||0))); st.atk=Math.round(st.atk*(1+(sb.atkPct||0))); st.def=Math.round(st.def*(1+(sb.defPct||0))) }   // v60: a separate multiplier, like the pet bond
   if(gear){ const pb=away('pet')?0:petBond(); st.maxHp=Math.round(st.maxHp*(1+pb)); st.atk=Math.round(st.atk*(1+pb)) }
+  if(gear&&typeof awnMul==='function'){ const am=awnMul(); if(am!==1){ st.maxHp=Math.round(st.maxHp*am); st.atk=Math.round(st.atk*am); st.def=Math.round(st.def*am) } }   // v0.259: AWAKENING (stele)
   if(AWK){ const A=AWK[0];   /* v0.99: Awakening scos */ st.maxHp=Math.round(st.maxHp*A.m); st.atk=Math.round(st.atk*A.m); st.def=Math.round(st.def*A.m); st.critDmg+=A.cd }   // v51 awakening
   if(gear){ const da=away('drone'), db=da?0:droneBond(), L=da?{crit:0,cd:0}:droneLens(); st.atk=Math.round(st.atk*(1+db)); st.crit=Math.min(.85,st.crit+L.crit); st.critDmg+=L.cd }   // v51 drone
   st.aspd=1.15*100/st.spd; return st}
@@ -4785,7 +4819,7 @@ function startBattle(ch,st,sp){
   C.state='fight'; play('idle'); petBattleReset(); droneReset(); if(window.__v60){ dwReset(); C.ft=0; C.dmgSum=0 } C.dr=0; C.ccImm=0; heroEl.classList.remove('dragonguard');
 }
 /* monștrii care au poze noi (ceilalți devin goblin / orc / boss până vin pozele) – adaugă aici tipul când e gata */
-const MON_OK={goblin:1,orc:1,boss:1,crawler:1,troll:1,bogking:1,dwarf:1,cking:1,golem:1,scorp:1,magma:1,phoenix:1,sentinel:1,warden:1,archon:1,wolf:1,igolem:1,queen:1,lgolem:1,demon:1,pirate:1,coral:1,levi:1,sover:1,prowler:1,lizard:1,stalker:1,maw:1,geode:1,skel:1,wraith:1,bknight:1,lich:1};
+const MON_OK={soul:1,goblin:1,orc:1,boss:1,crawler:1,troll:1,bogking:1,dwarf:1,cking:1,golem:1,scorp:1,magma:1,phoenix:1,sentinel:1,warden:1,archon:1,wolf:1,igolem:1,queen:1,lgolem:1,demon:1,pirate:1,coral:1,levi:1,sover:1,prowler:1,lizard:1,stalker:1,maw:1,geode:1,skel:1,wraith:1,bknight:1,lich:1};
 function spawnEnemy(d,i,x0,front){ const k=C.k;
     if(!MON_OK[d.type]){ const t=d.rank==='boss'?'boss':d.rank==='mini'?'orc':'goblin'; d={...d,type:t}; if(d.tag) d.tag=t==='boss'?'BLOODAXE WARLORD':t==='orc'?'ORC WARCHIEF':d.tag }   /* v0.129: monștrii vechi scoși – până vin cei noi, toate capitolele / dungeon-urile au goblin / orc / boss (capitolul 1) */
     const T=ENEMY[d.type], el=document.createElement('div'), bb=d.rank==='boss'||d.rank==='mini'; el.className='gob '+d.type+(bb?' bb':'');
@@ -4837,7 +4871,7 @@ function topOf(el){return arena.clientHeight-(el.offsetTop)}  // distance from b
 function heroHit(mul){ const t=alive()[0]; if(!t) return; const h=C.hero; mul=mul||1;
   if(C.blind>0 && Math.random()<.5){ popup('MISS','block',t.x+elW(t)/2,topOf(t.el)-10); return }
   const crit=Math.random()<h.crit+(C.bers>0?C.bsk.crit:0), dmg=Math.round(h.atk*(C.rage>0?1.3:1)*(crit?h.critDmg:1)*mul*rnd(.9,1.1));
-  chargeUlt(ULT.perHit); if(crit) C.hstop=Math.max(C.hstop||0,.085); hitEnemy(t,dmg,crit); if(crit) critProc(t); if(C.bers>0) bskLeech(dmg); if(crit) setCrit(t); setEcho(t) }   // v0.244: PHOENIX 4, RESONANCE 4
+  chargeUlt(ULT.perHit); if(crit) C.hstop=Math.max(C.hstop||0,.085); hitEnemy(t,dmg,crit); if(crit) critProc(t); awnProc(t); if(C.bers>0) bskLeech(dmg); if(crit) setCrit(t); setEcho(t) }   // v0.244: PHOENIX 4, RESONANCE 4
 function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
   dmg=setDmgIn(t,dmg,src);   // v0.244: WARLORD 4
   if((src==='pet'||src==='drone')&&window.__arOK){ dmg=Math.round(dmg*(1+compBonus()[src])) }
@@ -5009,7 +5043,7 @@ function silenceHero(sec){ if(ccBlocked()) return; C.silence=Math.max(C.silence|
 function blindHero(sec){ if(ccBlocked()) return; C.blind=Math.max(C.blind||0,sec*(1-(C.hero?C.hero.res:0))); heroEl.classList.add('blinded'); popup('BLINDED','enemy',heroX(),arena.clientHeight-heroEl.offsetTop+4) }
 function stunHero(sec){ if(ccBlocked()) return; sec*=1-(C.hero?C.hero.res:0); C.stun=Math.max(C.stun||0,sec); heroEl.classList.add('stunned'); document.getElementById('stun').hidden=false; play('idle') }
 function hurtHero(dmg,cls){ const h=C.hero; if(!h||C.state!=='fight') return; const hx=heroX(); chargeUlt(ULT.perHurt); if(setWard()) return; dmg=setHurt(dmg);   // v0.244: AMETHYST 4, FROSTBOUND 4
-  if(h.shield>0){ const a=Math.min(h.shield,dmg); h.shield-=a; dmg-=a; popup('-'+a,'block',hx-heroEl.offsetWidth*.32,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.78) }
+  if(h.shield>0){ const a=Math.min(h.shield,dmg); h.shield-=a; dmg-=a; if(awnS()>=4&&a>0){ const back=Math.max(1,Math.round(a*.25)); setTimeout(()=>{ if(!g.dead&&C.state==='fight') hitEnemy(g,back,false,false,'dot') },100) } popup('-'+a,'block',hx-heroEl.offsetWidth*.32,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.78) }
   if(dmg>0){ h.hp-=dmg; shSave(h); checkBerserk(); popup('-'+dmg,cls||'enemy',hx-heroEl.offsetWidth*.3,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.72);
     heroEl.classList.add('hurt'); setTimeout(()=>heroEl.classList.remove('hurt'),110); heroFlinch() }
   updateBars();
@@ -5019,7 +5053,7 @@ function goblinHit(g,heavy){ const h=C.hero; if(!h||C.state!=='fight') return; c
   dmg=Math.max(1,Math.round(dmg*BAL.dk*C.k/(BAL.dk*C.k+h.def*(C.melt>0?.5:1)))); if(setWard()) return; dmg=setHurt(dmg);   // v0.244: AMETHYST 4, FROSTBOUND 4   // v53: DEF vs the monster's strength (halved while melted)
   if(C.dwDr>0){ dmg=Math.max(1,Math.round(dmg*.7)); if(C.dwRf){ const back=Math.max(1,Math.round(dmg*C.dwRf)); setTimeout(()=>{ if(!g.dead&&C.state==='fight') hitEnemy(g,back,false,false,'dot') },110) } }   // v60 Aegis of Dawn
   if(C.dr>0){ const s=awS(); dmg=Math.max(1,Math.round(dmg*(1-s.dr))); if(s.rf){ const back=Math.max(1,Math.round(dmg*s.rf)); setTimeout(()=>{ if(!g.dead&&C.state==='fight') hitEnemy(g,back,false,false,'dot') },100) } }
-  if(h.shield>0){ const a=Math.min(h.shield,dmg); h.shield-=a; dmg-=a; popup('-'+a,'block',hx-heroEl.offsetWidth*.32,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.78); sfxBlock(); }
+  if(h.shield>0){ const a=Math.min(h.shield,dmg); h.shield-=a; dmg-=a; if(awnS()>=4&&a>0){ const back=Math.max(1,Math.round(a*.25)); setTimeout(()=>{ if(!g.dead&&C.state==='fight') hitEnemy(g,back,false,false,'dot') },100) } popup('-'+a,'block',hx-heroEl.offsetWidth*.32,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.78); sfxBlock(); }
   if(dmg>0){ h.hp-=dmg; shSave(h); checkBerserk(); popup('-'+dmg,'enemy',hx-heroEl.offsetWidth*.3,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.72);
     heroEl.classList.add('hurt'); setTimeout(()=>heroEl.classList.remove('hurt'),110); heroFlinch(); }
   { const bb=g.el&&g.el.classList.contains('bb'); C.hstop=Math.max(C.hstop||0,heavy===true?.1:bb?.06:.035); C.hk=Math.max(C.hk||0,heavy===true?16:bb?11:6) }   // v0.175.0: HIT-STOP (armele grele mai lung) + eroul împins puțin înapoi
@@ -5038,7 +5072,7 @@ function combatStep(dt){
   const h=C.hero; if(!h) return;
   if(C.run){ runStep(dt); return }
   if(DG&&DG.kind==='res') resStep(dt);
-  if(window.__v60){ if(DG&&DG.sp) sysStep(dt); dwStep(dt); if(!DG&&C.state==='fight'&&alive().some(onStage)) C.ft=(C.ft||0)+dt }
+  if(window.__v60){ if(DG&&DG.sp&&DG.kind!=='soul') sysStep(dt); dwStep(dt); if(!DG&&C.state==='fight'&&alive().some(onStage)) C.ft=(C.ft||0)+dt }
   // hero animation player
   if(C.anim && !(C.bsT>0)){ const A=ANIM[C.anim.name]; C.anim.t+=dt;   // v0.133: în timpul BERSERK cadrele le pune doar bskStep (altfel idle și berserk se amestecau)
     while(C.anim && C.anim.t>=fdur(A,C.anim)){ C.anim.t-=fdur(A,C.anim); C.anim.i++;
@@ -6397,7 +6431,7 @@ function drgAegis(){ if(drgTier()<4||!C.hero) return; const h=C.hero; h.shield=M
 .dp-box .dp-note{margin:6px 0 0!important;font:600 11px/1.4 var(--body,serif)!important;color:#c9b998;text-align:center}
 .dp-box #drgPromo{display:block;width:70%;margin:4px auto 0;min-height:40px}.dp-note em{color:#ffd36a;font-style:normal}`; document.head.appendChild(st) })();
 /* v0.217 (Discord, Sisyphus: „bosses don't really drop the embers”): mini boșii (★, Spire Warden) dau și ei 1 ember; popup-ul apare imediat */
-function drgDrop(t){ const rk=t.rank||''; if(rk!=='boss'&&rk!=='mini') return; if(t.inf) return; try{ rfBoss() }catch(e){} /* v0.228: mini bosses also give a Rune Forge try */ const first=!DG&&battle>=(P_.best||1); let n=rk==='boss'?(first?2:1)+Math.floor(Math.random()*3):1;
+function drgDrop(t){ const rk=t.rank||''; if(rk!=='boss'&&rk!=='mini') return; if(t.inf||t.type==='soul') return;   /* v0.259: umbra din SOUL TRIAL nu dă embers / încercări Rune Forge */ try{ rfBoss() }catch(e){} /* v0.228: mini bosses also give a Rune Forge try */ const first=!DG&&battle>=(P_.best||1); let n=rk==='boss'?(first?2:1)+Math.floor(Math.random()*3):1;
   if(!first){ const F=demFarm(); n=Math.min(n,DEM_FARM-F.n); if(n<=0) return; F.n+=n } P_.dem=(P_.dem|0)+n;
   const x=t.x+(t.el?elW(t)/2:0), y=arena.clientHeight-(t.el?t.el.offsetTop:0)-50; popup(`+${n} DRAGON EMBER${n>1?'S':''}`,'drop r3',x,y); drgDots(); if(!P_.tutDrg) setTimeout(drgTut,2500) }
 function drgFeed(){ const d=drgInit(), cap=drgCap(); if(d.lv>=cap) return 0; let n=0;
@@ -6481,7 +6515,7 @@ function ultVolley(){ const h=C.hero, n=C.ultN, list=alive().slice(), per=3+n;
     list.forEach(t=>{ if(t.dead) return;
       const tx=t.x+elW(t)*rnd(.35,.65)+(t.knock||0), ty=t.el.offsetTop+(t.y||0)+t.el.offsetHeight*rnd(.35,.7);
       if(!lowFx()&&!ULTFX[P_.awk||0]){ const ex=document.createElement('div'); ex.className='fireboom sm'; ex.style.left=tx+'px'; ex.style.top=ty+'px'; arena.appendChild(ex); setTimeout(()=>ex.remove(),500) }
-      const crit=Math.random()<h.crit+(C.bers>0?C.bsk.crit:0); hitEnemy(t,Math.round(h.atk*SKILL.mult*n/per*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true) });
+      const crit=Math.random()<h.crit+(C.bers>0?C.bsk.crit:0); hitEnemy(t,Math.round(h.atk*SKILL.mult*(awnS()>=2?1.25:1)*n/per*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true); awnWrath(t,w===0) });
     if(Math.random()<.6) sfxHit(true) },delay+w*gap);
 }
 /* v0.169: DRAGONFIRE WRATH cu timp pe fiecare cadru (ULT.ds): dragonul ținut la vârf, saltul rapid, impactul ținut */
@@ -6559,7 +6593,8 @@ const BSK={at:.30,frames:16,fd:.07,act:8,actD:.075,actDs:[.07,.07,.07,.08,.14,.0
   box:{w:1.4180,h:1.0367,x:-0.1140,y:-0.0200}};
 function skillBerserk(lv=P_.level,cls=P_.cls){ const a=AWS?AWS[P_.awk||0]:{bN:5,bM:.8,bH:.25,bS:.2,bD:8,bA:.4,bL:.1,bI:false};
   /* v0.142 (Marius): Berserk = atacă mai repede + crit + lifesteal (fără cele 5 lovituri, heal și scut) */
-  return {n:0,m:0,imm:false,heal:0,shield:0,dur:+(8+.25*(cls-1)).toFixed(1),atk:0,aspd:.5+.02*(cls-1),crit:Math.min(.4,.25+.005*(cls-1)),ls:Math.min(.3,.12+.005*(cls-1))} }
+  const aw=typeof awnS==='function'&&awnS()>=3;   // v0.259: AWAKENING III
+  return {n:0,m:0,imm:false,heal:0,shield:0,dur:+(8+.25*(cls-1)+(aw?3:0)).toFixed(1),atk:0,aspd:.5+.02*(cls-1),crit:Math.min(.4,.25+.005*(cls-1)),ls:Math.min(.38,.12+.005*(cls-1)+(aw?.08:0))} }
 function bskText(st){ const B=skillBerserk();
   return `At <em>30% HP</em>, once per battle: <em>Berserk</em> for ${B.dur}s – <em>+${Math.round(B.aspd*100)}% attack speed</em>, <em>+${Math.round(B.crit*100)}% crit chance</em>, <em>${(B.ls*100).toFixed(1)}% lifesteal</em>.` }
 const bskEl=document.getElementById('heroBsk');
@@ -6864,9 +6899,10 @@ function hpExtra(st){
     /* v0.258 (Marius: „pui scris pentru fiecare; 3 iconițe de skills → doar o pagină; celelalte lăsăm pentru Awakening și altceva; prima să fie dragonul”):
        4 cercuri cu nume: DRAGON (pagina dragonului) · SKILLS (toate skillurile eroului într-o pagină) · AWAKENING (încuiat, vine) · SOON (încuiat, încă nu știm) */
     const SL=[['sk_dinf','DRAGON','Dragon','ult',()=>openDragon()],['sk_ult','SKILLS','Hero skills','',()=>openPanel(skillsSheet())],
-      ['','AWAKENING','Awakening, coming soon','lockd',()=>toast('Awakening arrives in a later update')],['','SOON','Coming soon','lockd q',()=>toast('Something new arrives here in a later update')]];
+      ['','AWAKENING','Awakening','awnb',()=>awnOpen()],['','SOON','Coming soon','lockd q',()=>toast('Something new arrives here in a later update')]];
     sk.innerHTML=SL.map(([ic,lb,n,c],i)=>`<button class="${ic?'uimg u-'+ic:''} ${c}" style="left:${[18.36,39.65,60.6,81.8][i]}%" aria-label="${n}">${c.includes('lockd')?'<i class="sk-lk"></i>':''}</button><span class="sk-lb ${c.includes('lockd')?'off':''}" style="left:${[18.36,39.65,60.6,81.8][i]}%">${lb}</span>`).join('')+'<b class="nbadge" id="drgDot" hidden>!</b>';
     sk.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{ sfxClick(); SL[i][4]() }) }
+  { const ab=sk.querySelector('.awnb'); if(ab&&typeof awnS==='function'){ const s_=awnS(); ab.style.backgroundImage=`url(${awnImg(Math.max(1,s_))})`; ab.classList.toggle('rdy',awnReady()); ab.dataset.s=s_ } }   // v0.259: cercul AWAKENING = eroul tău la steaua de acum
   drgDots(); hpHero() }
 /* v0.232 (Discord, Sisyphus: „a lil description on resources and stats when we click them… speed: movement, atk or skill?”) */
 const INFO={
@@ -7680,7 +7716,7 @@ function dgLoot(t){ const d=DG, ch=dgCh(), rank=t.rank||'normal'; if(d.sp) retur
   const E=d.earn; E.xp+=xp; E.gold+=gold; E.stones+=stones; E.es+=es; E.pe+=pe; E.dg=(E.dg||0)+dg; E.ac=(E.ac||0)+ac; saveP(); renderTop(true);
   const x=t.x+elW(t)/2, y=arena.clientHeight-t.el.offsetTop-t.el.offsetHeight*.55;
   dropItems(t,d.kind==='spire'?(1+Math.floor((d.floor-1)/10)):ch,false) }
-function dgEnd(ok,left){ const d=DG; if(!d) return; if(d.sp) return sysEnd(d,ok,left); DG=null; dgUnwarm(); C.state='switch'; gameEl.classList.remove('indg','resdg','incomp'); document.getElementById('tele').classList.remove('on');
+function dgEnd(ok,left){ const d=DG; if(!d) return; if(d.kind==='soul') return awnTrialEnd(d,ok,left); if(d.sp) return sysEnd(d,ok,left); DG=null; dgUnwarm(); C.state='switch'; gameEl.classList.remove('indg','resdg','incomp'); document.getElementById('tele').classList.remove('on');
   const ch=storyCh();
   if(d.kind==='comp'&&d.n>0&&(d.ml||1)>(P_.cgBest||0)&&d.n>=CG_WAVES) P_.cgBest=d.ml||1;
   if(d.kind==='rush'){ if(d.n>(P_.rush||0)) P_.rush=d.n }
@@ -10280,7 +10316,7 @@ function frOk(k){ const F=FRAMES[k]; if(!F) return false; if(!k) return true; if
 function titleOk(id){ const c=id.slice(0,-1), t=+id.slice(-1); return achGot(c)>=(t===1?3:5) }
 function achRw(a,tier){ const ch=Math.max(1,bestCh()); return {gold:rnd2(goldCost(Math.max(5,P_.level|0))*(.15+tier*.1)),stones:Math.round((2+tier*2)*Math.pow(1.3,Math.min(ch,20)-1))} }
 /* contoare: în loot() (doar story, nu dungeons) */
-function achKill(t){ const A=achI(); A.k=(A.k|0)+1; if(t.rank==='boss'||t.rank==='mini') A.b=(A.b|0)+1; if(A.k%25===0||t.rank) achDot() }
+function achKill(t){ if(t&&t.type==='soul') return; const A=achI(); A.k=(A.k|0)+1; if(t.rank==='boss'||t.rank==='mini') A.b=(A.b|0)+1; if(A.k%25===0||t.rank) achDot() }
 function achSetSeen(){ const A=achI(), t=setLvT(4); if(t>(A.setT||0)) A.setT=t }   // v0.253: un singur set – progresul = capitolul setului complet (piesa cea mai slabă)
 function achDot(){ const d=document.getElementById('achDot'); if(d) d.hidden=!achAny(); const c=document.getElementById('charDot'); if(c&&achAny()) c.hidden=false }
 function achClaim(i){ const a=ACH[i]; if(!achCan(a)) return; const A=achI(), tier=achGot(a.id)+1, rw=achRw(a,tier), fr0=FRAMES.map((f,k)=>frOk(k));
@@ -10462,6 +10498,73 @@ function uiUrls(el){ const out=new Set(), add=v=>{ if(!v||v==='none') return; v.
     const cs=getComputedStyle(n); if(cs.display==='none') continue; add(cs.backgroundImage); add(cs.borderImageSource);
     for(const ps of ['::before','::after']){ const p=getComputedStyle(n,ps); if(p.content!=='none') add(p.backgroundImage) } }   // ramele paginilor stau des în ::before / ::after
   return [...out] }
+/* ===================== v0.259: AWAKENING nou (Marius, 3 dec 2026) =====================
+   „La Awakening trebuie făcute anumite quests pentru a debloca și la sfârșit ne batem direct Soul Trial. Fără Soul Shards, doar un mic challenge.”
+   5 stele, doar pentru EROU (dragonul are deja PROMOTE). Fiecare stea: 4-5 quests din ce are jocul → SOUL TRIAL (umbra eroului tău) → steaua.
+   Fiecare stea: HP / ATK / DEF în plus + un skill al eroului se trezește + aura din jurul eroului. Look-ul nou (aripi, sabie, Awakened Form) =
+   conceptul #AW1 (PROMPTS_AWAKEN.md) – pe pagină acum, în luptă după foile de animație. Salvarea: P_.awn = {s: stele, b: {k, b} contoarele la începutul stelei}.
+   (Vechiul Awakening P_.awk / AWK / AWS rămâne neatins – nu mai e folosit.) */
+const AWN=[null,
+  {n:'AWAKENING I',col:'#ff5a3a',st:.08,sk:'Basic attacks can make enemies <em>bleed</em> (15%: 8% ATK per second for 4s)',
+   q:[{d:'Reach hero <em>Lv.25</em>',v:()=>P_.level|0,n:25},{d:'Reach <em>chapter 3</em>',v:()=>bestCh(),n:3},{d:'Defeat <em>300</em> monsters',c:'k',n:300},{d:'Pet <em>Lv.15</em>',v:()=>petOn()?P_.pet.lv|0:0,n:15}]},
+  {n:'AWAKENING II',col:'#ff3a6a',st:.18,sk:'<em>Dragonfire Wrath</em> deals <em>+25%</em> and breaks armor: enemies take <em>+15%</em> damage for 6s',
+   q:[{d:'Reach hero <em>Lv.40</em>',v:()=>P_.level|0,n:40},{d:'Reach <em>chapter 4</em>',v:()=>bestCh(),n:4},{d:'Defeat <em>10</em> bosses',c:'b',n:10},{d:'Drone <em>Lv.20</em>',v:()=>droneOn()?P_.drone.lv|0:0,n:20},{d:'FORGE a slot to <em>+10</em>',v:()=>Math.max(0,...SLOTS.map(slotF)),n:10}]},
+  {n:'AWAKENING III',col:'#ff8a2a',st:.30,sk:'<em>Bloodfire Berserk</em> lasts <em>+3s</em> with <em>+8%</em> lifesteal',
+   q:[{d:'Reach hero <em>Lv.55</em>',v:()=>P_.level|0,n:55},{d:'Reach <em>chapter 6</em>',v:()=>bestCh(),n:6},{d:'Dragon <em>Lv.10</em>',v:()=>drgLv(),n:10},{d:'RUNE FORGE score <em>2,000</em>',v:()=>(P_.rf&&P_.rf.best)|0,n:2000},{d:'Defeat <em>1,500</em> monsters',c:'k',n:1500}]},
+  {n:'AWAKENING IV',col:'#ffb03a',st:.44,sk:'<em>Indomitable Shield</em> <em>+8%</em> Max HP and sends back <em>25%</em> of the damage it blocks',
+   q:[{d:'Reach hero <em>Lv.70</em>',v:()=>P_.level|0,n:70},{d:'Reach <em>chapter 7</em>',v:()=>bestCh(),n:7},{d:'ETERNAL SPIRE floor <em>20</em>',v:()=>P_.spire|0,n:20},{d:'EGG MERGE score <em>3,000</em>',v:()=>(P_.egg&&P_.egg.best)|0,n:3000},{d:'Defeat <em>25</em> bosses',c:'b',n:25}]},
+  {n:'AWAKENED FORM',col:'#ffe27a',st:.60,sk:'<em>Dragonfire Wrath</em> stuns (1.5s, bosses 0.75s) and basic attacks <em>burn</em> instead of bleed (20%: 12% ATK per second for 5s)',
+   q:[{d:'Reach hero <em>Lv.85</em>',v:()=>P_.level|0,n:85},{d:'Reach <em>chapter 9</em>',v:()=>bestCh(),n:9},{d:'FORGE a slot to <em>+40</em>',v:()=>Math.max(0,...SLOTS.map(slotF)),n:40},{d:'Wear <em>2 Ascendant</em> set pieces',v:()=>setTiers().length,n:2},{d:'Defeat <em>4,000</em> monsters',c:'k',n:4000}]}];
+const AWN_TRIAL=[0,.78,.86,.94,1.02,1.1];   // puterea umbrei la fiecare stea (ca la Arena: 1 = la fel de puternic ca tine)
+const awnImg=k=>`assets/ui/awn/hero_s${Math.max(1,Math.min(5,k))}.webp`;
+function awnI(){ if(!P_.awn||typeof P_.awn!=='object') P_.awn={s:0,b:null}; const A=P_.awn; A.s=Math.max(0,Math.min(5,A.s|0));
+  if(!A.b&&A.s<5){ const C_=achI(); A.b={k:C_.k|0,b:C_.b|0} } return A }
+function awnS(){ return awnI().s }
+function awnQv(q){ if(q.c){ const A=awnI(), C_=achI(); return Math.max(0,(C_[q.c]|0)-((A.b&&A.b[q.c])|0)) } try{ return q.v()|0 }catch(e){ return 0 } }
+function awnQok(q){ return awnQv(q)>=q.n }
+function awnReady(){ const n=awnS()+1, A=AWN[n]; return !!A&&A.q.every(awnQok) }
+function awnMul(){ const s=awnS(); return s?1+AWN[s].st:1 }
+/* efectele în luptă (cumulative) */
+function awnProc(t){ const s=awnS(); if(!s||!t||t.dead||!C.hero) return; const a=C.hero.atk;
+  if(s>=5){ if(Math.random()<.2) dotOn(t,'burn',5,a*.12) } else if(Math.random()<.15) dotOn(t,'bleed',4,a*.08) }
+function awnWrath(t,first){ const s=awnS(); if(s<2||!t||t.dead) return; if(first) vulnOn(t,.15,6);
+  if(s>=5&&first&&!t.inf){ const st=(t.rank==='boss'||t.rank==='mini')?.75:1.5; t.stunT=Math.max(t.stunT||0,st); t.el.classList.add('gstun') } }
+function awnApply(){ const s=awnS(); heroEl.classList.remove('awn1','awn2','awn3','awn4','awn5'); if(s) heroEl.classList.add('awn'+s) }
+function awnOpen(){ const A=awnI(), s=A.s, N=AWN[s+1], ready=awnReady(), on=Math.round((awnMul()-1)*100);
+  const stars=[1,2,3,4,5].map(i=>`<i class="awn-st ${i<=s?'on':''}">★</i>`).join('');
+  const rows=AWN.slice(1).map((x,i)=>`<div class="dp-r ${i<s?'on':i===s?'nx':''}"><i style="background-image:url(${awnImg(i+1)})"></i><div><b>★${i+1} · ${x.n}</b><span>HP / ATK / DEF <em>+${Math.round(x.st*100)}%</em> · ${x.sk}</span></div>${i<s?'<u>✓</u>':''}</div>`).join('');
+  const q=N?N.q.map(x=>{ const v=awnQv(x), ok=v>=x.n; return `<div class="awn-q ${ok?'ok':''}"><b>${ok?'✓':''}</b><span>${x.d}</span><small>${fmt(Math.min(v,x.n))} / ${fmt(x.n)}</small><i style="--p:${Math.min(1,v/x.n).toFixed(3)}"></i></div>` }).join(''):'';
+  openPanel(`<div class="drg-p awn-p">
+    <h2><i class="drg-emb"></i>AWAKENING</h2>
+    <div class="awn-stars">${stars}</div>
+    <div class="awn-show" style="--ac:${(AWN[s]||AWN[1]).col}">
+      <div class="awn-hero now"><img alt="Your hero now" src="${awnImg(s||1)}"><small>${s?'★'+s+' NOW':'NOW'}</small></div>
+      ${N?`<b class="awn-arr">➜</b><div class="awn-hero nx"><img alt="Next look" src="${awnImg(s+1)}"><small>★${s+1} NEXT</small></div>`:''}</div>
+    <p class="drg-tx">${s?`Your hero: HP / ATK / DEF <em>+${on}%</em>.`:'Awaken your hero: more power, stronger skills and a new look at every star.'}</p>
+    ${N?`<div class="dp-box awn-next"><div class="awn-nh"><b>★${s+1} · ${N.n}</b><span>HP / ATK / DEF <em>+${Math.round(N.st*100)}%</em> · ${N.sk}</span></div>
+      <div class="awn-qs">${q}</div>
+      <button class="cg-b ${ready?'gold':'off'}" id="awnGo">${ready?'⚔ SOUL TRIAL':'COMPLETE THE QUESTS'}</button>
+      <p class="dp-note">SOUL TRIAL: defeat the <em>shadow of your hero</em> (your own skills, a bit weaker) to awaken. You can retry any time.</p></div>`
+      :'<p class="drg-note awn-max">Your hero is <em>FULLY AWAKENED</em>!</p>'}
+    <div class="dp-box"><div class="dp-list">${rows}</div></div></div>`,'drg awn');
+  panel.scrollTop=0;
+  const g=document.getElementById('awnGo'); if(g) g.onclick=()=>{ sfxClick(); if(!awnReady()){ toast('Complete all the quests first'); return } closePanel(); awnTrial() } }
+function awnTrial(){ const n=awnS()+1; if(!AWN[n]||DG||switching) return;
+  XS.forEach(e=>{ if(!e.hidden) xHide(e) }); if(!cscreen.hidden) closeChar(); if(!petscreen.hidden) closePets(); if(!wrapEl.hidden) wrapEl.hidden=true;
+  try{ uiPin(new URL('assets/aw_shadow.webp',location.href).href) }catch(e){}
+  ENEMY.soul=Object.assign(rivalT(0),{sheet:'assets/aw_shadow.webp'});
+  const f=AWN_TRIAL[n], r0=arRival(1), raw={hp:Math.round(heroDpsEst()*20*f),atk:r0.atk/((P_.ar&&P_.ar.cal)||1)*.17*f}, fid=(()=>{ try{ return stageFieldOf(Math.max(1,bestCh()),1) }catch(e){ return 'arena' } })();
+  DG={kind:'soul',n:0,floor:0,hp:null,earn:{xp:0,gold:0,stones:0,es:0,pe:0,gems:0,dg:0,ac:0},t:0,star:n,
+      sp:{field:fid,k:1e9,list:[{type:'soul',rank:'boss',scale:.9,hp:1,atk:1,tag:'SHADOW OF '+String(heroName()).toUpperCase(),raw}],label:`SOUL TRIAL · ★${n}`}};
+  gameEl.classList.add('indg','insoul'); dgNext(true,true) }
+function awnTrialEnd(d,ok,left){ DG=null; C.state='switch'; gameEl.classList.remove('indg','resdg','insoul'); document.getElementById('tele').classList.remove('on');
+  const n=d.star, win=!!ok&&!left;
+  if(win&&awnS()===n-1){ const A=awnI(); A.s=n; const C_=achI(); A.b=n<5?{k:C_.k|0,b:C_.b|0}:null; saveP(); awnApply(); if(C.hero) refreshHeroStats(); renderTop(true); renderPowerChip();
+    const im=k=>`<img class="awn-evo" alt="" src="${awnImg(k)}">`;
+    evoFx({a:im(n-1||1),b:im(n),t:'AWAKENED!',n:`★${n} · ${AWN[n].n}`,s:`HP / ATK / DEF <em>+${Math.round(AWN[n].st*100)}%</em> · ${AWN[n].sk}`,c:AWN[n].col}) }
+  else toast(left?'You left the Soul Trial':'Your shadow won – get a bit stronger and try again');
+  switching=false; nextBattle(false,true) }
+try{ awnI(); setTimeout(awnApply,0) }catch(e){}
 /* încălzire: după intrarea în joc, pozele de fundal ale paginilor principale se decodează pe rând (1 la 0,3 s), ca prima deschidere să fie instantă */
 function uiWarm(){ const S=new Set(), OLD=/news_bg|exp_bg|exr_bg|salv_bg|art_bg|rel_bg|awk2_bg|ev_roulette/;
   try{ document.querySelectorAll('[id$=screen],#panelWrap').forEach(sc=>[sc,...sc.querySelectorAll('*')].forEach(n=>{ const v=[getComputedStyle(n).backgroundImage,getComputedStyle(n,'::before').backgroundImage,getComputedStyle(n,'::after').backgroundImage].join(' ');

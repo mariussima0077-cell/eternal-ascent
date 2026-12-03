@@ -61,3 +61,8 @@ STIL (în fiecare prompt): dark-fantasy mobile RPG game art, polished glossy 2D,
 ```
 #EG5 EGG MERGE BUTTON ICON – Eternal Ascent. ONE image 1024x1024 on a pure flat green #00FF00 background. A round game menu button in exactly the same style as the round RUNE FORGE button on the attached STYLE REFERENCE (round, thick gold ring frame, dark purple inside): inside it a glowing crimson-gold DRAGON EGG with fiery cracks sitting in a small golden nest, two smaller colorful eggs beside it, sparkles. No text. The circle fills about 92% of the image, centered. Style: dark-fantasy mobile RPG game art, polished glossy 2D, rich saturated colors, strong rim light – match the attached STYLE REFERENCE (Eternal Ascent).
 ```
+
+# ACHIEVEMENTS (v0.251)
+| #AC1 | 8 rame de avatar (Bronze, Ember, Frost, Venom, Amethyst, Abyss, Gold Dragon, Celestial) | 1536x1024, 4x2 | verde | `art/ref/AC1_frames_ref.png` | → `assets/ui/ach/fr_1..8.webp` (256²) |
+| #AC2 | 11 iconițe de categorii + butonul TROPHY | 1536x1024, 4x3 | verde | `art/ref/AC2_icons_ref.png` | → `assets/ui/ach/ic_1..12.webp` (192²) |
+Originalele: `art/new/AC1.png`, `art/new/AC2.png`. Textele prompturilor: ca la #SE1 (ramă rotundă cu interiorul verde gol / medalie rotundă), stilul + STYLE_board.

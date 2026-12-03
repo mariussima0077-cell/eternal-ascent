@@ -3121,7 +3121,7 @@ button.ex-slot{cursor:pointer}
 .tb-xp.rdy{box-shadow:0 0 0 .25cqw #ffd36a,0 0 1.4cqw #ffd36a}.tb-xp.rdy i{background:linear-gradient(180deg,#fff6c0,#ffd84a 55%,#d9901a);animation:tbXpR 1.1s ease-in-out infinite alternate}
 @keyframes tbXpR{to{filter:brightness(1.35)}}
 .tb-xp.mx i{background:linear-gradient(90deg,#ffd84a,#fff6c0,#ffd84a)}
-.tb-title{position:absolute;left:48%;top:63%;width:14.5%;transform:translateY(-50%);text-align:center;pointer-events:none;font:900 2.2cqw/1 var(--display);letter-spacing:.06em;white-space:nowrap}
+.tb-title{position:absolute;left:37%;top:34%;width:25%;transform:translateY(-50%);text-align:center;pointer-events:none;font:900 2.2cqw/1 var(--display);letter-spacing:.06em;white-space:nowrap}
 .tb-title span{display:inline-block;padding:.5cqw 1.2cqw;border-radius:99px;border:.2cqw solid var(--tc);background:rgba(10,4,20,.75);color:var(--tc);text-shadow:0 0 1cqw var(--tc)}
 .stagebar .sart{background:url(assets/ui/hud_stage.webp) center/contain no-repeat!important;box-shadow:none!important;border-radius:0!important;inset:6% 18%!important}
 .hb2.hbh{aspect-ratio:737/168!important;background:none!important}
@@ -3694,6 +3694,7 @@ button:active,.hit3:active,[role=button]:active{scale:.94}
     <div class="hp-sk" id="csSk"></div>
     <nav class="hp-rail" id="csRail" aria-label="Character menu"></nav>
     <button class="hp-sets" id="csSets" aria-label="Gear sets"><i id="csSetsI"></i><b id="csSetsN"></b><span>SETS</span></button>
+    <button class="hp-ach" id="csAch" aria-label="Achievements"><i></i><b id="achDot" hidden>!</b><span>ACHIEV.</span></button>
     <div class="hp-lv" id="csAct"></div>
     <div id="csPortrait" hidden></div>
   </div>
@@ -4812,6 +4813,7 @@ function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
 }
 /* loot: every kill gives XP and gold, bosses give Promotion Stones. Gauntlet chapters give double. */
 function loot(t){
+  try{ achKill(t) }catch(e){}   // v0.251: ACHIEVEMENTS
   drgDrop(t);   // v0.197: Dragon Embers din boși
   if(DG) return dgLoot(t);
   const {ch,st,len}=posOf(battle), CHD=chapterOf(ch);
@@ -5824,7 +5826,7 @@ function openSets(){ const n=setCounts(), order=GSET.map((s,i)=>i).sort((a,b)=>n
     ${order.map(k=>setHtml(k,n[k])).join('')}</div>`,'gsets') }
 /* animația când se activează 2 / 4 piese: emblema intră mare, inel de lumină, scânteile culorii setului */
 let _setPrev=null;
-function setCheck(){ const n=setCounts(); if(!_setPrev){ _setPrev=n.slice(); return } const p=_setPrev; _setPrev=n.slice();
+function setCheck(){ try{ achSetSeen(); achDot() }catch(e){} const n=setCounts(); if(!_setPrev){ _setPrev=n.slice(); return } const p=_setPrev; _setPrev=n.slice();
   n.forEach((c,k)=>{ const a=c>=4?4:c>=2?2:0, b=p[k]>=4?4:p[k]>=2?2:0; if(a>b) setBanner(k,a) }) }
 function setBanner(k,lv){ const S=GSET[k], el=document.createElement('div'); el.className='gs-ban'; el.style.setProperty('--sc',S.c);
   el.innerHTML=`<i class="gs-ring"></i><i class="gs-em big" style="background-image:url(${setImg(k)})"></i>${Array.from({length:10},(_,i)=>`<i class="gs-sp" style="--a:${i*36}deg;--d:${(i%3)*60}ms"></i>`).join('')}<b>${S.n.toUpperCase()} SET</b><span>${lv} PIECES · ${lv>=4?S.fx:'BONUS'} ACTIVATED!</span>`;
@@ -6044,7 +6046,8 @@ async function lbCall(op,b){ const c=new AbortController(), t=setTimeout(()=>c.a
 function lbProf(){ const st=heroStats(), E=P_.eq||{}, d=drgInit();
   return {eq:SLOTS.filter(k=>E[k]).map(k=>{ const it=E[k]; return [k,it.r,it.ch|0,it.name||'',slotF(k)] }),
     st:[Math.round(st.maxHp),Math.round(st.atk),Math.round(st.def),+st.crit.toFixed(3),+st.critDmg.toFixed(3),+(1/st.aspd).toFixed(2)],
-    pet:petOn()?[P_.pet.lv,P_.pet.f|0]:[0,0], dr:droneOn()?[P_.drone.lv,P_.drone.f|0]:[0,0], dg:[d.lv,d.col|0]} }
+    pet:petOn()?[P_.pet.lv,P_.pet.f|0]:[0,0], dr:droneOn()?[P_.drone.lv,P_.drone.f|0]:[0,0], dg:[d.lv,d.col|0],
+    ac:(()=>{ try{ const A=achI(); return [A.t?Object.keys(TITLES).indexOf(A.t)+1:0,A.f|0] }catch(e){ return [0,0] } })()} }   // v0.251: titlul + rama (ACHIEVEMENTS)
 function lbMine(){ const R=P_.rf||{}; return {rid:eaRid(),name:lbName(),best:Math.max(1,(P_.best||1)-1),pow:heroPower(heroStats()),cls:P_.cls||1,lv:P_.level||1,rf:R.best|0,rfd:R.d===dayNum()?R.bd|0:0,prof:lbProf()} }   // v0.228: + Rune Forge · v0.233: + prof
 async function lbSub(force){ if(window.EA_TEST_NOLB) return; const m=lbMine(), k=[m.name,m.best,m.pow,m.cls,m.lv,m.rf,m.rfd,JSON.stringify(m.prof)].join('|'); if(!force&&k===lbLast) return;
   const r=await lbCall('sub',m); if(r&&r.ok&&!r.skip) lbLast=k }
@@ -6092,7 +6095,7 @@ function hcShow(p){
   const comp=(ic,n,lv,f,arr)=>`<div class="hc-cp ${lv?'':'off'}"><i class="uimg u-${ic}"></i><b>${lv?arr[Math.min(f,arr.length-1)]:n}</b><small>${lv?'Lv.'+lv:'locked'}</small></div>`;
   openPanel(`<div class="hc-w">
     <div class="hc-head"><i class="hc-rk" style="--rk:${lbRk(p.cls)}"></i><div><b class="hc-name">${lbEsc(p.name)}${p.me?' <em>(YOU)</em>':''}</b>
-      <small>LV.${p.lv} · ${(CLASSES[(p.cls||1)-1]||'').toUpperCase()}</small></div></div>
+      <small>LV.${p.lv} · ${(CLASSES[(p.cls||1)-1]||'').toUpperCase()}</small>${(()=>{ try{ const id=p.ac&&p.ac[0]?Object.keys(TITLES)[p.ac[0]-1]:''; return id?`<div class="hc-ttl">${achTitleHtml(id)}</div>`:'' }catch(e){ return '' } })()}</div></div>
     <div class="hc-pw"><span>POWER <b>${fmt(p.pow)}</b></span><span>STAGE <b>${lbStage(p.best)}</b></span></div>
     ${p.eq?`<div class="hc-eq">${SLOTS_L.flatMap((l,i)=>[l,SLOTS_R[i]]).map(([k])=>slot(k)).join("")}</div>
     ${st.length?`<div class="hc-st">${srow('HP',fmt(st[0]))}${srow('CRIT',pc(st[3]))}${srow('ATK',fmt(st[1]))}${srow('CRIT DMG',pc(st[4]))}${srow('DEF',fmt(st[2]))}${srow('SPEED',(+st[5]).toFixed(2)+'/s')}</div>`:''}
@@ -6568,7 +6571,8 @@ const shown={gems:P_.gems,gold:P_.gold};
 /* v0.249 (Marius: „la cadrul eroului lipsesc chestii”): bara de XP sub nivel (strălucește când poți face LEVEL UP), iconița de putere, loc pentru TITLU (achievements, mai târziu – P_.title) */
 function tbXp(){ const b=document.getElementById('tbXp'); if(!b) return; const L=P_.level, mx=L>=MAX_LEVEL;
   const k=mx?1:Math.min(1,(P_.xp||0)/Math.max(1,xpCost(L))); b.style.setProperty('--p',k.toFixed(3)); b.classList.toggle('rdy',!mx&&canLevel()); b.classList.toggle('mx',mx);
-  const t=document.getElementById('tbTitle'); if(t){ const T=P_.title&&typeof TITLES!=='undefined'?TITLES[P_.title]:null; t.hidden=!T; if(T&&t.dataset.k!==P_.title){ t.dataset.k=P_.title; t.className='tb-title '+(T.fx||''); t.style.setProperty('--tc',T.c||'#ffd36a'); t.innerHTML=`<span>${T.n}</span>` } } }
+  const t=document.getElementById('tbTitle'); if(t){ const T=P_.title&&typeof TITLES!=='undefined'?TITLES[P_.title]:null; t.hidden=!T; if(T&&t.dataset.k!==P_.title){ t.dataset.k=P_.title; t.className='tb-title '+(T.fx||''); t.style.setProperty('--tc',T.c||'#ffd36a'); t.innerHTML=`<span>${T.n}</span>`; requestAnimationFrame(()=>fitLine(t.firstChild,6)) }
+    const nm=document.getElementById('tbName'); if(nm){ if(T) nm.style.setProperty('width','19%','important'); else nm.style.removeProperty('width') } } }
 function countTo(key,el){const from=shown[key],to=P_[key],t0=performance.now();
   if(from===to){el.textContent=fmt(to);return} el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
   (function step(now){const k=Math.min((now-t0)/700,1);shown[key]=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=fmt(shown[key]);if(k<1)requestAnimationFrame(step);else shown[key]=to})(t0)}
@@ -10162,6 +10166,133 @@ function egResult(sc,nb,rw){ const e=egInit(), row=(n,v,ic)=>v?`<div>${ic?`<i cl
 #tabEgg::after{content:attr(aria-label);position:absolute;left:50%;bottom:2px;transform:translateX(-50%);white-space:nowrap;font:900 8px/1 var(--display);letter-spacing:.04em;color:#ffe9b0;padding:2px 4px;border-radius:99px;background:rgba(6,4,16,.8);text-shadow:0 1px 2px #000;text-transform:uppercase}`; document.head.appendChild(st) })();
 document.getElementById('tabEgg').onclick=()=>{ sfxClick(); openEgg() };
 egDot();
+
+/* ===================== v0.251: ACHIEVEMENTS (Marius, 3 dec: „achievements cu cadre noi, titlu cu animații”) =====================
+   11 categorii × 5 trepte. Progresul se citește din salvare (stage, nivel, dragon, Rune Forge, Egg Merge…) + 2 contoare noi (P_.ach.k kills, P_.ach.b boși).
+   Fiecare treaptă revendicată (CLAIM) dă gold + Promotion Stones mici; treapta 3 = un TITLU, treapta 5 = un TITLU LEGENDAR animat.
+   RAMELE de avatar (#AC1, 8) vin din totalul de trepte revendicate și din câteva trepte speciale. Titlul ales apare în cadrul de sus (#tbTitle),
+   rama aleasă în jurul avatarului (sus) și pe pagina ACHIEVEMENTS. Save: P_.ach {k,b,got:{cat:tier},sets:[...],t:titleId,f:frameIdx}. Iconițele = #AC2. */
+const ACH=[
+  {id:'conq',n:'CONQUEROR',d:'Reach stage',t:[50,150,400,800,1500],v:()=>Math.max(1,(P_.best||1)-1),tt:['Wayfarer','World Conqueror']},
+  {id:'slay',n:'SLAYER',d:'Defeat monsters',t:[1000,10000,50000,200000,1000000],v:()=>achI().k|0,tt:['Monster Bane','Endless Slayer']},
+  {id:'boss',n:'BOSS HUNTER',d:'Defeat bosses and mini bosses',t:[10,50,200,600,1500],v:()=>achI().b|0,tt:['Boss Hunter','Bane of Tyrants']},
+  {id:'asc',n:'ASCENSION',d:'Reach hero level',t:[20,50,100,150,200],v:()=>P_.level|0,tt:['Ascendant','Eternal One']},
+  {id:'drgl',n:'DRAGON LORD',d:'Reach dragon level',t:[5,15,30,45,60],v:()=>drgLv(),tt:['Dragon Friend','Dragon Lord']},
+  {id:'drgt',n:'DRAGON TAMER',d:'Promote your dragon',t:[1,2,3,4,5],v:()=>drgTier(),tt:['Wyrm Tamer','Inferno Sovereign']},
+  {id:'sets',n:'SET COLLECTOR',d:'Complete different 4-piece sets',t:[1,2,3,5,7],v:()=>(achI().sets||[]).length,tt:['Collector','Armory Legend']},
+  {id:'forge',n:'FORGEMASTER',d:'Forge a slot to',t:[10,25,50,75,100],v:()=>Math.max(0,...SLOTS.map(slotF)),tt:['Smith','Forgemaster']},
+  {id:'rune',n:'RUNE MASTER',d:'Rune Forge best score',t:[2000,5000,10000,15000,25000],v:()=>(P_.rf&&P_.rf.best)|0,tt:['Runecaller','Rune Master']},
+  {id:'egg',n:'EGG MASTER',d:'Egg Merge best score',t:[2000,5000,10000,20000,40000],v:()=>(P_.egg&&P_.egg.best)|0,tt:['Egg Keeper','Dragon Mother']},
+  {id:'comp',n:'COMPANIONS',d:'Pet + drone levels together',t:[20,60,150,300,500],v:()=>(petOn()?P_.pet.lv|0:0)+(droneOn()?P_.drone.lv|0:0),tt:['Beast Friend','Lord of Companions']}];
+/* titlurile: tt[0] la treapta 3 (normal, strălucire), tt[1] la treapta 5 (legendar, animat) */
+const TFX=['glow','fire','ice','venom','arcane','abyss','gold','rainbow'];
+const ACH_TFX={conq:'gold',slay:'venom',boss:'fire',asc:'arcane',drgl:'fire',drgt:'rainbow',sets:'gold',forge:'fire',rune:'arcane',egg:'gold',comp:'ice'};
+const TITLES={}; ACH.forEach((a,i)=>{ TITLES[a.id+'1']={n:a.tt[0].toUpperCase(),fx:'tt-glow',c:'#ffd36a'}; TITLES[a.id+'2']={n:a.tt[1].toUpperCase(),fx:'tt-'+ACH_TFX[a.id],c:{gold:'#ffd23a',venom:'#7dff6a',fire:'#ff7a2a',arcane:'#c78cff',rainbow:'#ffffff',ice:'#8fe8ff'}[ACH_TFX[a.id]]} });
+/* ramele: 0 = rama de bază a jocului (fără poză nouă), 1-8 = #AC1 */
+const FRAMES=[{n:'Classic',req:'Default'},{n:'Bronze Laurel',req:'Claim 5 achievement tiers',tot:5},{n:'Ember',req:'DRAGON LORD tier 3',cat:'drgl',ti:3},{n:'Frost Crown',req:'CONQUEROR tier 3',cat:'conq',ti:3},
+  {n:'Venom Thorns',req:'SLAYER tier 3',cat:'slay',ti:3},{n:'Amethyst Halo',req:'RUNE MASTER or EGG MASTER tier 3',any:[['rune',3],['egg',3]]},{n:'Abyss Eye',req:'BOSS HUNTER tier 4',cat:'boss',ti:4},
+  {n:'Golden Dragon',req:'DRAGON TAMER tier 5',cat:'drgt',ti:5,fx:1},{n:'Celestial Wings',req:'Claim 40 achievement tiers',tot:40,fx:1}];
+const frImg=k=>`assets/ui/ach/fr_${k}.webp`, achIc=i=>`assets/ui/ach/ic_${i+1}.webp`;
+function achI(){ if(!P_.ach||typeof P_.ach!=='object') P_.ach={k:0,b:0,got:{},sets:[],t:'',f:0}; const A=P_.ach; A.got=A.got||{}; A.sets=A.sets||[]; return A }
+function achGot(id){ return achI().got[id]|0 }
+function achTot(){ return ACH.reduce((s,a)=>s+achGot(a.id),0) }
+function achNext(a){ const g=achGot(a.id); return g<5?a.t[g]:null }
+function achCan(a){ const n=achNext(a); return n!=null&&a.v()>=n }
+function achAny(){ return ACH.some(achCan) }
+function frOk(k){ const F=FRAMES[k]; if(!F) return false; if(!k) return true; if(F.tot) return achTot()>=F.tot; if(F.any) return F.any.some(([c,t])=>achGot(c)>=t); return achGot(F.cat)>=F.ti }
+function titleOk(id){ const c=id.slice(0,-1), t=+id.slice(-1); return achGot(c)>=(t===1?3:5) }
+function achRw(a,tier){ const ch=Math.max(1,bestCh()); return {gold:rnd2(goldCost(Math.max(5,P_.level|0))*(.15+tier*.1)),stones:Math.round((2+tier*2)*Math.pow(1.3,Math.min(ch,20)-1))} }
+/* contoare: în loot() (doar story, nu dungeons) */
+function achKill(t){ const A=achI(); A.k=(A.k|0)+1; if(t.rank==='boss'||t.rank==='mini') A.b=(A.b|0)+1; if(A.k%25===0||t.rank) achDot() }
+function achSetSeen(){ const A=achI(), n=setCounts(); n.forEach((c,k)=>{ if(c>=4&&!A.sets.includes(k)) A.sets.push(k) }) }
+function achDot(){ const d=document.getElementById('achDot'); if(d) d.hidden=!achAny(); const c=document.getElementById('charDot'); if(c&&achAny()) c.hidden=false }
+function achClaim(i){ const a=ACH[i]; if(!achCan(a)) return; const A=achI(), tier=achGot(a.id)+1, rw=achRw(a,tier), fr0=FRAMES.map((f,k)=>frOk(k));
+  A.got[a.id]=tier; P_.gold+=rw.gold; P_.stones=(P_.stones||0)+rw.stones; saveP(); renderTop(true); achDot(); sfxShield();
+  const newT=tier===3?a.id+'1':tier===5?a.id+'2':null, newF=FRAMES.map((f,k)=>!fr0[k]&&frOk(k)).indexOf(true);
+  if(newF>0) evoFx({a:achFrameHtml(0),b:achFrameHtml(newF),t:'NEW AVATAR FRAME!',n:FRAMES[newF].n.toUpperCase(),s:'Tap it in ACHIEVEMENTS › FRAMES to wear it.',c:'#ffd36a'});
+  else if(newT) evoFx({a:`<i class="evfx-crest" style="background-image:url(${achIc(i)})"></i>`,b:achTitleHtml(newT,true),t:'NEW TITLE!',n:TITLES[newT].n,s:'Wear it in ACHIEVEMENTS › TITLES – everybody sees it in the ranking.',c:TITLES[newT].c});
+  else toast(`${a.n} ${'★'.repeat(tier)} · +${fmt(rw.gold)} gold · +${fmt(rw.stones)} stones`);
+  openAch(achTab) }
+function achTitleHtml(id,big){ const T=TITLES[id]; if(!T) return ''; return `<b class="ach-tt ${T.fx}${big?' big':''}" style="--tc:${T.c}"><span>${T.n}</span></b>` }
+function achFrameHtml(k){ return `<i class="ach-fr f${k}"><i class="ach-av" style="background-image:url(assets/ui/av_hero.webp)"></i>${k?`<i class="ach-fi" style="background-image:url(${frImg(k)})"></i>`:'<i class="ach-f0"></i>'}</i>` }
+let achTab='list';
+function openAch(tab){ achI(); achSetSeen(); achTab=tab||achTab||'list'; const A=achI(), tot=achTot();
+  const tabs=`<div class="ach-tabs">${[['list','ACHIEVEMENTS'],['titles','TITLES'],['frames','FRAMES']].map(([k,n])=>`<button class="ach-tab ${achTab===k?'on':''}" data-at="${k}">${n}</button>`).join('')}</div>`;
+  let body='';
+  if(achTab==='list') body=ACH.map((a,i)=>{ const g=achGot(a.id), nx=achNext(a), v=a.v(), can=achCan(a), p=nx?Math.min(1,v/nx):1;
+      return `<div class="ach-r ${can?'can':''} ${g>=5?'done':''}"><i class="ach-ic" style="background-image:url(${achIc(i)})"></i>
+        <div class="ach-tx"><b>${a.n} <span class="ach-st">${[1,2,3,4,5].map(s=>`<u class="${s<=g?'on':''}">★</u>`).join('')}</span></b>
+          <small>${nx?`${a.d} <em>${fmt(nx)}</em>`:'Completed!'}${g<3?` · title at ★3`:g<5?` · legendary title at ★5`:''}</small>
+          <div class="ach-bar"><i style="width:${(p*100).toFixed(1)}%"></i><span>${fmt(Math.min(v,nx||v))} / ${fmt(nx||v)}</span></div></div>
+        ${can?`<button class="cg-b gold ach-cl" data-ac="${i}">CLAIM</button>`:g>=5?'<em class="ach-ok">✓</em>':''}</div>` }).join('');
+  else if(achTab==='titles'){ const L=Object.keys(TITLES);
+    body=`<p class="ach-in">Titles from <em>★3</em> and <em>legendary</em> titles from <em>★5</em>. Your title shows at the top of the screen and in the <em>ranking</em>.</p>
+      <div class="ach-tl"><div role="button" tabindex="0" class="ach-ti ${!A.t?'on':''}" data-tt=""><b class="ach-tt none"><span>NO TITLE</span></b></div>${L.map(id=>{ const ok=titleOk(id), c=id.slice(0,-1), a=ACH.find(x=>x.id===c);
+        return `<div role="button" tabindex="0" class="ach-ti ${A.t===id?'on':''} ${ok?'':'lock'}" data-tt="${id}">${achTitleHtml(id)}<small>${ok?(A.t===id?'WEARING':'TAP TO WEAR'):`${a.n} ★${id.slice(-1)==='1'?3:5}`}</small></div>` }).join('')}</div>` }
+  else body=`<p class="ach-in">Avatar frames go around your hero picture at the top of the screen.</p><div class="ach-fl">${FRAMES.map((F,k)=>{ const ok=frOk(k);
+      return `<button class="ach-fb ${(A.f|0)===k?'on':''} ${ok?'':'lock'}" data-fr="${k}">${achFrameHtml(k)}<b>${F.n}</b><small>${ok?((A.f|0)===k?'WEARING':'TAP TO WEAR'):F.req}</small></button>` }).join('')}</div>`;
+  openPanel(`<div class="ach-p"><h2><i class="ach-h" style="background-image:url(${achIc(11)})"></i>ACHIEVEMENTS</h2><div class="ach-sum">Tiers claimed: <b>${tot}</b> / ${ACH.length*5}</div>${tabs}<div class="ach-body">${body}</div></div>`,'ach');
+  const p=document.querySelector('.ach-p'); if(!p) return;
+  p.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{ sfxClick(); openAch(b.dataset.at) });
+  p.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>achClaim(+b.dataset.ac));
+  p.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{ const id=b.dataset.tt; if(id&&!titleOk(id)){ toast('Locked – finish the achievement first'); return } sfxClick(); A.t=id; P_.title=id; saveP(); tbXp(); openAch('titles') });
+  p.querySelectorAll('[data-fr]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.fr; if(!frOk(k)){ toast(FRAMES[k].req); return } sfxClick(); A.f=k; saveP(); achAvatar(); openAch('frames') }) }
+/* rama aleasă în jurul avatarului de sus */
+function achAvatar(){ const b=document.getElementById('tbAvatar'); if(!b) return; let f=b.querySelector('.tb-fr'); const k=achI().f|0;
+  if(!k){ if(f) f.remove(); return } if(!f){ f=document.createElement('i'); f.className='tb-fr'; b.appendChild(f) } f.style.backgroundImage=`url(${frImg(k)})`; f.classList.toggle('fx',!!FRAMES[k].fx) }
+(function(){ const st=document.createElement('style'); st.textContent=`
+.ach-p h2{display:flex;align-items:center;justify-content:center;gap:8px}.ach-h{width:34px;height:34px;background:center/contain no-repeat}
+.ach-sum{text-align:center;font:700 12px/1.2 var(--body,serif);color:#c9b998;margin:-4px 0 8px}.ach-sum b{color:#ffd36a}
+.ach-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 0 9px}
+.ach-tab{padding:8px 0;border:0;border-radius:9px;cursor:pointer;font:900 11px/1 var(--display);letter-spacing:.06em;color:#e8d8b8;background:url(assets/ui/ui199/tab_dark.webp) center/100% 100% no-repeat}
+.ach-tab.on{color:#2a1000;background-image:url(assets/ui/ui199/tab_gold.webp)}
+.ach-r{display:grid;grid-template-columns:46px 1fr auto;gap:9px;align-items:center;padding:8px 9px;margin:0 0 6px;border-radius:10px;background:rgba(0,0,0,.38);border:1px solid rgba(201,138,58,.35)}
+.ach-r.can{border-color:#ffd36a;box-shadow:0 0 12px -3px #ffd36a;animation:achPulse 1.4s ease-in-out infinite alternate}@keyframes achPulse{to{box-shadow:0 0 18px -1px #ffd36a}}
+.ach-r.done{opacity:.8}
+.ach-ic{width:46px;height:46px;background:center/contain no-repeat}
+.ach-tx{min-width:0;display:flex;flex-direction:column;gap:3px}.ach-tx b{font:900 12px/1 var(--display);color:#f3e6c8;letter-spacing:.04em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ach-st u{text-decoration:none;color:#4a3a2a;font-size:11px}.ach-st u.on{color:#ffd23a;text-shadow:0 0 5px #ffb21a}
+.ach-tx small{font:600 10.5px/1.3 var(--body,serif);color:#c9b998}.ach-tx small em,.ach-in em{color:#ffd36a;font-style:normal}
+.ach-bar{position:relative;height:13px;border-radius:99px;background:#140a1c;box-shadow:inset 0 1px 3px #000,0 0 0 1px #5a4422;overflow:hidden}
+.ach-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(180deg,#e0b0ff,#9b4dff 55%,#5a1fa8)}.ach-r.can .ach-bar i,.ach-r.done .ach-bar i{background:linear-gradient(180deg,#fff6c0,#ffd84a 55%,#d9901a)}
+.ach-bar span{position:relative;display:block;text-align:center;font:800 9px/13px var(--display);color:#fff;text-shadow:0 1px 2px #000}
+.ach-r .ach-cl{flex:none;width:84px;min-height:40px;font-size:13px!important}.ach-ok{font-style:normal;color:#8ff09a;font:900 18px/1 var(--display);padding:0 6px}
+.ach-in{text-align:center;font:600 11.5px/1.4 var(--body,serif);color:#e8d8b8;margin:0 0 9px}
+.ach-tl{display:flex;flex-direction:column;gap:5px}
+.ach-ti{box-sizing:border-box;cursor:pointer;display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:0;padding:8px 10px;border:0;border-radius:10px;cursor:pointer;background:rgba(0,0,0,.38);box-shadow:inset 0 0 0 1px rgba(201,138,58,.35)}
+.ach-ti.on,.ach-fb.on{box-shadow:inset 0 0 0 2px #ffd36a,0 0 12px -2px #ffd36a}.ach-ti.lock,.ach-fb.lock{opacity:.45;filter:grayscale(.7)}
+.ach-ti small,.ach-fb small{font:700 9px/1.2 var(--body,serif);color:#a89878;text-align:center}
+.ach-tt{display:inline-block;font:900 10.5px/1 var(--display);letter-spacing:.07em;white-space:nowrap}
+.ach-tt span{display:inline-block;padding:4px 10px;border-radius:99px;border:1.5px solid var(--tc);background:rgba(10,4,20,.8);color:var(--tc);text-shadow:0 0 6px var(--tc)}
+.ach-tt.big{font-size:17px}.ach-tt.big span{padding:8px 18px}.ach-tt.none span{border-color:#5a4a3a;color:#8a7a6a;text-shadow:none}
+/* animațiile titlurilor (fără filter, doar gradient / culoare / umbră) */
+.ach-tt.tt-glow span,.tb-title.tt-glow span{animation:ttGlow 1.8s ease-in-out infinite alternate}@keyframes ttGlow{to{box-shadow:0 0 10px var(--tc)}}
+.ach-tt.tt-fire span,.tb-title.tt-fire span{background:linear-gradient(90deg,#3a0800,#8a1a00,#ff6a1a,#8a1a00,#3a0800) 0 0/300% 100%;color:#fff3c0;text-shadow:0 0 6px #ff6a1a,0 1px 1px #000;animation:ttFlow 2.2s linear infinite}
+.ach-tt.tt-ice span,.tb-title.tt-ice span{background:linear-gradient(90deg,#082038,#1a6aa8,#bff4ff,#1a6aa8,#082038) 0 0/300% 100%;color:#f0fcff;text-shadow:0 0 6px #6fd8ff,0 1px 1px #000;animation:ttFlow 2.8s linear infinite}
+.ach-tt.tt-venom span,.tb-title.tt-venom span{background:linear-gradient(90deg,#082a08,#1f7a1a,#9dff6a,#1f7a1a,#082a08) 0 0/300% 100%;color:#efffe0;text-shadow:0 0 6px #6fff4a,0 1px 1px #000;animation:ttFlow 2.6s linear infinite}
+.ach-tt.tt-arcane span,.tb-title.tt-arcane span{background:linear-gradient(90deg,#1a0838,#5a1fa8,#e0b0ff,#5a1fa8,#1a0838) 0 0/300% 100%;color:#fff;text-shadow:0 0 6px #c78cff,0 1px 1px #000;animation:ttFlow 2.4s linear infinite}
+.ach-tt.tt-gold span,.tb-title.tt-gold span{background:linear-gradient(100deg,#6b3a00 0%,#d9901a 30%,#fff6c0 45%,#d9901a 60%,#6b3a00 100%) 0 0/250% 100%;color:#2a1000;text-shadow:0 1px 0 #fff3a0;animation:ttFlow 2s linear infinite;border-color:#fff3a0}
+.ach-tt.tt-rainbow span,.tb-title.tt-rainbow span{background:linear-gradient(90deg,#ff3a3a,#ffb21a,#3fe07a,#36c8ff,#b06bff,#ff3a3a) 0 0/400% 100%;color:#fff;text-shadow:0 0 4px #000,0 1px 1px #000;animation:ttFlow 3s linear infinite;border-color:#fff}
+@keyframes ttFlow{to{background-position:100% 0}}
+.tb-title span{animation-duration:inherit}
+.tb-title span{max-width:100%;box-sizing:border-box;overflow:hidden;white-space:nowrap;vertical-align:middle}
+.ach-fl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ach-fb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 3px;border:0;border-radius:10px;cursor:pointer;background:rgba(0,0,0,.38);box-shadow:inset 0 0 0 1px rgba(201,138,58,.35)}
+.ach-fb b{font:900 10px/1.1 var(--display);color:#f3e6c8;text-align:center}
+.ach-fr{position:relative;display:block;width:68px;height:68px}
+.ach-fr .ach-av{position:absolute;inset:17%;border-radius:50%;background:center/cover no-repeat}
+.ach-fr .ach-fi{position:absolute;inset:-4%;background:center/contain no-repeat}
+.ach-fr .ach-f0{position:absolute;inset:14%;border-radius:50%;box-shadow:0 0 0 3px #c98a3a,0 0 0 5px #3a2208}
+.ach-fr.f7 .ach-fi,.ach-fr.f8 .ach-fi,.tb-fr.fx{animation:frGlow 1.6s ease-in-out infinite alternate}@keyframes frGlow{to{transform:scale(1.04);opacity:.88}}
+.evfx-pic .ach-fr{width:62%;height:auto;aspect-ratio:1}.evfx-pic .ach-tt{transform:scale(1.2)}
+#tbAvatar .tb-fr{position:absolute;inset:-14%;background:center/contain no-repeat;pointer-events:none;z-index:2}
+.hp-ach{position:absolute;right:22.2%;top:22.6%;width:13cqw;height:15cqw;z-index:5;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.hp-ach i{display:block;width:12cqw;height:12cqw;background:url(assets/ui/ach/ic_12.webp) center/contain no-repeat;filter:drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.8))}
+.hp-ach span{margin-top:-1.2cqw;font:900 2.8cqw/1 var(--display);letter-spacing:.06em;color:#ffe7b0;text-shadow:0 .3cqw .3cqw #000;background:rgba(6,4,16,.75);padding:.5cqw 1.2cqw;border-radius:99px}
+.hp-ach b{position:absolute;right:0;top:0;width:4cqw;height:4cqw;border-radius:50%;background:#e2262a;color:#fff;font:900 2.6cqw/4cqw var(--display);text-align:center;box-shadow:0 0 1cqw #ff3030}.hp-ach b[hidden]{display:none}`; document.head.appendChild(st) })();
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#csAch')){ sfxClick(); openAch('list') } });
+FRAMES.forEach((f,k)=>{ if(k){ const i=new Image(); i.src=frImg(k) } }); ACH.forEach((a,i)=>{ const im=new Image(); im.src=achIc(i) });
+setTimeout(()=>{ try{ achI(); P_.title=achI().t||''; achAvatar(); tbXp(); achDot() }catch(e){} },1500);
 
 const EA_ASSETS=["assets/fx_meteor.webp","assets/fx_fboom.webp","assets/ui/set/set_1.webp","assets/ui/set/set_2.webp","assets/ui/set/set_3.webp","assets/ui/set/set_4.webp","assets/ui/set/set_5.webp","assets/ui/set/set_6.webp","assets/ui/set/set_7.webp","assets/ui/drg/tier_1.webp","assets/ui/drg/tier_2.webp","assets/ui/drg/tier_3.webp","assets/ui/drg/tier_4.webp","assets/ui/drg/tier_5.webp","assets/ui/drg/wyrm.webp","assets/ui/egg/btn_egg.webp","assets/ui/rk/rk_bg.webp","assets/ui/rk/btn_rank.webp","assets/ui/rk/md1.webp","assets/ui/rk/md2.webp","assets/ui/rk/md3.webp","assets/ui/ui199/lock.webp","assets/ui/ui199/check.webp","assets/ui/ui199/bolt.webp","assets/ui/ui199/eqb.webp","assets/ui/ui199/close.webp","assets/ui/ui199/ring.webp","assets/ui/ui199/row.webp","assets/ui/ui199/box.webp","assets/ui/ui199/bar.webp","assets/ui/ui199/fill.webp","assets/ui/ui199/socket.webp","assets/ui/ui199/tab_dark.webp","assets/ui/ui199/tab_gold.webp","assets/ui/ui198/ui_frame.webp","assets/ui/ui198/btn_gold.webp","assets/ui/ui198/btn_dark.webp","assets/ui/ui198/btn_red.webp","assets/ui/cg/cg_bg.webp","assets/ui/dg_bg4.webp","assets/ui/cp_bg.webp","assets/ui/cp_stamp.webp","assets/ui/st_on.webp","assets/ui/st_knob.webp","assets/ui/st_sel.webp","assets/ui/st_bar.webp","assets/ui/st_bg.webp","assets/ui/rank/rk1.webp","assets/ui/rank/rk2.webp","assets/ui/rank/rk3.webp","assets/ui/rank/rk4.webp","assets/ui/rank/rk5.webp","assets/ui/rank/rk6.webp","assets/ui/rank/rk7.webp","assets/ui/rank/rk8.webp","assets/ui/rank/rk9.webp","assets/ui/rank/rk10.webp","assets/ui/rank/rk11.webp","assets/ui/rank/rk12.webp","assets/ui/rank/rk13.webp","assets/ui/rank/rk14.webp","assets/ui/rank/rk15.webp","assets/ui/pf_bg2.webp","assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp", "assets/ui/hero_pg2.webp", "assets/ui/hero_pg.webp", "assets/ui/hero/hi_pets.webp", "assets/ui/hero/hi_drones.webp", "assets/ui/hero/hi_bag.webp", "assets/ui/hero/hi_xp.webp", "assets/ui/hero/hi_gold.webp", "assets/ui/hero/hi_promo.webp", "assets/fx_dchain.webp", "assets/fx_dhit.webp", "assets/fx_dbolt.webp", "assets/drone_f1.webp", "assets/ui/drone/dsk_bolt.webp", "assets/ui/drone/dsk_chain.webp", "assets/ui/drone/dsk_lens.webp", "assets/ui/drone/dsk_beam.webp", "assets/ui/drone_poster2.webp", "assets/ui/pet/psk_page.webp", "assets/ui/pet/psk_claw.webp", "assets/ui/pet/psk_barrier.webp", "assets/ui/pet/psk_bond.webp", "assets/ui/pet/psk_twin.webp", "assets/ui/pet/psk_heal.webp", "assets/ui/pet/psk_star.webp", "assets/ui/drone_bg2.webp", "assets/drone_f2.webp", "assets/drone_f3.webp", "assets/drone_f4.webp", "assets/fx_petbarrier.webp", "assets/fx_petclaw.webp", "assets/pet1_f1.webp", "assets/hero_f1.webp", "assets/mon_goblin.webp", "assets/ui/st_burn.webp", "assets/fx_burn.webp", "assets/fx_dragonfire.webp", "assets/fx_dragon.webp", "assets/fx_dstream.webp", "assets/hero_f1_ult.webp", "assets/map1.jpg", "assets/map2.jpg", "assets/map3.jpg", "assets/map4.jpg", "assets/map6.jpg", "assets/map7.jpg", "assets/ui/it_amulet.webp", "assets/ui/it_armor.webp", "assets/ui/it_boots.webp", "assets/ui/it_cape.webp", "assets/ui/it_gloves.webp", "assets/ui/it_helm.webp", "assets/ui/it_ring.webp", "assets/ui/it_weapon.webp", "assets/ui/pet_bg2.webp", "assets/ui/pet_poster.webp", "assets/ui/sk_berserk.webp", "assets/ui/sk_shield.webp", "assets/ui/sk_ult.webp", "assets/ui/sk_dinf.webp", "assets/ui/ult_icon.webp", "assets/map5.jpg", "assets/map_spire.jpg", "assets/map_rush.jpg", "assets/map_resdg.jpg", "assets/mon_boss1.webp", "assets/pet4_f4.webp", "assets/fx_bskaura.webp", "assets/fx_shdome.webp", "assets/mon_orc.webp", "assets/pet3_f3.webp", "assets/pet2_f2.webp", "assets/ui/av_hero.webp", "assets/ui/hb_ult_fill.webp", "assets/ui/hb_ult_frame.webp", "assets/ui/pet_bg3.webp", "assets/ui/hero/hs_cdmg.webp", "assets/ui/hero/hs_def.webp", "assets/ui/hero/hs_spd.webp", "assets/ui/hero/hs_hp.webp", "assets/ui/hero/hs_atk.webp", "assets/ui/hero/hs_crit.webp", "assets/ui/ic_pet.webp", "assets/ui/ic_gear.webp", "assets/ui/btn_char2.webp", "assets/ui/btn_dung2.webp", "assets/ui/sk_sword.webp", "assets/ui/hud_top.webp", "assets/ui/hud_stage.webp", "assets/ui/hud_hero.webp", "assets/ui/hud_mob.webp", "assets/ui/hud_boss.webp", "assets/ui/av_round.webp", "assets/ui/loading2.webp", "assets/ui/fr_0.webp", "assets/ui/fr_1.webp", "assets/ui/fr_2.webp", "assets/ui/fr_3.webp", "assets/ui/fr_4.webp", "assets/ui/fr_5.webp", "assets/ui/fr_6.webp", "assets/ui/bag_bg.webp", "assets/ui/dg_bg3.webp", "assets/ui/is_bg2.webp", "assets/ui/dg_res.webp", "assets/ui/dg_leave.webp", "assets/ui/dg_floor.webp", "assets/mon_crawler.webp", "assets/mon_troll.webp", "assets/mon_bogking.webp", "assets/mon_sentinel.webp", "assets/mon_warden.webp", "assets/mon_archon.webp", "assets/ui/kill_double.webp", "assets/ui/kill_triple.webp", "assets/ui/kill_quad.webp", "assets/ui/kill_penta.webp", "assets/mon_dwarf.webp", "assets/mon_cking.webp", "assets/mon_golem.webp", "assets/mon_scorp.webp", "assets/mon_magma.webp", "assets/mon_phoenix.webp", "assets/mon_wolf.webp", "assets/mon_igolem.webp", "assets/mon_queen.webp","assets/mon_lgolem.webp","assets/mon_lizard.webp","assets/mon_stalker.webp","assets/mon_maw.webp","assets/mon_geode.webp","assets/mon_demon.webp","assets/mon_pirate.webp","assets/mon_coral.webp","assets/mon_levi.webp","assets/mon_sover.webp","assets/mon_prowler.webp"];
 /* v0.182 (cercetarea despre animații, 2 dec): foile monștrilor ocupă ~600 MB decodate (3840 px lățime fiecare).

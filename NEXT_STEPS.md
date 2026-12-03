@@ -1,9 +1,9 @@
-## PREVIEW (ramura `preview-evolve`, NU e pe main) – 3 dec 2026: ANIMAȚII DE EVOLVE (Discord: „a little animation when things evolve… literally everything”, Marius: „ok să văd tot”)
+## v0.244.0 (3 dec 2026) – ANIMAȚII DE EVOLVE + BUTOANE + PAGINI (arătate pe ramura `preview-evolve`, Marius: „e ok, bagă pe live”) – EVOLVE (Discord: „a little animation when things evolve… literally everything”, Marius: „ok să văd tot”)
 - O singură animație, aceeași temă: `evoFx` MARE (înainte → flash + inele + scântei → după, titlu, detalii, TAP TO CONTINUE, singur după 3,4 s, sunet `sfxEvo`) și `evoMini` MIC (inel + scântei + „LV.N” pe poză, sunet `sfxEvoMini`). Doar pe pagini, nu în bucla de luptă.
 - MARE: PROMOTED (rang vechi → nou, înlocuiește `promoFx`), PET EVOLVED, DRONE EVOLVED, DRAGON EVOLVED (culoare nouă la Lv.10/20/…), Companion Gear UPGRADED (sinteză cu grad nou). MIC: level up erou / pet / dronă / dragon / Companion Gear, orb pus în slot, sinteză SAME GRADE. FORGE își păstrează efectul de la v0.200.
 - Reparat tot aici: `pwFloat` („POWER ▲/▼”) ieșea ca o cutie uriașă peste PETS / DRONES / GEAR → nu mai apare cât e deschisă o pagină.
 - **+ ANIMAȚII DE INTERFAȚĂ** (Marius: „la fiecare click pe butoane… când deschidem pagini noi, la jucători le place”): orice buton se apasă (`button:active` scale .94) + inel auriu cu 6 scântei unde atingi (`tapFx`, listener `pointerdown`); orice pagină `*screen` sau fereastră (`panelWrap`) intră cu zoom .9→1 (`pgIn`, MutationObserver pe `hidden`; conținutul pornește după primul cadru desenat, fundalul paginii rămâne – fără ecran negru). Perf story neschimbat (57,5 fps, js 2,3 ms/cadru).
-- Testat pe 360 px cu salvarea avansată (toate cazurile + 4 min joc accelerat), 0 erori. 2 filmulețe trimise lui Marius. Când zice „live”: `git pull`, merge în main, `tools/build.py` cu versiune > main, push, fișa lui Ember.
+- Testat pe 360 px cu salvarea avansată (toate cazurile + 4 min joc accelerat), 0 erori. 2 filmulețe trimise lui Marius.
 ## v0.243.0 (3 dec 2026) – ECHILIBRARE după verificarea completă (salvare avansată Lv.78 cap. 8, timp accelerat) – Marius: „tot go live”
 | | Înainte | Acum |
 |---|---|---|

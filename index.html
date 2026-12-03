@@ -179,6 +179,15 @@
 .hp-sk{top:76.03%}.hp-sk>button{width:15.5cqw;height:15.5cqw}
 /* v0.175.0 (Marius: „iconițele sunt pătrate dar cadrele rotunde”): iconița tăiată rotund, exact în gaura ramei */
 .hp-sk>button{width:16.6cqw!important;height:17.6cqw!important;background-size:132% 128%;background-position:50% 50%;clip-path:ellipse(48.5% 46% at 50% 47%);filter:none}.hp-sk>button.ult{animation:none}
+/* v0.258: numele sub fiecare cerc + cercurile încuiate (AWAKENING / SOON) */
+.hp-sk>.sk-lb{position:absolute;top:6.2cqw;transform:translateX(-50%);z-index:4;pointer-events:none;white-space:nowrap;padding:.35cqw 1.8cqw .45cqw;
+  font:900 2.55cqw/1 var(--display);letter-spacing:.06em;color:#ffe7a8;text-shadow:0 1px 0 #000,0 0 .8cqw rgba(0,0,0,.9);
+  background:linear-gradient(180deg,#3a1d10,#1a0b06);border:.3cqw solid #c99a45;border-radius:1.6cqw;box-shadow:0 0 0 .25cqw rgba(0,0,0,.6),inset 0 .3cqw .6cqw rgba(255,200,120,.18)}
+.hp-sk>.sk-lb.off{color:#b7a690;border-color:#7a6440;filter:saturate(.5)}
+.hp-sk>button.lockd{background:radial-gradient(circle at 50% 45%,#3b2a3a 0%,#1d1220 55%,#0c070d 100%)}
+.hp-sk>button.lockd .sk-lk{position:absolute;left:50%;top:44%;width:42%;height:42%;transform:translate(-50%,-50%);background:url(assets/ui/ui199/lock.webp) center/contain no-repeat;opacity:.85}
+.hp-sk>button.lockd.q .sk-lk{background:none;opacity:1;font:900 8cqw/1 var(--display);color:#c99a45;text-shadow:0 0 1.5cqw rgba(255,170,60,.45);display:grid;place-items:center}
+.hp-sk>button.lockd.q .sk-lk::before{content:"?"}
 .hp-rail{left:3.61%;top:81.47%;width:92.19%;height:4.44%}
 .hp1 .c4-lt{left:22.95%;top:89.43%;max-width:36%;overflow:hidden;text-overflow:clip}
 .hp1 .c4-lvbtn{left:41.41%;top:89.66%;width:27.34%;height:3.66%}
@@ -252,7 +261,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.257.0';
+window.EA_VER='0.258.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +287,7 @@ window.EA_VER='0.257.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -6851,8 +6861,12 @@ function hpExtra(st){
   const rows=[['hp','HP',fmt(st.maxHp)],['atk','ATK',fmt(st.atk)],['def','DEF',fmt(st.def)],['crit','CRIT',pct(st.crit)],['x2','CRIT DMG',pct(st.critDmg)],['x3','SPEED',(1/st.aspd).toFixed(2)+'/s']];
   document.getElementById('csStats').innerHTML=[0,3,1,4,2,5].map(k=>{ const r=rows[k]; return `<div class="hp-st" role="button" tabindex="0" data-inf="${r[0]}" aria-label="${r[1]} ${r[2]}, what is it?"><i class="hs-ic" style="background-image:url(assets/ui/hero/hs_${HS_IC[r[0]]}.webp)"></i><span>${r[1]}</span><b>${r[2]}</b></div>` }).join('');
   const sk=document.getElementById('csSk'); if(!sk.children.length){
-    sk.innerHTML=[['sk_dinf',"Dragon's Inferno",'ult'],['sk_ult','Dragonfire Wrath',''],['sk_berserk','Bloodfire Berserk',''],['sk_shield','Indomitable Shield','']].map(([ic,n,c],i)=>`<button class="uimg u-${ic} ${c}" style="left:${[18.36,39.65,60.6,81.8][i]}%" aria-label="${n}"></button>`).join('')+'<b class="nbadge" id="drgDot" hidden>!</b>';
-    sk.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{ sfxClick(); if(i===0) openDragon(); else openPanel(skillsSheet()) }) }   // v0.197: dragonul → pagina DRAGON
+    /* v0.258 (Marius: „pui scris pentru fiecare; 3 iconițe de skills → doar o pagină; celelalte lăsăm pentru Awakening și altceva; prima să fie dragonul”):
+       4 cercuri cu nume: DRAGON (pagina dragonului) · SKILLS (toate skillurile eroului într-o pagină) · AWAKENING (încuiat, vine) · SOON (încuiat, încă nu știm) */
+    const SL=[['sk_dinf','DRAGON','Dragon','ult',()=>openDragon()],['sk_ult','SKILLS','Hero skills','',()=>openPanel(skillsSheet())],
+      ['','AWAKENING','Awakening, coming soon','lockd',()=>toast('Awakening arrives in a later update')],['','SOON','Coming soon','lockd q',()=>toast('Something new arrives here in a later update')]];
+    sk.innerHTML=SL.map(([ic,lb,n,c],i)=>`<button class="${ic?'uimg u-'+ic:''} ${c}" style="left:${[18.36,39.65,60.6,81.8][i]}%" aria-label="${n}">${c.includes('lockd')?'<i class="sk-lk"></i>':''}</button><span class="sk-lb ${c.includes('lockd')?'off':''}" style="left:${[18.36,39.65,60.6,81.8][i]}%">${lb}</span>`).join('')+'<b class="nbadge" id="drgDot" hidden>!</b>';
+    sk.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{ sfxClick(); SL[i][4]() }) }
   drgDots(); hpHero() }
 /* v0.232 (Discord, Sisyphus: „a lil description on resources and stats when we click them… speed: movement, atk or skill?”) */
 const INFO={

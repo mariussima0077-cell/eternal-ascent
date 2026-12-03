@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.234.0';
+window.EA_VER='0.235.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.234.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2110,6 +2111,22 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .lb-row .nm small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 2.5cqw/1 var(--display);color:#c9b7e8;letter-spacing:.04em}
 .lb-row .v{font:900 4cqw/1 var(--display);color:#ffd84a;text-align:right;text-shadow:0 .3cqw .3cqw #000;font-variant-numeric:tabular-nums}
 .lb-row .v small{display:block;font:700 2.3cqw/1.2 var(--display);color:#c9b7e8;letter-spacing:.06em}
+.lb-row,.lb-pod[data-pid]{cursor:pointer}
+.panel.hc{width:min(380px,96vw)}.hc-w{display:grid;gap:10px;font-family:var(--display);color:#fff3cf}
+.hc-head{display:flex;align-items:center;gap:10px}.hc-rk{width:54px;height:54px;flex:none;background:var(--rk) center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.7))}
+.hc-head div{display:grid;gap:3px;min-width:0}.hc-name{font-size:21px;letter-spacing:.06em;background:linear-gradient(180deg,#fff6dc,#f0cf86 55%,#c9973f);-webkit-background-clip:text;background-clip:text;color:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hc-name em{font-style:normal;font-size:13px}.hc-head small{font:700 12px var(--display);color:#c9b7e8;letter-spacing:.08em}
+.hc-pw{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:8px;background:linear-gradient(180deg,#2a1636,#140a1c);box-shadow:inset 0 0 0 1px #c9973f;font:700 12px var(--display);letter-spacing:.1em;color:#c9b7e8}
+.hc-pw b{font-size:16px;color:#ffd84a;margin-left:4px}
+.hc-eq{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.hc-sl{display:flex;align-items:center;gap:7px;min-width:0;padding:5px;border-radius:8px;background:rgba(20,10,28,.75);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc,#6a5a7a) 55%,transparent)}
+.hc-sl .ibox{width:44px;flex:none}.hc-sl.empty .ibox{opacity:.35}.hc-sl div{display:grid;gap:2px;min-width:0}
+.hc-sl div b{font:700 11.5px/1.15 var(--body);color:#f3e6c8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hc-sl small{font:800 10px var(--display);letter-spacing:.06em;color:#9a8aa8}.hc-sl small em{font-style:normal;color:#ffd84a}
+.hc-st{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:5px 10px;padding:9px 12px;border-radius:8px;background:rgba(20,10,28,.75);box-shadow:inset 0 0 0 1px #6a4a2a;font:700 12px var(--display);letter-spacing:.06em;color:#d8c8a6}
+.hc-st b{text-align:right;color:#fff3d6;font-variant-numeric:tabular-nums}
+.hc-cps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.hc-cp{display:grid;justify-items:center;gap:3px;padding:7px 4px;border-radius:8px;background:rgba(20,10,28,.75);box-shadow:inset 0 0 0 1px #6a4a2a;text-align:center}
+.hc-cp i{width:38px;height:38px}.hc-cp b{font:700 11px/1.15 var(--body);color:#f3e6c8}.hc-cp small{font:800 11px var(--display);color:#ffd84a}.hc-cp.off{opacity:.45}
+.hc-msg{text-align:center;font:italic 500 15px var(--body);color:#cdbd9c;margin:10px 0}
 .lb-row.me{filter:drop-shadow(0 0 1.4cqw rgba(90,255,130,.55))}.lb-row.me .nm b{color:#7dff9a}
 .lb-row.t1{filter:drop-shadow(0 0 1.2cqw rgba(255,200,60,.5))}
 .lb-msg{display:grid;place-items:center;height:100%;text-align:center;font:700 3.4cqw/1.4 var(--display);color:#c9b7e8;padding:0 4cqw}
@@ -5783,20 +5800,25 @@ function lbName(){ return P_.nameSet&&P_.name?heroName():'Hero '+eaRid().slice(0
 async function lbCall(op,b){ const c=new AbortController(), t=setTimeout(()=>c.abort(),9000);
   try{ const r=await fetch(EA_API+op,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),signal:c.signal}); return await r.json() }
   catch(e){ return {err:'net'} } finally{ clearTimeout(t) } }
-function lbMine(){ const R=P_.rf||{}; return {rid:eaRid(),name:lbName(),best:Math.max(1,(P_.best||1)-1),pow:heroPower(heroStats()),cls:P_.cls||1,lv:P_.level||1,rf:R.best|0,rfd:R.d===dayNum()?R.bd|0:0} }   // v0.228: + Rune Forge
-async function lbSub(force){ if(window.EA_TEST_NOLB) return; const m=lbMine(), k=[m.name,m.best,m.pow,m.cls,m.lv,m.rf,m.rfd].join('|'); if(!force&&k===lbLast) return;
+/* v0.233 (Marius: „click pe alt jucător să vedem main page-ul lui, ce iteme are pe el”): fișa publică a eroului – doar date din joc */
+function lbProf(){ const st=heroStats(), E=P_.eq||{}, d=drgInit();
+  return {eq:SLOTS.filter(k=>E[k]).map(k=>{ const it=E[k]; return [k,it.r,it.ch|0,it.name||'',slotF(k)] }),
+    st:[Math.round(st.maxHp),Math.round(st.atk),Math.round(st.def),+st.crit.toFixed(3),+st.critDmg.toFixed(3),+(1/st.aspd).toFixed(2)],
+    pet:petOn()?[P_.pet.lv,P_.pet.f|0]:[0,0], dr:droneOn()?[P_.drone.lv,P_.drone.f|0]:[0,0], dg:[d.lv,d.col|0]} }
+function lbMine(){ const R=P_.rf||{}; return {rid:eaRid(),name:lbName(),best:Math.max(1,(P_.best||1)-1),pow:heroPower(heroStats()),cls:P_.cls||1,lv:P_.level||1,rf:R.best|0,rfd:R.d===dayNum()?R.bd|0:0,prof:lbProf()} }   // v0.228: + Rune Forge · v0.233: + prof
+async function lbSub(force){ if(window.EA_TEST_NOLB) return; const m=lbMine(), k=[m.name,m.best,m.pow,m.cls,m.lv,m.rf,m.rfd,JSON.stringify(m.prof)].join('|'); if(!force&&k===lbLast) return;
   const r=await lbCall('sub',m); if(r&&r.ok&&!r.skip) lbLast=k }
 const lbStage=b=>{ const p=posOf(Math.max(1,b)); return p.ch+'-'+p.st };
 const lbRk=c=>`url(assets/ui/rank/rk${Math.max(1,Math.min(CLASSES.length,c||1))}.webp)`;
 const lbVal=r=>lbBy==='power'?fmt(r.pow):lbStage(r.best);
 const lbSub2=r=>lbBy==='power'?'STAGE '+lbStage(r.best):'POWER '+fmt(r.pow);
 function lbRow(r,i){ const n=i<3?`<img src="assets/ui/rk/md${i+1}.webp" alt="${i+1}">`:(i+1);
-  return `<div class="lb-row ${r.me?'me':''} ${i===0?'t1':''}"><span class="n">${n}</span><i class="bd" style="--rk:${lbRk(r.cls)}"></i><span class="nm"><b>${lbEsc(r.name)}</b><small>LV.${r.lv} · ${(CLASSES[(r.cls||1)-1]||'').toUpperCase()}</small></span><span class="v">${lbVal(r)}<small>${lbSub2(r)}</small></span></div>` }
+  return `<div class="lb-row ${r.me?'me':''} ${i===0?'t1':''}" role="button" tabindex="0" data-pid="${r.me?'me':lbEsc(r.id||'')}"><span class="n">${n}</span><i class="bd" style="--rk:${lbRk(r.cls)}"></i><span class="nm"><b>${lbEsc(r.name)}</b><small>LV.${r.lv} · ${(CLASSES[(r.cls||1)-1]||'').toUpperCase()}</small></span><span class="v">${lbVal(r)}<small>${lbSub2(r)}</small></span></div>` }
 function lbEsc(t){ return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) }
 function openRank(){ if(DG||switching) return; sfxClick(); xShow(lbscreen); renderRank(); lbSub(true).then(()=>lbLoad()) }
 async function lbLoad(){ const by=lbBy, r=await lbCall('top',{by,rid:eaRid()}); if(r&&r.ok) lbData[by]=r; else if(!lbData[by]) lbData[by]={err:1}; if(!lbscreen.hidden&&by===lbBy) renderRank() }
 function renderRank(){ const d=lbData[lbBy], L=d&&d.list||[], mine=lbMine();
-  const pod=[0,1,2].map(i=>{ const r=L[i]; return `<div class="lb-pod p${i+1} ${r?'':'empty'} ${r&&r.me?'me':''}"><i style="--rk:${lbRk(r?r.cls:1)}"></i><b>${r?lbEsc(r.name):'—'}</b><small>${r?lbVal(r):''}</small></div>` }).join('');
+  const pod=[0,1,2].map(i=>{ const r=L[i]; return `<div class="lb-pod p${i+1} ${r?'':'empty'} ${r&&r.me?'me':''}" ${r?`role="button" data-pid="${r.me?'me':lbEsc(r.id||'')}"`:''}><i style="--rk:${lbRk(r?r.cls:1)}"></i><b>${r?lbEsc(r.name):'—'}</b><small>${r?lbVal(r):''}</small></div>` }).join('');
   const list=!d?'<div class="lb-msg">Loading the ranking…</div>':d.err?'<div class="lb-msg">No connection.<br>The ranking needs internet.</div>':L.length<4?`<div class="lb-msg">${L.length?'More heroes are coming… climb to the top!':'No heroes yet – be the first!'}</div>`:L.slice(3).map((r,i)=>lbRow(r,i+3)).join('');
   const me={...mine,me:true}, place=d&&d.place;
   lbBox.innerHTML=`<b class="lb-title">RANKING</b><button class="lb-x" id="lbX" aria-label="Close">✕</button>
@@ -5811,6 +5833,31 @@ function renderRank(){ const d=lbData[lbBy], L=d&&d.list||[], mine=lbMine();
   document.getElementById('lbGo').onclick=()=>{ sfxClick(); const e=lbBox.querySelector('#lbList .lb-row.me');
     if(e) e.scrollIntoView({block:'center',behavior:'smooth'}); else if(place>0&&place<=3) toast('You are on the podium!'); else { lbSub(true).then(()=>lbLoad()) } } }
 document.getElementById('tabRank').onclick=openRank;
+/* v0.233: atingi un erou din RANKING → fișa lui (HERO CARD): itemele purtate (grad, capitol, +FORGE), statisticile, pet / dronă / dragon.
+   Fișa vine de la server (/api/ea/prof); boții au o fișă făcută din progresul lor. Rândul tău → fișa ta, din joc. */
+lbBox.addEventListener('click',e=>{ const t=e.target.closest('[data-pid]'); if(!t||!t.dataset.pid) return; sfxClick(); openHeroCard(t.dataset.pid) });
+async function openHeroCard(id){
+  if(id==='me'){ const m=lbMine(); hcShow({...m,...m.prof,me:1}); return }
+  hcShow(null); const r=await lbCall('prof',{id});
+  if(!panel.classList.contains('hc')) return;   // închisă între timp
+  if(r&&r.ok) hcShow(r.p); else hcShow({err:r&&r.err==='net'?'No connection.':'This hero could not be found.'}) }
+function hcShow(p){
+  if(!p||p.err){ openPanel(`<div class="hc-w"><b class="hc-name">HERO</b><p class="hc-msg">${p?p.err:'Loading…'}</p></div>`,'hc'); return }
+  const E={}; (p.eq||[]).forEach(e=>E[e[0]]=e); const st=p.st||[], pet=p.pet||[0,0], dr=p.dr||[0,0], dg=p.dg||[0,0];
+  const slot=k=>{ const e=E[k]; if(!e) return `<div class="hc-sl empty"><span class="ibox"><i class="ic uimg u-it_${k}"></i></span><div><b>${SLOT_NAME[k]}</b><small>empty</small></div></div>`;
+    const r=Math.min(e[1],RAR.length-1);
+    return `<div class="hc-sl" style="--rc:${RAR[r].c}"><span class="ibox r${r}" style="--rc:${RAR[r].c}"><i class="ic uimg u-it_${k}"></i><i class="ifr uimg u-fr_${frameOf(r)}"></i>${forgeBadge(e[4]|0,'sm')}<i class="ich">${r===LTD?'LTD':'Ch.'+e[2]}</i></span>
+      <div><b>${lbEsc(e[3]||RAR[r].n+' '+SLOT_NAME[k])}</b><small style="color:${RAR[r].c}">${RAR[r].n.toUpperCase()}${e[4]?` · <em>+${e[4]}</em>`:''}</small></div></div>` };
+  const pc=v=>(v*100).toFixed(0)+'%', srow=(l,v)=>`<span>${l}</span><b>${v}</b>`;
+  const comp=(ic,n,lv,f,arr)=>`<div class="hc-cp ${lv?'':'off'}"><i class="uimg u-${ic}"></i><b>${lv?arr[Math.min(f,arr.length-1)]:n}</b><small>${lv?'Lv.'+lv:'locked'}</small></div>`;
+  openPanel(`<div class="hc-w">
+    <div class="hc-head"><i class="hc-rk" style="--rk:${lbRk(p.cls)}"></i><div><b class="hc-name">${lbEsc(p.name)}${p.me?' <em>(YOU)</em>':''}</b>
+      <small>LV.${p.lv} · ${(CLASSES[(p.cls||1)-1]||'').toUpperCase()}</small></div></div>
+    <div class="hc-pw"><span>POWER <b>${fmt(p.pow)}</b></span><span>STAGE <b>${lbStage(p.best)}</b></span></div>
+    ${p.eq?`<div class="hc-eq">${SLOTS_L.flatMap((l,i)=>[l,SLOTS_R[i]]).map(([k])=>slot(k)).join("")}</div>
+    ${st.length?`<div class="hc-st">${srow('HP',fmt(st[0]))}${srow('CRIT',pc(st[3]))}${srow('ATK',fmt(st[1]))}${srow('CRIT DMG',pc(st[4]))}${srow('DEF',fmt(st[2]))}${srow('SPEED',(+st[5]).toFixed(2)+'/s')}</div>`:''}
+    <div class="hc-cps">${comp('hi_pets','Pet',pet[0],pet[1],PET_FORMS.map(f=>f.n))}${comp('hi_drones','Drone',dr[0],dr[1],DRONE_FORMS.map(f=>f.n))}${comp('sk_dinf','Dragon',dg[0],dg[1],DRG_COL.map(c=>c.n+' Dragon'))}</div>`
+    :`<p class="hc-msg">This hero plays an older version – the gear shows up after the next update.</p>`}</div>`,'hc') }
 setTimeout(()=>lbSub(true),8000); setInterval(()=>{ if(!document.hidden) lbSub(false) },60000);
 
 /* ---------- right-side shortcuts ---------- */

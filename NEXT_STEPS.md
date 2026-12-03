@@ -1,3 +1,7 @@
+## v0.235.0 (3 dec 2026) – HERO CARD în RANKING (Marius: „click pe alt jucător să vedem main page-ul lui, ce iteme are”)
+- Atingi un erou din RANKING (podium, listă sau rândul tău) → fișa lui: rang/clasă, LV, POWER, STAGE, cele 8 iteme purtate (grad, capitol, nume, +FORGE), HP/ATK/DEF/CRIT/CRIT DMG/SPEED, pet / dronă / dragon (formă + nivel).
+- Jocul trimite fișa cu `lbSub` (`lbProf()` → `prof`); serverul `server/ea.js` (repo Torque Empire): coloana `prof` (curățată, max 3000 caractere), op nou `prof {id}`; boții au fișă făcută din progres (`botProf`). Jucătorii pe versiuni vechi: „plays an older version”.
+- Testat pe 360 px (bot, jucător vechi, fișa mea), 0 erori. 🖼 Nu lipsesc poze.
 ## v0.234.0 (3 dec 2026) – LIVE POWER INCREASE (Marius: „să vedem când se schimbă puterea”)
 - Când puterea se schimbă în luptă (AUTO EQUIP, level up, forge…), cifra de sus numără până la noua valoare (.65 s, strălucire verde / roșie) și sub ea apare „POWER ▲ +X” (verde) sau „▼ −X” (roșu), 1,5 s. Schimbările rapide (sub 1,6 s) se adună într-un singur text. Nu apare când e deschisă o pagină (CHARACTER etc.).
 - Cod: `renderPowerChip` + `pwFloat` (`#pwFloat`, position fixed sub `#tbPow`). Testat pe 360 px, 0 erori. 🖼 Nu lipsesc poze.

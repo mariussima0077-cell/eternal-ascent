@@ -1,3 +1,8 @@
+## v0.242.0 (3 dec 2026) – LUMI mai repede + ghid; SYNTHESIS reparat (Marius)
+- **LUMI** (Marius: „Lumi support pet să vină mai repede cu un mic tutorial”): `LUMI.unlock` 50 → **Pet Lv.10**. Ghid în 3 pași o dată (`LUMI_TUT`, `lumiTut`, `P_.tutLumi`): la UPGRADE când petul trece de Lv.10 (pasul 2 arată butonul LUMI din PETS); la pornire pentru cine are deja pet Lv.10-49; cine avea Lumi (Lv.50+) nu-l mai vede.
+- **SYNTHESIS** (poza lui Marius, „visual bug”): X-ul acoperea titlul, primul loc și „?” erau tăiate, NORMAL / LEGENDARY ieșeau din tab → titlu mai mic cu loc pentru X, locurile 12,4cqw, tab-uri 2cqw.
+- Testat pe 360 px, 0 erori. 🖼 Nu lipsesc poze.
+- ⚠ De făcut: fișa lui Ember (`discord/kb/eternal-ascent.md`, repo Torque Empire) – „Lumi la Pet Lv.10” (repo-ul nu era accesibil din sesiunea asta).
 ## v0.241.0 (3 dec 2026) – RESOURCE DUNGEON: recompensa după MINĂ, nu după nivelul golemului (Discord, Sisyphus: „the mechanic is inversed”)
 - Înainte: nivelul L al golemului dădea L unități, Essence/Gears creșteau doar liniar cu mina → MINE 1 (golem Lv.27) dădea ~8× mai mult decât MINE 7 (golem Lv.6).
 - Acum `resLvGift`: `RES_U(L)` = 2,5 unități până la golem Lv.10, 0,75 după; XP/gold ×1,5 pe nivel de mină, Essence/Gears/Forge Dust ×1,4 (`M`). Ex.: mina 1 → Lv.27 ≈ 330 Essence; mina 7 → Lv.6 ≈ 850 Essence. Textul din DUNGEONS explică asta.

@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.241.0';
+window.EA_VER='0.242.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.241.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -3388,6 +3389,12 @@ button.ex-slot{cursor:pointer}
 .cg-gt button small{display:block;color:#efe6ff;font-size:2.6cqw}.cg-gt button.on{background:color-mix(in srgb,var(--rc) 28%,#120a22);box-shadow:inset 0 0 0 .5cqw var(--rc)}
 .cg-trio{display:flex;align-items:center;justify-content:center;gap:1.4cqw}.cg-trio>i{font:900 5cqw var(--display);color:#d9a94a;font-style:normal}
 .cg-tb{width:15cqw;border:0;padding:0;background:none;cursor:pointer}.cg-tb .ibox,.cg-trio>.ibox{width:15cqw}.cg-trio .q b{color:#ffd36a}
+/* v0.242 (poza lui Marius): SYNTHESIS – X-ul peste titlu, rândul 3+1 tăiat pe margini, NORMAL / LEGENDARY ieșeau din tab */
+.cg-pin .cg-st{display:block;padding:0 9cqw;font-size:5.2cqw;letter-spacing:.1em;white-space:nowrap}
+.cg-pin .cg-st .cg-ti{width:7.4cqw;height:7.4cqw}
+.cg-trio{gap:.8cqw;max-width:100%}.cg-trio>i{font-size:3.6cqw;flex:none}
+.cg-tb,.cg-tb .ibox,.cg-trio>.ibox{width:12.4cqw;flex:none}
+.cg-gt{gap:.8cqw}.cg-gt button{min-width:0;padding:1.2cqw .4cqw;font-size:2cqw;letter-spacing:0;white-space:nowrap;overflow:hidden}
 .cg-sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.8cqw;max-height:48cqw;overflow-y:auto;padding:1cqw}
 .cg-sgrid .pick{border:0;padding:0;background:none;cursor:pointer;aspect-ratio:1}.cg-sgrid .pick .ibox{width:100%}
 .cg-sgrid .pick.sel{outline:.7cqw solid #7dff9a;outline-offset:.3cqw;border-radius:14%}.cg-sgrid .empty{grid-column:1/-1;text-align:center;font:italic 600 3cqw var(--display);color:#bfb2dc}
@@ -6890,7 +6897,7 @@ function renderPets(){ const pt=P_.pet, f=pt.f, F=PET_FORMS[f], cap=petCap(), vi
   q('psLumi').onclick=()=>{ sfxClick(); openLumi() };
   psBox.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{ sfxClick(); petView=+b.dataset.ev; renderPets() });
   const up=n=>{ let k=0; while(canPetUp()&&(n===0||k<n)){ P_.pe-=petLvCost(P_.pet.lv); P_.pet.lv++; k++ }
-    if(k){ saveP(); sfxShield(); renderPowerChip(); toast(k>1?`Pet +${k} levels · Lv.${P_.pet.lv}`:`Pet Lv.${P_.pet.lv}`); if(C.hero) refreshHeroStats() } renderPets() };
+    if(k){ saveP(); sfxShield(); renderPowerChip(); toast(k>1?`Pet +${k} levels · Lv.${P_.pet.lv}`:`Pet Lv.${P_.pet.lv}`); if(C.hero) refreshHeroStats() } renderPets(); if(k&&P_.pet.lv>=LUMI.unlock&&P_.pet.lv-k<LUMI.unlock) setTimeout(()=>lumiTut(),250) };
   q('ppUp').onclick=()=>up(1); q('ppMax').onclick=()=>up(0);
   const ev=q('ppEvo'); if(ev) ev.onclick=()=>{ if(!canEvolve()) return; const c=PET_EVO[P_.pet.f];
     P_.pe-=c.pe; P_.gold-=c.gold; P_.pet.f++; petView=null; saveP(); renderTop(true); petSync(); sfxStart(); if(C.hero) refreshHeroStats();
@@ -7513,9 +7520,18 @@ function droneStep(dt){ if(!droneOn()||away('drone')||!C.hero||!C.dr_) return; c
 /* ===================== v0.197: PET DE SUPORT „LUMI, THE STAR OWL” (Marius: „pet de support dar să atace de la distanță”) =====================
    Al doilea pet: stă în SPATELE eroului, plutește și aruncă STAR ORB (#SP2 idle, #SP3 atac, #SP4 steaua) de la distanță.
    Se deblochează când petul principal ajunge la Lv.50. Damage = 55 % din damage-ul petului principal (urcă odată cu el) + PET DMG din Companion Gear. */
-const LUMI={sheet:'assets/sp_lumi.webp',nf:16,idle:8,atk:8,throwF:3,ar:233/200,h:.5,cd:2.6,mult:.55,unlock:50,
+const LUMI={sheet:'assets/sp_lumi.webp',nf:16,idle:8,atk:8,throwF:3,ar:233/200,h:.5,cd:2.6,mult:.55,unlock:10,
   star:'assets/fx_star.webp',fly:.42};
 const lumiOn=()=>petOn()&&(P_.pet.lv|0)>=LUMI.unlock;
+/* v0.242 (Marius: „Lumi support pet să vină mai repede cu un mic tutorial”): Lumi la Pet Lv.10 (înainte 50) + ghid în 3 pași o dată (P_.tutLumi) */
+const LUMI_TUT=[
+  {t:'NEW SUPPORT PET: LUMI',d:`Your pet reached <em>Lv.${LUMI.unlock}</em>! <em>Lumi, the Star Owl</em> now flies behind your hero and fights with you.`},
+  {el:'psLumi',t:'MEET LUMI',d:'Tap <em>LUMI</em> on the <em>PETS</em> page anytime to see her skill.'},
+  {t:'STAR ORB',d:`Every <em>${LUMI.cd}s</em> Lumi throws a star: <em>${Math.round(LUMI.mult*100)}%</em> of your pet's damage. Level up your pet and get <em>PET DMG</em> from Companion Gear to make her stronger!`}];
+function lumiTut(boot){ if(P_.tutLumi||!lumiOn()) return; if(boot&&(P_.pet.lv|0)>=50){ P_.tutLumi=1; saveP(); return }
+  if(tutEl||(typeof DG!=='undefined'&&DG)||(boot&&(!P_.tut||xOpen()||!wrapEl.hidden||switching))){ setTimeout(()=>lumiTut(boot),3000); return }
+  lumiSync(); tutL=LUMI_TUT; tutK='tutLumi'; tutOpen() }
+setTimeout(()=>lumiTut(true),6000);
 const lumiW=document.createElement('div'); lumiW.className='lumiw'; lumiW.setAttribute('aria-hidden','true'); lumiW.innerHTML='<div class="limg"></div>';
 arena.appendChild(lumiW); const lumiImg=lumiW.firstChild;
 function lumiSync(){ const on=lumiOn()&&!(typeof away==='function'&&away('pet')); gameEl.classList.toggle('haslumi',on);

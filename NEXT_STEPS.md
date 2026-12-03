@@ -1,3 +1,5 @@
+## v0.248.0 (3 dec 2026) – placa de GOLD de sus mai lungă (Marius: „fă mai lungă bara puțin, parcă tot nu se vede”)
+- `assets/ui/hud_top.webp`: placa de gold lungită cu 110 px spre stânga (capetele păstrate, mijlocul întins; originalul în `art/hud_top_old.webp`). CSS: fundalul ferestrei 28,82 % (poz. 92,85 %), `#tbGold` left 66,05 % / width 28,75 %, cifra 4,3cqw. Verificat 9,999 → 1.23B + animația, 0 erori. 🖼 Nu lipsesc poze.
 ## v0.247.0 (3 dec 2026) – GOLD sus: cifra nu mai iese din chenar (Marius: „și la gold mă refer”)
 - `#tbGold`: font 4,4 → 3,7cqw, loc liber de 1,8cqw la capătul din dreapta, „bump”-ul la schimbare 1,18 → 1,07 (`goldBump`). Verificat 9,999 · 98.7K · 987K · 9.87M · 98.7M · 1.23B și în timpul animației; plăcile din CHARACTER erau ok. 0 erori. 🖼 Nu lipsesc poze.
 ## v0.246.0 (3 dec 2026) – BARE HP / SCUT + CIFRE (Marius: „verifică bara de HP și shield, cred că au bug vizual… și cifrele câteodată ies din chenar”)

@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.235.0';
+window.EA_VER='0.236.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.235.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -3393,11 +3394,8 @@ button.ex-slot{cursor:pointer}
 .dg3 .d3-cg{position:absolute;left:79%;top:23.4%;width:14cqw;height:14cqw;z-index:4;border:0;border-radius:50%;cursor:pointer;font:900 3cqw/1 var(--display);letter-spacing:.06em;color:#fff1c8;text-shadow:0 .3cqw .3cqw #000;
   background:radial-gradient(circle at 50% 40%,#3a2468,#120a24 70%);box-shadow:0 0 0 .7cqw #d9a94a,0 0 0 1.2cqw #4a2a0c,0 0 3cqw rgba(160,110,255,.5)}
 /* în COMPANION TRIAL eroul nu atacă: fără butonul ULT */
-.incomp #ultBtn,.incomp .ultbar{opacity:.35;pointer-events:none}
 /* v0.196 (Marius): în COMPANION TRIAL eroul NU apare – se bat doar petul și drona; bara de HP (viața echipei) stă deasupra petului */
 /* v0.201 (Marius, 2 dec): eroul pus ÎNAPOI în COMPANION TRIAL (petul îi punea scut unui erou invizibil). Stă și primește loviturile, NU atacă; se bat petul și drona */
-.incomp .knight .ragebar{display:none}
-.incomp .ultwrap,.incomp .ultbtn,.incomp #ultBtn{visibility:hidden}
 /* v0.201: cercul gol din stânga jos = încărcarea GUARDIANS (sistem scos) – ascuns peste tot */
 .guchg,.game.hasgu .guchg,.game.indg .guchg{display:none!important}
 .dg3 .d3-go{left:23.5%;top:89%;width:53%;height:5.5%;border-radius:2cqw;background:none;box-shadow:none;font-weight:900;font-size:5cqw;letter-spacing:.08em;color:#3a1c00;text-shadow:0 .2cqw 0 rgba(255,240,200,.6)}
@@ -4862,8 +4860,8 @@ function combatStep(dt){
   if(C.bers>0){ C.bers-=dt; if(C.bers<=0){ C.bers=0; heroEl.classList.remove('berserk') } }
   if(C.ultT>0){ ultStep(dt); return }
   if(C.bsT>0){ bskStep(dt); return }
-  if(C.bsPend && C.state==='fight' && !compMode()){ C.bsPend=false; startBerserk(); return }
-  if(C.state==='fight' && alive().length && !compMode()){ C.skc=Math.min(100,(C.skc||0)+dt*SKILL.perSec);   // v0.142: skillul vine singur la câteva secunde, ultimate-ul (dragonul) când bara e plină
+  if(C.bsPend && C.state==='fight'){ C.bsPend=false; startBerserk(); return }
+  if(C.state==='fight' && alive().length){ C.skc=Math.min(100,(C.skc||0)+dt*SKILL.perSec);   // v0.142: skillul vine singur la câteva secunde, ultimate-ul (dragonul) când bara e plină
     if(ultStacks()>=1 && !stunned && alive()[0].x<=slotX(0,alive()[0])+8) castDragon();   // dragonul vine doar când monstrul e în fața eroului
     else if(C.skc>=100 && !stunned && !(C.silence>0) && !(C.anim&&C.anim.name==='attack')) { castUlt(); if(C.ultT>0) return } }
   const busy=stunned || (C.anim && C.anim.name!=='idle');
@@ -4948,7 +4946,7 @@ function combatStep(dt){
   });
   // hero attacks the front goblin when it is in reach
   h.cd-=dt;
-  if(C.state==='fight' && front && !walking && front.x<=slotX(0,front)+4 && h.cd<=0 && !busy && !compMode()){   // v0.194: în COMPANION TRIAL eroul nu atacă
+  if(C.state==='fight' && front && !walking && front.x<=slotX(0,front)+4 && h.cd<=0 && !busy){   // v0.236 (Marius: „atacă normal”): în COMPANION TRIAL eroul atacă din nou (în v0.194 nu ataca)
     h.cd=h.aspd*(C.scorch>0?1.4:1)*(C.rage>0?.7:1)/(C.bers>0?1+C.bsk.aspd:1); C.atkN=(C.atkN||0)+1;
     /* v0.64: Double Attack (2 hits) / Triple Attack (3 hits, the last one ×1.5) – chance from hero stats (h.dbl, h.tpl) */
     const kind=0; ANIM.attack=ATK[0]||ANIM.attack;   // v0.142 (Marius): fără DOUBLE / TRIPLE – doar atacul simplu
@@ -4985,7 +4983,7 @@ const TUT=[
   {el:'stPill',t:'STAGES',d:'Tap the stage bar to <em>pick any stage you already beat</em> and farm it. CONTINUE takes you back to your best stage.'},
   {el:'ultBtn',t:'ULTIMATE',d:'When the bar is full, tap <em>ULT</em> to call the dragon: DRAGON\'S INFERNO burns every monster.'},
   {el:'tabChar',t:'CHARACTER',d:'Your <em>gear</em>, stats, <em>pets</em>, <em>drones</em> and bag. Better items equip themselves (AUTO in the bag).'},
-  {el:'tabDung',t:'DUNGEONS',d:'<em>Eternal Spire</em>, <em>Boss Rush</em>, the <em>Resource Dungeon</em> and the <em>Companion Trial</em> (only your pet and drone fight – gear for them).'},
+  {el:'tabDung',t:'DUNGEONS',d:'<em>Eternal Spire</em>, <em>Boss Rush</em>, the <em>Resource Dungeon</em> and the <em>Companion Trial</em> (gear for your pet and drone).'},
   {el:'spdChip',t:'SPEED',d:'Switch the fight between <em>×1</em> and <em>×2</em>.'},
   {t:'AFK REWARDS',d:'Even when the game is closed your hero keeps fighting: come back for <em>gold, XP and items</em> (up to 6 h).'}];
 let tutI=-1, tutEl=null;
@@ -6149,7 +6147,7 @@ function dragonStream(getMouth){ const D=DSTREAM, el=document.createElement('div
     k++; place(); el.style.backgroundPosition=gridPos(f,D.cols,D.rows); setTimeout(step,D.fd*1000) };
   step();
   return { end(){ ending=true } } }
-function castDragon(){ if(ultStacks()<1||C.state!=='fight'||compMode()) return; P_.ult.c=0; saveP(); renderUlt();
+function castDragon(){ if(ultStacks()<1||C.state!=='fight') return; P_.ult.c=0; saveP(); renderUlt();
   const list0=alive().slice(); if(!list0.length) return;
   popup(DRAGON.name+'!','rage',heroX()+40,arena.clientHeight-heroEl.offsetTop+24); sfxRage();
   camPunch(1.14,2.2,.3); dragonFly(()=>dragonFire()) }   /* v0.189: zoom + încetinitor cât vine dragonul, eliberat la foc */
@@ -7106,7 +7104,7 @@ function renderDungeons(){ const day=dgDay(), left=k=>Math.max(0,DG_TRIES-(day[k
       sm:`Best <em>${P_.rush||0}</em>/${RUSH_MAX} · Start ${rushCp()+1} · Entries <span class="${left('rush')?'':'no'}">${left('rush')}/${DG_TRIES}</span>`,go:'ENTER'},
     res:{map:'map_resdg.jpg',t:'RESOURCE DUNGEON',d:`Pick a <em>mine level</em>: low = easy farm, high = bigger rewards. Gold, XP, Pet Essence and Drone Gears.`,
       sm:`Best golem <em>Lv.${P_.resBest||0}</em> · Entries <span class="${left('res')?'':'no'}">${left('res')}/${DG_TRIES}</span>`,go:'ENTER'},
-    comp:{map:'map_comp.jpg',t:'COMPANION TRIAL',d:`Only your <em>pet</em> and <em>drone</em> fight. Win <em>Companion Gear</em> and <em>Soul Orbs</em>. Higher level = more drops.`,
+    comp:{map:'map_comp.jpg',t:'COMPANION TRIAL',d:`Your hero, <em>pet</em> and <em>drone</em> fight together. Win <em>Companion Gear</em> and <em>Soul Orbs</em>. Higher level = more drops.`,
       sm:cgOn()?`Best <em>Lv.${P_.cgBest||0}</em> · Entries <span class="${left('comp')?'':'no'}">${left('comp')}/${DG_TRIES}</span>`:'Unlock the <em>pet</em> and the <em>drone</em> first',go:cgOn()?'ENTER':'🔒 LOCKED'}}[dgTab];
   dgBox.className='dg3'; dgBox.style.setProperty('--map',`url(assets/${D.map})`);
   dgBox.innerHTML=`<b class="d3t d3-title">DUNGEONS</b><button class="hit3 d3-x" id="dgX" aria-label="Close"></button>

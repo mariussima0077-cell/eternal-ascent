@@ -1,3 +1,7 @@
+## v0.236.0 (3 dec 2026) – COMPANION TRIAL: eroul atacă normal (Marius: „la compania dungeon eroul nu atacă… atacă normal”)
+- Scoase toate blocările `compMode()` (atac de bază, skill, Berserk, dragon/ultimate) și CSS-ul `.incomp` care ascundea bara ULT. Textele: „Your hero, pet and drone fight together”.
+- Trial-ul devine mai ușor (monștrii au tot HP ×0,34 / ATK ×0,5) – de reechilibrat dacă Marius vrea.
+- 🖼 Lipsește: fundalul nou al Trial-ului – prompt **#M11** (`PROMPTS_MAPS.md`, ref `art/ref/M11_comp_ref.jpg`), Marius îl face în ChatGPT. Până atunci Trial-ul folosește hărțile capitolelor.
 ## v0.235.0 (3 dec 2026) – HERO CARD în RANKING (Marius: „click pe alt jucător să vedem main page-ul lui, ce iteme are”)
 - Atingi un erou din RANKING (podium, listă sau rândul tău) → fișa lui: rang/clasă, LV, POWER, STAGE, cele 8 iteme purtate (grad, capitol, nume, +FORGE), HP/ATK/DEF/CRIT/CRIT DMG/SPEED, pet / dronă / dragon (formă + nivel).
 - Jocul trimite fișa cu `lbSub` (`lbProf()` → `prof`); serverul `server/ea.js` (repo Torque Empire): coloana `prof` (curățată, max 3000 caractere), op nou `prof {id}`; boții au fișă făcută din progres (`botProf`). Jucătorii pe versiuni vechi: „plays an older version”.

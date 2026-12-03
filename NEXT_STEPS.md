@@ -1,3 +1,7 @@
+## v0.261.0 LIVE (3 dec 2026) – PROFIL REFĂCUT + IDLE MODE (Marius: „buton de idle direct în profil, jocul intră instant în idle mode” + „rework puțin la profil de unde schimbăm cadrele, adăugăm titlurile noi”)
+- Profilul (avatarul de sus → `openProfile`, panoul `ach pf3p`): cartea eroului cu rama și titlul purtate, nume + ✎, rang, LEVEL / POWER / BEST STAGE, buton **IDLE MODE**, tab-uri **TITLES** (2 coloane) / **FRAMES** direct în profil (aceleași reguli ca în ACHIEVEMENTS), SETTINGS / TITLE SCREEN / RESET (apasă de 2 ori). Vechiul profil cu poza fixă (`.pf2`) nu mai e folosit.
+- IDLE MODE (`idleOn` / `idleOff`, `#idleScreen`): ecran negru peste joc, lupta merge mai departe (arena `visibility:hidden` = mai puțină baterie), ceas, etapa, câștigurile de când a intrat (gold + gold/min, monștri + /min, boși, level up, etape noi, iteme), timpul; **atinge de 2 ori** ca să ieși; Wake Lock (ecranul nu se stinge) unde merge.
+- Testat 360 px cu salvarea avansată: profil, titluri, rame, idle 25 s (lupta a continuat, a trecut o etapă), ieșirea – 0 erori.
 ## v0.260.0 LIVE (3 dec 2026) – TANCUL DRONEI (Marius: „go live”)
 - Ramura `preview-outpost` unită în `main`: tancul apare la Drone Lv.20, crește cu drona (3 × damage-ul dronei), tanc nou la Drone Lv.20/50/90/130/170, HEAL BEAM, Titan + RUNE SHIELD, pagina TANK pe pagina DRONE, Lumi mai mare. Fără bază, fără Iron Cores (detalii mai jos).
 - ⚠ Versiunea 0.259.0 e folosită de preview-ul Awakening (alt chat) – live-ul tancului e 0.260.0; Awakening trebuie să ia o versiune mai mare la merge.

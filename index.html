@@ -261,7 +261,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.260.0';
+window.EA_VER='0.261.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -287,6 +287,7 @@ window.EA_VER='0.260.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -6702,17 +6703,33 @@ function promote(){ if(!canPromote()) return; const c=promoCost(P_.cls);
 document.getElementById('tbPlusGems').onclick=document.getElementById('tbPlusGold').onclick=()=>{sfxClick();toast('The shop opens in a later update')};
 /* v0.181 (#PF1): fereastra pe poza lui Marius. v0.180 (Discord, Sisyphus: „when we click the character icon we have this” – poza veche profile_bg era ștearsă): PROFILUL refăcut,
    aceeași temă (plăci mov-negre cu ramă aurie) + numele se poate schimba (RENAME). Provizoriu din cod până vine poza #PF1. */
-document.getElementById('tbAvatar').onclick=()=>{sfxClick(); const pw=heroPower(heroStats()), b=posOf(Math.max(1,P_.best||1));
-  openPanel(`<div class="pf2" id="pf2Box" role="group" aria-label="Profile">
-  <b class="pf2-title">PROFILE</b><button class="pf2-x" id="pf2X" aria-label="Close">✕</button>
-  <div class="pf2-av"><i></i></div><div class="pf2-rk">${rkBadge(P_.cls)}</div>
-  <div class="pf2-namebox"><input id="pf2Name" class="pf2-name" maxlength="14" aria-label="Hero name" value="${heroName().replace(/"/g,'&quot;')}"></div><button class="pf2-ed" id="pf2Ed" aria-label="Rename">✎</button>
-  <small class="pf2-hint">Tap your name to change it (max 14 letters)</small>
-  <div class="pf2-stats"><div><small>LEVEL</small><b>${P_.level}</b></div><div><small>POWER</small><b>${fmt(pw)}</b></div><div><small>BEST STAGE</small><b>${b.ch}-${b.st}</b></div></div>
-  <button class="pf2-btn" id="pf2Set">⚙ SETTINGS</button>
-  <button class="pf2-btn" id="pf2Title">TITLE SCREEN</button>
-  <button class="pf2-btn red" id="pf2Reset"><span class="pf2-rt">RESET PROGRESS</span><span class="armtx">TAP AGAIN TO CONFIRM</span></button>
-  <p class="pf2-note" id="pf2Note" hidden>This erases level, gold, gear, pet, drone and stage.</p></div>`,'prof');
+/* v0.261 PROFIL refăcut (Marius, 3 dec: „buton de idle direct în profil, jocul intră instant în idle mode” + „rework puțin la profil, de unde schimbăm cadrele, adăugăm titlurile noi”):
+   cartea eroului (rama + titlul purtate), IDLE MODE, tab-uri TITLES / FRAMES direct în profil (aceleași ca în ACHIEVEMENTS), Settings / Title screen / Reset. */
+let pfTab='titles';
+function openProfile(tab){ pfTab=tab||pfTab; const first=wrapEl.hidden||!document.querySelector('.pf3'); const A=achI(), pw=heroPower(heroStats()), b=posOf(Math.max(1,P_.best||1)), fk=A.f|0;
+  const titles=Object.keys(TITLES), nT=titles.filter(titleOk).length, nF=FRAMES.filter((f,k)=>frOk(k)).length;
+  const body=pfTab==='titles'?`<div class="ach-tl"><div role="button" tabindex="0" class="ach-ti ${!A.t?'on':''}" data-tt=""><b class="ach-tt none"><span>NO TITLE</span></b><small>${!A.t?'WEARING':'TAP TO WEAR'}</small></div>${titles.map(id=>{ const ok=titleOk(id), a=ACH.find(x=>x.id===id.slice(0,-1));
+        return `<div role="button" tabindex="0" class="ach-ti ${A.t===id?'on':''} ${ok?'':'lock'}" data-tt="${id}">${achTitleHtml(id)}<small>${ok?(A.t===id?'WEARING':'TAP TO WEAR'):`${a.n} ★${id.slice(-1)==='1'?3:5}`}</small></div>` }).join('')}</div>`
+    :`<div class="ach-fl">${FRAMES.map((F,k)=>{ const ok=frOk(k); return `<button class="ach-fb ${fk===k?'on':''} ${ok?'':'lock'}" data-fr="${k}">${achFrameHtml(k)}<b>${F.n}</b><small>${ok?(fk===k?'WEARING':'TAP TO WEAR'):F.req}</small></button>` }).join('')}</div>`;
+  openPanel(`<div class="pf3">
+    <h2>PROFILE</h2>
+    <div class="pf3-card">
+      <div class="pf3-av">${achFrameHtml(fk)}</div>
+      <div class="pf3-id">
+        <div class="pf3-nm"><input id="pf2Name" class="pf3-name" maxlength="14" aria-label="Hero name" value="${heroName().replace(/"/g,'&quot;')}"><button class="pf3-ed" id="pf2Ed" aria-label="Rename">✎</button></div>
+        <div class="pf3-rk">${rkBadge(P_.cls)}</div>
+        <div class="pf3-tt">${A.t&&TITLES[A.t]?achTitleHtml(A.t):'<b class="ach-tt none"><span>NO TITLE</span></b>'}</div>
+      </div></div>
+    <div class="pf3-stats"><div><small>LEVEL</small><b>${P_.level}</b></div><div><small>POWER</small><b>${fmt(pw)}</b></div><div><small>BEST STAGE</small><b>${b.ch}-${b.st}</b></div></div>
+    <button class="cg-b gold pf3-idle" id="pfIdle"><span class="pf3-zz">Zz</span> IDLE MODE</button>
+    <p class="pf3-hint">Dark screen that saves battery – the hero keeps fighting and you see what you earn.</p>
+    <div class="ach-tabs pf3-tabs"><button class="ach-tab ${pfTab==='titles'?'on':''}" data-pt="titles">TITLES <small>${nT}/${titles.length}</small></button><button class="ach-tab ${pfTab==='frames'?'on':''}" data-pt="frames">FRAMES <small>${nF}/${FRAMES.length}</small></button></div>
+    <div class="pf3-body">${body}</div>
+    <p class="pf3-hint">New titles and frames come from <em>ACHIEVEMENTS</em> (★3 and ★5).</p>
+    <div class="pf3-btns"><button class="cg-b" id="pf2Set">⚙ SETTINGS</button><button class="cg-b" id="pf2Title">TITLE SCREEN</button></div>
+    <button class="cg-b red pf3-reset" id="pf2Reset"><span class="pf2-rt">RESET PROGRESS</span><span class="armtx">TAP AGAIN TO CONFIRM</span></button>
+    <p class="pf2-note2" id="pf2Note" hidden>This erases level, gold, gear, pet, drone and stage.</p></div>`,'ach pf3p');
+  const P=document.querySelector('.pf3'); if(!P) return; if(first){ panel.scrollTop=0; requestAnimationFrame(()=>panel.scrollTop=0) }
   const rb=document.getElementById('pf2Reset'); let armed=false, armT;
   rb.onclick=()=>{ sfxClick();
     if(!armed){ armed=true; rb.classList.add('armed'); document.getElementById('pf2Note').hidden=false;
@@ -6723,9 +6740,70 @@ document.getElementById('tbAvatar').onclick=()=>{sfxClick(); const pw=heroPower(
   inp.onchange=inp.onblur=save; inp.onkeydown=e=>{ if(e.key==='Enter') inp.blur() };
   document.getElementById('pf2Ed').onclick=()=>{ sfxClick(); inp.focus(); inp.select() };
   document.getElementById('pf2Title').onclick=()=>{closePanel();leaveGame()};
-  document.getElementById('pf2X').onclick=closePanel;
   document.getElementById('pf2Set').onclick=()=>{ closePanel(); openSettings() };
-};
+  document.getElementById('pfIdle').onclick=()=>{ sfxClick(); closePanel(); idleOn() };
+  P.querySelectorAll('[data-pt]').forEach(x=>x.onclick=()=>{ sfxClick(); openProfile(x.dataset.pt) });
+  P.querySelectorAll('[data-tt]').forEach(x=>x.onclick=()=>{ const id=x.dataset.tt; if(id&&!titleOk(id)){ toast('Locked – finish the achievement first'); return } sfxClick(); A.t=id; P_.title=id; saveP(); tbXp(); openProfile('titles') });
+  P.querySelectorAll('[data-fr]').forEach(x=>x.onclick=()=>{ const k=+x.dataset.fr; if(!frOk(k)){ toast(FRAMES[k].req); return } sfxClick(); A.f=k; saveP(); achAvatar(); openProfile('frames') });
+}
+document.getElementById('tbAvatar').onclick=()=>{ sfxClick(); openProfile() };
+
+/* ---------- IDLE MODE: ecran întunecat (economisește bateria), lupta merge mai departe, arată ce câștigi ---------- */
+let IDLE=null;
+const idleEl=document.createElement('div'); idleEl.id='idleScreen'; idleEl.hidden=true; idleEl.setAttribute('role','dialog'); idleEl.setAttribute('aria-label','Idle mode');
+idleEl.innerHTML=`<div class="idl-in"><small class="idl-clock" id="idlClock"></small><b class="idl-t"><span>Zz</span> IDLE MODE</b><p class="idl-st" id="idlSt"></p>
+  <div class="idl-g" id="idlG"></div><p class="idl-tm" id="idlTm"></p><p class="idl-tap">TAP TWICE TO WAKE UP</p></div>`;
+document.body.appendChild(idleEl);
+function idleSnap(){ return {gold:P_.gold||0,lv:P_.level|0,xp:P_.xp||0,k:achI().k|0,b:achI().b|0,best:P_.best||1,stones:P_.stones||0,pe:P_.pe||0,es:P_.es||0,bag:(P_.bag||[]).length} }
+async function idleOn(){ if(IDLE||gameEl.hidden) return; IDLE={t0:Date.now(),s:idleSnap(),last:0}; idleEl.hidden=false; document.body.classList.add('idlemode');
+  try{ if(navigator.wakeLock) IDLE.wl=await navigator.wakeLock.request('screen') }catch(e){}
+  idleTick(); IDLE.iv=setInterval(idleTick,1000) }
+function idleOff(){ if(!IDLE) return; clearInterval(IDLE.iv); try{ IDLE.wl&&IDLE.wl.release() }catch(e){} IDLE=null; idleEl.hidden=true; document.body.classList.remove('idlemode'); sfxClick() }
+function idleTick(){ if(!IDLE) return; if(gameEl.hidden){ idleOff(); return } const s=IDLE.s, n=idleSnap(), sec=Math.max(1,(Date.now()-IDLE.t0)/1000), b=posOf(Math.max(1,P_.best||1)), c=posOf(Math.max(1,battle||1));
+  const d=new Date(); document.getElementById('idlClock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false});
+  document.getElementById('idlSt').innerHTML=`Stage <b>${c.ch}-${c.st}</b> · best <b>${b.ch}-${b.st}</b>`;
+  const row=(ic,n_,v,pm)=>`<div><i class="${ic}"></i><span>${n_}</span><b>+${fmt(Math.max(0,v))}</b>${pm?`<em>${fmt(Math.max(0,v)/sec*60)}/min</em>`:''}</div>`;
+  document.getElementById('idlG').innerHTML=row('uimg u-ic_gold','GOLD',n.gold-s.gold,1)+row('idl-k','MONSTERS',n.k-s.k,1)+row('idl-bs','BOSSES',n.b-s.b)+
+    (n.lv>s.lv?`<div><i class="idl-lv"></i><span>LEVEL UP</span><b>+${n.lv-s.lv}</b><em>Lv.${n.lv}</em></div>`:'')+(n.best>s.best?row('idl-st2','NEW STAGES',n.best-s.best):'')+(n.bag>s.bag?row('idl-it','ITEMS',n.bag-s.bag):'');
+  const m=Math.floor(sec/60), h=Math.floor(m/60); document.getElementById('idlTm').textContent=`Idle for ${h?h+'h ':''}${m%60}m ${Math.floor(sec%60)}s` }
+idleEl.addEventListener('click',()=>{ if(!IDLE) return; const t=Date.now(); if(t-IDLE.last<450) idleOff(); else IDLE.last=t });
+document.addEventListener('visibilitychange',()=>{ if(IDLE&&!document.hidden&&IDLE.wl===undefined) return; if(IDLE&&!document.hidden&&navigator.wakeLock) navigator.wakeLock.request('screen').then(w=>{ if(IDLE) IDLE.wl=w }).catch(()=>{}) });
+(function(){ const st=document.createElement('style'); st.textContent=`
+.panel.pf3p{width:min(420px,100%)}
+.pf3{display:flex;flex-direction:column;gap:8px}.pf3 h2{text-align:center;margin:0 0 2px}
+.pf3-card{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;padding:10px;border-radius:12px;background:rgba(0,0,0,.38);box-shadow:inset 0 0 0 1px rgba(201,138,58,.45)}
+.pf3-av .ach-fr{width:96px;height:96px}
+.pf3-id{display:flex;flex-direction:column;gap:6px;min-width:0;align-items:flex-start}
+.pf3-nm{display:flex;align-items:center;gap:6px;width:100%}
+.pf3-name{flex:1;min-width:0;border:0;outline:0;border-radius:8px;padding:5px 8px;background:rgba(10,4,20,.7);box-shadow:inset 0 0 0 1px #6a4a22;color:#fff3cf;font:900 17px var(--display);letter-spacing:.05em}
+.pf3-ed{flex:none;width:32px;height:32px;border:0;border-radius:50%;cursor:pointer;font:900 15px/1 sans-serif;color:#3a1c00;background:radial-gradient(circle at 40% 35%,#fff0c0,#e8c27a 55%,#8a6424)}
+.pf3-rk{font-size:13px}
+.pf3-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pf3-stats div{display:grid;justify-items:center;gap:3px;padding:7px 0;border-radius:10px;background:rgba(0,0,0,.38);box-shadow:inset 0 0 0 1px rgba(201,138,58,.35)}
+.pf3-stats small{font:800 9.5px var(--display);letter-spacing:.1em;color:#e8c27a}.pf3-stats b{font:900 17px var(--display);color:#fff3cf}
+.pf3-idle{width:100%;min-height:48px;font-size:17px!important;letter-spacing:.1em}.pf3-zz{font-style:italic;margin-right:4px}
+.pf3-hint{margin:-3px 0 0;text-align:center;font:600 11px/1.35 var(--body,serif);color:#c9b998}.pf3-hint em{color:#ffd36a;font-style:normal}
+.pf3-tabs{grid-template-columns:1fr 1fr!important;margin:4px 0 0!important}.pf3-tabs small{opacity:.8;font-size:9px}
+.pf3-body{max-height:none}
+.pf3-body .ach-tl{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pf3-body .ach-ti{flex-direction:column;justify-content:center;gap:4px;padding:7px 4px}.pf3-body .ach-tt{font-size:9.5px;max-width:100%}.pf3-body .ach-tt span{padding:4px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pf3-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pf3-btns .cg-b{min-height:42px;font-size:12px!important}
+.pf3-reset{width:100%;min-height:40px;font-size:12px!important}.pf3-reset .armtx{display:none}.pf3-reset.armed .armtx{display:inline}.pf3-reset.armed .pf2-rt{display:none}.pf3-reset.armed{animation:armp .7s ease-in-out infinite}
+.pf2-note2{margin:0;text-align:center;font:600 11px var(--body,serif);color:#ff9a8a}
+#idleScreen{position:fixed;inset:0;z-index:9000;background:#000;display:grid;place-items:center;color:#cfc4e8;user-select:none;-webkit-user-select:none}
+#idleScreen[hidden]{display:none}
+.idl-in{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(86vw,340px);text-align:center;animation:idlDrift 60s ease-in-out infinite alternate}
+@keyframes idlDrift{0%{transform:translateY(-6vh)}100%{transform:translateY(6vh)}}
+.idl-clock{font:300 44px/1 var(--display);color:#6a5a8a;letter-spacing:.05em}
+.idl-t{font:900 20px var(--display);letter-spacing:.2em;color:#8a6a2a}.idl-t span{font-style:italic}
+.idl-st{margin:0;font:600 13px var(--body,serif);color:#7a6a9a}.idl-st b{color:#b8a8d8}
+.idl-g{display:flex;flex-direction:column;gap:6px;width:100%}
+.idl-g div{display:grid;grid-template-columns:24px 1fr auto auto;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;background:#0c0814;box-shadow:inset 0 0 0 1px #2a2038}
+.idl-g i{width:22px;height:22px;background:center/contain no-repeat;opacity:.75}.idl-g span{text-align:left;font:800 11px var(--display);letter-spacing:.08em;color:#8a7aaa}
+.idl-g b{font:900 15px var(--display);color:#c8a860}.idl-g em{font-style:normal;font:700 10px var(--display);color:#6a5a8a;min-width:58px;text-align:right}
+.idl-k{background-image:url(assets/ui/ach/ic_2.webp)!important}.idl-bs{background-image:url(assets/ui/ach/ic_3.webp)!important}.idl-lv{background-image:url(assets/ui/ach/ic_4.webp)!important}.idl-st2{background-image:url(assets/ui/ach/ic_1.webp)!important}.idl-it{background-image:url(assets/ui/ach/ic_7.webp)!important}
+.idl-tm{margin:0;font:600 12px var(--body,serif);color:#5a4a7a}.idl-tap{margin:8px 0 0;font:800 11px var(--display);letter-spacing:.18em;color:#4a3a6a;animation:idlTap 2.4s ease-in-out infinite}@keyframes idlTap{50%{opacity:.35}}
+body.idlemode .arena{visibility:hidden}body.idlemode .game{filter:none}
+`; document.head.appendChild(st) })();
 function resetProgress(){
   Object.assign(P_,{name:P_.name,level:1,xp:0,gems:100,gold:0,battle:1,best:1,wins:0,stones:0,cls:1,bag:[],eq:{},es:0,pe:0,pet:null,se:{},spire:0,rush:0,dgd:null,arts:{},rels:{},ash:0,rsd:0,resBest:0,cg:null,cgLv:0,cgBest:0,sf:{},fd:0,drg:null,dem:0,afkT:0,exp:{},dw:{},ar:null,gd:{},dve:0,arc:0,gc:0}); if(typeof sysInit==='function'){ sysInit(); dwSync() } if(typeof expInit==='function'){ expInit(); EXP_AWAY.pet=EXP_AWAY.drone=false } DG=null; gameEl.classList.remove('indg','resdg'); if(typeof petSync==='function') petSync(); P_.ult={c:0,auto:P_.ult?P_.ult.auto:false,ch:1}; P_.chests=[]; P_.login={n:0,last:''}; if(typeof renderUlt==='function') renderUlt(); _gt=null; renderPowerChip(); saveP(); renderTop(false);
   closePanel(); battle=0; switching=false; nextBattle(); toast('Progress reset. Back to Stage 1-1');

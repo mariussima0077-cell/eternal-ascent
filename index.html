@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.233.0';
+window.EA_VER='0.234.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.233.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -523,6 +524,16 @@ body.ingame .wrap,body.ingame .backdrop,body.ingame #btnSound{display:none}
   filter:drop-shadow(0 .2cqw 0 #2a0604);font-variant-numeric:tabular-nums}
 .tb-name{left:19.4%;width:18.4%;top:31%;font-weight:700;font-size:3.4cqw;overflow:hidden;text-align:center}
 .tb-lv{left:20.1%;width:7.7%;top:61.5%;font-weight:700;font-size:2.5cqw;text-align:center}
+/* v0.233: live power increase */
+#pwFloat{position:fixed;z-index:95;pointer-events:none;translate:-50% 0;white-space:nowrap;font:900 13px/1 var(--display);letter-spacing:.04em;opacity:0;
+  padding:3px 9px;border-radius:6px;background:rgba(10,6,14,.82);border:1px solid currentColor;text-shadow:0 1px 2px #000;transition:opacity .35s,translate .35s}
+#pwFloat small{font-size:9px;letter-spacing:.14em;opacity:.85;margin-right:3px}
+#pwFloat.up{color:#7dff7a;box-shadow:0 0 10px rgba(90,255,110,.45)}#pwFloat.dn{color:#ff6a5a;box-shadow:0 0 10px rgba(255,80,60,.4)}
+#pwFloat.on{opacity:1;animation:pwpop .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pwpop{0%{transform:scale(.6) translateY(-6px)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.tb-pow.pwup b{animation:pwglow .8s ease-out}.tb-pow.pwdn b{animation:pwglowd .8s ease-out}
+@keyframes pwglow{0%,40%{filter:drop-shadow(0 0 6px #7dff7a) brightness(1.4)}100%{filter:drop-shadow(0 .2cqw 0 #3a0404)}}
+@keyframes pwglowd{0%,40%{filter:drop-shadow(0 0 6px #ff4a3a)}100%{filter:drop-shadow(0 .2cqw 0 #3a0404)}}
 .tb-pow{position:absolute;left:23.2%;width:8.2%;top:85.5%;transform:translateY(-50%);text-align:center;white-space:nowrap;pointer-events:none;line-height:1}
 .tb-pow span{font:700 2.4cqw var(--display);color:#f3e2c0}
 .tb-pow b{font:900 3.2cqw var(--display);font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff6c0,#ffd84a 50%,#d9901a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .2cqw 0 #3a0404)}
@@ -5732,7 +5743,23 @@ const STAT_ICON={
   shield:'<svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-4.8 12.5-11 14.5C9.8 27.5 5 22 5 15V7z" fill="url(#gGold)" stroke="#5a3a02" stroke-width="1.3"/><path d="M16 9l2 4.5 4.8.4-3.7 3.1 1.2 4.7L16 19.2l-4.3 2.5 1.2-4.7-3.7-3.1 4.8-.4z" fill="#fff6d0"/></svg>'};
 
 let bagFilter='all';
-function renderPowerChip(){ const e=document.getElementById('tbPow'); if(e){ const t=fmt(heroPower(heroStats())); e.innerHTML=`<b class="${t.length>7?'sm':''}">${t}</b>` } }
+/* v0.233 (Marius: „live power increase când se adaugă automat în battle”): când puterea se schimbă (AUTO EQUIP, level up, forge…),
+   cifra de sus numără până la noua valoare și sub ea apare „POWER ▲ +X” (verde) / „▼ −X” (roșu); schimbările rapide se adună într-un singur text */
+let PW_last=null, PW_shown=null, PW_raf=0, PW_sum=0, PW_t=0;
+function pwText(v){ const t=fmt(Math.round(v)); return `<b class="${t.length>7?'sm':''}">${t}</b>` }
+function renderPowerChip(){ const e=document.getElementById('tbPow'); if(!e) return; const p=heroPower(heroStats());
+  const live=PW_last!=null&&p!==PW_last&&!document.body.classList.contains('charopen')&&!document.getElementById('game').hidden;
+  if(!live){ if(!PW_raf) e.innerHTML=pwText(p); PW_last=p; PW_shown=p; return }
+  const from=PW_shown??PW_last; PW_sum=(Date.now()-PW_t<1600?PW_sum:0)+(p-PW_last); PW_t=Date.now(); PW_last=p; pwFloat(e,PW_sum);
+  cancelAnimationFrame(PW_raf); const t0=performance.now(), D=650;
+  const step=now=>{ const k=Math.min(1,(now-t0)/D), v=from+(p-from)*(1-Math.pow(1-k,3)); PW_shown=v; e.innerHTML=pwText(v);
+    if(k<1) PW_raf=requestAnimationFrame(step); else { PW_raf=0; PW_shown=p } }; PW_raf=requestAnimationFrame(step);
+  e.classList.remove('pwup','pwdn'); void e.offsetWidth; e.classList.add(p>from?'pwup':'pwdn') }
+function pwFloat(e,d){ let f=document.getElementById('pwFloat'); if(!f){ f=document.createElement('div'); f.id='pwFloat'; f.setAttribute('aria-hidden','true'); document.body.appendChild(f) }
+  if(!d){ f.classList.remove('on'); return }
+  const r=e.getBoundingClientRect(); f.style.left=(r.left+r.width/2)+'px'; f.style.top=(r.bottom+4)+'px';
+  f.className=d>0?'up':'dn'; f.innerHTML=`<small>POWER</small> ${d>0?'▲ +':'▼ −'}${fmt(Math.abs(Math.round(d)))}`;
+  void f.offsetWidth; f.classList.add('on'); clearTimeout(f._t); f._t=setTimeout(()=>f.classList.remove('on'),1500) }
 
 /* ---------- Upgrades page: resources, enhance (Legendary+), salvage ---------- */
 function salvage(list){ if(!list.length) return; let es=0,gold=0;

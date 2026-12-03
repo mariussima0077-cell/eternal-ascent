@@ -1,3 +1,6 @@
+## v0.234.0 (3 dec 2026) – LIVE POWER INCREASE (Marius: „să vedem când se schimbă puterea”)
+- Când puterea se schimbă în luptă (AUTO EQUIP, level up, forge…), cifra de sus numără până la noua valoare (.65 s, strălucire verde / roșie) și sub ea apare „POWER ▲ +X” (verde) sau „▼ −X” (roșu), 1,5 s. Schimbările rapide (sub 1,6 s) se adună într-un singur text. Nu apare când e deschisă o pagină (CHARACTER etc.).
+- Cod: `renderPowerChip` + `pwFloat` (`#pwFloat`, position fixed sub `#tbPow`). Testat pe 360 px, 0 erori. 🖼 Nu lipsesc poze.
 ## v0.233.0 (3 dec 2026) – cifrele de damage + drop-uri fără rază (Marius)
 - **Bug cifre** (poză Marius: cifrele pe erou roz / gri, ascunse sub bare): `.fdmg.in` / `.fdmg.blk` mai aveau `hue-rotate` de la cifrele vechi pe poză → scos. `.fdmg` z-index 30 → 66 (crit 67), peste erou (62) și pet (64). Damage-ul primit de erou apare în STÂNGA eroului, la piept (nu mai trece prin barele HP / ULT).
 - **Drop-uri** (Marius: „raza e urâtă, doar scris / notificare la arma bună”): raza `beam()` scoasă (+ CSS, și la gear pet/dronă). Fără numele fiecărui item în luptă. Legendary+ sau Epic ▲ = bannerul de sus (`dropNote`, max 3 în coadă); alt ▲ = text scurt „EQUIPPED ▲” / „▲ BETTER”; restul intră în BAG în liniște.

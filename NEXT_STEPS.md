@@ -1,3 +1,8 @@
+## v0.249.0 (3 dec 2026) – CADRUL EROULUI de sus completat (Marius: „la cadrul de erou parcă lipsesc chestii”)
+- Iconița fulger (`ui199/bolt.webp`) lângă POWER; bara de XP sub nivel (`#tbXp`, `tbXp()` în `renderTop`) – mov, devine aurie și pulsează când poți face LEVEL UP, plină aurie la nivel maxim.
+- Loc pregătit pentru TITLU (`#tbTitle`, `P_.title` + `TITLES` – încă nu există; vine cu achievements), în mijlocul cadrului, rândul 2.
+- VIP: Marius a ales să nu-l facem acum (doar cadrele). 0 erori. 🖼 Nu lipsesc poze.
+- ⏭ Propunere în discuție: ACHIEVEMENTS cu recompense = rame noi de avatar + titluri animate.
 ## v0.248.0 (3 dec 2026) – placa de GOLD de sus mai lungă (Marius: „fă mai lungă bara puțin, parcă tot nu se vede”)
 - `assets/ui/hud_top.webp`: placa de gold lungită cu 110 px spre stânga (capetele păstrate, mijlocul întins; originalul în `art/hud_top_old.webp`). CSS: fundalul ferestrei 28,82 % (poz. 92,85 %), `#tbGold` left 66,05 % / width 28,75 %, cifra 4,3cqw. Verificat 9,999 → 1.23B + animația, 0 erori. 🖼 Nu lipsesc poze.
 ## v0.247.0 (3 dec 2026) – GOLD sus: cifra nu mai iese din chenar (Marius: „și la gold mă refer”)

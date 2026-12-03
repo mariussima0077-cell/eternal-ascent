@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.239.0';
+window.EA_VER='0.240.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.239.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -1689,8 +1690,8 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .scene.mshake,.arena.mshake{animation:mshake .16s ease-out}
 @keyframes mshake{30%{translate:-2px 1px}60%{translate:2px -1px}}
 .petw .pimg{transform-origin:50% calc(100% - var(--pfoot,10%));will-change:transform,background-position}
-.arena .knight .shadow,.arena .gob .shadow{height:9%;width:70%;filter:blur(1.5px)}
-.petw .pshadow{height:10%;width:48%;filter:blur(1.5px)}
+.arena .knight .shadow,.arena .gob .shadow{height:9%;width:70%}
+.petw .pshadow{height:10%;width:48%}
 .knight .s3enh{display:none}
 .skip.leave{display:none;color:#ffd0d0;border-color:rgba(255,90,90,.55)}
 .game.indg .skip:not(.leave){display:none}
@@ -2540,7 +2541,7 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .knight .hbars{width:66%!important;top:-15%!important;gap:1px}
 .knight .hbars .hbar{display:none}
 .gob .gbar{width:calc(var(--cellh) * .46)!important;height:auto!important;background:none!important;border:0!important;overflow:visible!important;border-radius:0!important;
-  transform:translate(-50%,-100%)!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+  transform:translate(-50%,-100%)!important}
 .gob.bb .gbar{width:calc(var(--cellh) * .86)!important}
 .gob .tag{margin-top:calc(var(--cellh) * -.1)}.gob.bb .tag{margin-top:calc(var(--cellh) * -.27)}
 .gob .ragetag{margin-top:calc(var(--cellh) * -.1)}.gob.bb .ragetag{margin-top:calc(var(--cellh) * -.27)}
@@ -3622,7 +3623,7 @@ button.ex-slot{cursor:pointer}
   function pump(t){ const cap=window.EA_FPS;
     if(cap>0 && last && t-last < 1000/cap-2.5){ raf(pump); return }
     last=t; armed=false; fc++; if(t-ft>=1000){ window.EA_FPSNOW=Math.round(fc*1000/(t-ft)); fc=0; ft=t }
-    const run=q; q=[]; for(const f of run){ try{ f(t) }catch(e){ console.error(e) } } }
+    const run=q; q=[]; for(const f of run){ try{ f(t) }catch(e){ console.error(e) } } if(window.qaFrame) try{ qaFrame(t) }catch(e){} }
   window.requestAnimationFrame=function(cb){ q.push(cb); if(!armed){ armed=true; raf(pump) } return q.length };
 })();
 const ART="assets/map1.jpg";
@@ -3643,6 +3644,18 @@ function applyGfx(){ const b=document.body; b.classList.toggle('lowfx',S.q==='lo
   if(typeof DPR!=='undefined'){ DPR=qDpr(); try{ fit(); fitG(); SW=0 }catch(e){} }
   const f=document.getElementById('fpsBox'); if(f) f.hidden=!S.fpsShow }
 document.body.classList.toggle('lowfx',S.q==='low'); document.body.classList.toggle('sharpfx',!!S.sharp);
+/* v0.240 (Marius: „verifică Torque Empire cum face să nu aibă lag și refacem și aici”) – AUTO QUALITY, ca în Torque Empire (battle.js `lowRes`):
+   în luptă se măsoară timpul real al cadrelor; dacă 2 ferestre la rând (~2,5 s fiecare) sunt prea lente (sub ~22 fps sau mult sub limita de FPS),
+   calitatea coboară singură cu o treaptă (HIGH → MEDIUM → LOW) DOAR pentru sesiunea asta (sessionStorage `ea_qa`). Alegerea manuală din Settings o oprește. */
+const QA={d:[],bad:0,man:false,last:0};
+try{ const v=sessionStorage.getItem('ea_qa'); if(v&&['low','medium'].includes(v)&&(v==='low'||S.q==='high')){ S.q=v; document.body.classList.toggle('lowfx',S.q==='low') } }catch(e){}
+function qaFrame(t){ if(QA.man||S.q==='low'||window.EA_SLEEP||document.hidden||typeof C==='undefined'||C.state!=='fight'||document.getElementById('game').hidden||document.body.classList.contains('charopen')){ QA.last=0; return }
+  if(QA.last){ const dt=t-QA.last; if(dt<500) QA.d.push(dt) } QA.last=t;
+  const sum=QA.d.reduce((x,y)=>x+y,0); if(sum<2500||QA.d.length<20) return; const a=sum/QA.d.length; QA.d=[];   // ferestre de ~2,5 s
+  const cap=window.EA_FPS>0?window.EA_FPS:60, slow=a>Math.max(45,1000/cap*1.6);
+  QA.bad=slow?QA.bad+1:0; if(QA.bad<2) return; QA.bad=0;
+  S.q=S.q==='high'?'medium':'low'; try{ sessionStorage.setItem('ea_qa',S.q) }catch(e){} applyGfx();
+  try{ toast(`Graphics set to ${S.q.toUpperCase()} for smoother play · Settings › QUALITY`) }catch(e){} }
 
 /* ---------- procedural soundtrack (Web Audio) ---------- */
 const A={ctx:null};
@@ -3827,7 +3840,7 @@ function openSettings(){ sfxClick();
   sw('swShake','shake'); sw('swDmg','dmg'); sw('swPsave','psave');
   { const fb=document.getElementById('swFps'); fb.onclick=()=>{ S.fpsShow=!S.fpsShow; store.set('fpsShow',S.fpsShow); fb.setAttribute('aria-checked',S.fpsShow); fb.querySelector('b').textContent=S.fpsShow?'ON':'OFF'; applyGfx(); sfxClick() } }
   [['sgFps','fps'],['sgQ','q'],['sgSharp','sharp']].forEach(([id,key])=>document.getElementById(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{
-    S[key]=JSON.parse(b.dataset.v); store.set(key,S[key]); b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); applyGfx(); sfxClick() }));
+    S[key]=JSON.parse(b.dataset.v); store.set(key,S[key]); if(key==='q'){ QA.man=true; try{ sessionStorage.removeItem('ea_qa') }catch(e){} } b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); applyGfx(); sfxClick() }));
   document.getElementById('vol').oninput=e=>{S.vol=+e.target.value;e.target.style.setProperty('--v',S.vol*100+'%');document.querySelector('.st2-fill').style.setProperty('--v',S.vol*100+'%');store.set('vol',S.vol);applyMusic()};
 }
 
@@ -4171,7 +4184,7 @@ function buildField(f){
 
 /* ---------- field particles ---------- */
 const gfx=document.getElementById('gfx'), gx=gfx.getContext('2d'); let GW=0,GH=0,Q=[];
-function fitG(){const r=gfx.getBoundingClientRect(),d=DPR;GW=gfx.width=r.width*d;GH=gfx.height=r.height*d}
+function fitG(){const r=gfx.getBoundingClientRect(),d=Math.min(DPR,1);   /* v0.240: particulele (foc, fum, frunze) la 1x – pe ecran întreg, la fiecare cadru; de 4× mai puțini pixeli */GW=gfx.width=r.width*d;GH=gfx.height=r.height*d}
 addEventListener('resize',()=>{if(!gameEl.hidden)fitG()});
 const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)];
 function mk(kind,f,init){
@@ -4464,9 +4477,9 @@ const ENEMY={
     skill:{every:8,name:'AMETHYST CALL',tele:false,hit:g=>{
       goblinHit(g,1.2); shakeField();
       const minions=alive().filter(m=>m.summoned).length;
-      for(let j=minions;j<2;j++){ const m=spawnEnemy({type:'golem',scale:.86,hp:.55,atk:.7,rank:'minion'},0,g.x+g.el.offsetWidth*.25+j*20,true); m.summoned=true; m.anim={n:'idle',i:0,t:0}; m.cd=rnd(.6,1.2);
+      for(let j=minions;j<2;j++){ const m=spawnEnemy({type:'golem',scale:.86,hp:.55,atk:.7,rank:'minion'},0,g.x+elW(g)*.25+j*20,true); m.summoned=true; m.anim={n:'idle',i:0,t:0}; m.cd=rnd(.6,1.2);
         m.el.classList.add('rise'); }
-      popup('SUMMON!','enemy',g.x+g.el.offsetWidth/2,topOf(g.el)+4) }}},
+      popup('SUMMON!','enemy',g.x+elW(g)/2,topOf(g.el)+4) }}},
   /* v0.134 (#26-#28): Swamp Crawler NOU – pozele lui Marius (walk, attack), privește spre stânga */
   crawler:{sheet:"assets/mon_crawler.webp",h:.66,frames:1,noflip:true,grid:{cols:8,rows:3,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
     anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.08,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.08,hit:4},hurt:{f:[16,17],d:.09},die:{f:[18,19,20,21,22,23],d:.1}}},
@@ -4483,15 +4496,15 @@ const ENEMY={
       const h=C.hero; if(h&&h.shield>0){ h.shield=0; updateBars(); popup('SHIELD BROKEN','block',heroX(),arena.clientHeight-heroEl.offsetTop+4) }
       goblinHit(g,1.8);
       const heal=Math.round(g.max*.1); g.hp=Math.min(g.max,g.hp+heal); g.bar.style.transform=`scaleX(${g.hp/g.max})`;
-      popup('+'+heal,'heal',g.x+g.el.offsetWidth/2,topOf(g.el)+4); shakeField(); }}},
+      popup('+'+heal,'heal',g.x+elW(g)/2,topOf(g.el)+4); shakeField(); }}},
   /* v0.153 (#S3-#S7): SPIRE SENTINEL – monstrul Eternal Spire (pozele lui Marius). Skill RUNE BARRAGE (~8 s): cristalele-rune lovesc eroul
      și cheamă monștri mici fără skill (goblin / crawler, max 2) – Marius: „cei mici fără skill, el invocă”. */
   sentinel:{sheet:"assets/mon_sentinel.webp",h:.86,frames:1,noflip:true,grid:{cols:8,rows:4,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
     anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.11,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.1,hit:4},skill:{f:[16,17,18,19,20,21,22,23],d:.12,hit:5},hurt:{f:[24,25],d:.1},die:{f:[26,27,28,29,30,31],d:.12}},
     skill:{every:8,name:'RUNE BARRAGE',hit:g=>{ goblinHit(g,1.3); shakeField();
       const minions=alive().filter(m=>m.summoned).length;
-      for(let j=minions;j<2;j++){ const m=spawnEnemy({type:j%2?'crawler':'goblin',scale:.9,hp:.5,atk:.6,rank:'minion'},0,g.x+g.el.offsetWidth*.15+j*26,true); m.summoned=true; m.anim={n:'idle',i:0,t:0}; m.cd=rnd(.8,1.4); m.el.classList.add('rise') }
-      popup('SUMMON!','enemy',g.x+g.el.offsetWidth/2,topOf(g.el)+4) }}},
+      for(let j=minions;j<2;j++){ const m=spawnEnemy({type:j%2?'crawler':'goblin',scale:.9,hp:.5,atk:.6,rank:'minion'},0,g.x+elW(g)*.15+j*26,true); m.summoned=true; m.anim={n:'idle',i:0,t:0}; m.cd=rnd(.8,1.4); m.el.classList.add('rise') }
+      popup('SUMMON!','enemy',g.x+elW(g)/2,topOf(g.el)+4) }}},
   /* v0.154 (#S8-#S12): SPIRE WARDEN – boss-ul Spire-ului la fiecare 10 etaje. Skill CRYSTAL CATACLYSM (~7 s): țepi de cristal → ×1.6 + stun 1,5 s */
   warden:{sheet:"assets/mon_warden.webp",h:1.0,frames:1,noflip:true,grid:{cols:8,rows:4,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
     anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.13,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.11,hit:4},skill:{f:[16,17,18,19,20,21,22,23],d:.13,hit:5},hurt:{f:[24,25],d:.1},die:{f:[26,27,28,29,30,31],d:.13}},
@@ -4502,8 +4515,8 @@ const ENEMY={
     anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.13,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.11,hit:4},skill:{f:[16,17,18,19,20,21,22,23],d:.13,hit:5},hurt:{f:[24,25],d:.1},die:{f:[26,27,28,29,30,31],d:.13}},
     skill:{every:8,name:'GLACIAL STORM',tele:true,hit:g=>{ goblinHit(g,1.5); freezeHero(2); shakeField();
       if(g.hp<g.max*.5){ const minions=alive().filter(m=>m.summoned).length;
-        for(let j=minions;j<2;j++){ const m=spawnEnemy({type:'sentinel',scale:.9,hp:.5,atk:.6,rank:'minion'},0,g.x+g.el.offsetWidth*.1+j*30,true); m.summoned=true; m.anim={n:'idle',i:0,t:0}; m.cd=rnd(.8,1.4); m.el.classList.add('rise') }
-        popup('SUMMON!','enemy',g.x+g.el.offsetWidth/2,topOf(g.el)+4) } }}},
+        for(let j=minions;j<2;j++){ const m=spawnEnemy({type:'sentinel',scale:.9,hp:.5,atk:.6,rank:'minion'},0,g.x+elW(g)*.1+j*30,true); m.summoned=true; m.anim={n:'idle',i:0,t:0}; m.cd=rnd(.8,1.4); m.el.classList.add('rise') }
+        popup('SUMMON!','enemy',g.x+elW(g)/2,topOf(g.el)+4) } }}},
   /* v0.72 (1 dec): goblinul NOU – pozele lui Marius (8 walk + 8 attack, privește deja spre stânga → noflip), bâta lovește la cadrul 5 */
   goblin:{sheet:"assets/mon_goblin.webp",frames:1,h:.6,noflip:true,grid:{cols:8,rows:3,box:{"w": 1.89, "h": 1.69, "x": -0.5336, "y": -0.5891}},
     anim:{walk:{f:[0,1,2,3,4,5,6,7],d:.09,loop:true},idle:{f:[8],d:1,loop:true},attack:{f:[8,9,10,11,12,13,14,15],d:.085,hit:4},hurt:{f:[16,17],d:.09},die:{f:[18,19,20,21,22,23],d:.1}}},
@@ -4572,6 +4585,7 @@ let _lf=0, _inLoop=false; const _lc={f:-1};
 function _lay(){ if(_lc.f!==_lf){ _lc.f=_lf; _lc.cw=heroEl.offsetWidth; _lc.hh=heroEl.offsetHeight; _lc.vw=arena.clientWidth } return _lc }
 function cellW(){return _inLoop?_lay().cw:heroEl.offsetWidth} function vw(){return _inLoop?_lay().vw:arena.clientWidth}
 function heroH(){return _inLoop?_lay().hh:heroEl.offsetHeight}
+function elW(o){ if(!_inLoop) return o.el.offsetWidth; if(o._wf!==_lf){ o._wf=_lf; o._w=o.el.offsetWidth } return o._w }   // v0.240: lățimea monstrului citită o dată pe cadru (era ~10 citiri / cadru → recalcul de pagină)
 function heroX(){return C.hx}          // hero centre on screen (he walks toward the enemies)
 function px(e,x){e.style.transform=`translate3d(${x}px,0,0)`}
 
@@ -4618,7 +4632,7 @@ function spawnEnemy(d,i,x0,front){ const k=C.k;
 }
 function alive(){return C.gobs.filter(g=>!g.dead)}
 function slotX(i,g){ // left edge of goblin i in the queue
-  const w=g.el.offsetWidth; if(g.T.big) return Math.max(heroX()+cellW()*.18,vw()-w*.9);
+  const w=elW(g); if(g.T.big) return Math.max(heroX()+cellW()*.18,vw()-w*.9);
   if(g.depth!=null){ const alive_=alive(); const front=alive_.length<2;   // paired bosses: front one near the hero, back one at the far right
     return (front||g.depth>=0)?Math.min(heroX()+cellW()*.34, vw()-w*.94):Math.min(heroX()+cellW()*.34+w*.5, vw()-w*.96) }
   // v0.176.0 (Marius: „să vină monștrii mai aproape, câteodată stau fix la colțul hărții”): coada e mai strânsă și stă toată pe ecran
@@ -4649,7 +4663,7 @@ function fireNum(tx,cls,x,y){ if(!S.dmg) return; cls=cls||''; let n=parseInt(tx.
 function topOf(el){return arena.clientHeight-(el.offsetTop)}  // distance from bottom to the element's top
 
 function heroHit(mul){ const t=alive()[0]; if(!t) return; const h=C.hero; mul=mul||1;
-  if(C.blind>0 && Math.random()<.5){ popup('MISS','block',t.x+t.el.offsetWidth/2,topOf(t.el)-10); return }
+  if(C.blind>0 && Math.random()<.5){ popup('MISS','block',t.x+elW(t)/2,topOf(t.el)-10); return }
   const crit=Math.random()<h.crit+(C.bers>0?C.bsk.crit:0), dmg=Math.round(h.atk*(C.rage>0?1.3:1)*(crit?h.critDmg:1)*mul*rnd(.9,1.1));
   chargeUlt(ULT.perHit); if(crit) C.hstop=Math.max(C.hstop||0,.085); hitEnemy(t,dmg,crit); if(crit) critProc(t); if(C.bers>0) bskLeech(dmg) }
 function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
@@ -4657,20 +4671,20 @@ function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
   if(src==='pet'||src==='drone'){ const cb=cgTotals()[src+'Dmg']; if(cb) dmg=Math.round(dmg*(1+cb)); const rb=rlTotals()[src+'Dmg']; if(rb) dmg=Math.round(dmg*(1+rb)) }   // v0.225: + RELICS   // v0.194: Companion Gear (PET DMG / DRONE DMG)   // v55: artifacts, relics, collection
   if(t.vuln&&t.vuln.t>0) dmg=Math.round(dmg*(1+t.vuln.v));
   if(t.armor>0) dmg=Math.max(1,Math.round(dmg*.4));
-  if(t.shieldHp>0){ const a=Math.min(t.shieldHp,dmg); t.shieldHp-=a; dmg-=a; if(t.shieldHp<=0){ t.el.classList.remove('barrier','gemshell'); popup('BARRIER BROKEN','block',t.x+t.el.offsetWidth/2,topOf(t.el)+6) } if(dmg<=0){ popup('-'+a,'block',t.x+t.el.offsetWidth/2,topOf(t.el)-10); return } }
+  if(t.shieldHp>0){ const a=Math.min(t.shieldHp,dmg); t.shieldHp-=a; dmg-=a; if(t.shieldHp<=0){ t.el.classList.remove('barrier','gemshell'); popup('BARRIER BROKEN','block',t.x+elW(t)/2,topOf(t.el)+6) } if(dmg<=0){ popup('-'+a,'block',t.x+elW(t)/2,topOf(t.el)-10); return } }
   if(!DG&&C.state==='fight') C.dmgSum=(C.dmgSum||0)+Math.min(dmg,Math.max(0,t.hp));   // v60: real damage per second (Arena rivals use it)
   if(t.inf){ if(DG&&DG.kind==='gboss') gbDmg(t,dmg); else resDmg(t,dmg) } else t.hp-=dmg;   // v55: the Treasure Golem never dies, damage fills the level bar
   t.bar.style.transform=`scaleX(${Math.max(t.hp,0)/t.max})`;
   if(t.reflect>0){ const back=Math.max(1,Math.round(dmg*.4)); setTimeout(()=>hurtHero(back,'block'),120) }
-  const gx=t.x+t.el.offsetWidth/2, top=topOf(t.el);
+  const gx=t.x+elW(t)/2, top=topOf(t.el);
   popup(crit?dmg+'!':String(dmg),(src==='pet'?'pet ':src==='drone'?'drone ':src==='dot'?'dot ':'')+(crit?'crit':'')+(big?' ultdmg':''),gx+(src==='dot'?rnd(-14,14):0),top-10);
   if(src!=='dot'){ const fx=document.createElement('div');fx.className='slashfx'+(src==='pet'?' moon':src==='drone'?' arcane':'');fx.style.left=gx+'px';fx.style.top=(t.el.offsetTop+t.el.offsetHeight*.45)+'px';arena.appendChild(fx);setTimeout(()=>fx.remove(),300);
-  sparks(gx-t.el.offsetWidth*.12,t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45,crit?16:big?5:src?5:10,src==='pet'?'#7fc8ff':src==='drone'?'#c08cff':crit?'#ff6a1a':'#ffc860',crit);
+  sparks(gx-elW(t)*.12,t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45,crit?16:big?5:src?5:10,src==='pet'?'#7fc8ff':src==='drone'?'#c08cff':crit?'#ff6a1a':'#ffc860',crit);
   t.el.classList.add('hit');setTimeout(()=>t.el.classList.remove('hit'),90); if(t.T.anim.hurt&&t.hp>0&&t.anim&&t.anim.n==='idle') t.anim={n:'hurt',i:0,t:0}; t.knock=src?(crit?14:9):(crit?20:13); t.hitT=.14; t.lean=Math.max(t.lean||0,(src?2.5:4)*(crit?1.6:1)*(t.el.classList.contains('bb')?.6:1)); if(crit&&src!=='pet'&&src!=='drone') microShake();
   sfxHit(crit) }
   if(t.hp<=0 && t.T.rebirth && !t.reborn){ t.reborn=true; t.hp=Math.round(t.max*.5); t.bar.style.transform=`scaleX(.5)`;
     t.anim={n:t.T.anim.rebirth?'rebirth':'skill',i:0,t:0}; t.skillT=0; t.el.classList.add('reborn');   /* v0.159: cenușă → renaște (#67) */ setTimeout(()=>t.el.classList.remove('reborn'),1600);
-    popup('REBIRTH!','heal',t.x+t.el.offsetWidth/2,topOf(t.el)+6); sfxStart(); shakeField(); return }
+    popup('REBIRTH!','heal',t.x+elW(t)/2,topOf(t.el)+6); sfxStart(); shakeField(); return }
   if(t.hp<=0){ t.dead=true; const DA=t.T.anim.die;
     if(DA&&t.img){ let i=0; t.el.querySelector('.gbar')&&(t.el.querySelector('.gbar').style.opacity=0);
       const st=()=>{ if(i<DA.f.length){ t.img.style.backgroundPosition=gridPos(DA.f[i++],t.T.grid.cols,t.T.grid.rows); setTimeout(st,DA.d*1000) } else { t.el.classList.add('dead'); setTimeout(()=>t.el.remove(),650) } }; st() }
@@ -4691,7 +4705,7 @@ function loot(t){
   if(stones) stones=Math.max(1,Math.round(stones*Math.pow(1.3,ch-1)));   // stones scale with the chapter
   if(CHD.mix) stones*=2;
   P_.xp+=xp; P_.gold+=gold; P_.stones=(P_.stones||0)+stones; saveP(); renderTop(true);
-  const x=t.x+t.el.offsetWidth/2, y=arena.clientHeight-t.el.offsetTop-t.el.offsetHeight*.55;
+  const x=t.x+elW(t)/2, y=arena.clientHeight-t.el.offsetTop-t.el.offsetHeight*.55;
   dropItems(t,ch,CHD.mix);
   if(!cscreen.hidden) renderChar();
 }
@@ -4882,7 +4896,7 @@ function combatStep(dt){
   let walking=false;
   if(C.state==='fight' && front && !busy){
     const gap=front.x-slotX(0,front);
-    if(gap>3 && C.hx<Math.min(vw()*.5, vw()*1.04-front.el.offsetWidth-cellW()*.3)){ C.hx+=Math.min(gap,vw()*.14*dt); walking=true }
+    if(gap>3 && C.hx<Math.min(vw()*.5, vw()*1.04-elW(front)-cellW()*.3)){ C.hx+=Math.min(gap,vw()*.14*dt); walking=true }
   }
   if(walking){ C.walkT+=dt; setFrame(WALK[Math.floor(C.walkT/SKIN.walkD)%WALK.length]) } else if(C.walkT){ C.walkT=0; if(!C.anim||C.anim.name==='idle') play('idle') }
   C.breath=(C.breath||0)+dt;
@@ -4905,7 +4919,7 @@ function combatStep(dt){
     if(g.T.skill && C.state==='fight' && !moving && g.anim.n!=='skill') g.skillT+=dt;   // skill timer runs during attacks too
     if(g.T.skill && C.state==='fight' && !moving && g.anim.n!=='skill' && g.anim.n!=='attack' && g.anim.n!=='rebirth'){
       if(g.skillT>=g.T.skill.every*g.slow){ g.skillT=0; gAnim(g,'skill'); sfxRage();
-        popup(g.T.skill.name,'enemy',g.x+g.el.offsetWidth/2,topOf(g.el)+18);
+        popup(g.T.skill.name,'enemy',g.x+elW(g)/2,topOf(g.el)+18);
         if(g.T.skill.tele) document.getElementById('tele').classList.add('on') } }
     // boss skill: smash + stun
     if(g.type==='boss' && C.state==='fight' && !moving && g.anim.n!=='smash' && g.anim.n!=='attack'){
@@ -4913,12 +4927,12 @@ function combatStep(dt){
     if(g.armor>0){ g.armor-=dt; if(g.armor<=0) g.el.classList.remove('iced') }
     if(g.reflect>0){ g.reflect-=dt; if(g.reflect<=0){ g.reflect=0; g.el.classList.remove('ward'); g.el.querySelectorAll('.ragetag.ward').forEach(e=>e.remove()) } }
     if(g.type==='geode' && !g.reshell && g.hp<g.max*.5 && C.state==='fight'){ g.reshell=true; g.shieldHp=Math.round(g.max*.25); g.el.classList.add('barrier','gemshell');
-      popup('GEODE SHELL!','block',g.x+g.el.offsetWidth/2,topOf(g.el)+4); sfxShield() }
+      popup('GEODE SHELL!','block',g.x+elW(g)/2,topOf(g.el)+4); sfxShield() }
     if(g.type==='sover' && !g.called && g.hp<g.max*.5 && C.state==='fight'){ g.called=true; shakeField(); sfxRage();
-      for(let j=0;j<2;j++){ const m=spawnEnemy({type:'prowler',scale:.9,hp:.6,atk:.7,rank:'minion'},0,g.x+g.el.offsetWidth*.2+j*24,true); m.summoned=true; m.anim={n:'idle',i:0,t:0}; m.cd=rnd(.6,1.2); m.el.classList.add('rise') }
-      popup('CALL OF THE DEEP!','enemy',g.x+g.el.offsetWidth/2,topOf(g.el)+4) }
+      for(let j=0;j<2;j++){ const m=spawnEnemy({type:'prowler',scale:.9,hp:.6,atk:.7,rank:'minion'},0,g.x+elW(g)*.2+j*24,true); m.summoned=true; m.anim={n:'idle',i:0,t:0}; m.cd=rnd(.6,1.2); m.el.classList.add('rise') }
+      popup('CALL OF THE DEEP!','enemy',g.x+elW(g)/2,topOf(g.el)+4) }
     if(g.type==='cking' && !g.enraged && g.hp<g.max*.3){ g.enraged=true; g.raging=1e9; g.sc=1.12; g.el.classList.add('enrage');
-      g.el.insertAdjacentHTML('beforeend','<div class="ragetag">ENRAGED</div>'); popup('ENRAGED!','enemy',g.x+g.el.offsetWidth/2,topOf(g.el)+4); sfxRage(); shakeField() }
+      g.el.insertAdjacentHTML('beforeend','<div class="ragetag">ENRAGED</div>'); popup('ENRAGED!','enemy',g.x+elW(g)/2,topOf(g.el)+4); sfxRage(); shakeField() }
     // orc passive: rage
     if(g.type==='orc' && C.state==='fight' && !moving){
       if(g.raging>0){ g.raging-=dt; if(g.raging<=0){ g.raging=0; g.rageT=0; g.el.classList.remove('rage'); const rt=g.el.querySelector('.ragetag'); rt&&rt.remove() } }
@@ -4935,7 +4949,7 @@ function combatStep(dt){
         shakeField(); sfxSmash() }
       if(g.anim.i>=A.f.length){ if(A.loop) g.anim.i=0; else {
           if(g.anim.n==='rage'){ g.raging=5; g.el.classList.add('rage'); g.el.insertAdjacentHTML('beforeend','<div class="ragetag">RAGE</div>');
-            popup('RAGE!','enemy',g.x+g.el.offsetWidth*.58,topOf(g.el)+6); g.cd=.2 }
+            popup('RAGE!','enemy',g.x+elW(g)*.58,topOf(g.el)+6); g.cd=.2 }
           else if(g.anim.n!=='hurt') g.cd=rnd(1.4,1.9)*(g.T.cdm||1);   // v60: Arena rivals swing faster (cdm); v0.73: „hurt” nu schimbă ritmul
           gAnim(g,'idle'); break } } }
     const fr=g.T.anim[g.anim.n].f[g.anim.i]||0;
@@ -5616,7 +5630,7 @@ function slotF(s){ return (P_.sf&&P_.sf[s])|0 }
 function forgeCap(){ return Math.min(FORGE_MAX,10*storyCh()) }
 /* v0.232 (Marius: „forge +5 costa ~40k, după cap. 6 a sărit la 150k pe nivel”): prețul NU mai urmează nivelul eroului (care sare la fiecare level up),
    ci doar nivelul FORGE al slotului: ca un level up la Lv. 1 + 0,8 × n (n = +-ul slotului). +5 ≈ 0,3k · +20 ≈ 1,5k · +40 ≈ 10k · +60 ≈ 65k · +100 ≈ 1,8M. */
-const forgeRefLv=n=>5+n;   // v0.238 (Discord, Sisyphus: „too cheap atm, not as before”): era 1+0,8n → acum 5+n (≈ ×3 la +40, ×4 la +60)
+const forgeRefLv=n=>5+n;   // v0.240 (Discord, Sisyphus: „too cheap atm, not as before”): era 1+0,8n → acum 5+n (≈ ×3 la +40, ×4 la +60)
 function forgeCost(s){ const n=slotF(s); return {gold:rnd2(goldCost(forgeRefLv(n))*(.25+.025*n)),fd:4+2*n} }
 function forgeUp(s){ const c=forgeCost(s); if(slotF(s)>=forgeCap()||P_.gold<c.gold||(P_.fd|0)<c.fd) return false; P_.gold-=c.gold; P_.fd=(P_.fd|0)-c.fd; P_.sf=P_.sf||{}; P_.sf[s]=slotF(s)+1; _gt=null; saveP(); renderTop(true); renderPowerChip(); if(C.hero) refreshHeroStats(); return true }
 /* v0.200 (Marius: „ca la Torque Empire, cu tot cu bonus”): la fiecare +5 pe slot se deblochează un BONUS – +5,+15,+25… = Bonus stats +4 %, +10,+20,+30… = Main stat +5 % (20 bonusuri până la +100). */
@@ -5647,7 +5661,7 @@ function dropItems(t,ch,mix){
   /* v0.156: fără artefacte (scoase) */
   const d=DROP[t.rank||'normal']; let n=Math.random()<d.p?1:0; if(t.rank==='boss'&&Math.random()<.5) n++;
   let w=d.w; if(mix&&t.rank==='boss') w=[0,10,38,33,13,4,2]; else if(mix&&t.rank==='mini') w=[5,33,38,16,5,2,1];
-  const x=t.x+t.el.offsetWidth/2, boss=!DG&&t.rank==='boss';
+  const x=t.x+elW(t)/2, boss=!DG&&t.rank==='boss';
   for(let i=0;i<n;i++){ let r=wpick(w);
     if(boss&&i===0){ P_.pity=(P_.pity||0)+1; if(P_.pity>=PITY_N&&r<R_LEG) r=R_LEG }   // v0.159: PITY – al 10-lea boss fără Legendary dă sigur Legendary+
     if(boss&&r>=R_LEG) P_.pity=0;
@@ -5659,7 +5673,7 @@ const PITY_N=10;
 /* v0.232 (Discord, Sisyphus: „inventory fills up fast… auto salvage or grade selection”): AUTO SALVAGE în BAG – OFF / NORMAL / ≤ RARE / ≤ EPIC / ≤ LEGENDARY.
    Itemele noi de gradul ales sau mai mic se topesc imediat în gold + Forge Dust, DOAR dacă nu sunt mai bune (▲) decât ce porți. P_.asg (−1 = OFF). */
 const ASG_N=['OFF','NORMAL','≤ RARE','≤ EPIC','≤ LEGENDARY'];
-/* v0.238 (Discord, Sisyphus: „auto salvage isn't working”): nu topea și itemele DEJA din bag și nici cele vechi scoase de AUTO EQUIP
+/* v0.240 (Discord, Sisyphus: „auto salvage isn't working”): nu topea și itemele DEJA din bag și nici cele vechi scoase de AUTO EQUIP
    (când itemul nou e mai bun, cel vechi intra în bag). asgSweep() topește tot ce e în bag de gradul ales sau mai mic, fără LOCK și fără ▲. */
 function asgSweep(quiet){ const a=P_.asg??-1; if(a<0||!(P_.bag||[]).length) return {n:0,g:0};
   const L=P_.bag.filter(it=>it.r<=a&&it.r<LTD&&!it.lock&&!(deltaFor(it)>0)); if(!L.length) return {n:0,g:0};
@@ -5678,7 +5692,7 @@ function gearIn(it,x,y){
   if(x!=null){ const note=it.r>=R_LEG||(up&&it.r>=2);
     if(note) dropNote(it); else if(up) popup(eqd?'EQUIPPED ▲':'▲ BETTER','drop r'+it.r,x,y);
     if(!note&&up&&it.r>=1) sfxShield() }
-  if(eqd) asgSweep(true);   // v0.238: și itemul vechi scos de AUTO EQUIP
+  if(eqd) asgSweep(true);   // v0.240: și itemul vechi scos de AUTO EQUIP
   return true }
 /* v0.159: itemele din BAG mai slabe decât ce porți pe același slot (după puterea itemului) → gold */
 /* v0.213 (Discord, Sisyphus: „auto salvage lasă iteme”): „vechi” = cu el puterea eroului NU crește (aceeași regulă ca AUTO EQUIP și ▲),
@@ -6035,7 +6049,7 @@ function drgApply(){ document.documentElement.style.setProperty('--drgf',drgCol(
 /* v0.217 (Discord, Sisyphus: „bosses don't really drop the embers”): mini boșii (★, Spire Warden) dau și ei 1 ember; popup-ul apare imediat */
 function drgDrop(t){ const rk=t.rank||''; if(rk!=='boss'&&rk!=='mini') return; if(t.inf) return; try{ rfBoss() }catch(e){} /* v0.228: mini bosses also give a Rune Forge try */ const first=!DG&&battle>=(P_.best||1); let n=rk==='boss'?(first?2:1)+Math.floor(Math.random()*3):1;
   if(!first){ const F=demFarm(); n=Math.min(n,DEM_FARM-F.n); if(n<=0) return; F.n+=n } P_.dem=(P_.dem|0)+n;
-  const x=t.x+(t.el?t.el.offsetWidth/2:0), y=arena.clientHeight-(t.el?t.el.offsetTop:0)-50; popup(`+${n} DRAGON EMBER${n>1?'S':''}`,'drop r3',x,y); drgDots(); if(!P_.tutDrg) setTimeout(drgTut,2500) }
+  const x=t.x+(t.el?elW(t)/2:0), y=arena.clientHeight-(t.el?t.el.offsetTop:0)-50; popup(`+${n} DRAGON EMBER${n>1?'S':''}`,'drop r3',x,y); drgDots(); if(!P_.tutDrg) setTimeout(drgTut,2500) }
 function drgFeed(){ const d=drgInit(), cap=drgCap(); if(d.lv>=cap) return 0; let n=0;
   while(d.lv<cap&&P_.dem>=drgCost(d.lv)){ P_.dem-=drgCost(d.lv); d.lv++; n++; const k=DRG_COL.findIndex(c=>c.lv===d.lv); if(k>0) d.col=k }
   if(n){ saveP(); drgApply() } drgDots(); return n }
@@ -6094,7 +6108,7 @@ const ULT_NAMES=['DRAGONFIRE WRATH','CRIMSON ARC','DRAGONFLAME ASSAULT',"DRAGON 
 const ULTFX=[{sheet:"assets/fx_dragonfire.webp",cols:8,rows:3,frames:24,fd:.055,impact:11,h:1.55}];   /* 24 cadre (3 părți), impactul = cadrul 4 din partea 2 */
 function ultFxOn(t){ const F=ULTFX[P_.awk||0]; if(!F||!t.el) return 0;
   const mh=t.el.offsetHeight, fh=mh*F.h, fw=fh*.75, el=document.createElement('div'); el.className='ultfx';
-  el.style.cssText=`width:${fw}px;height:${fh}px;left:${t.x+(t.knock||0)+t.el.offsetWidth/2-fw/2}px;top:${t.el.offsetTop+(t.y||0)+mh-fh*.89}px;background-image:url(${F.sheet});background-size:${F.cols*100}% ${F.rows*100}%`;
+  el.style.cssText=`width:${fw}px;height:${fh}px;left:${t.x+(t.knock||0)+elW(t)/2-fw/2}px;top:${t.el.offsetTop+(t.y||0)+mh-fh*.89}px;background-image:url(${F.sheet});background-size:${F.cols*100}% ${F.rows*100}%`;
   arena.appendChild(el); let i=0; const step=()=>{ if(i>=F.frames){ el.remove(); return } el.style.backgroundPosition=gridPos(i,F.cols,F.rows); i++; setTimeout(step,F.fd*1000) }; step();
   return F.impact*F.fd*1000 }
 /* v0.70 BURN (ca la Torque): după ultimate, monștrii lovați ard 4 s – flăcările lui Marius pe monstru (buclă 8 cadre) + 25 % ATK pe secundă */
@@ -6110,7 +6124,7 @@ function ultVolley(){ const h=C.hero, n=C.ultN, list=alive().slice(), per=3+n;
   sfxRage(); bigShake();
   for(let w=0;w<per;w++) setTimeout(()=>{ if(C.state!=='fight') return;
     list.forEach(t=>{ if(t.dead) return;
-      const tx=t.x+t.el.offsetWidth*rnd(.35,.65)+(t.knock||0), ty=t.el.offsetTop+(t.y||0)+t.el.offsetHeight*rnd(.35,.7);
+      const tx=t.x+elW(t)*rnd(.35,.65)+(t.knock||0), ty=t.el.offsetTop+(t.y||0)+t.el.offsetHeight*rnd(.35,.7);
       if(!lowFx()&&!ULTFX[P_.awk||0]){ const ex=document.createElement('div'); ex.className='fireboom sm'; ex.style.left=tx+'px'; ex.style.top=ty+'px'; arena.appendChild(ex); setTimeout(()=>ex.remove(),500) }
       const crit=Math.random()<h.crit+(C.bers>0?C.bsk.crit:0); hitEnemy(t,Math.round(h.atk*SKILL.mult*n/per*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true) });
     if(Math.random()<.6) sfxHit(true) },delay+w*gap);
@@ -6158,7 +6172,7 @@ function dragonStream(getMouth){ const D=DSTREAM, el=document.createElement('div
   el.style.cssText=`position:absolute;z-index:61;pointer-events:none;left:0;top:0;transform-origin:${D.ox*100}% 50%;background:url(${D.sheet}) 0 0/${D.cols*100}% ${D.rows*100}% no-repeat`;
   arena.appendChild(el); let tx=null, ty=null, i=0, ending=false, k=0;
   const place=()=>{ const [mx,my]=getMouth(), L=alive().filter(g=>g.el); if(L.length){ const far=L.reduce((a,g)=>g.x>a.x?g:a,L[0]), near=L[0];
-      tx=far.x+(far.knock||0)+far.el.offsetWidth*.8; ty=near.el.offsetTop+(near.y||0)+near.el.offsetHeight*.5 }
+      tx=far.x+(far.knock||0)+elW(far)*.8; ty=near.el.offsetTop+(near.y||0)+near.el.offsetHeight*.5 }
     if(tx==null){ tx=mx+vw()*.5; ty=my }
     const dx=tx-mx, dy=ty-my, len=Math.max(cellW()*1.5,Math.hypot(dx,dy)/(1-D.ox*1.1)), ang=Math.atan2(dy,dx), hh=cellW()*D.h;
     el.style.width=len+'px'; el.style.height=hh+'px'; el.style.left=(mx-len*D.ox)+'px'; el.style.top=(my-hh/2)+'px'; el.style.transform=`rotate(${ang}rad)` };
@@ -6254,7 +6268,7 @@ function fitLine(el,minPx=7){ if(!el||!el.offsetWidth) return; el.style.whiteSpa
       const g=parseFloat(cs.columnGap); if(g&&x===el) x.style.setProperty('gap',g*r+'px','important') }) } }
 /* v0.175: pe toate paginile – textele de pe plăci / butoane (un singur rând) se micșorează singure dacă nu încap */
 const FIT_SEL='.b4t,.d3t:not(.d3-info),.sst:not(.ss-hint),.dn-t,.p3t,.hp1 b,.ss-st,.dg3 .d3-lv span,.ak-tile b,.ak-tile small';
-let fitQ=0; new MutationObserver(()=>{ if(fitQ) return; fitQ=requestAnimationFrame(()=>{ fitQ=0;
+let fitQ=0; new MutationObserver(R=>{ if(fitQ) return; if(!R.some(r=>{ const t=r.target; if(t.nodeType===1&&t.closest&&t.closest(FIT_SEL)) return true; for(const n of r.addedNodes) if(n.nodeType===1&&(n.matches(FIT_SEL)||n.querySelector(FIT_SEL))) return true; return false })) return;   /* v0.240: cifrele / efectele din luptă nu mai pornesc căutarea (6 citiri de mărime pe cadru) */ fitQ=requestAnimationFrame(()=>{ fitQ=0;
   document.querySelectorAll(FIT_SEL).forEach(el=>{ if(!el.offsetWidth||el.dataset.fit===el.textContent) return; el.dataset.fit=el.textContent;
     const cs=getComputedStyle(el); if(cs.whiteSpace!=='nowrap'&&el.scrollHeight>parseFloat(cs.fontSize)*2.2) return; fitLine(el) }) }) }).observe(document.body,{childList:true,subtree:true});
 function fitText(el,max){ if(!el) return; let f=max; el.style.fontSize=f+'cqw'; if(!el.offsetWidth) return;
@@ -6578,12 +6592,12 @@ function petFrame(i){ const F=petForm(); petImg.style.backgroundPosition=shPos(i
 function petPlay(a){ const P=C.pt; if(P.a===a) return; P.a=a; P.i=0; P.t=0; petFrame(petForm().A[a][0]) }
 function petBattleReset(){ if(!petOn()||away('pet')) return; if(!C.pt) petSync(); const P=C.pt; P.cd=1.0; P.sk=petShieldCd()*.45; P.x=null; petPlay('idle') }
 /* a monster counts as "in the fight" only once it is fully on screen and has reached its place in the line */
-function onStage(t){ return !!t && !t.dead && t.x+t.el.offsetWidth*.92<=vw() && t.x<=slotX(Math.max(0,alive().indexOf(t)),t)+vw()*.06 }
+function onStage(t){ return !!t && !t.dead && t.x+elW(t)*.92<=vw() && t.x<=slotX(Math.max(0,alive().indexOf(t)),t)+vw()*.06 }
 /* v0.78 MOON CLAW: efectul lui Marius (#P6, 8 cadre) desenat PE monstru, damage-ul la flash (cadrul 4) */
 const PETFX=[{sheet:"assets/fx_petclaw.webp",cols:4,rows:2,frames:8,fd:.055,impact:3,h:1.05}]; PETFX[1]=PETFX[2]=PETFX[3]=PETFX[0];
 function petFxOn(t){ const F=PETFX[P_.pet.f]; if(!F||!t.el||lowFx()) return 0;
   const mh=t.el.offsetHeight, fh=mh*F.h, fw=fh*.75, el=document.createElement('div'); el.className='ultfx petfx';
-  el.style.cssText=`width:${fw}px;height:${fh}px;left:${t.x+(t.knock||0)+t.el.offsetWidth/2-fw/2}px;top:${t.el.offsetTop+(t.y||0)+mh*.5-fh*.5}px;background-image:url(${F.sheet});background-size:${F.cols*100}% ${F.rows*100}%`;
+  el.style.cssText=`width:${fw}px;height:${fh}px;left:${t.x+(t.knock||0)+elW(t)/2-fw/2}px;top:${t.el.offsetTop+(t.y||0)+mh*.5-fh*.5}px;background-image:url(${F.sheet});background-size:${F.cols*100}% ${F.rows*100}%`;
   arena.appendChild(el); let i=0; const step=()=>{ if(i>=F.frames){ el.remove(); return } el.style.backgroundPosition=gridPos(i,F.cols,F.rows); i++; setTimeout(step,F.fd*1000) }; step();
   return F.impact*F.fd*1000 }
 function petClaw(){ const live=alive().filter(onStage); if(!live.length||!C.hero) return; const f=P_.pet.f, pa=C.hero.atk*petAtkPct();
@@ -6986,7 +7000,7 @@ function cgSpec(){ const lv=DG.ml||1, real=CHAPTERS.filter(c=>c.n<=Math.max(1,lv
   const cnt=Math.min(6,3+Math.floor(n/2)), list=Array.from({length:last?2:cnt},(_,j)=>({type:pick(N),scale:.94+H(j)*.1,hp:.34,atk:.5}));
   if(last) list.push({...C_.boss,scale:1,rank:'boss',hp:C_.boss.hp*.34,atk:C_.boss.atk*.5});
   return {field:'comp',k,list,label:`Trial Lv.${lv} · Wave ${n+1}/${CG_WAVES}`} }
-function cgLoot(t){ const d=DG, lv=d.ml||1, rank=t.rank||'normal', x=t.x+t.el.offsetWidth/2, y=arena.clientHeight-t.el.offsetTop-30, cs=incOf(lv-1);
+function cgLoot(t){ const d=DG, lv=d.ml||1, rank=t.rank||'normal', x=t.x+elW(t)/2, y=arena.clientHeight-t.el.offsetTop-30, cs=incOf(lv-1);
   const base={normal:[10,6],mini:[100,60],boss:[300,200],minion:[3,2]}[rank]||[10,6], xp=Math.round(base[0]*cs), gold=Math.round(base[1]*cs*goldMul());
   P_.xp+=xp; P_.gold+=gold; const E=d.earn; E.xp+=xp; E.gold+=gold;
   const pi=Math.min(.6,.25+.03*(lv-1)), po=Math.min(.4,.1+.02*(lv-1));
@@ -7206,7 +7220,7 @@ function resDmg(t,dmg){ const d=DG; if(!d||d.kind!=='res') return; d.rl=d.rl||1;
   while(d.rd>=resNeed(d.rl) && up<20){ d.rd-=resNeed(d.rl); addRes(resLvGift(d.rl,dgCh()),d.earn); d.rl++; up++ }
   if(up){ t.sc=Math.min(1.35,1+.035*(d.rl-1)); t.atk=t.atk0*Math.pow(RES_ATK,d.rl-1)*Math.pow(RES_ENR,d.rt||0); if(t.T.skill) t.skillT=Math.min(t.skillT||0,0);
     if(d.rl>(P_.resBest||0)) P_.resBest=d.rl; saveP(); renderTop(true);
-    popup('GOLEM LV.'+d.rl+'!','enemy',t.x+t.el.offsetWidth/2,topOf(t.el)+10); sfxStart(); shakeField(); t.el.classList.add('enr');
+    popup('GOLEM LV.'+d.rl+'!','enemy',t.x+elW(t)/2,topOf(t.el)+10); sfxStart(); shakeField(); t.el.classList.add('enr');
     const b=document.getElementById('resBar'); b.classList.remove('up'); void b.offsetWidth; b.classList.add('up');
     }
   resBarUI() }
@@ -7264,11 +7278,11 @@ function dgLoot(t){ const d=DG, ch=dgCh(), rank=t.rank||'normal'; if(d.sp) retur
   {const sp=d.kind==='spire'&&(rank==='mini'||rank==='boss'), ru=d.kind==='rush'&&rank==='boss';   // v54: dungeon bosses drop relics
    if((sp&&Math.random()<(d.floor%50===0?1:.4))||(ru&&Math.random()<.1)){ const r=arRoll(sp?d.floor/SPIRE_MAX:d.n/RUSH_MAX), i=Math.floor(Math.random()*6); arFound('r',r,i,arGain('r',r,i)) }}
   if(window.__v60&&dwOn()){ const sp=d.kind==='spire'&&(rank==='mini'||rank==='boss'), ru=d.kind==='rush'&&rank==='boss';   // v60: a few Divine Weapon fragments
-    if((sp&&Math.random()<SYS_BAL.drop.spire)||(ru&&Math.random()<SYS_BAL.drop.rush)){ dwRandFrag(1,d.earn); popup('DIVINE FRAGMENT','stone',t.x+t.el.offsetWidth/2,topOf(t.el)+8) } }
+    if((sp&&Math.random()<SYS_BAL.drop.spire)||(ru&&Math.random()<SYS_BAL.drop.rush)){ dwRandFrag(1,d.earn); popup('DIVINE FRAGMENT','stone',t.x+elW(t)/2,topOf(t.el)+8) } }
   gold=Math.round(gold*goldMul());
   P_.xp+=xp; P_.gold+=gold; P_.stones=(P_.stones||0)+stones; P_.es=(P_.es||0)+es; P_.pe=(P_.pe||0)+pe; P_.dg=(P_.dg||0)+dg; P_.ac=(P_.ac||0)+ac;
   const E=d.earn; E.xp+=xp; E.gold+=gold; E.stones+=stones; E.es+=es; E.pe+=pe; E.dg=(E.dg||0)+dg; E.ac=(E.ac||0)+ac; saveP(); renderTop(true);
-  const x=t.x+t.el.offsetWidth/2, y=arena.clientHeight-t.el.offsetTop-t.el.offsetHeight*.55;
+  const x=t.x+elW(t)/2, y=arena.clientHeight-t.el.offsetTop-t.el.offsetHeight*.55;
   dropItems(t,d.kind==='spire'?(1+Math.floor((d.floor-1)/10)):ch,false) }
 function dgEnd(ok,left){ const d=DG; if(!d) return; if(d.sp) return sysEnd(d,ok,left); DG=null; dgUnwarm(); C.state='switch'; gameEl.classList.remove('indg','resdg','incomp'); document.getElementById('tele').classList.remove('on');
   const ch=storyCh();
@@ -7448,7 +7462,7 @@ function droneChainFx(x0,y0,x1,y1){ if(lowFx()) return; const L=Math.hypot(x1-x0
 function droneBolt(){ const live=alive().filter(onStage); if(!live.length||!C.hero) return; const D=C.dr_; D.n++;
   const dmg=C.hero.atk*droneAtkPct(), chain=P_.drone.f>=1&&D.n%3===0, list=[live[0],...(chain?live.slice(1,3):[])];
   const r=droneEl.getBoundingClientRect(), a=arena.getBoundingClientRect(), E=droneForm().eye||[.62,.45], sx=r.left-a.left+r.width*E[0], sy=r.top-a.top+r.height*E[1];
-  const pt=t=>[t.x+t.el.offsetWidth*.45+(t.knock||0), t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45], [fx,fy]=pt(list[0]);
+  const pt=t=>[t.x+elW(t)*.45+(t.knock||0), t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45], [fx,fy]=pt(list[0]);
   const hit=(t,j,tx,ty)=>{ if(t.dead||C.state!=='fight') return; droneHitFx(tx,ty,t); if(chain&&j===0) addTrauma(.22); const crit=Math.random()<C.hero.crit;
     hitEnemy(t,Math.max(1,Math.round(dmg*(j?.6:1)*(crit?C.hero.critDmg:1)*rnd(.9,1.1))),crit,false,'drone') };
   const b=document.createElement('div'); b.className='dbolt'; b.style.left=sx+'px'; b.style.top=sy+'px';
@@ -7466,11 +7480,11 @@ function droneBeam(){ const live=alive().filter(onStage); if(!live.length||!C.he
    (efectul #DM1 assets/fx_blade.webp) și se întoarce lângă erou. Toate formele (mișcarea e din cod). */
 const BLADE={sheet:'assets/fx_blade.webp',fd:.05,cd:7,mult:2.2,go:.2,hold:.28,back:.32};
 function bladeFx(t){ if(!t||!t.el) return; const mh=t.el.offsetHeight, fh=mh*1.15, fw=fh*.75, el=document.createElement('div'); el.className='bladefx';
-  el.style.cssText=`left:${(t.x+(t.knock||0)+t.el.offsetWidth/2-fw/2).toFixed(1)}px;top:${(t.el.offsetTop+(t.y||0)+mh*.45-fh/2).toFixed(1)}px;width:${fw.toFixed(1)}px;height:${fh.toFixed(1)}px`;
+  el.style.cssText=`left:${(t.x+(t.knock||0)+elW(t)/2-fw/2).toFixed(1)}px;top:${(t.el.offsetTop+(t.y||0)+mh*.45-fh/2).toFixed(1)}px;width:${fw.toFixed(1)}px;height:${fh.toFixed(1)}px`;
   arena.appendChild(el); let i=0; const step=()=>{ if(i>=8){ el.remove(); return } el.style.backgroundPosition=gridPos(i,4,2); i++; setTimeout(step,BLADE.fd*1000) }; step() }
 function bladeStart(D,t){ const w=droneEl.offsetWidth, h=droneEl.offsetHeight;
   const ty=(t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.42)-(droneEl.offsetTop+h*.5);
-  D.dash={t:0,tg:t,x0:D.x,tx:t.x+(t.knock||0)+t.el.offsetWidth*.18-w*.15,ty,hit:false} }
+  D.dash={t:0,tg:t,x0:D.x,tx:t.x+(t.knock||0)+elW(t)*.18-w*.15,ty,hit:false} }
 function bladeTick(D,dt){ const S=D.dash; S.t+=dt; const t=S.tg, G=BLADE.go, Hd=BLADE.hold, B=BLADE.back; let x, y, rot=0;
   if(S.t<G){ const k=S.t/G, e=k*k*(3-2*k); x=S.x0+(S.tx-S.x0)*e; y=S.ty*e; rot=k*360 }
   else if(S.t<G+Hd){ x=S.tx; y=S.ty;
@@ -7505,7 +7519,7 @@ function lumiSync(){ const on=lumiOn()&&!(typeof away==='function'&&away('pet'))
 const lumiPos=i=>lumiImg.style.backgroundPosition=`${(i/(LUMI.nf-1)*100).toFixed(3)}% 0`;
 function lumiStar(){ const live=alive().filter(onStage); if(!live.length||!C.hero) return; const t=live[0];
   const r=lumiW.getBoundingClientRect(), a=arena.getBoundingClientRect(), z=CAM.z||1, sx=(r.left-a.left)/z+lumiW.offsetWidth*.86, sy=(r.top-a.top)/z+lumiW.offsetHeight*.45;
-  const tx=t.x+(t.knock||0)+t.el.offsetWidth*.45, ty=t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45, s=Math.max(26,lumiW.offsetHeight*.55);
+  const tx=t.x+(t.knock||0)+elW(t)*.45, ty=t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.45, s=Math.max(26,lumiW.offsetHeight*.55);
   const el=document.createElement('div'); el.className='starorb'; el.style.cssText=`width:${(s*.75).toFixed(1)}px;height:${s.toFixed(1)}px;left:${(sx-s*.375).toFixed(1)}px;top:${(sy-s/2).toFixed(1)}px`;
   arena.appendChild(el); let k=0; const spin=setInterval(()=>{ el.style.backgroundPosition=gridPos(k++%4,4,2) },55);
   el.animate([{transform:'translate(0,0)'},{transform:`translate(${(tx-sx).toFixed(1)}px,${(ty-sy).toFixed(1)}px)`}],{duration:LUMI.fly*1000,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'}).onfinish=()=>{ clearInterval(spin); el.remove();
@@ -8074,7 +8088,7 @@ function dwStep(dt){ const w=dwActive(); if(!w||!C.dw||C.state!=='fight') return
   if(C.dw.t>=cd){ C.dw.t=0; dwStrike(w) } }
 function dwFx(cls,x,y,ms,extra){ if(lowFx()&&!/dome|flash/.test(cls)) return; const e=document.createElement('div'); e.className='dwfx '+cls; if(x!=null) e.style.left=x+'px'; if(y!=null) e.style.top=y+'px'; if(extra) Object.assign(e.style,extra);
   arena.appendChild(e); setTimeout(()=>e.remove(),ms||700); return e }
-function tgtXY(t){ return [t.x+t.el.offsetWidth*.5+(t.knock||0), t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.5] }
+function tgtXY(t){ return [t.x+elW(t)*.5+(t.knock||0), t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.5] }
 function dwStrike(w){ const h=C.hero; if(!h) return; const s=dwSt(w.id), A=h.atk, live=alive().filter(onStage); if(!live.length) return;
   dwW.classList.remove('strike'); void dwW.offsetWidth; dwW.classList.add('strike'); setTimeout(()=>dwW.classList.remove('strike'),900);
   popup(w.sk.toUpperCase(),'rage',vw()*.5,arena.clientHeight*.62); dwFx('flash',null,null,600,{'--dwc':w.c}); sfxSmash(); bigShake();
@@ -8398,7 +8412,7 @@ function sysStep(dt){ const d=DG; if(!d||!d.sp||C.state!=='fight') return; d.t+=
   if(d.t>=B.sec){ C.state='switch'; if(d.kind==='arena') toast('Time is up!'); dgEnd(d.kind==='gboss') } }
 function gbDmg(t,dmg){ const d=DG; if(!d||d.kind!=='gboss') return; d.dmg+=dmg; const G=P_.gd; G.myBd=(G.myBd||0)+dmg;
   const td=dayNum(); if(!G.myT||G.myT.d!==td) G.myT={d:td,v:0}; G.myT.v+=dmg;
-  const k=gdHit(dmg); if(k){ popup('GUILD BOSS DEFEATED!','rage',t.x+t.el.offsetWidth/2,topOf(t.el)+10); sfxStart(); bigShake(); t.el.querySelector('.tag')&&(t.el.querySelector('.tag').textContent=`VORTHAX · LV.${G.b.lv}`) }
+  const k=gdHit(dmg); if(k){ popup('GUILD BOSS DEFEATED!','rage',t.x+elW(t)/2,topOf(t.el)+10); sfxStart(); bigShake(); t.el.querySelector('.tag')&&(t.el.querySelector('.tag').textContent=`VORTHAX · LV.${G.b.lv}`) }
   t.hp=Math.max(t.max*.004,t.max*G.b.hp/G.b.max) }
 function sysEnd(d,ok,left){ DG=null; C.state='switch'; gameEl.classList.remove('indg','resdg','insys'); document.getElementById('tele').classList.remove('on');
   if(d.kind==='arena'){ const win=!!ok&&!left, g=arResolve(d.opp.i,win), L=arLeague(P_.ar.pts);

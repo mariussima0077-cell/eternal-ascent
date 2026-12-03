@@ -1,3 +1,10 @@
+## v0.240.0 (3 dec 2026) – FĂRĂ LAG, după metodele din Torque Empire (Marius)
+- **AUTO QUALITY** (ca `lowRes` din TE `battle.js`): `qaFrame` în pompa de cadre măsoară luptele; 2 ferestre la rând de ~2,5 s prea lente (medie > 45 ms/cadru sau mult sub limita de FPS) → HIGH → MEDIUM → LOW doar pentru sesiune (`sessionStorage ea_qa`) + toast. Alegerea manuală în Settings › QUALITY o oprește (`QA.man`).
+- **Citiri de mărime pe cadru** (forțau recalcularea paginii): `elW(o)` = lățimea monstrului o dată pe cadru (39 de locuri `t/g/front/far.el.offsetWidth`); observatorul FIT nu mai caută la fiecare cifră de damage (doar când apare / se schimbă un text din `FIT_SEL`) – înainte ~6 citiri + `querySelectorAll` la fiecare cadru.
+- Canvasul de particule (foc, fum, frunze) la 1x în loc de 2x (`fitG`) – pe tot ecranul, desenat la fiecare cadru.
+- Scos `filter` de pe ce se mișcă: umbrele erou / monștri / pet (blur – erau deja gradient), barele de HP ale monștrilor (drop-shadow).
+- Unealtă nouă `tools/perf_phone.py story|rush` (ca `budget_phone.py` din TE). Sandbox CPU ×6: Boss Rush 29 → 48 fps, story 44 → 53 fps, layout-uri forțate ~13 → ~4 / cadru, 0 erori.
+- 🖼 Nu lipsesc poze. (Decodarea foilor din dungeons + harta nereconstruită = v0.237.)
 ## v0.239.0 (3 dec 2026) – COMPANION TRIAL: fundal nou #M11 „Moonlit Sanctuary” (poza lui Marius)
 - `art/M11_comp.png` → `assets/map_comp.jpg` (și pe cardul din DUNGEONS). FIELDS `comp` + `NEW_MAPS.comp` (lună/cascadă/flăcări albastre = glow/fall, cercul cu laba = ring, licurici albaștri), `FIELD_LIGHT.comp`; `cgSpec` folosește mereu `field:'comp'` (înainte: harta unui capitol la întâmplare).
 - Testat pe 360 px, 0 erori. 🖼 Nu lipsesc poze pentru Trial.

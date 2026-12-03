@@ -1,3 +1,11 @@
+## ⏳ v0.264.0 PREVIEW pe ramura `preview-rf-auto` (3 dec 2026, NU e live – așteaptă „go live”) – RUNE FORGE: AUTO ×2 + EXIT CU RUNDA SALVATĂ (Marius: „bagă și aici auto X2” + „să putem ieși… să nu pierdem șansa și dacă intru iar să nu fie altă șansă la puncte, să rămână același joc”)
+- Butoane noi sub bara de mutări: **EXIT** (stânga) și **AUTO ×2** (dreapta, stilul Egg Merge; alegerea ținută în `P_.rf.auto`).
+- **Runda în curs** în `P_.rf.cur` {b: tabla (culoare + 10 blast / 20 dragon), sc, mv, rs: seed, pd: mutarea în curs}; salvată la start (încercarea se consumă o dată), la fiecare mutare și la EXIT. Meniul: „Your round is saved…” + **CONTINUE** (nu consumă încercare). `rfResult` șterge `cur`.
+- **Fără „altă șansă”**: runele noi și SHUFFLE vin din `rfRnd()` (mulberry32, seed salvat); mutarea în curs (`pd`) se salvează ÎNAINTE de rezolvare → aplicația închisă în mijlocul cascadei = la reintrare mutarea se rejoacă IDENTIC (testat). Închis în primele 180 ms = mutarea nu contează, tabla e aceeași.
+- AUTO (`rfBest`): mutare validă la întâmplare („ca un jucător obișnuit”), totul ×2 (`rfWait` /2 + clasa `rf-x2`). 8 runde: median ~3 000 (varianta „cea mai bună mutare” dădea ~5 000 și ar fi dominat ranking-ul). Mâna e blocată cât e AUTO pornit.
+- Testat 360 px (cont nou + salvare avansată): start, mutare, AUTO, EXIT, CONTINUE, reload în mijlocul mutării, final cu recompense – 0 erori.
+- Pentru live: merge în `main` (versiunea trebuie să fie > ce e pe main; acum main = 0.263.0) + fișa Ember (`discord/kb/eternal-ascent.md`): AUTO ×2 și EXIT în Rune Forge.
+
 ## v0.263.0 LIVE (3 dec 2026) – SOUL ORBS PENTRU TANC ȘI LUMI (Marius: „merită echipamente și lor?” → propunere: fără echipament nou, doar sub-stats noi pe Soul Orbs → „go live”)
 - 4 tipuri noi de Soul Orb (cad în Companion Trial ca celelalte, `ORB_T`): **TANK DMG** (+3 → +22 %, damage-ul tancului), **OVERCHARGE** (+0,5 → +4 % ATK în plus la buff), **LUMI HEAL** (+4 → +30 % heal), **LUMI SHIELD** (+0,5 → +4 % reducere în plus, max 60 %). Folosesc pozele orbelor existente (`ORB_IMG`: droneDmg / atkPct / hpPct / defPct) cu alt chenar de culoare. Se văd în totalurile Companion Gear și pe paginile TANK / LUMI (`cgT`).
 - Testat 360 px: orbele în bag, în locașuri, totaluri, paginile TANK / LUMI, lupta – 0 erori.

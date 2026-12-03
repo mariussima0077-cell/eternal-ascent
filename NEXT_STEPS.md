@@ -1,3 +1,5 @@
+## v0.247.0 (3 dec 2026) – GOLD sus: cifra nu mai iese din chenar (Marius: „și la gold mă refer”)
+- `#tbGold`: font 4,4 → 3,7cqw, loc liber de 1,8cqw la capătul din dreapta, „bump”-ul la schimbare 1,18 → 1,07 (`goldBump`). Verificat 9,999 · 98.7K · 987K · 9.87M · 98.7M · 1.23B și în timpul animației; plăcile din CHARACTER erau ok. 0 erori. 🖼 Nu lipsesc poze.
 ## v0.246.0 (3 dec 2026) – BARE HP / SCUT + CIFRE (Marius: „verifică bara de HP și shield, cred că au bug vizual… și cifrele câteodată ies din chenar”)
 - **Barele** (erou, monștri, boss): umplerea era tăiată doar din dreapta (`clip-path` pe `.hbf`) → la HP mic bucata roșie / albastră ieșea pe lângă capătul din stânga al ramei. Acum e tăiată și din stânga la `--x0`. HP sau scut > 0 rămâne vizibil (min. 3,5 %, `updateBars`).
 - **Cifrele de damage** (`fireNum`): erau ținute la 30 px de marginea ecranului indiferent de lungime → cifrele mari (crit 5 cifre, mărite în animație) ieșeau din ecran. Acum marginea se calculează după lungimea cifrei și mărimea ei (fără citiri de layout în luptă).

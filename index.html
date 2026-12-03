@@ -252,7 +252,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.246.0';
+window.EA_VER='0.247.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -278,6 +278,7 @@ window.EA_VER='0.246.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -3102,6 +3103,10 @@ button.ex-slot{cursor:pointer}
 .topbar{aspect-ratio:1477/271!important;border-radius:0!important;box-shadow:none!important;background:url(assets/ui/hud_top.webp) 0 0/100% 100% no-repeat,url(assets/ui/av_round.webp) 3.84% 57.89%/11.92% 64.94% no-repeat,linear-gradient(#150f22,#150f22) 93.58% 53.70%/18.75% 20.30% no-repeat!important}
 #tbAvatar{left:9.34%!important;top:52.77%!important;width:11.92%!important;height:auto!important;aspect-ratio:1;background:none!important;box-shadow:none!important}
 #tbGold{left:76.03%!important;right:auto!important;width:18.75%!important;top:52.95%!important;text-align:center!important;padding-left:5.5cqw!important;box-sizing:border-box;background-position:1.4cqw center!important}
+/* v0.247 (Marius: „cifrele ies din chenar… la gold”): cifra mai mică, loc liber la capătul din dreapta, „bump” mai mic și din centru – nu mai atinge rama */
+#tbGold{font-size:3.7cqw!important;padding-right:1.8cqw!important;letter-spacing:-.02em;white-space:nowrap;overflow:visible}
+#tbGold.bump{animation:goldBump .5s ease!important}
+@keyframes goldBump{40%{transform:translateY(-50%) scale(1.07)}}
 .tb-name{left:17.5%!important;top:34%!important;width:34%!important;text-align:left!important;font-size:3.9cqw!important}
 .tb-lv{left:17.5%!important;top:63%!important;width:12%!important;text-align:left!important;font-size:2.9cqw!important}
 .tb-pow{left:30%!important;top:63%!important;width:18%!important;text-align:left!important}

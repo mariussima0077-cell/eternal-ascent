@@ -1283,6 +1283,43 @@ body.calm .ann-title,body.calm .ann-open{animation:none!important}
 .lumiw{position:absolute;left:0;bottom:calc(var(--ground) + var(--cellh) * .98);z-index:60;pointer-events:none;will-change:transform;display:none}.game.haslumi .lumiw{display:block}
 .lumiw .limg{position:absolute;inset:0;background:url(assets/sp_lumi.webp) 0 0/1600% 100% no-repeat}
 .starorb{position:absolute;z-index:63;pointer-events:none;background:url(assets/fx_star.webp) 0 0/400% 200% no-repeat;mix-blend-mode:screen}
+/* v0.257 OUTPOST: baza dronei + mini-tancul (stânga jos, în spatele eroului). Cu baza, eroul și monștrii stau puțin mai sus (--ground + .15 cellh). */
+.game.hasop .arena{--ground:calc(env(safe-area-inset-bottom,0px) + 15dvh + var(--cellh) * .15)}
+.opw,.optk{position:absolute;left:0;pointer-events:none;display:none;will-change:transform;background-repeat:no-repeat}
+.game.hasop .opw,.game.hasop .optk{display:block}
+.opw{bottom:calc(var(--ground) - var(--cellh) * .27);z-index:57;background-image:url(assets/op_base.webp);background-size:500% 100%}
+.optk{bottom:calc(var(--ground) - var(--cellh) * .25);z-index:61;background-image:url(assets/op_tank.webp);background-size:800% 500%}
+.opfx{position:absolute;pointer-events:none;z-index:66;background:url(assets/fx_opboom.webp) 0 0/400% 200% no-repeat;mix-blend-mode:screen}
+.opfx.proj{background-image:url(assets/fx_opproj.webp);z-index:60}
+.opfx.healfx{z-index:63}.opfx.shield{background-image:url(assets/fx_opproj.webp);z-index:63}
+.opbeam{position:absolute;pointer-events:none;z-index:60;border-radius:99px;transform-origin:0 50%;
+  background:linear-gradient(180deg,transparent,rgba(120,200,255,.85) 25%,#fff 50%,rgba(120,200,255,.85) 75%,transparent);box-shadow:0 0 10px rgba(90,180,255,.9);animation:opbeam .36s ease-out forwards}
+@keyframes opbeam{0%{transform:scaleX(.05);opacity:1}25%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1) scaleY(.2);opacity:0}}
+.opheal{position:absolute;pointer-events:none;z-index:60;height:7px;margin-top:-3.5px;border-radius:99px;transform-origin:0 50%;opacity:.6;
+  background:linear-gradient(180deg,transparent,rgba(120,255,140,.9) 30%,#eaffea 50%,rgba(120,255,140,.9) 70%,transparent);box-shadow:0 0 10px rgba(90,255,120,.8);animation:opheal .65s ease-out forwards}
+@keyframes opheal{0%{clip-path:inset(0 100% 0 0)}35%{clip-path:inset(0 0 0 0)}80%{opacity:.6}100%{clip-path:inset(0 0 0 0);opacity:0}}
+body.lowfx .opbeam,body.lowfx .opheal{box-shadow:none}
+/* pagina */
+.op-p{text-align:center}.op-p h2{display:flex;align-items:center;justify-content:center;gap:8px}
+.op-h{display:inline-block;width:40px;height:40px;background:url(assets/ui/op/ic_outpost.webp) center/contain no-repeat}
+.op-show{position:relative;margin:6px auto 0;width:min(78vw,300px);aspect-ratio:384/250;border-radius:14px;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 100%,rgba(90,180,255,.25),transparent 60%),url(assets/ui/ui198/show_dragon.jpg) center/cover;box-shadow:inset 0 0 0 2px #d9a94a,inset 0 0 30px rgba(0,0,0,.6)}
+.op-bimg{position:absolute;display:block;background:url(assets/op_base.webp) 0 0/500% 100% no-repeat}
+.op-timg{position:absolute;display:block;background:url(assets/op_tank.webp) 0 0/800% 500% no-repeat}
+.op-show .op-bimg{left:4%;bottom:6%;height:86%;aspect-ratio:282/300}
+.op-show .op-timg{left:44%;bottom:5%;height:56%;aspect-ratio:253/220}
+.op-tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0}
+.op-tiers span{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;filter:grayscale(1) brightness(.55)}
+.op-tiers span.on{filter:none}.op-tiers span.cur .op-bimg{filter:drop-shadow(0 0 6px #7fd8ff)}
+.op-tiers .op-bimg{position:relative;width:100%;aspect-ratio:282/300}
+.op-tiers small{font:800 9px var(--display);color:#cfc4e8;letter-spacing:.02em}
+.op-sk{display:flex;gap:10px;align-items:center;text-align:left;margin:6px 0;padding:6px 8px;border-radius:10px}
+.op-sk.lk{opacity:.5}.op-sk b{font:900 13px var(--display);color:#fff3cf;letter-spacing:.06em}.op-sk p{margin:2px 0 0;font:600 12px/1.35 var(--display);color:#d9d0ee}.op-sk em{font-style:normal;color:#ffd36a}
+.op-ic{flex:none;width:44px;height:44px;background:center/contain no-repeat}
+.op-core{display:inline-block;width:22px;height:22px;vertical-align:-6px;background:url(assets/ui/op/ic_core.webp) center/contain no-repeat}.op-core.sm{width:18px;height:18px;vertical-align:-4px}
+.op-feed span{text-align:left;line-height:1.6}.op-g{display:inline-block;width:20px;height:20px;vertical-align:-5px}
+.evfx-op{position:relative;display:block;width:100%;height:100%}.evfx-op .op-bimg{left:0;bottom:0;height:90%;aspect-ratio:282/300}.evfx-op .op-timg{left:46%;bottom:0;height:58%;aspect-ratio:253/220}
+.cg-open.sp3{left:4%;top:37%!important}
 .bladefx{position:absolute;z-index:63;pointer-events:none;background:url(assets/fx_blade.webp) 0 0/400% 200% no-repeat;mix-blend-mode:screen}
 .burnfx{position:absolute;left:-15%;width:130%;bottom:2%;height:115%;z-index:5;pointer-events:none;background-repeat:no-repeat;opacity:.9}
 /* v0.197: culoarea dragonului (pe niveluri) – dragonul, jetul de foc, flăcările de pe monștri */
@@ -4408,12 +4445,12 @@ function nextBattle(won,retry){
 /* v0.150 (Marius: „animații când trec de la o etapă la alta, să nu se mai facă ecranul negru”):
    după victorie eroul (cu petul și drona) iese alergând pe dreapta, apoi intră alergând din stânga la locul lui; harta nouă vine cu fade, fără negru. */
 const RUN={out:.75,in:.8};
-function runOut(done){ C.run={ph:'out',t:0,x0:C.hx,x1:vw()+cellW()*.7,done}; play('idle') }
+function runOut(done){ try{ opLand() }catch(e){} C.run={ph:'out',t:0,x0:C.hx,x1:vw()+cellW()*.7,done}; play('idle') }
 const PET_DX=.26;
-function runIn(){ C.run={ph:'in',t:0,x0:-cellW()*.6,x1:C.hx}; C.hx=C.run.x0; if(C.pt) C.pt.x=C.hx+cellW()*PET_DX; if(C.dr_) C.dr_.x=C.hx-cellW()*.92 }
+function runIn(){ try{ opLaunch() }catch(e){} C.run={ph:'in',t:0,x0:-cellW()*.6,x1:C.hx}; C.hx=C.run.x0; if(C.pt) C.pt.x=C.hx+cellW()*PET_DX; if(C.dr_) C.dr_.x=C.hx-cellW()*.92 }
 function runStep(dt){ const R_=C.run; R_.t+=dt; const T=RUN[R_.ph], k=Math.min(1,R_.t/T), e=R_.ph==='out'?k*k:1-(1-k)*(1-k);
   C.hx=R_.x0+(R_.x1-R_.x0)*e; C.walkT=(C.walkT||0)+dt; setFrame(WALK[Math.floor(C.walkT/SKIN.walkD)%WALK.length]); heroBody.style.transform='';
-  px(heroEl,heroX()-cellW()*HERO_CX); petStep(dt); droneStep(dt); lumiStep(dt);
+  px(heroEl,heroX()-cellW()*HERO_CX); petStep(dt); droneStep(dt); lumiStep(dt); opStep(dt);
   if(k>=1){ const d=R_.done; C.run=null; C.walkT=0; play('idle'); if(d) d() } }
 function fieldFade(){ const o=fieldBg.cloneNode(false); o.removeAttribute('id'); o.style.transition='opacity .7s ease'; o.style.zIndex=(parseInt(getComputedStyle(fieldBg).zIndex)||0)+1;
   fieldBg.parentNode.insertBefore(o,fieldBg.nextSibling); requestAnimationFrame(()=>requestAnimationFrame(()=>o.style.opacity='0')); setTimeout(()=>o.remove(),800) }
@@ -4860,6 +4897,7 @@ function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
 function loot(t){
   try{ achKill(t) }catch(e){}   // v0.251: ACHIEVEMENTS
   drgDrop(t);   // v0.197: Dragon Embers din boși
+  try{ opDrop(t) }catch(e){}   // v0.257: Iron Cores (OUTPOST)
   if(DG) return dgLoot(t);
   const {ch,st,len}=posOf(battle), CHD=chapterOf(ch);
   const cs=incOf(ch-1)*(CHD.mix?2:1), sf=Math.pow(BAL.G,(st-1)/len), rank=t.rank||'normal';
@@ -4998,7 +5036,7 @@ function scorchHero(sec){ C.scorch=Math.max(C.scorch||0,sec*(1-(C.hero?C.hero.re
 function silenceHero(sec){ if(ccBlocked()) return; C.silence=Math.max(C.silence||0,sec*(1-(C.hero?C.hero.res:0))); heroEl.classList.add('silenced'); popup('SILENCED','enemy',heroX(),arena.clientHeight-heroEl.offsetTop+4) }
 function blindHero(sec){ if(ccBlocked()) return; C.blind=Math.max(C.blind||0,sec*(1-(C.hero?C.hero.res:0))); heroEl.classList.add('blinded'); popup('BLINDED','enemy',heroX(),arena.clientHeight-heroEl.offsetTop+4) }
 function stunHero(sec){ if(ccBlocked()) return; sec*=1-(C.hero?C.hero.res:0); C.stun=Math.max(C.stun||0,sec); heroEl.classList.add('stunned'); document.getElementById('stun').hidden=false; play('idle') }
-function hurtHero(dmg,cls){ const h=C.hero; if(!h||C.state!=='fight') return; const hx=heroX(); chargeUlt(ULT.perHurt); if(setWard()) return; dmg=setHurt(dmg);   // v0.244: AMETHYST 4, FROSTBOUND 4
+function hurtHero(dmg,cls){ const h=C.hero; if(!h||C.state!=='fight') return; const hx=heroX(); chargeUlt(ULT.perHurt); if(setWard()) return; dmg=setHurt(dmg); if(C.opSh>0) dmg=Math.round(dmg*(1-OP.shRed));   // v0.244: AMETHYST 4, FROSTBOUND 4
   if(h.shield>0){ const a=Math.min(h.shield,dmg); h.shield-=a; dmg-=a; popup('-'+a,'block',hx-heroEl.offsetWidth*.32,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.78) }
   if(dmg>0){ h.hp-=dmg; shSave(h); checkBerserk(); popup('-'+dmg,cls||'enemy',hx-heroEl.offsetWidth*.3,arena.clientHeight-heroEl.offsetTop-heroEl.offsetHeight*.72);
     heroEl.classList.add('hurt'); setTimeout(()=>heroEl.classList.remove('hurt'),110); heroFlinch() }
@@ -5040,6 +5078,7 @@ function combatStep(dt){
   petStep(dt);
   droneStep(dt);
   lumiStep(dt);
+  opStep(dt);
   if(C.dr>0){ C.dr-=dt; if(C.dr<=0) heroEl.classList.remove('dragonguard') } if(C.ccImm>0) C.ccImm-=dt;
   if(C.melt>0){ C.melt-=dt; if(C.melt<=0) heroEl.classList.remove('melted') }
   if(C.scorch>0){ C.scorch-=dt; if(C.scorch<=0) heroEl.classList.remove('scorched') }
@@ -7883,6 +7922,7 @@ function droneStep(dt){ if(!droneOn()||away('drone')||!C.hero||!C.dr_) return; c
     if(P_.drone.f>=3 && D.ov<=0 && onStage(front)){ D.ov=12; droneBeam() }
     D.bd=(D.bd??3)-dt; if(D.bd<=0 && !D.dash && front && front.el && onStage(front)){ D.bd=BLADE.cd; bladeStart(D,front) } }
   const w=droneEl.offsetWidth, tx=C.run?heroX()-cellW()*.92:Math.max(w*.5+2,heroX()-cellW()*.92); D.homeX=tx;
+  if(D.opl){ if(opOn()&&opDroneTick(D,tx)) return; D.opl=null; droneEl.style.opacity='' }   // v0.257: decolează / aterizează în OUTPOST
   if(D.dash){ if(C.state!=='fight') D.dash=null; else if(bladeTick(D,dt)) return }
   D.x=D.x==null?tx:D.x+(tx-D.x)*Math.min(1,dt*4); D.b=(D.b||0)+dt;
   droneEl.style.transform=`translate3d(${(D.x-w*.5).toFixed(1)}px,${(Math.sin(D.b*2.2)*5).toFixed(1)}px,0)` }
@@ -7934,6 +7974,126 @@ function openLumi(){ const on=lumiOn(), lv=P_.pet?P_.pet.lv|0:0;
     <div class="sp-sk"><i class="sp-ic star"></i><div><b>STAR ORB</b><p>Every ${LUMI.cd}s Lumi throws a star from behind the hero: <em>${Math.round(LUMI.mult*100)}%</em> of your pet's damage${petOn()?` (<em>${pctS(petAtkPct()*LUMI.mult)}</em> ATK)`:''}. Grows with your pet's level and with <em>PET DMG</em> from Companion Gear.</p></div></div></div>`,'spp') }
 function openBlade(){ openPanel(`<div class="sp-p"><div class="sp-h"><i class="sp-ic blade big"></i><div><b>BLADE DASH</b><small>Drone skill · all forms</small></div></div>
     <p class="sp-tx">Every <em>${BLADE.cd}s</em> your drone dashes to the first enemy, cuts it for <em>${Math.round(BLADE.mult*100)}%</em> of the drone's damage${droneOn()?` (<em>${pctS(droneAtkPct()*BLADE.mult)}</em> ATK)`:''} and flies back. Grows with the drone's level and with <em>DRONE DMG</em> from Companion Gear.</p></div>`,'spp') }
+/* ===================== v0.257: OUTPOST – baza dronei + mini-tancul (Marius, 3 dec: „o mică bază în spatele eroului, de acolo iese drona
+   în luptă, și un mini tanc care trage foarte tare și dă heal la erou cu o rază; baza se face upgrade, la fiecare upgrade tanc diferit
+   și skills mai bune și diferite, cu lasere”). Pozele #OP1-#OP10 (ChatGPT, făcute de Claude): assets/op_base.webp (5 baze), op_tank.webp
+   (5 tancuri × 8 cadre de tragere), fx_opboom.webp (explozie 0-3, heal 4-7), fx_opproj.webp (obuz, rachetă, plasmă, laser-hit, scut 4-7), ui/op/ic_*.webp.
+   Se deblochează la Drone Lv.20. Iron Cores (P_.ic) din boși / mini boși. Nivel 1-100 (max 10 + 10 × capitolul), formă nouă la 20/40/60/80. */
+const OP={unlock:20,max:100,cd:4,healCd:8,shCd:12,shT:3,shRed:.3,
+  tiers:[{lv:1,n:'OUTPOST',tank:'CANNON TANK',w:'cannon',sk:'CANNON SHOT',pad:.36},{lv:20,n:'BASTION',tank:'LASER TANK',w:'laser',sk:'PIERCING LASER',pad:.42},
+         {lv:40,n:'CITADEL',tank:'ROCKET TANK',w:'rockets',sk:'ROCKET SALVO',pad:.46},{lv:60,n:'STRONGHOLD',tank:'PLASMA TANK',w:'plasma',sk:'PLASMA BURST',pad:.5},
+         {lv:80,n:'FORTRESS',tank:'TITAN TANK',w:'titan',sk:'TWIN LASERS',pad:.5}],
+  tmul:[1,1.15,1.3,1.5,1.75], tar:253/220, bar:282/300, fireF:3, fd:.07, icFarm:80};
+const opOn=()=>!!(P_.op&&P_.op.lv)&&droneOn()&&!away('drone');
+const opTier=(lv=P_.op?P_.op.lv:1)=>{ let t=0; OP.tiers.forEach((T,i)=>{ if(lv>=T.lv) t=i }); return t };
+const opCap=()=>Math.min(OP.max,10+10*bestCh());
+const opAtk=(lv=P_.op.lv)=>(.8+.02*(lv-1))*OP.tmul[opTier(lv)];
+const opHealPct=(lv=P_.op.lv)=>(.03+.0003*(lv-1))*(1+.1*opTier(lv));
+function opCost(lv){ return {ic:3+Math.floor(lv/3),gold:Math.round(goldCost(Math.max(1,P_.level|0))*(.04+.002*lv))} }   // gold = 4-24 % dintr-un level-up al eroului
+function opFarm(){ const d=dayNum(); if(!P_.icD||P_.icD.d!==d) P_.icD={d,n:0}; return P_.icD }
+function opDrop(t){ const rk=t.rank||''; if((rk!=='boss'&&rk!=='mini')||t.inf||!droneOn()) return; const first=!DG&&battle>=(P_.best||1);
+  let n=rk==='boss'?3+Math.floor(Math.random()*3)+(first?3:0):1+(Math.random()<.5?1:0);
+  if(!first){ const F=opFarm(); n=Math.min(n,OP.icFarm-F.n); if(n<=0) return; F.n+=n } P_.ic=(P_.ic|0)+n;
+  const x=t.x+(t.el?elW(t)/2:0), y=arena.clientHeight-(t.el?t.el.offsetTop:0)-74; popup(`+${n} IRON CORE${n>1?'S':''}`,'drop r2',x,y) }
+
+const opW=document.createElement('div'); opW.className='opw'; opW.setAttribute('aria-hidden','true');
+const opTk=document.createElement('div'); opTk.className='optk'; opTk.setAttribute('aria-hidden','true');
+arena.appendChild(opW); arena.appendChild(opTk);
+const opTkPos=i=>opTk.style.backgroundPosition=`${(i/7*100).toFixed(3)}% ${(opTier()/4*100).toFixed(3)}%`;
+function opSync(){ const on=opOn(); gameEl.classList.toggle('hasop',on); if(!on) return; const t=opTier();
+  opW.style.backgroundPosition=`${(t/4*100).toFixed(3)}% 0`; opTkPos(0);
+  if(!C.op) C.op={cd:1.2,hc:3,sc:6,ai:null,at:0,fired:false,hx:null} }
+function opPlace(){ const ch=heroH(), hx=(C.run?C.op.hx:C.hx)??C.hx; if(!C.run) C.op.hx=C.hx;
+  const bh=ch*.95, bw=bh*OP.bar, th=ch*.5, tw=th*OP.tar, bx=Math.max(-bw*.18,hx-cellW()*1.42-bw*.5), tx=bx+bw*.62;
+  const k=`${ch.toFixed(1)}|${bx.toFixed(1)}`; if(C.op.k!==k){ C.op.k=k;
+    opW.style.height=bh.toFixed(1)+'px'; opW.style.width=bw.toFixed(1)+'px'; opW.style.transform=`translate3d(${bx.toFixed(1)}px,0,0)`;
+    opTk.style.height=th.toFixed(1)+'px'; opTk.style.width=tw.toFixed(1)+'px'; opTk.style.transform=`translate3d(${tx.toFixed(1)}px,0,0)`;
+    C.op.bx=bx; C.op.bw=bw; C.op.bh=bh; C.op.tx=tx; C.op.tw=tw; C.op.th=th } }
+/* drona decolează din bază la fiecare etapă (runIn) și aterizează în ea la ieșire (runOut) – folosit în droneStep */
+function opLaunch(){ if(!opOn()||!C.dr_) return; C.dr_.opl={t:0,T:.75,up:true} }
+function opLand(){ if(!opOn()||!C.dr_) return; C.dr_.opl={t:0,T:.55,up:false} }
+function opPad(){ const ch=heroH(), o=C.op||{}; return {x:(o.bx??0)+(o.bw??ch)*.5, dy:(.44+.27-.95*OP.tiers[opTier()].pad)*ch} }
+function opDroneTick(D,tx){ const L=D.opl; if(!L) return false; L.t+=_dtOp; const k=Math.min(1,L.t/L.T), e=L.up?1-(1-k)*(1-k)*(1-k):k*k, P=opPad(), w=droneEl.offsetWidth;
+  const a=L.up?e:1-e, x=P.x+(tx-P.x)*a, y=P.dy*(1-a)-Math.sin(a*Math.PI)*heroH()*.18, s=.35+.65*a;
+  droneEl.style.transform=`translate3d(${(x-w*.5).toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(3)})`; droneEl.style.opacity=(L.up?Math.min(1,k*4):Math.max(0,1-k*1.4)).toFixed(2);
+  D.x=x; if(k>=1){ D.opl=L.up?null:{t:0,T:9e9,up:false,parked:true}; if(L.up) droneEl.style.opacity='' } if(L.parked){ droneEl.style.opacity='0'; if(C.state==='fight'&&!C.run&&L.t>1.2) D.opl={t:0,T:.75,up:true} } return true }
+let _dtOp=0;
+function opFx(cls,x,y,w,h,frames,fd,op){ const el=document.createElement('div'); el.className='opfx '+cls; el.style.cssText=`left:${(x-w/2).toFixed(1)}px;top:${(y-h/2).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px${op?';opacity:'+op:''}`;
+  arena.appendChild(el); let i=0; const st=()=>{ if(i>=frames.length){ el.remove(); return } el.style.backgroundPosition=gridPos(frames[i++],4,2); setTimeout(st,fd) }; st(); return el }
+function opTgt(n){ return alive().filter(onStage).slice(0,n) }
+function opTpt(t){ return {x:t.x+(t.knock||0)+elW(t)*.45, y:t.el.offsetTop+(t.y||0)+t.el.offsetHeight*.5} }
+function opMuzzle(){ const o=C.op; return {x:o.tx+o.tw*.96, y:opTk.offsetTop+o.th*.4} }
+function opDmg(t,mul){ if(!t||t.dead||C.state!=='fight'||!C.hero) return; const h=C.hero, crit=Math.random()<h.crit, boss=t.rank==='boss'||t.rank==='mini';
+  hitEnemy(t,Math.max(1,Math.round(h.atk*opAtk()*mul*(crit?h.critDmg:1)*rnd(.92,1.08))),crit,mul>=1,'drone') }
+function opBoom(p,s){ const z=heroH()*s*1.35; opFx('boom',p.x,p.y-z*.12,z*.75,z,[0,1,1,2,2,3],65); sfxHit(true) }
+function opShell(frame,t,mul,arc,sc){ const M=opMuzzle(), P=opTpt(t), s=heroH()*.46*(sc||1), el=document.createElement('div'); el.className='opfx proj';
+  el.style.cssText=`left:${(M.x-s*.375).toFixed(1)}px;top:${(M.y-s/2).toFixed(1)}px;width:${(s*.75).toFixed(1)}px;height:${s.toFixed(1)}px;background-position:${gridPos(frame,4,2)}`; arena.appendChild(el);
+  const dx=P.x-M.x, dy=P.y-M.y, up=-heroH()*arc, T=Math.max(420,Math.min(700,Math.abs(dx)*1.6));
+  el.animate([{transform:'translate(0,0) rotate(-18deg)'},{transform:`translate(${(dx*.5).toFixed(1)}px,${(dy*.5+up).toFixed(1)}px) rotate(0deg)`},{transform:`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) rotate(${arc?20:0}deg)`}],{duration:T,easing:'linear',fill:'forwards'}).onfinish=()=>{ el.remove(); if(t.dead||C.state!=='fight') return; opBoom(opTpt(t),frame===2?1.3:.9*(sc||1)); opDmg(t,mul) } }
+function opLaser(ts,twin){ const M=opMuzzle(), last=ts[ts.length-1], L=opTpt(last), len=Math.max(40,L.x-M.x+elW(last)*.4);
+  (twin?[-.05,.05]:[0]).forEach(off=>{ const b=document.createElement('div'); b.className='opbeam'; const y=M.y+off*heroH();
+    b.style.cssText=`left:${M.x.toFixed(1)}px;top:${(y-heroH()*.03).toFixed(1)}px;width:${len.toFixed(1)}px;height:${(heroH()*.06).toFixed(1)}px`; arena.appendChild(b); setTimeout(()=>b.remove(),360) });
+  ts.forEach((t,i)=>{ const P=opTpt(t); opFx('proj',P.x,P.y,heroH()*.42,heroH()*.56,[3],220); opDmg(t,[1,.7,.5][i]||.5) }); sfxHit(true) }
+function opFire(){ const W=OP.tiers[opTier()].w, ts=opTgt(W==='titan'?3:W==='laser'?2:3); if(!ts.length) return;
+  if(W==='cannon') opShell(0,ts[0],1,.5);
+  else if(W==='laser') opLaser(ts,false);
+  else if(W==='rockets') ts.concat(ts,ts).slice(0,3).forEach((t,i)=>setTimeout(()=>{ if(!t.dead) opShell(1,t,.45,.75,.8) },i*90));
+  else if(W==='plasma'){ const t=ts[0]; opShell(2,t,(t.rank==='boss'||t.rank==='mini')?1.725:1.15,.22,1.25) }
+  else opLaser(ts,true) }
+function opHeal(){ const h=C.hero; if(!h||h.hp>=h.maxHp) return false; const o=C.op, a=Math.min(h.maxHp-h.hp,Math.round(h.maxHp*opHealPct())); if(a<=0) return false;
+  const sx=o.tx+o.tw*.16, sy=opTk.offsetTop+o.th*.14, ex=heroX(), ey=heroEl.offsetTop+heroH()*.45;
+  const b=document.createElement('div'); b.className='opheal'; const dx=ex-sx, dy=ey-sy, len=Math.hypot(dx,dy);
+  b.style.cssText=`left:${sx.toFixed(1)}px;top:${sy.toFixed(1)}px;width:${len.toFixed(1)}px;transform:rotate(${Math.atan2(dy,dx)}rad)`; arena.appendChild(b); setTimeout(()=>b.remove(),650);
+  setTimeout(()=>{ if(!C.hero) return; h.hp=Math.min(h.maxHp,h.hp+a); updateBars(); popup('+'+fmt(a),'heal',heroX()+16,arena.clientHeight-heroEl.offsetTop-heroH()*.2);
+    opFx('healfx',heroX(),heroEl.offsetTop+heroH()*.55,heroH()*.8,heroH()*1.07,[4,5,6,7],80,.6) },260); return true }
+function opShield(){ C.opSh=OP.shT; const s=heroH()*1.25; const el=opFx('shield',heroX(),heroEl.offsetTop+heroH()*.52,s*.75,s,[4,5,6,6,6,6,6,6,6,6,6,6,7],OP.shT*1000/13,.55); sfxShield() }
+function opStep(dt){ if(!opOn()||!C.hero){ if(gameEl.classList.contains('hasop')) gameEl.classList.remove('hasop'); return }
+  if(!gameEl.classList.contains('hasop')||!C.op) opSync(); const o=C.op; _dtOp=dt; opPlace();
+  if(C.opSh>0) C.opSh-=dt;
+  if(o.ai!=null){ o.at+=dt; if(o.at>=OP.fd){ o.at=0; o.ai++; if(o.ai===OP.fireF&&!o.fired){ o.fired=true; if(C.state==='fight') opFire() } if(o.ai>=8){ o.ai=null; opTkPos(0) } else opTkPos(o.ai) } }
+  if(C.state==='fight'){ o.cd-=dt; o.hc-=dt; const front=alive()[0];
+    if(o.cd<=0&&o.ai==null&&front&&onStage(front)){ o.cd=OP.cd; o.ai=0; o.at=0; o.fired=false; opTkPos(0) }
+    if(o.hc<=0){ o.hc=opHeal()?OP.healCd:1 }
+    if(opTier()>=4){ o.sc-=dt; if(o.sc<=0&&front&&onStage(front)){ o.sc=OP.shCd; opShield() } } } }
+
+/* ---------- deblocare + ghid ---------- */
+const OP_TUT=[
+  {t:'NEW: THE OUTPOST',d:`Your drone reached <em>Lv.${OP.unlock}</em>! It now has a <em>base</em> behind your hero: the drone takes off from it every stage, and a <em>mini tank</em> fights with you.`},
+  {t:'THE TANK',d:`Every <em>${OP.cd}s</em> the tank fires a heavy shot, and every <em>${OP.healCd}s</em> it <em>heals</em> your hero with a green beam.`},
+  {t:'UPGRADE IT',d:'Bosses drop <em>IRON CORES</em>. Upgrade the base in <em>Character › Drones › BASE</em>: at <em>Lv.20, 40, 60, 80</em> the base and the tank change form and get a new weapon (laser, rockets, plasma, twin lasers + shield).'}];
+function tryOpUnlock(){ if(P_.op||!droneOn()||(P_.drone.lv|0)<OP.unlock||gameEl.hidden) return;
+  if(!wrapEl.hidden||C.lock||!cscreen.hidden||switching||tutEl||(typeof DG!=='undefined'&&DG)){ setTimeout(tryOpUnlock,2500); return }
+  P_.op={lv:1}; P_.ic=(P_.ic|0)+20; saveP(); C.op=null; opSync(); opLaunch(); sfxStart(); renderPowerChip();
+  setTimeout(()=>{ tutL=OP_TUT; tutK='tutOp'; tutOpen() },900) }
+setInterval(tryOpUnlock,4000);
+
+/* ---------- pagina OUTPOST ---------- */
+const opBaseImg=t=>`<i class="op-bimg" style="background-position:${(t/4*100).toFixed(3)}% 0"></i>`;
+const opTankImg=(t,cls='')=>`<i class="op-timg ${cls}" style="background-position:0% ${(t/4*100).toFixed(3)}%"></i>`;
+let _opPg=null;
+function openOutpost(){ if(!P_.op){ toast(`The Outpost unlocks at Drone Lv.${OP.unlock}`); return }
+  const lv=P_.op.lv, t=opTier(), T=OP.tiers[t], nx=OP.tiers[t+1], cap=opCap(), c=opCost(lv), ic=P_.ic|0, mx=lv>=OP.max, capped=lv>=cap&&!mx, ok=!mx&&!capped&&ic>=c.ic&&P_.gold>=c.gold, fm=opFarm();
+  const sk=[[T.w==='titan'?'laser':T.w,T.sk,{cannon:'A heavy shell',laser:'A laser that pierces <em>2</em> enemies',rockets:'A salvo of <em>3</em> rockets',plasma:'A plasma ball, <em>+50%</em> vs bosses',titan:'Twin lasers that pierce <em>3</em> enemies'}[T.w]+` every <em>${OP.cd}s</em>: <em>${pctS(opAtk())}</em> ATK.`],
+    ['heal','HEAL BEAM',`Every <em>${OP.healCd}s</em> heals your hero for <em>${(opHealPct()*100).toFixed(1)}%</em> max HP.`],
+    ['shield','RUNE SHIELD',t>=4?`Every <em>${OP.shCd}s</em> your hero takes <em>-${OP.shRed*100}%</em> damage for <em>${OP.shT}s</em>.`:'Unlocks with the <em>FORTRESS</em> (Lv.80).',t<4]];
+  openPanel(`<div class="op-p">
+    <h2><i class="op-h"></i>${T.n}</h2>
+    <div class="op-show">${opBaseImg(t)}${opTankImg(t,'anim')}</div>
+    <div class="drg-lv"><b>Lv.${lv}</b><span>/ ${Math.max(lv,cap)}</span><em>${T.tank}</em></div>
+    <div class="op-tiers">${OP.tiers.map((X,i)=>`<span class="${i<=t?'on':''} ${i===t?'cur':''}">${opBaseImg(i)}<small>${i<=t?X.n:'Lv.'+X.lv}</small></span>`).join('')}</div>
+    ${nx?`<p class="drg-tx">At <em>Lv.${nx.lv}</em>: <b>${nx.n}</b> + <b>${nx.tank}</b> (${nx.sk}${nx.w==='titan'?' + RUNE SHIELD':''}).</p>`:''}
+    ${sk.map(([ic_,n,d,lk])=>`<div class="sp-sk op-sk ${lk?'lk':''}"><i class="op-ic" style="background-image:url(assets/ui/op/ic_${ic_}.webp)"></i><div><b>${n}</b><p>${d}</p></div></div>`).join('')}
+    <div class="drg-feed op-feed"><span><i class="op-core"></i> <b class="${ic>=c.ic?'':'short'}">${fmt(ic)}</b>${mx?'':` / ${c.ic}`}<br><i class="uimg u-ic_gold op-g"></i> <b class="${P_.gold>=c.gold?'':'short'}">${fmt(c.gold)}</b></span>
+      <button class="cg-b ${ok?'gold':'off'}" id="opUp" ${ok?'':'disabled'}>${mx?'MAX':capped?'LOCKED':'UPGRADE'}</button></div>
+    ${capped?`<p class="drg-note">Max level for now: <em>Lv.${cap}</em>. Reach <em>chapter ${bestCh()+1}</em> to raise it by 10.</p>`:''}
+    <p class="drg-note"><i class="op-core sm"></i> Iron Cores: a <em>new</em> boss gives <em>6-8</em>, any boss <em>3-5</em>, a mini boss <em>1-2</em>. Replayed bosses: up to <em>${OP.icFarm} a day</em> (today ${fm.n}/${OP.icFarm}).</p></div>`,'drg opp');
+  const p=document.querySelector('.op-p'); if(!p) return;
+  const tk=p.querySelector('.op-timg.anim'); let f=0; clearInterval(_opPg); _opPg=setInterval(()=>{ if(!document.body.contains(tk)){ clearInterval(_opPg); return } f=(f+1)%24; tk.style.backgroundPosition=`${((f<8?f:0)/7*100).toFixed(3)}% ${(t/4*100).toFixed(3)}%` },OP.fd*1000);
+  p.querySelector('#opUp').onclick=()=>{ const L=P_.op.lv; if(L>=opCap()){ toast(`Reach chapter ${bestCh()+1} to raise the Outpost's max level`); return } const k=opCost(L); if((P_.ic|0)<k.ic){ toast('Not enough Iron Cores – beat bosses'); return } if(P_.gold<k.gold){ toast('Not enough gold'); return }
+    const t0=opTier(); P_.ic-=k.ic; P_.gold-=k.gold; P_.op.lv++; saveP(); renderTop(true); sfxClick(); const t1=opTier(); if(C.op) C.op.k=null; opSync(); openOutpost();
+    if(t1!==t0){ const X=OP.tiers[t1]; evoFx({a:`<i class="evfx-op">${opBaseImg(t0)}${opTankImg(t0)}</i>`,b:`<i class="evfx-op">${opBaseImg(t1)}${opTankImg(t1)}</i>`,t:'OUTPOST EVOLVED!',n:`${X.n} · ${X.tank}`,s:`New weapon: <em>${X.sk}</em>${X.w==='titan'?' + <em>RUNE SHIELD</em>':''}`,c:'#7fd8ff'}) }
+    else evoMini('.op-show',evoLvTxt(1,P_.op.lv),'#7fd8ff') } }
+
 function tryDroneUnlock(){ if(droneOn()||gameEl.hidden||posOf(Math.max(P_.best||1,1)).ch<2) return;
   if(!wrapEl.hidden||C.lock||!cscreen.hidden||switching||!petOn()){ setTimeout(tryDroneUnlock,1700); return } droneUnlock() }
 function droneUnlock(){ if(droneOn()) return; P_.drone={lv:1,f:0}; P_.dg=(P_.dg||0)+DRONE_STARTER; saveP(); droneReset(); renderPowerChip(); sfxStart();
@@ -7953,7 +8113,7 @@ function renderDrones(){ const d=P_.drone, f=d.f, F=DRONE_FORMS[f], view=droneVi
   const atCap=d.lv>=cap, atMax=d.lv>=DRONE_MAX&&f>=3, evo=f<3?DRONE_EVO[f]:null, cost=droneLvCost(d.lv), canUp=canDroneUp(), canEvo=canDroneEvo();
   const PH=V.ph*1.25, bh=PH/15.36, bw=PH*V.fw/V.fh/7.36, prev=f?DRONE_FORMS[f-1].cap:0, pct=atMax?100:Math.min(100,(d.lv-prev)/Math.max(1,cap-prev)*100);
   dnBox.classList.add('dn3');   /* v0.175 (#D17): pagina DRONES nouă PE TOT ECRANUL – assets/ui/drone_bg3.webp (736x1536) */
-  dnBox.innerHTML=`<button class="cg-open" id="dnCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button><button class="cg-open sp2" id="dnBlade" aria-label="Blade Dash"><i style="background-image:url(assets/ui/sp/sp_blade.webp)"></i><b>BLADE</b></button><b class="dn-t dn-title">DRONE</b><button class="hit3" id="dnX" style="left:88.7%;top:3.4%;width:9.5%;height:4.6%;border-radius:50%" aria-label="Close"></button>
+  dnBox.innerHTML=`<button class="cg-open" id="dnCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button><button class="cg-open sp2" id="dnBlade" aria-label="Blade Dash"><i style="background-image:url(assets/ui/sp/sp_blade.webp)"></i><b>BLADE</b></button>${P_.op?`<button class="cg-open sp2 sp3" id="dnOp" aria-label="Outpost"><i style="background-image:url(assets/ui/op/ic_outpost.webp)"></i><b>BASE</b></button>`:''}<b class="dn-t dn-title">DRONE</b><button class="hit3" id="dnX" style="left:88.7%;top:3.4%;width:9.5%;height:4.6%;border-radius:50%" aria-label="Close"></button>
     <b class="dn-t dn-name">${V.n.toUpperCase()}</b><b class="dn-t dn-stars">${'★'.repeat(V.stars)}</b>
     <div class="dn-big ${view>f?'locked':''}" style="width:${bw.toFixed(2)}%;height:${bh.toFixed(2)}%;left:${(50-bw/2).toFixed(2)}%;top:${((520-PH/2)/15.36).toFixed(2)}%">${droneSprite(view)}</div>
     ${view>f?`<div class="dn-lock"><i class="i7 lock big"></i><br>UPGRADES AT LV.${V.lv}</div>`:''}
@@ -7975,6 +8135,7 @@ function renderDrones(){ const d=P_.drone, f=d.f, F=DRONE_FORMS[f], view=droneVi
   q('dnX').onclick=()=>{ sfxClick(); xHide(dronescreen); if(!cscreen.hidden) renderChar() };
   q('dnCg').onclick=()=>{ sfxClick(); xHide(dronescreen); openCG() };
   q('dnBlade').onclick=()=>{ sfxClick(); openBlade() };
+  { const b=q('dnOp'); if(b) b.onclick=()=>{ sfxClick(); openOutpost() } }
   q('dnL').onclick=()=>{ sfxClick(); droneView=(view+3)%4; renderDrones() }; q('dnR').onclick=()=>{ sfxClick(); droneView=(view+1)%4; renderDrones() };
   dnBox.querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>{ sfxClick(); const i=+b.dataset.dv; droneView=i===f?null:i; renderDrones() });
   const skills=()=>{ sfxClick(); openPanel(`<h2>DRONE SKILLS</h2><div class="dsk-list">${DRONE_SK.map((s,i)=>`<div class="dsk ${P_.drone.f>=i?'':'lock'}"><i class="dn-ic">${DSK_ICON[s.ic]}</i><div><b>${s.n}</b> <small>${P_.drone.f>=i?'ACTIVE':'Unlocks at Lv.'+s.lv}</small><p>${s.t()}</p></div></div>`).join('')}</div>`,'dskp') };
@@ -10357,7 +10518,7 @@ document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#c
 FRAMES.forEach((f,k)=>{ if(k){ const i=new Image(); i.src=frImg(k) } }); ACH.forEach((a,i)=>{ const im=new Image(); im.src=achIc(i) });
 setTimeout(()=>{ try{ achI(); P_.title=achI().t||''; achAvatar(); tbXp(); achDot() }catch(e){} },1500);
 
-const EA_ASSETS=["assets/fx_meteor.webp","assets/fx_fboom.webp","assets/ui/drg/tier_1.webp","assets/ui/drg/tier_2.webp","assets/ui/drg/tier_3.webp","assets/ui/drg/tier_4.webp","assets/ui/drg/tier_5.webp","assets/ui/drg/wyrm.webp","assets/ui/egg/btn_egg.webp","assets/ui/rk/rk_bg.webp","assets/ui/rk/btn_rank.webp","assets/ui/rk/md1.webp","assets/ui/rk/md2.webp","assets/ui/rk/md3.webp","assets/ui/ui199/lock.webp","assets/ui/ui199/check.webp","assets/ui/ui199/bolt.webp","assets/ui/ui199/eqb.webp","assets/ui/ui199/close.webp","assets/ui/ui199/ring.webp","assets/ui/ui199/row.webp","assets/ui/ui199/box.webp","assets/ui/ui199/bar.webp","assets/ui/ui199/fill.webp","assets/ui/ui199/socket.webp","assets/ui/ui199/tab_dark.webp","assets/ui/ui199/tab_gold.webp","assets/ui/ui198/ui_frame.webp","assets/ui/ui198/btn_gold.webp","assets/ui/ui198/btn_dark.webp","assets/ui/ui198/btn_red.webp","assets/ui/cg/cg_bg.webp","assets/ui/dg_bg4.webp","assets/ui/cp_bg.webp","assets/ui/cp_stamp.webp","assets/ui/st_on.webp","assets/ui/st_knob.webp","assets/ui/st_sel.webp","assets/ui/st_bar.webp","assets/ui/st_bg.webp","assets/ui/rank/rk1.webp","assets/ui/rank/rk2.webp","assets/ui/rank/rk3.webp","assets/ui/rank/rk4.webp","assets/ui/rank/rk5.webp","assets/ui/rank/rk6.webp","assets/ui/rank/rk7.webp","assets/ui/rank/rk8.webp","assets/ui/rank/rk9.webp","assets/ui/rank/rk10.webp","assets/ui/rank/rk11.webp","assets/ui/rank/rk12.webp","assets/ui/rank/rk13.webp","assets/ui/rank/rk14.webp","assets/ui/rank/rk15.webp","assets/ui/pf_bg2.webp","assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp","assets/ui/hero_pg2.webp","assets/ui/hero_pg.webp","assets/ui/hero/hi_pets.webp","assets/ui/hero/hi_drones.webp","assets/ui/hero/hi_bag.webp","assets/ui/hero/hi_xp.webp","assets/ui/hero/hi_gold.webp","assets/ui/hero/hi_promo.webp","assets/fx_dchain.webp","assets/fx_dhit.webp","assets/fx_dbolt.webp","assets/drone_f1.webp","assets/ui/drone/dsk_bolt.webp","assets/ui/drone/dsk_chain.webp","assets/ui/drone/dsk_lens.webp","assets/ui/drone/dsk_beam.webp","assets/ui/drone_poster2.webp","assets/ui/pet/psk_page.webp","assets/ui/pet/psk_claw.webp","assets/ui/pet/psk_barrier.webp","assets/ui/pet/psk_bond.webp","assets/ui/pet/psk_twin.webp","assets/ui/pet/psk_heal.webp","assets/ui/pet/psk_star.webp","assets/ui/drone_bg2.webp","assets/drone_f2.webp","assets/drone_f3.webp","assets/drone_f4.webp","assets/fx_petbarrier.webp","assets/fx_petclaw.webp","assets/pet1_f1.webp","assets/hero_f1.webp","assets/mon_goblin.webp","assets/ui/st_burn.webp","assets/fx_burn.webp","assets/fx_dragonfire.webp","assets/fx_dragon.webp","assets/fx_dstream.webp","assets/hero_f1_ult.webp","assets/map1.jpg","assets/map2.jpg","assets/map3.jpg","assets/map4.jpg","assets/map6.jpg","assets/map7.jpg","assets/ui/it_amulet.webp","assets/ui/it_armor.webp","assets/ui/it_boots.webp","assets/ui/it_cape.webp","assets/ui/it_gloves.webp","assets/ui/it_helm.webp","assets/ui/it_ring.webp","assets/ui/it_weapon.webp","assets/ui/pet_bg2.webp","assets/ui/pet_poster.webp","assets/ui/sk_berserk.webp","assets/ui/sk_shield.webp","assets/ui/sk_ult.webp","assets/ui/sk_dinf.webp","assets/ui/ult_icon.webp","assets/map5.jpg","assets/map_spire.jpg","assets/map_rush.jpg","assets/map_resdg.jpg","assets/mon_boss1.webp","assets/pet4_f4.webp","assets/fx_bskaura.webp","assets/fx_shdome.webp","assets/mon_orc.webp","assets/pet3_f3.webp","assets/pet2_f2.webp","assets/ui/av_hero.webp","assets/ui/hb_ult_fill.webp","assets/ui/hb_ult_frame.webp","assets/ui/pet_bg3.webp","assets/ui/hero/hs_cdmg.webp","assets/ui/hero/hs_def.webp","assets/ui/hero/hs_spd.webp","assets/ui/hero/hs_hp.webp","assets/ui/hero/hs_atk.webp","assets/ui/hero/hs_crit.webp","assets/ui/ic_pet.webp","assets/ui/ic_gear.webp","assets/ui/btn_char2.webp","assets/ui/btn_dung2.webp","assets/ui/sk_sword.webp","assets/ui/hud_top.webp","assets/ui/hud_stage.webp","assets/ui/hud_hero.webp","assets/ui/hud_mob.webp","assets/ui/hud_boss.webp","assets/ui/av_round.webp","assets/ui/loading2.webp","assets/ui/fr_0.webp","assets/ui/fr_1.webp","assets/ui/fr_2.webp","assets/ui/fr_3.webp","assets/ui/fr_4.webp","assets/ui/fr_5.webp","assets/ui/fr_6.webp","assets/ui/bag_bg.webp","assets/ui/dg_bg3.webp","assets/ui/is_bg2.webp","assets/ui/dg_res.webp","assets/ui/dg_leave.webp","assets/ui/dg_floor.webp","assets/mon_crawler.webp","assets/mon_troll.webp","assets/mon_bogking.webp","assets/mon_sentinel.webp","assets/mon_warden.webp","assets/mon_archon.webp","assets/ui/kill_double.webp","assets/ui/kill_triple.webp","assets/ui/kill_quad.webp","assets/ui/kill_penta.webp","assets/mon_dwarf.webp","assets/mon_cking.webp","assets/mon_golem.webp","assets/mon_scorp.webp","assets/mon_magma.webp","assets/mon_phoenix.webp","assets/mon_wolf.webp","assets/mon_igolem.webp","assets/mon_queen.webp","assets/mon_lgolem.webp","assets/mon_lizard.webp","assets/mon_stalker.webp","assets/mon_maw.webp","assets/mon_geode.webp","assets/mon_demon.webp","assets/mon_pirate.webp","assets/mon_coral.webp","assets/mon_levi.webp","assets/mon_sover.webp","assets/mon_prowler.webp","assets/ui/set/set_asc.webp","assets/map8.jpg","assets/mon_skel.webp","assets/mon_wraith.webp","assets/mon_bknight.webp","assets/mon_lich.webp"];
+const EA_ASSETS=["assets/op_base.webp","assets/op_tank.webp","assets/fx_opboom.webp","assets/fx_opproj.webp","assets/ui/op/ic_core.webp","assets/ui/op/ic_outpost.webp","assets/fx_meteor.webp","assets/fx_fboom.webp","assets/ui/drg/tier_1.webp","assets/ui/drg/tier_2.webp","assets/ui/drg/tier_3.webp","assets/ui/drg/tier_4.webp","assets/ui/drg/tier_5.webp","assets/ui/drg/wyrm.webp","assets/ui/egg/btn_egg.webp","assets/ui/rk/rk_bg.webp","assets/ui/rk/btn_rank.webp","assets/ui/rk/md1.webp","assets/ui/rk/md2.webp","assets/ui/rk/md3.webp","assets/ui/ui199/lock.webp","assets/ui/ui199/check.webp","assets/ui/ui199/bolt.webp","assets/ui/ui199/eqb.webp","assets/ui/ui199/close.webp","assets/ui/ui199/ring.webp","assets/ui/ui199/row.webp","assets/ui/ui199/box.webp","assets/ui/ui199/bar.webp","assets/ui/ui199/fill.webp","assets/ui/ui199/socket.webp","assets/ui/ui199/tab_dark.webp","assets/ui/ui199/tab_gold.webp","assets/ui/ui198/ui_frame.webp","assets/ui/ui198/btn_gold.webp","assets/ui/ui198/btn_dark.webp","assets/ui/ui198/btn_red.webp","assets/ui/cg/cg_bg.webp","assets/ui/dg_bg4.webp","assets/ui/cp_bg.webp","assets/ui/cp_stamp.webp","assets/ui/st_on.webp","assets/ui/st_knob.webp","assets/ui/st_sel.webp","assets/ui/st_bar.webp","assets/ui/st_bg.webp","assets/ui/rank/rk1.webp","assets/ui/rank/rk2.webp","assets/ui/rank/rk3.webp","assets/ui/rank/rk4.webp","assets/ui/rank/rk5.webp","assets/ui/rank/rk6.webp","assets/ui/rank/rk7.webp","assets/ui/rank/rk8.webp","assets/ui/rank/rk9.webp","assets/ui/rank/rk10.webp","assets/ui/rank/rk11.webp","assets/ui/rank/rk12.webp","assets/ui/rank/rk13.webp","assets/ui/rank/rk14.webp","assets/ui/rank/rk15.webp","assets/ui/pf_bg2.webp","assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp","assets/ui/hero_pg2.webp","assets/ui/hero_pg.webp","assets/ui/hero/hi_pets.webp","assets/ui/hero/hi_drones.webp","assets/ui/hero/hi_bag.webp","assets/ui/hero/hi_xp.webp","assets/ui/hero/hi_gold.webp","assets/ui/hero/hi_promo.webp","assets/fx_dchain.webp","assets/fx_dhit.webp","assets/fx_dbolt.webp","assets/drone_f1.webp","assets/ui/drone/dsk_bolt.webp","assets/ui/drone/dsk_chain.webp","assets/ui/drone/dsk_lens.webp","assets/ui/drone/dsk_beam.webp","assets/ui/drone_poster2.webp","assets/ui/pet/psk_page.webp","assets/ui/pet/psk_claw.webp","assets/ui/pet/psk_barrier.webp","assets/ui/pet/psk_bond.webp","assets/ui/pet/psk_twin.webp","assets/ui/pet/psk_heal.webp","assets/ui/pet/psk_star.webp","assets/ui/drone_bg2.webp","assets/drone_f2.webp","assets/drone_f3.webp","assets/drone_f4.webp","assets/fx_petbarrier.webp","assets/fx_petclaw.webp","assets/pet1_f1.webp","assets/hero_f1.webp","assets/mon_goblin.webp","assets/ui/st_burn.webp","assets/fx_burn.webp","assets/fx_dragonfire.webp","assets/fx_dragon.webp","assets/fx_dstream.webp","assets/hero_f1_ult.webp","assets/map1.jpg","assets/map2.jpg","assets/map3.jpg","assets/map4.jpg","assets/map6.jpg","assets/map7.jpg","assets/ui/it_amulet.webp","assets/ui/it_armor.webp","assets/ui/it_boots.webp","assets/ui/it_cape.webp","assets/ui/it_gloves.webp","assets/ui/it_helm.webp","assets/ui/it_ring.webp","assets/ui/it_weapon.webp","assets/ui/pet_bg2.webp","assets/ui/pet_poster.webp","assets/ui/sk_berserk.webp","assets/ui/sk_shield.webp","assets/ui/sk_ult.webp","assets/ui/sk_dinf.webp","assets/ui/ult_icon.webp","assets/map5.jpg","assets/map_spire.jpg","assets/map_rush.jpg","assets/map_resdg.jpg","assets/mon_boss1.webp","assets/pet4_f4.webp","assets/fx_bskaura.webp","assets/fx_shdome.webp","assets/mon_orc.webp","assets/pet3_f3.webp","assets/pet2_f2.webp","assets/ui/av_hero.webp","assets/ui/hb_ult_fill.webp","assets/ui/hb_ult_frame.webp","assets/ui/pet_bg3.webp","assets/ui/hero/hs_cdmg.webp","assets/ui/hero/hs_def.webp","assets/ui/hero/hs_spd.webp","assets/ui/hero/hs_hp.webp","assets/ui/hero/hs_atk.webp","assets/ui/hero/hs_crit.webp","assets/ui/ic_pet.webp","assets/ui/ic_gear.webp","assets/ui/btn_char2.webp","assets/ui/btn_dung2.webp","assets/ui/sk_sword.webp","assets/ui/hud_top.webp","assets/ui/hud_stage.webp","assets/ui/hud_hero.webp","assets/ui/hud_mob.webp","assets/ui/hud_boss.webp","assets/ui/av_round.webp","assets/ui/loading2.webp","assets/ui/fr_0.webp","assets/ui/fr_1.webp","assets/ui/fr_2.webp","assets/ui/fr_3.webp","assets/ui/fr_4.webp","assets/ui/fr_5.webp","assets/ui/fr_6.webp","assets/ui/bag_bg.webp","assets/ui/dg_bg3.webp","assets/ui/is_bg2.webp","assets/ui/dg_res.webp","assets/ui/dg_leave.webp","assets/ui/dg_floor.webp","assets/mon_crawler.webp","assets/mon_troll.webp","assets/mon_bogking.webp","assets/mon_sentinel.webp","assets/mon_warden.webp","assets/mon_archon.webp","assets/ui/kill_double.webp","assets/ui/kill_triple.webp","assets/ui/kill_quad.webp","assets/ui/kill_penta.webp","assets/mon_dwarf.webp","assets/mon_cking.webp","assets/mon_golem.webp","assets/mon_scorp.webp","assets/mon_magma.webp","assets/mon_phoenix.webp","assets/mon_wolf.webp","assets/mon_igolem.webp","assets/mon_queen.webp","assets/mon_lgolem.webp","assets/mon_lizard.webp","assets/mon_stalker.webp","assets/mon_maw.webp","assets/mon_geode.webp","assets/mon_demon.webp","assets/mon_pirate.webp","assets/mon_coral.webp","assets/mon_levi.webp","assets/mon_sover.webp","assets/mon_prowler.webp","assets/ui/set/set_asc.webp","assets/map8.jpg","assets/mon_skel.webp","assets/mon_wraith.webp","assets/mon_bknight.webp","assets/mon_lich.webp"];
 /* v0.182 (cercetarea despre animații, 2 dec): foile monștrilor ocupă ~600 MB decodate (3840 px lățime fiecare).
    La pornire decodăm doar monștrii capitolului curent + ai capitolului 1; restul se încarcă după intrare, pe rând, fără decodare.
    La fiecare luptă nouă, capitolul curent și următorul sunt decodați dinainte și ținuți în memorie (EA_PIN), ca monstrul nou să apară fără sacadare. */

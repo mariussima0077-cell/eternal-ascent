@@ -22,6 +22,7 @@ async def main():
     await pg.goto('file://'+ROOT+'/index.html'); await pg.wait_for_timeout(5000)
     await pg.get_by_text('SKIP').click(); await pg.wait_for_timeout(800)
     await pg.evaluate("()=>{ document.querySelectorAll('.panelwrap').forEach(e=>e.hidden=true); setInterval(()=>{ if(C.hero){ C.hero.hp=C.hero.maxHp=1e9 } },50); }")
+    if os.environ.get('OP'): await pg.evaluate("()=>{ P_.drone={lv:30,f:0}; P_.op={lv:+(%s)}; P_.tutOp=1; droneReset() }" % os.environ['OP'])   # v0.257: cu OUTPOST (OP=nivelul)
     if MODE=='rush': await pg.evaluate("dgStart('rush')")
     await pg.wait_for_timeout(2500)
     await cdp.send('Performance.enable'); await cdp.send('Emulation.setCPUThrottlingRate',{'rate':6})

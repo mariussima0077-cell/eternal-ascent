@@ -188,7 +188,7 @@
 .knight .awwing{position:absolute;display:none;pointer-events:none;background-repeat:no-repeat;background-size:800% 100%;animation:awFlap 1.05s steps(8,jump-none) infinite}
 .knight .awwing[data-k=fire]{animation-duration:.95s}.knight .awwing[data-k=gold]{animation-duration:1.15s}
 @keyframes awFlap{from{background-position:0 0}to{background-position:100% 0}}
-.knight .awwing{transition:opacity .18s}.knight.dead .awwing,.knight.ulting .awwing,.knight.bsking .awwing{opacity:0}   /* skillurile (Wrath cu dragonul de foc în spate, Berserk cu flăcări) au deja efectul lor în spate → aripile se ascund cât țin (Marius) */
+.knight .awwing{transition:opacity .18s}.knight.dead .awwing,.knight.ulting .awwing:not([data-k=small]),.knight.bsking .awwing:not([data-k=small]){opacity:0}   /* aripile mici (★2, ★3) rămân și la skilluri (Marius, 3 dec: „îmi place, rămâne cu aripile”); cele mari (★4, ★5) se ascund – de văzut cu animațiile lor */
 body.lowfx .knight .awwing{animation-duration:2s}
 /* v0.259: AWAKENING */
 .hp-sk>button.awnb{background-color:#140a18!important;background-size:92% auto!important;background-position:50% 30%!important}

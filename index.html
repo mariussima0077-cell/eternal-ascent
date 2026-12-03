@@ -6923,10 +6923,10 @@ const INFO={
   stone:['PROMOTION STONES','Used to <em>promote</em> your hero to the next class (when the level is maxed). Bosses, dungeons and Rune Forge drop them.']};
 function openInfo(k){ const I=INFO[k]; if(!I) return; sfxClick(); openPanel(`<h2>${I[0]}</h2><p class="inf-tx">${I[1]}</p>`,'inf') }
 document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('#csStats [data-inf],#csRes [data-inf]'); if(t) openInfo(t.dataset.inf) });
-function hpHero(){ const S=HERO_SKINS[FORM_SKIN[0]], e=document.getElementById('csHero'), fr=S.idle||[0];
+function hpHero(){ const S=SKIN, e=document.getElementById("csHero"), fr=S.idle||[0];
   e.style.backgroundImage=`url(${S.sheet})`; e.style.backgroundSize=`${S.cols*100}% ${S.rows*100}%`;
   e.style.backgroundPosition=gridPos(fr[hpF%fr.length],S.cols,S.rows) }
-function hpAnim(on){ clearInterval(hpTimer); if(!on) return; const S=HERO_SKINS[FORM_SKIN[0]];
+function hpAnim(on){ clearInterval(hpTimer); if(!on) return; const S=SKIN;   /* v0.260: forma de acum (Awakening) */
   hpTimer=setInterval(()=>{ if(cscreen.hidden){ clearInterval(hpTimer); return } hpF++; const fr=S.idle||[0]; document.getElementById('csHero').style.backgroundPosition=gridPos(fr[hpF%fr.length],S.cols,S.rows) },(S.idleD||.15)*1000) }
 const RAIL=[['pets','Pets'],['drones','Drones'],['bag','Bag']];   // v0.99: doar Pets, Drones, Bag (Marius)   // v0.99: doar Pets, Drones, Bag (Marius)
 document.getElementById('csRail').innerHTML=RAIL.map(([k,n,soon])=>`<button class="rl ${soon?'locked soon':''}" data-d="${k}" aria-label="${n}${soon?', coming soon':''}"><i class="uimg u-hi_${k}"></i><span>${n}</span><b class="nbadge" hidden>!</b>${soon?'<em class="rsoon">SOON</em>':''}</button>`).join('');
@@ -10585,13 +10585,14 @@ function awWingKind(){ const s=awnS(); return s>=5?'gold':s>=4?'fire':s>=2?'smal
 function awWingSet(){ const k=awWingKind(); AWW_K=k; if(!k){ awWingEl.style.display='none'; AWW=null; return }
   const W=AW_WINGS[k], KAR=297/265, ww=W.h*W.ar/KAR;   // lățimea aripilor în % din lățimea eroului
   AWW={...W,ww}; awWingEl.style.cssText=`display:block;height:${W.h*100}%;width:${ww*100}%;background-image:url(${W.img})`; awWingEl.dataset.k=k; awWingAt(SKIN.sheet,C&&C.anim?ANIM[C.anim.name]?.f?.[C.anim.i]??SKIN.idle[0]:SKIN.idle[0]) }
-function awWingAt(sheet,i,box){ if(!AWW) return; const A=AW_ANCH[sheet]; if(!A) return; const a=A[i]||A[0], b=box||SKIN.box;
+function awWingAt(sheet,i,box){ if(!AWW) return; const A=AW_ANCH[sheet]||AW_ANCH[/_ult/.test(sheet)?'assets/hero_f1_ult.webp':'assets/hero_f1.webp']; /* formele noi sunt aliniate pe cadrele eroului de acum → aceleași puncte */ const a=A[i]||A[0], b=box||SKIN.box;
   const ax=b.x+a[0]*b.w+AWW.ox, ay=b.y+a[1]*b.h+AWW.oy;     // umerii, în fracții din erou
   awWingEl.style.left=((ax-AWW.rx*AWW.ww)*100).toFixed(2)+'%'; awWingEl.style.top=((ay-AWW.ry*AWW.h)*100).toFixed(2)+'%' }
-const AWN_SK={};
+const AWN_SK={}; window.AW_F={v2:1};   // formele gata (assets/hero_<f>.webp + _ult): v2 (★3); s2 (★2), s4 (★4), v3 (★5) vin pe rând
 function awnSkinReg(key,sheet,ult){ const B=HERO_SKINS[0]; if(AWN_SK[key]!=null) return AWN_SK[key];
   const S=JSON.parse(JSON.stringify(B)); S.sheet=sheet; S.ult=Object.assign({},B.ult,{sheet:ult}); HERO_SKINS.push(S); return AWN_SK[key]=HERO_SKINS.length-1 }
-function awnSkin(){ const s=awnS(), v=s>=5&&window.AW_V3?'v3':s>=3&&window.AW_V2?'v2':null;
+const AWN_FORM={2:'s2',3:'v2',4:'s4',5:'v3'};   // ★2 #AW33, ★3 #AW2, ★4 #AW34, ★5 #AW3 – fiecare stea altă formă (Marius)
+function awnSkin(){ const s=awnS(), f=AWN_FORM[Math.min(5,s)], v=f&&window.AW_F&&window.AW_F[f]?f:null;
   if(!v){ if(SKIN_I!==FORM_SKIN[P_.awk||0]) applyUltSkin(); awWingSet(); return }
   const k=awnSkinReg(v,`assets/hero_${v}.webp`,`assets/hero_${v}_ult.webp`), U=HERO_SKINS[k].ult, b=U.box;
   ULT.frames=U.frames; ULT.fd=U.fd; ULT.ds=U.ds||null; ULT.hitFrame=U.hit; ULT.cols=U.cols; ULT.rows=U.rows;

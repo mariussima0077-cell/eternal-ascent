@@ -575,3 +575,12 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - ★2 (s2), ★3 (v2), ★4 (s4), ★5 (v3): animațiile făcute de Marius în ChatGPT (#AW35–#AW73), aliniate cu tools/aw_build_form.py; aripi (mică/foc/aur) rămân și la skilluri (Marius).
 - ★5 skill nou PHOENIX JUDGEMENT (#AW74–#AW76, tools/aw_phoenix.py → assets/hero_v3_phx.webp): 300% ATK la toți, +10% HP, la 25 s (cifre aprobate).
 - Urmează: pozele de pe pagina Awakening (ui/awn/hero_s2..s5) din formele noi + aripi; teste complete (adv save, perf_phone, flash_test); demo; live doar la „bagă pe live” (+ fișa Ember).
+
+## v0.269.0 (4 dec 2026) – PREVIEW `preview-awakening` (NU e live): Awakening gata pentru demo final
+- Pozele de pe pagina AWAKENING (`assets/ui/awn/hero_s1..s5.webp`) refăcute din formele reale (f1, s2, v2, s4, v3) + aripile puse exact ca în joc: `python3 tools/aw_portraits.py`.
+- ★5 scrie acum și skillul nou PHOENIX JUDGEMENT (la 25 s: 300 % ATK la toți, +10 % HP).
+- Am adus `main` (v0.268: Battle Tank / OUTPOST, eroul „fluid” cu `fxB`) în ramura preview; conflictele rezolvate (setFrame cu Phoenix + amestec, awnProc/awnWrath + `ovc`, hurtHero cu scutul ★4 + `opSh`). `fxB` nu mai atinge eroul cât ține Phoenix.
+- Teste: salvare avansată ★5 în timp real – 3 Phoenix la rând, eroul vizibil 100 % (0/767 verificări), 0 erori; cont nou OK; perf story ★5 37.7 fps js 7.4 ms Layout .87 (★0: 40.6 / 6.2 / .47); rush ★5 js 10.9 (★0 10.1 – rush e deja peste 8 pe `main`); flash_test 0 căderi. `tools/perf_phone.py` are acum `AWN=5`.
+- Demo: `trimis/AW_demo_final_v0.269.mp4`.
+- ⏭ La „bagă pe live”: merge `preview-awakening` → `main` (git pull, versiune > main), fișa Ember (`discord/kb/eternal-ascent.md`).
+- 🖼 Lipsesc: nimic obligatoriu. Opțional #AW79 (zbor cu picioarele în mișcare), iconița Soul Trial.

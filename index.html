@@ -10522,7 +10522,7 @@ const AWN=[null,
    q:[{d:'Reach hero <em>Lv.55</em>',v:()=>P_.level|0,n:55},{d:'Reach <em>chapter 6</em>',v:()=>bestCh(),n:6},{d:'Dragon <em>Lv.10</em>',v:()=>drgLv(),n:10},{d:'RUNE FORGE score <em>2,000</em>',v:()=>(P_.rf&&P_.rf.best)|0,n:2000},{d:'Defeat <em>1,500</em> monsters',c:'k',n:1500}]},
   {n:'AWAKENING IV',col:'#ffb03a',st:.44,sk:'<em>Indomitable Shield</em> <em>+8%</em> Max HP and sends back <em>25%</em> of the damage it blocks',
    q:[{d:'Reach hero <em>Lv.70</em>',v:()=>P_.level|0,n:70},{d:'Reach <em>chapter 7</em>',v:()=>bestCh(),n:7},{d:'ETERNAL SPIRE floor <em>20</em>',v:()=>P_.spire|0,n:20},{d:'EGG MERGE score <em>3,000</em>',v:()=>(P_.egg&&P_.egg.best)|0,n:3000},{d:'Defeat <em>25</em> bosses',c:'b',n:25}]},
-  {n:'AWAKENED FORM',col:'#ffe27a',st:.60,sk:'<em>Dragonfire Wrath</em> stuns (1.5s, bosses 0.75s) and basic attacks <em>burn</em> instead of bleed (20%: 12% ATK per second for 5s)',
+  {n:'AWAKENED FORM',col:'#ffe27a',st:.60,sk:'<em>Dragonfire Wrath</em> stuns (1.5s, bosses 0.75s) and basic attacks <em>burn</em> instead of bleed (20%: 12% ATK per second for 5s). NEW SKILL <em>Phoenix Judgement</em>: every 25s flies up and hits all enemies for 300% ATK, heals 10% HP',
    q:[{d:'Reach hero <em>Lv.85</em>',v:()=>P_.level|0,n:85},{d:'Reach <em>chapter 9</em>',v:()=>bestCh(),n:9},{d:'FORGE a slot to <em>+40</em>',v:()=>Math.max(0,...SLOTS.map(slotF)),n:40},{d:'Wear <em>2 Ascendant</em> set pieces',v:()=>setTiers().length,n:2},{d:'Defeat <em>4,000</em> monsters',c:'k',n:4000}]}];
 const AWN_TRIAL=[0,.78,.86,.94,1.02,1.1];   // puterea umbrei la fiecare stea (ca la Arena: 1 = la fel de puternic ca tine)
 const awnImg=k=>`assets/ui/awn/hero_s${Math.max(1,Math.min(5,k))}.webp`;

@@ -1,3 +1,8 @@
+## ⏳ 4 dec 2026 – PROPUNERE (nu e în joc): sugestiile lui Sisyphus pe Discord (botul i-a răspuns „verificăm întâi”)
+- (1) Piesele 5★ (= Mythic, `frameOf(r)+1`) din capitolul N să fie mai slabe DOAR decât Ascended din cap. N+1. Acum `gearMul` = 1,5^(cap-1) × (1 + 0,045 × grad) → orice item din cap. N+1 (chiar Normal 1,5) bate Transcendent din cap. N (1,27) – regula lui Marius din 1 dec. Propunere: grade Normal–Legendary neschimbate, Mythic ×1,75, Ascended ×2,0, Transcendent ×2,7 (Mythic N > Legendary N+1, Trans N > Mythic N+1). Bossul (Mythic+ 13 %, +50 % al 2-lea item, pity) devine de farmat.
+- (2) Guardian (`rank:'mini'`, `DROP.mini.p`=1) → șansa de item după etapă: X-10 25 %, X-20 50 %, X-30 75 %, X-40 100 %. Gold / XP / pietre neschimbate.
+- ⏭ Așteaptă decizia lui Marius; la DA: tabel înainte/după (cap. 1, 4, 8, 12) + ff_test cont nou + avansat, apoi live + fișa Ember + răspuns Torque Bot lui Sisyphus.
+
 ## ✅ 4 dec 2026 – v0.266.0 LIVE: fix „se văd două caractere când umblă” (Marius)
 - Cauza: la mers eroul pune cadrul de mers direct (`setFrame`), dar stratul de amestec (`.fxnx`) rămânea vizibil cu cadrul de idle → 2 eroi suprapuși. Acum `setFrame` stinge stratul, eroul nu se amestecă cât merge / aleargă, iar petul și monștrii se amestecă doar în idle (mersul = cadre curate).
 - Verificat cadru cu cadru (`/tmp/rec_walk.py`, mers între valuri, salvarea avansată): un singur erou; ff_test cont nou + avansat + Boss Rush: 0 erori.

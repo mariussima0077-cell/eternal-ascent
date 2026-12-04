@@ -1,7 +1,7 @@
-## ⏳ 4 dec 2026 – FORGE RESONANCE pe ramura `preview-forge-res` (NU e live, așteaptă OK după tabel)
+## ✅ 4 dec 2026 – v0.268.0 LIVE: FORGE RESONANCE (Marius: „Ok go”)
 - Discord, Sisyphus: „resonance when every slot hits 10, 20, 30”. Slotul cel mai slab decide treapta (`fgResLv`, `fgResT`, `fgResPct`): toate 8 la +10 = +2 % ATK / HP, +2 % pe fiecare +10, la +50 încă +5 %, la +100 încă +10 % (max +35 %). Intră în `gearTotals` (POWER, AUTO EQUIP). Caseta FORGE RESONANCE în fereastra itemului (sub FORGE) + toast când urci o treaptă.
 - Câștig de putere măsurat (salvarea avansată): +10 → +1,6 %, +40 → +6,3 %, +50 → +11,8 %, +80 → +16,5 %, +100 → +27,6 %. Testat 360 px, 0 erori.
-- ⏭ La OK: git pull, versiune > main, build, merge pe main, fișa Ember, răspuns Torque Bot lui Sisyphus. 🖼 Opțional: iconiță Resonance.
+- Live pe `main` + fișa Ember + răspuns Torque Bot lui Sisyphus. 🖼 Opțional: iconiță Resonance (acum casetă din cod).
 
 ## ✅ 4 dec 2026 – v0.267.0 LIVE (Marius: „Ok fă toți pașii”): sugestiile lui Sisyphus (Discord)
 - **TRANSCENDENT (7★)** ×1,27 → **×1,8** (`G_TR`, `gradeMul`): bate tot din capitolul următor în afară de Ascended (cap. 4: Trans 6,08 vs Mythic cap. 5 5,97 / Ascended cap. 5 6,20). Celelalte grade neschimbate (regula din 1 dec rămâne pentru ele), Limited neschimbat. Piesele Transcendent deja avute primesc aceeași creștere o dată (`P_.tr18`, doar ATK / HP / DEF plate) – testat: identic cu un item nou.

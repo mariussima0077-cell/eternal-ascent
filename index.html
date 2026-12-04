@@ -227,9 +227,13 @@ body.lowfx .knight .awwing{animation-duration:2s}
 .hp-sk>button.lockd.q .sk-lk{background:none;opacity:1;font:900 8cqw/1 var(--display);color:#c99a45;text-shadow:0 0 1.5cqw rgba(255,170,60,.45);display:grid;place-items:center}
 .hp-sk>button.lockd.q .sk-lk::before{content:"?"}
 .hp-rail{left:3.61%;top:81.47%;width:92.19%;height:4.44%}
-.hp1 .c4-lt{left:22.95%;top:89.43%;max-width:36%;overflow:hidden;text-overflow:clip}
+.hp1 .c4-lt{left:22.95%;top:89.2%;max-width:34%;overflow:hidden;text-overflow:clip;font-size:4.6cqw;color:#ffe9b8;text-shadow:0 .3cqw .4cqw #000,0 0 1.2cqw rgba(0,0,0,.9)}
 .hp1 .c4-lvbtn{left:41.41%;top:89.66%;width:27.34%;height:3.66%}
-.hp1 .hp-cost{left:5.86%;top:90.58%;width:34.18%;height:3.43%}
+.hp1 .hp-cost{left:5.86%;top:90.35%;width:34.18%;height:3.5%;gap:.3cqw}
+/* v0.270 (Sisyphus, Discord: „can never see it at all”): scris mai mare și mai clar în panoul LEVEL UP */
+.hp1 .hp-cost>span{font-size:3.9cqw;color:#fff;gap:1cqw;text-shadow:0 .3cqw .4cqw #000,0 0 1cqw rgba(0,0,0,.9);overflow:hidden;max-width:100%}
+.hp1 .hp-cost i{width:4.8cqw;height:4.8cqw;flex:none}.hp1 .hp-cost .short{color:#ff9b8c}
+.hp1 .c4-max::before{font-size:5cqw}
 .hp1 .c4-max{left:73.24%;top:88.29%;width:23.44%;height:5.03%}
 /* v0.136 (#S1): fereastra de REZULTAT a dungeon-ului (Spire / Boss Rush) – assets/ui/dg_res.webp 852x924; pozițiile = pixelii pozei originale 1254 (crop 59,6 → 1136x1232) */
 .dgrscreen{z-index:17;background:rgba(3,2,8,.82)!important}
@@ -299,7 +303,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.269.0';
+window.EA_VER='0.270.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -325,6 +329,7 @@ window.EA_VER='0.269.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -7126,11 +7131,11 @@ function renderChar(){
   const maxBtn=on=>`<button class="c4-max" id="btnLvMax" ${on?'':'disabled'} aria-label="Level up as many times as possible"></button>`;
   if(L>=MAX_LEVEL) A.innerHTML=`<div class="c4-lt">MAX LEVEL</div><div class="c4-lvbtn" aria-disabled="true"><b class="c4-big">LEGEND</b><span class="c4-cost"><em>A legend of the Eternal Tower</em></span></div>${maxBtn(false)}`;
   else if(L>=cap && !last){ const pc=promoCost(P_.cls);
-    A.innerHTML=`<div class="c4-lt">PROMOTE · ${CLASSES[P_.cls].toUpperCase()}</div>
+    A.innerHTML=`<div class="c4-lt">→ ${CLASSES[P_.cls].toUpperCase()}</div>
       <button class="c4-lvbtn promo" id="btnPromo" ${canPromote()?'':'disabled'}><b class="c4-big">PROMOTE</b>
         <span class="c4-cost"><i class="uimg u-hi_promo"></i><em class="${sh_(P_.stones||0,pc.stones)}">${fmt(P_.stones||0)} / ${fmt(pc.stones)}</em><u>/</u><i class="uimg u-hi_gold"></i><em class="${sh_(P_.gold,pc.gold)}">${fmt(pc.gold)} GOLD</em></span></button>${maxBtn(false)}`;
   } else { const xc=xpCost(L), gc=goldCost(L);
-    A.innerHTML=`<div class="c4-lt">LEVEL UP · ${L} → ${L+1}</div>
+    A.innerHTML=`<div class="c4-lt">LV.${L} → ${L+1}</div>
       <button class="c4-lvbtn" id="btnLv" ${canLevel()?'':'disabled'}><b class="c4-big">LEVEL UP</b>
         <span class="c4-cost"><i class="uimg u-hi_xp"></i><em class="${sh_(P_.xp,xc)}">${fmt(Math.min(P_.xp,xc))} / ${fmt(xc)}</em><u>/</u><i class="uimg u-hi_gold"></i><em class="${sh_(P_.gold,gc)}">${fmt(gc)} GOLD</em></span></button>${maxBtn(canLevel())}`; }
   const q=id=>document.getElementById(id);
@@ -7141,7 +7146,7 @@ function renderChar(){
   const pw=document.getElementById('csPower'); pw.className=pw.textContent.length>7?'sm':'';
   if(hpLastPow!=null && hpLastPow!==pw.textContent){ void pw.offsetWidth; pw.classList.add('pop') } hpLastPow=pw.textContent;
   requestAnimationFrame(()=>fitLine(A.querySelector('.c4-lt'),6));   // v0.246: PROMOTE · BLOOD TEMPLAR ieșea din ramă
-  const cost=A.querySelector('.c4-cost'); if(cost){ const d=document.createElement('div'); d.className='hp-cost'; d.innerHTML='<span>'+cost.innerHTML.split(/<u>\/<\/u>/).join('</span><span>')+'</span>'; cost.remove(); A.appendChild(d) }
+  const cost=A.querySelector('.c4-cost'); if(cost){ const d=document.createElement('div'); d.className='hp-cost'; d.innerHTML='<span>'+cost.innerHTML.split(/<u>\/<\/u>/).join('</span><span>')+'</span>'; cost.remove(); A.appendChild(d); requestAnimationFrame(()=>d.querySelectorAll('span').forEach(x=>fitLine(x,9))) }
 }
 /* v0.103: pagina eroului nouă – statistici, skilluri, eroul animat pe piedestal */
 let hpLastPow=null, hpTimer=0, hpF=0;

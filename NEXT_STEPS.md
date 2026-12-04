@@ -1,3 +1,7 @@
+## ✅ 4 dec 2026 – v0.270.0 LIVE: panoul LEVEL UP mai mare (Discord, Sisyphus: „i can never see it at all”)
+- Pagina CHARACTER, jos: titlul scurtat (`LV.138 → 139` în loc de `LEVEL UP · 138 → 139`; la promote `→ CLASA`) și mărit 3 → 4,6 cqw; rândurile XP / GOLD 3 → 3,9 cqw, iconițe 4 → 4,8 cqw, alb cu umbră neagră; `fitLine` pe fiecare rând (numerele lungi nu ies din ramă); MAX 4 → 5 cqw.
+- Testat 360 px cu salvarea avansată (level up + promote): 0 erori. 🖼 Nu lipsesc poze.
+
 ## ✅ 4 dec 2026 – v0.268.0 LIVE: FORGE RESONANCE (Marius: „Ok go”)
 - Discord, Sisyphus: „resonance when every slot hits 10, 20, 30”. Slotul cel mai slab decide treapta (`fgResLv`, `fgResT`, `fgResPct`): toate 8 la +10 = +2 % ATK / HP, +2 % pe fiecare +10, la +50 încă +5 %, la +100 încă +10 % (max +35 %). Intră în `gearTotals` (POWER, AUTO EQUIP). Caseta FORGE RESONANCE în fereastra itemului (sub FORGE) + toast când urci o treaptă.
 - Câștig de putere măsurat (salvarea avansată): +10 → +1,6 %, +40 → +6,3 %, +50 → +11,8 %, +80 → +16,5 %, +100 → +27,6 %. Testat 360 px, 0 erori.

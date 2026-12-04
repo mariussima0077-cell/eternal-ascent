@@ -10612,7 +10612,7 @@ function phxSeq(){ const q=[], add=(f,d,u,b)=>q.push({f,d,u,b});
   // v0.265 (Marius: „bagă-l în mod berserk înainte, se lasă din picioare și zboară în sus, nu ca Mario”): întâi cadrele lui de Berserk
   // (se lasă pe picioare, flăcările urcă în jurul lui – foaia ★5 a lui Marius), apoi aripile se deschid și se aruncă în sus dintr-o dată.
   const B=(SKIN.bsk||[]); [0,1,2,3,4].forEach((n,j)=>{ if(B[n]!=null) q.push({m:B[n],d:[.08,.08,.09,.1,.16][j],u:0}) });
-  [3,4].forEach(f=>add(f,.06,0)); [[5,.55],[6,.88],[7,1.02],[8,1]].forEach(([f,u])=>add(f,[.05,.06,.08,.1][f-5],u));
+  [3,4].forEach(f=>add(f,.06,0)); [[5,.35],[6,.7],[7,.95],[8,1]].forEach(([f,u])=>add(f,[.08,.09,.1,.12][f-5],u));
   for(let n=0;n<PHX.slashes;n++) [9,10,11,12,13,14].forEach(f=>add(f,f===11?.07:.06,1,f===11));
   [[15,1],[16,1],[17,.95],[18,.8],[19,.6],[20,.38],[21,.15],[22,0],[23,0]].forEach(([f,u])=>add(f,PHX.ds[f]+(f<22?.03:0),u));
   return q }
@@ -10624,9 +10624,14 @@ function phxStep(dt){ C.phxT-=dt; C.phxE+=dt; const Q=C.phxQ; let t=0,k=Q.length
   const f=Math.max(0,Math.min(1,(C.phxE-(t-q.d))/q.d)), nx=Q[Math.min(Q.length-1,k+1)], fe=f*f*(3-2*f), u=q.u+(nx.u-q.u)*fe;
   C.phxY=u*C.phxH+(u>.9?Math.sin(C.phxE*7)*C.phxH*.05:0);   // urcare lină + legănare ușoară sus (bătaia aripilor)
   if(q.f===22&&!C.phxLand){ C.phxLand=true; addTrauma(.3); if(!lowFx()) fxSheet(PHXI,heroX()+cellW()*.1,heroEl.offsetTop+heroEl.offsetHeight*.98,cellW()*.9,'phxland') }
+  // v0.266 (Marius: „mai fluid, parcă arată ciudat când urcă”): la desprindere se strânge puțin (squash) și se întinde în sus (stretch),
+  // urcând se apleacă ușor înainte, sus se leagănă (rotire mică cu bătaia aripilor), la coborâre se îndreaptă – totul lin, fără salturi.
+  const vy=(u-(C.phxU==null?u:C.phxU))/Math.max(dt,.001); C.phxU=u; C.phxV=(C.phxV||0)+(vy-(C.phxV||0))*Math.min(1,dt*12);
+  const st=Math.max(-.08,Math.min(.1,C.phxV*.045)), rot=Math.max(-7,Math.min(7,-C.phxV*2.2))+(u>.9?Math.sin(C.phxE*7+1)*2.2:0);
+  heroBody.style.scale=`${(1-st*.6).toFixed(3)} ${(1+st).toFixed(3)}`; heroBody.style.rotate=`${rot.toFixed(2)}deg`;
   const tr=`0 ${-C.phxY.toFixed(1)}px`; heroBody.style.translate=tr; if(C.phxBars) C.phxBars.style.translate=tr;   // corpul și barele lui urcă împreună (umbra rămâne jos)
   if(C.phxT<=0||C.state!=='fight') phxEnd() }
-function phxEnd(){ C.phxT=0; heroEl.classList.remove('phxing'); heroBody.style.translate=''; if(C.phxBars) C.phxBars.style.translate=''; if(C.phxBg){ heroBody.style.backgroundImage=C.phxBg[0]; heroBody.style.backgroundSize=C.phxBg[1]; C.phxBg=null }
+function phxEnd(){ C.phxT=0; heroEl.classList.remove('phxing'); heroBody.style.translate=''; heroBody.style.scale=''; heroBody.style.rotate=''; C.phxU=null; C.phxV=0; if(C.phxBars) C.phxBars.style.translate=''; if(C.phxBg){ heroBody.style.backgroundImage=C.phxBg[0]; heroBody.style.backgroundSize=C.phxBg[1]; C.phxBg=null }
   C.hero.cd=Math.min(C.hero.cd,.2); play('idle') }
 /* v0.264 (Marius: „n-are legătură cu jocul”): lamele și exploziile sunt acum PICTATE de Marius (#AW77 lama de foc aurie, #AW78 explozia),
    ca la Wrath/meteoriți – nu mai sunt forme din cod. Lama zboară de la sabie (sus, unde e eroul) în diagonală spre monstrul din față, cu cadrele ei;

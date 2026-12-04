@@ -18,9 +18,28 @@ def cell(S, k):
         A[..., 3] = np.where(keep, A[..., 3], 0)
     return Image.fromarray(A)
 CWs, CHs = round(R['CW']/s), round(R['CH']/s); bx0, by0 = x0 - R['ox']/s, y0 - R['oy']/s; ax, ay = x0 + (x1-x0)/2, y1
-def place(c, sc, dx, dy, q=Image.BILINEAR):
-    P = c.resize((CWs, CHs), Image.LANCZOS).resize((max(1, round(CWs*sc)), max(1, round(CHs*sc))), q)
-    F = Image.new('RGBA', (FW, FH)); F.paste(P, (round(ax + (bx0-ax)*sc + dx), round(ay + (by0-ay)*sc + dy)), P); return F
+def place(c, sc, dx, dy, q=Image.BILINEAR, ex=0):
+    # ex = cât s-a lărgit celula în stânga/dreapta (× lățimea celulei) – vezi cellx
+    W = round(CWs*(1+2*ex)); P = c.resize((W, CHs), Image.LANCZOS).resize((max(1, round(W*sc)), max(1, round(CHs*sc))), q)
+    F = Image.new('RGBA', (FW, FH)); F.paste(P, (round(ax + (bx0-CWs*ex-ax)*sc + dx), round(ay + (by0-ay)*sc + dy)), P); return F
+EX = 1.0
+def cellx(S, k, keyed={}):
+    # v0.268 (Marius: „sus, în aer, lipsește puțin din lama lui”): ce iese din pătratul lui (sabia, aripa, semiluna) nu mai e tăiat la marginea celulei:
+    # luăm toate bucățile din planșă care au centrul în celula k (și pe cele care o ating) și le punem pe o celulă lărgită cu EX în stânga și în dreapta.
+    if id(S) not in keyed:
+        K = key(S.resize((R['CW']*4, R['CH']*2), Image.LANCZOS)); A = np.asarray(K).copy(); m = A[..., 3] > 40; lab, nn = ndimage.label(m)
+        cen = ndimage.center_of_mass(m, lab, range(1, nn+1)); sz = ndimage.sum(m, lab, range(1, nn+1)); keyed[id(S)] = (A, lab, cen, sz)
+    A, lab, cen, sz = keyed[id(S)]; c, r = k % 4, k // 4; CW, CH = R['CW'], R['CH']
+    ids = [i+1 for i, (cy, cx) in enumerate(cen) if r*CH <= cy < (r+1)*CH and c*CW <= cx < (c+1)*CW and sz[i] >= 12]
+    keep = np.isin(lab, ids); B = np.zeros_like(A); B[keep] = A[keep]
+    x0 = round(c*CW - CW*EX); pad = np.zeros((2*CH, 4*CW + 2*round(CW*EX), 4), np.uint8); pad[:, round(CW*EX):round(CW*EX)+4*CW] = B
+    out = pad[r*CH:(r+1)*CH, x0+round(CW*EX):x0+round(CW*EX)+round(CW*(1+2*EX))].copy()
+    # unde desenul lui Marius e tăiat drept (semiluna care trece în pătratul vecin) – stingem lin marginea dreaptă, să nu se vadă o tăietură
+    cols = (out[..., 3] > 120).sum(0); W = out.shape[1]
+    for x in range(30, W-1):
+        if cols[x] > 60 and cols[x+1] <= 2: out[:, x-29:x+1, 3] = (out[:, x-29:x+1, 3] * np.linspace(1, 0, 30)[None, :]).astype(np.uint8)
+        if cols[x] > 60 and cols[x-1] <= 2 and x+30 < W: out[:, x:x+30, 3] = (out[:, x:x+30, 3] * np.linspace(0, 1, 30)[None, :]).astype(np.uint8)
+    return Image.fromarray(out)
 mask = lambda im: np.asarray(im.split()[3].resize((im.size[0]//4, im.size[1]//4))) > 60
 sheets = [Image.open(f'art/aw/phoenix/p{i}.png').convert('RGBA') for i in (1, 2, 3)]
 ref = cell(sheets[2], 7); mo = mask(Image.open('art/hero/f1_idle/0.png').convert('RGBA')); best = (-1, 1, 0, 0)
@@ -46,5 +65,9 @@ for j in (1, 2):
 out = Image.new('RGBA', (480*8, 400*3))
 for j, S in enumerate(sheets):
     for k in range(8):
-        i = j*8 + k; out.paste(place(cell(S, k), *T[j], Image.LANCZOS).resize((480, 400), Image.LANCZOS), ((i % 8)*480, (i // 8)*400))
+        i = j*8 + k; out.paste(place(cellx(S, k), *T[j], Image.LANCZOS, ex=EX).resize((480, 400), Image.LANCZOS), ((i % 8)*480, (i // 8)*400))
+# ce iese din cadrul eroului (lama/semiluna foarte lungă) e tăiat de marginea cadrului din joc → îl stingem lin pe ultimii 36 px ai fiecărui cadru
+O = np.asarray(out).copy(); ramp = np.linspace(1, 0, 36)
+for cx in range(8): O[:, cx*480+444:cx*480+480, 3] = (O[:, cx*480+444:cx*480+480, 3] * ramp[None, :]).astype(np.uint8)
+out = Image.fromarray(O)
 out.save('assets/hero_v3_phx.webp', 'WEBP', quality=88, method=6); print('assets/hero_v3_phx.webp', out.size)

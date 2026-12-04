@@ -261,7 +261,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.266.0';
+window.EA_VER='0.267.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -287,6 +287,7 @@ window.EA_VER='0.266.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -4923,7 +4924,7 @@ function loot(t){
   if(CHD.mix) stones*=2;
   P_.xp+=xp; P_.gold+=gold; P_.stones=(P_.stones||0)+stones; saveP(); renderTop(true);
   const x=t.x+elW(t)/2, y=arena.clientHeight-t.el.offsetTop-t.el.offsetHeight*.55;
-  dropItems(t,ch,CHD.mix);
+  dropItems(t,ch,CHD.mix,st);
   if(!cscreen.hidden) renderChar();
 }
 
@@ -5871,10 +5872,13 @@ const MAIN2={weapon:[['atk',1]],helm:[['hp',1]],armor:[['def',.6],['hp',.4]],glo
   ring:[['atk',1],['critDmg',.07]],amulet:[['hp',.5],['atk',.5]],cape:[['def',1],['res',.02]]};
 const SUBV={atk:1,hp:1,def:1,spd:1.5,crit:.005,critDmg:.02,res:.006,shield:.004}   // fără ATK % / HP % / DEF % (înmulțeau tot echipamentul → stricau ordinea pe capitole)
 , PCT_R=[1,1,1.1,1.2,1.3,1.4,1.5];
-const gearMul=(ch,r)=>incOf(ch-1)*(1+G_RSTEP*Math.min(r,6));
+/* v0.267 (Discord, Sisyphus + Marius: „Ok”): TRANSCENDENT (7★, cel mai rar) ×1,8 în loc de ×1,27 → bate tot din capitolul următor în afară de Ascended
+   (Mythic N+1 = 1,77, Ascended N+1 = 1,84) → bossul de la final merită farmat. Restul gradelor neschimbate; Limited rămâne ca înainte. */
+const G_TR=1.8, gradeMul=r=>r>=6?G_TR:1+G_RSTEP*r;
+const gearMul=(ch,r)=>incOf(ch-1)*gradeMul(Math.min(r,6));
 function rollItem(slot,r,ch){
   const rr=r===LTD?6:Math.min(r,6), sc=r===LTD?LIMITED_CH:ch, pr=PCT_R[rr];
-  const total=GB*gearMul(sc,rr)*(1-G_ROLL+Math.random()*2*G_ROLL), jit=()=>.9+Math.random()*.2;
+  const total=GB*(r===LTD?incOf(sc-1)*(1+G_RSTEP*6):gearMul(sc,rr))*(1-G_ROLL+Math.random()*2*G_ROLL), jit=()=>.9+Math.random()*.2;
   const pool=Object.keys(SUBV).filter(k=>!MAIN2[slot].some(x=>x[0]===k));
   const subK=pickN(pool,SUBN[rr]);
   /* 1) părțile fixe (% și SPD): mici, cresc doar cu gradul (și încet cu capitolul) */
@@ -5930,9 +5934,11 @@ function iconHtml(it,extra=''){ return `<span class="ibox r${it.r} ${extra}" sty
 /* drops */
 const DROP={normal:{p:.10,w:[80,14,4,1.5,.4,.08,.02]},minion:{p:.03,w:[95,4.5,.5,0,0,0,0]},mini:{p:1,w:[15,42,28,10,3.5,1,.5]},boss:{p:1,w:[0,22,40,25,9,3,1]}};   // v0.156: toate gradele pot cădea din capitolul 1 (Marius)
 function wpick(w){ let t=w.reduce((a,b)=>a+b,0)*Math.random(); for(let i=0;i<w.length;i++){ if((t-=w[i])<0) return i } return 0 }
-function dropItems(t,ch,mix){
+/* v0.267 (Discord, Sisyphus + Marius): de la capitolul 5, Guardianul dă item după etapă: X-10 25 %, X-20 50 %, X-30 75 %, X-40 100 % (cap. 1-4 rămân 100 %) */
+function guP(ch,st){ return ch>=5&&st?Math.min(1,Math.max(.25,st/40)):1 }
+function dropItems(t,ch,mix,st){
   /* v0.156: fără artefacte (scoase) */
-  const d=DROP[t.rank||'normal']; let n=Math.random()<d.p?1:0; if(t.rank==='boss'&&Math.random()<.5) n++;
+  const d=DROP[t.rank||'normal']; let n=Math.random()<d.p*(t.rank==='mini'?guP(ch,st):1)?1:0; if(t.rank==='boss'&&Math.random()<.5) n++;
   let w=d.w; if(mix&&t.rank==='boss') w=[0,10,38,33,13,4,2]; else if(mix&&t.rank==='mini') w=[5,33,38,16,5,2,1];
   const x=t.x+elW(t)/2, boss=!DG&&t.rank==='boss';
   for(let i=0;i<n;i++){ let r=wpick(w);
@@ -6755,6 +6761,12 @@ if((P_.rv||1)<2){ const M=[0,0,1,2,3,4,7];
 if((P_.rv||2)<3){ P_.se=P_.se||{}; [...(P_.bag||[]),...Object.values(P_.eq||{})].forEach(it=>{ if(it&&it.e){ P_.se[it.s]=Math.max(P_.se[it.s]||0,it.e); it.e=0 } });
   P_.rv=3; store.set('player',P_) }
 if(!P_.se) P_.se={};
+// v0.267: Transcendent ×1,27 → ×1,8 – piesele Transcendent deja avute primesc aceeași creștere (doar ATK / HP / DEF plate, %-urile rămân)
+if(!P_.tr18){ const FL={atk:1,hp:1,def:1}, W={atk:8,hp:.5,def:6,spd:5,crit:1000,critDmg:300,res:800,atkPct:112,hpPct:110,defPct:24,shield:300};
+  [...(P_.bag||[]),...Object.values(P_.eq||{})].forEach(it=>{ if(!it||it.r!==6) return; const all=[...(it.m||[]),...(it.sub||[])];
+    const tot=all.reduce((a,[k,v])=>a+v*(W[k]||0),0), fix=all.filter(([k])=>!FL[k]).reduce((a,[k,v])=>a+v*(W[k]||0),0), left=tot-fix; if(left<=0) return;
+    const f=(tot*1.8/1.27-fix)/left; all.forEach(x=>{ if(FL[x[0]]) x[1]*=f }) });
+  P_.tr18=1; store.set('player',P_) }
 // v0.250: cele 7 seturi devin UN set (Ascendant); puterea piesei = capitolul ei (it.ch)
 if(!P_.set1){ [...(P_.bag||[]),...Object.values(P_.eq||{})].forEach(it=>{ if(it&&it.set!=null){ it.set=0; it.name=`Ascendant ${String(it.name).split(' ').slice(1).join(' ')}` } }); P_.set1=1; store.set('player',P_) }
 // v48: chapters got longer (10, 20, 30, 40, 50 stages). Keep the same chapter, same stage number.
@@ -7440,7 +7452,7 @@ function openOdds(){ const ch=posOf(Math.max(battle,1)).ch, CHD=chapterOf(ch), c
     const w=CHD.mix&&rank==='boss'?[0,10,38,33,13,4,2]:CHD.mix&&rank==='mini'?[5,33,38,16,5,2,1]:d.w;
     return `<div class="odd-r"><h4>${n}</h4><p>Item drop: <b>${pctTxt(d.p*100)}</b>${extra||''}${rank==='boss'?` · Pity: Legendary+ at most every <b>${PITY_N}</b> bosses (${P_.pity||0}/${PITY_N})`:''} · Gold <b>${fmt(base[1]*cs)}–${fmt(base[1]*cs*1.72)}</b> · XP <b>${fmt(base[0]*cs)}–${fmt(base[0]*cs*1.72)}</b></p>${oddsTable({w:w.map((p,i)=>[i,p]).filter(x=>x[1]>0),kind:'item'})}</div>` };
   openPanel(`<h2>DROP RATES</h2><p class="empty">Chapter ${ch}${CHD.mix?' (Gauntlet: x2 gold, XP and stones)':''}. This chapter has ${chLen(ch)} stages. Gold and XP grow with every stage.</p>
-    ${row('Monster','normal')}${row('Guardian (every 10th stage)','mini')}${row('Chapter Boss (last stage)','boss',' + 50% for a 2nd item')}
+    ${row('Monster','normal')}${row('Guardian (every 10th stage)','mini',ch>=5?' at X-40 (X-10 25% · X-20 50% · X-30 75%)':'')}${row('Chapter Boss (last stage)','boss',' + 50% for a 2nd item')}
     <p class="empty">Promotion Stones: monsters 3% · guardian 1–2 · boss 3–5. Chapter end: XP, Promotion and Enhance Stones, Pet Essence and Drone Gears (given straight away).</p>`,'odds') }
 
 /* ---------- NEWS (empty for now: update notes will go here) ---------- */

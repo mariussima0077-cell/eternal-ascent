@@ -188,7 +188,7 @@
 .knight .awwing{position:absolute;display:none;pointer-events:none;background-repeat:no-repeat;background-size:800% 100%;animation:awFlap 1.05s steps(8,jump-none) infinite}
 .knight .awwing[data-k=fire]{animation-duration:.95s}.knight .awwing[data-k=gold]{animation-duration:1.15s}
 @keyframes awFlap{from{background-position:0 0}to{background-position:100% 0}}
-.knight .awwing{transition:opacity .18s}.knight.dead .awwing{opacity:0}   /* aripile mici (★2, ★3) rămân și la skilluri (Marius, 3 dec: „îmi place, rămâne cu aripile”); ★4 și ★5 la fel (Marius, 4 dec: „cu skilluri și la aripi”) */
+.knight .awwing{transition:opacity .18s}.knight.dead .awwing{opacity:0}.knight.phxing .awwing{opacity:0}.phxwave{position:absolute;z-index:58;pointer-events:none;border-radius:50%;background:radial-gradient(60% 50% at 30% 50%,transparent 55%,rgba(255,240,180,.95) 62%,rgba(255,180,40,.8) 70%,rgba(255,120,0,.0) 80%)}   /* aripile mici (★2, ★3) rămân și la skilluri (Marius, 3 dec: „îmi place, rămâne cu aripile”); ★4 și ★5 la fel (Marius, 4 dec: „cu skilluri și la aripi”) */
 body.lowfx .knight .awwing{animation-duration:2s}
 /* v0.259: AWAKENING */
 .hp-sk>button.awnb{background-color:#140a18!important;background-size:92% auto!important;background-position:50% 30%!important}
@@ -4804,7 +4804,7 @@ function startBattle(ch,st,sp){
   const s=heroStats(); C.hero={...s,hp:s.maxHp,shield:0,shieldMax:Math.round(s.maxHp*skillShield().pct),cd:.5};
   heroEl.classList.remove('dead','hurt','stunned','poisoned','melted','scorched','frozen','silenced','blinded'); C.silence=0; C.blind=0; C.stun=0; C.poison=null; C.melt=0; C.scorch=0; document.getElementById('stun').hidden=true; document.getElementById('tele').classList.remove('on');
   if(C.anim&&C.anim.name==='ko') play('idle');
-  C.shUsed=false; C.skc=0; C.skT=0; C.hx=Math.max(vw()*.26,vw()*.5-cellW()*.42); updateBars();   // v0.199: lupta la mijlocul ecranului (eroul puțin în stânga, monștrii vin spre centru)
+  C.shUsed=false; C.skc=0; C.skT=0; C.phxCd=PHX.cd*.6; C.phxT=0; C.hx=Math.max(vw()*.26,vw()*.5-cellW()*.42); updateBars();   // v0.199: lupta la mijlocul ecranului (eroul puțin în stânga, monștrii vin spre centru)
   C.ultT=0; C.rage=0; bskReset(); heroEl.classList.remove('raging','ulting'); document.getElementById('ultFire').classList.remove('on'); heroBody.style.visibility=''; ultEl.style.display='none'; renderUlt();
   px(heroEl,heroX()-cellW()*HERO_CX);
   // each stage: one more goblin and a little stronger (stage 5 = mini boss, stage 10 = boss)
@@ -5100,6 +5100,8 @@ function combatStep(dt){
   if(C.bers>0){ C.bers-=dt; if(C.bers<=0){ C.bers=0; heroEl.classList.remove('berserk') } }
   if(C.ultT>0){ ultStep(dt); return }
   if(C.bsT>0){ bskStep(dt); return }
+  if(C.phxT>0){ phxStep(dt); return }
+  if(phxReady(stunned,dt)){ castPhoenix(); return }
   if(C.bsPend && C.state==='fight'){ C.bsPend=false; startBerserk(); return }
   if(C.state==='fight' && alive().length){ C.skc=Math.min(100,(C.skc||0)+dt*SKILL.perSec);   // v0.142: skillul vine singur la câteva secunde, ultimate-ul (dragonul) când bara e plină
     if(ultStacks()>=1 && !stunned && alive()[0].x<=slotX(0,alive()[0])+8) castDragon();   // dragonul vine doar când monstrul e în fața eroului
@@ -10591,6 +10593,31 @@ function awWingAt(sheet,i,box){ if(!AWW) return; const A=AW_ANCH[sheet]||AW_ANCH
 const AWN_SK={}; window.AW_F={v2:1,s2:1,s4:1,v3:1};   // formele gata (assets/hero_<f>.webp + _ult): v2 (★3); s2 (★2), s4 (★4), v3 (★5) vin pe rând
 function awnSkinReg(key,sheet,ult){ const B=HERO_SKINS[0]; if(AWN_SK[key]!=null) return AWN_SK[key];
   const S=JSON.parse(JSON.stringify(B)); S.sheet=sheet; S.ult=Object.assign({},B.ult,{sheet:ult}); HERO_SKINS.push(S); return AWN_SK[key]=HERO_SKINS.length-1 }
+/* v0.261: PHOENIX JUDGEMENT – skillul nou de la ★5 (Marius, 4 dec: „skill nou doar la ★5”, cifre aprobate: 300% ATK la toți, +10% HP, la 25 s).
+   24 de cadre desenate de Marius (#AW74-#AW76, aripile de aur în animație) → assets/hero_v3_phx.webp (8x3, grila eroului; tools/aw_phoenix.py).
+   Se joacă pe corpul eroului (aceeași cutie), stratul de aripi se ascunde cât ține (.phxing). Nu se suprapune cu Wrath / Berserk. */
+const PHX={sheet:'assets/hero_v3_phx.webp',cols:8,rows:3,frames:24,hit:12,cd:25,mult:3,heal:.1,
+  ds:[.09,.08,.08,.08,.08,.08,.08,.12, .08,.07,.06,.06,.1,.08,.08,.1, .08,.08,.08,.08,.1,.08,.08,.12]};
+function phxOn(){ return awnS()>=5&&window.AW_F&&window.AW_F.v3&&SKIN&&SKIN.sheet==='assets/hero_v3.webp' }
+function phxReady(stunned,dt){ if(!phxOn()||C.state!=='fight'||!alive().length) return false;
+  C.phxCd=(C.phxCd==null?PHX.cd:C.phxCd)-dt; return C.phxCd<=0&&!stunned&&!(C.silence>0)&&!(C.anim&&C.anim.name==='attack')&&alive()[0].x<=slotX(0,alive()[0])+cellW()*.6 }
+function castPhoenix(){ C.phxCd=PHX.cd; C.phxE=0; C.phxI=-1; C.phxHit=false; C.phxT=PHX.ds.reduce((a,b)=>a+b,0)+.05;
+  C.phxBg=[heroBody.style.backgroundImage,heroBody.style.backgroundSize,heroBody.style.backgroundPosition];
+  heroBody.style.backgroundImage=`url(${PHX.sheet})`; heroBody.style.backgroundSize=`${PHX.cols*100}% ${PHX.rows*100}%`; heroEl.classList.add('phxing');
+  heroBody.style.backgroundPosition=gridPos(0,PHX.cols,PHX.rows); try{ sfxStart() }catch(e){} }
+function phxStep(dt){ C.phxT-=dt; C.phxE+=dt; let t=0,i=PHX.frames-1; for(let k=0;k<PHX.frames;k++){ t+=PHX.ds[k]; if(C.phxE<t){ i=k; break } }
+  if(i!==C.phxI){ C.phxI=i; heroBody.style.backgroundPosition=gridPos(i,PHX.cols,PHX.rows) }
+  if(!C.phxHit&&i>=PHX.hit){ C.phxHit=true; phxVolley() }
+  if(C.phxT<=0||C.state!=='fight') phxEnd() }
+function phxEnd(){ C.phxT=0; heroEl.classList.remove('phxing'); if(C.phxBg){ heroBody.style.backgroundImage=C.phxBg[0]; heroBody.style.backgroundSize=C.phxBg[1]; C.phxBg=null }
+  C.hero.cd=Math.min(C.hero.cd,.2); play('idle') }
+function phxVolley(){ const h=C.hero, list=alive().slice(); C.hstop=Math.max(C.hstop||0,.07); addTrauma(.5);
+  if(!lowFx()){ const w=document.createElement('div'); w.className='phxwave'; const hb=heroEl.offsetTop+heroEl.offsetHeight*.5;
+    w.style.left=(heroX()+cellW()*.3)+'px'; w.style.top=(hb-cellW()*.55)+'px'; w.style.width=(cellW()*.7)+'px'; w.style.height=(cellW()*1.1)+'px'; arena.appendChild(w);
+    w.animate([{transform:'translateX(0) scale(.7)',opacity:.95},{transform:`translateX(${vw()*.75}px) scale(1.15)`,opacity:0}],{duration:560,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>w.remove() }
+  list.forEach((t,k)=>setTimeout(()=>{ if(t.dead||C.state!=='fight') return; const crit=Math.random()<h.crit;
+    hitEnemy(t,Math.round(h.atk*PHX.mult*(crit?h.critDmg:1)*rnd(.95,1.05)),crit,true) },120+k*40));
+  const a=Math.min(h.maxHp-h.hp,Math.round(h.maxHp*PHX.heal)); if(a>0){ h.hp+=a; updateBars(); popup('+'+fmt(a),'heal',heroX()+16,heroEl.offsetTop+10) } }
 const AWN_FORM={2:'s2',3:'v2',4:'s4',5:'v3'};   // ★2 #AW33, ★3 #AW2, ★4 #AW34, ★5 #AW3 – fiecare stea altă formă (Marius)
 function awnSkin(){ const s=awnS(), f=AWN_FORM[Math.min(5,s)], v=f&&window.AW_F&&window.AW_F[f]?f:null;
   if(!v){ if(SKIN_I!==FORM_SKIN[P_.awk||0]) applyUltSkin(); awWingSet(); return }

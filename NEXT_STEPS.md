@@ -498,3 +498,8 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
   - **BONUS la fiecare +5** (`forgeMs`, `forgeMain`, `forgeSub`): +5/+15/+25… = Bonus stats +4 %, +10/+20/+30… = Main stat +5 % (20 bonusuri până la +100). Panoul FORGE arată câte bonusuri ai și următorul; toast „★ BONUS UNLOCKED!”.
 
 - 2 dec, **v0.201.0: eroul PUS ÎNAPOI în COMPANION TRIAL** (Marius, captură: „petul îmi dă scut dar eu nu sunt acolo… mai bine punem caracterul înapoi”). Scos CSS-ul din v0.196 care îl ascundea: eroul stă în arenă, primește loviturile (viața lui = viața echipei), scutul/vindecarea petului cad pe el; tot NU atacă și nu are ULT (se bat doar petul și drona). Bug-uri vizuale reparate în toate dungeon-urile: (1) titlul „Trial Lv.X · Wave Y/5” stătea sus pe placă, cu o casetă goală dedesubt → acum în mijlocul plăcii (`.stagebar.dgmode .st-title` top 50 %); (2) cercul gol din stânga jos era încărcarea GUARDIANS (sistem scos) → `.guchg` ascuns peste tot. Testat pe telefon simulat.
+
+## 4 dec 2026 – Awakening (branch preview-awakening, NU e pe live)
+- ★2 (s2), ★3 (v2), ★4 (s4), ★5 (v3): animațiile făcute de Marius în ChatGPT (#AW35–#AW73), aliniate cu tools/aw_build_form.py; aripi (mică/foc/aur) rămân și la skilluri (Marius).
+- ★5 skill nou PHOENIX JUDGEMENT (#AW74–#AW76, tools/aw_phoenix.py → assets/hero_v3_phx.webp): 300% ATK la toți, +10% HP, la 25 s (cifre aprobate).
+- Urmează: pozele de pe pagina Awakening (ui/awn/hero_s2..s5) din formele noi + aripi; teste complete (adv save, perf_phone, flash_test); demo; live doar la „bagă pe live” (+ fișa Ember).

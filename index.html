@@ -261,7 +261,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.265.0';
+window.EA_VER='0.266.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -287,6 +287,7 @@ window.EA_VER='0.265.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -4785,7 +4786,7 @@ function heroStats(lv=P_.level,cls=P_.cls,gear=true){const k=1+.06*(lv-1), m=Mat
   if(gear){ const da=away('drone'), db=da?0:droneBond(), L=da?{crit:0,cd:0}:droneLens(); st.atk=Math.round(st.atk*(1+db)); st.crit=Math.min(.85,st.crit+L.crit); st.critDmg+=L.cd }   // v51 drone
   st.aspd=1.15*100/st.spd; return st}
 function heroPower(st){return Math.round(st.maxHp*.5+st.atk*8+st.def*6+(st.spd-100)*5+st.crit*1000+(st.critDmg-1)*300+st.res*800)}
-function setFrame(i){heroBody.style.backgroundPosition=gridPos(i,SKIN.cols,SKIN.rows)}
+function setFrame(i){heroBody.style.backgroundPosition=gridPos(i,SKIN.cols,SKIN.rows); const o=heroBody._nx; if(o&&o._v){ o.style.opacity='0'; o._v=0 }}   // v0.266: cadru setat direct (mers / alergare) = fără al doilea erou peste
 function heroKO(){ if(ANIM.ko) play('ko') }   // v0.122 #11: cade KO (ultimul cadru rămâne)
 function heroFlinch(){ if(!C.anim||C.anim.name==='idle') play('hurt') }   // only when not attacking or casting
 function play(name,onHit,onEnd,k){C.anim={name,i:0,t:0,onHit,onEnd,k:k||1};setFrame(ANIM[name].f[0])}
@@ -5087,7 +5088,7 @@ function combatStep(dt){
       if(C.anim.onHit){ const k=A.hits?A.hits.indexOf(C.anim.i):(C.anim.i===A.hit?0:-1); if(k>=0) C.anim.onHit(k) }
       if(C.anim.i>=A.f.length){ if(A.hold){ C.anim.i=A.f.length-1; C.anim.t=0; break } if(A.loop){C.anim.i=0} else { const e=C.anim.onEnd; play('idle'); e&&e(); break } }
       setFrame(A.f[C.anim.i]) } }
-  if(C.anim && !(C.bsT>0)){ const A=ANIM[C.anim.name]; if(A&&A.f.length){ const i=Math.min(C.anim.i,A.f.length-1), n=A.f.length, j=i+1<n?i+1:(A.loop?0:i);   // v0.265 FLUID: eroul se topește între cadre
+  if(C.anim && !(C.bsT>0) && !(C.walkT>0) && !C.run){ const A=ANIM[C.anim.name]; if(A&&A.f.length){ const i=Math.min(C.anim.i,A.f.length-1), n=A.f.length, j=i+1<n?i+1:(A.loop?0:i);   // v0.265 FLUID: eroul se topește între cadre
       fxB(heroBody,gridPos(A.f[i],SKIN.cols,SKIN.rows),gridPos(A.f[j],SKIN.cols,SKIN.rows),A.loop?C.anim.t/Math.max(.001,fdur(A,C.anim)):0) } }
   else if(heroBody._nx&&heroBody._nx._v){ heroBody._nx.style.opacity='0'; heroBody._nx._v=0 }
   if(C.stun>0){ C.stun-=dt; if(C.stun<=0){ C.stun=0; heroEl.classList.remove('stunned'); document.getElementById('stun').hidden=true } }
@@ -5177,7 +5178,7 @@ function combatStep(dt){
           gAnim(g,'idle'); break } } }
     const fr=g.T.anim[g.anim.n].f[g.anim.i]||0;
     { const AM=g.T.anim[g.anim.n], ii=g.anim.i, nn=AM.f.length, jj=ii+1<nn?ii+1:(AM.loop?0:ii), fr2=AM.f[jj]||0, P=q=>g.T.grid?gridPos(q,g.T.grid.cols,g.T.grid.rows):`${g.T.frames>1?q*100/(g.T.frames-1):0}% 0`;   // v0.265 FLUID
-      const kk=g.anim.t/Math.max(.001,monDur(AM,ii,g.anim.n)); const on=AM.loop&&(C._mb||g.rank==='boss'); const pa=P(fr); fxB(g.img,pa,on?P(fr2):pa,on?kk:0) }
+      const kk=g.anim.t/Math.max(.001,monDur(AM,ii,g.anim.n)); const on=AM.loop&&g.anim.n==='idle'&&(C._mb||g.rank==='boss');   /* v0.266: mersul = cadre curate */ const pa=P(fr); fxB(g.img,pa,on?P(fr2):pa,on?kk:0) }
     g.bob+=dt*(moving?(g.T.still?11:0):2.4);
     let by=moving?(g.T.still?-Math.abs(Math.sin(g.bob))*5:-Math.abs(Math.sin(g.bob*2.2))*1.5):Math.sin(g.bob)*1, lx=0, sq=1, sx=1;
     if(g.anim.n==='attack'||g.anim.n==='skill'||g.anim.n==='smash'){ const AA=g.T.anim[g.anim.n], n=g.anim.n, ii=g.anim.i, h=AA.hit!=null?AA.hit:Math.floor(AA.f.length/2), T=Math.max(0,h-2), f=Math.min(1,g.anim.t/monDur(AA,ii,n)), hv=n!=='attack'?1.4:1;
@@ -7242,7 +7243,7 @@ function petStep(dt){ if(!petOn()||away('pet')||!C.hero||!C.pt) return; const P=
     if(P.a==='skill'&&P.i===A.sk) petBarrier();
     if(P.i>=A[P.a].length){ if(P.a==='idle'||P.a==='walk') P.i=0; else { P.a='idle'; P.i=0 } } }
   { const L=A[P.a], i=Math.min(P.i,L.length-1), j=i+1<L.length?i+1:((P.a==='idle'||P.a==='walk')?0:i), nf=petNF(F), kk=P.t/Math.max(.001,petDur(F,P.a));   // v0.265 FLUID
-    fxB(petImg,shPos(L[i],nf,F.cols),shPos(L[j],nf,F.cols),(P.a==='idle'||P.a==='walk')?kk:0) }
+    fxB(petImg,shPos(L[i],nf,F.cols),shPos(L[j],nf,F.cols),P.a==='idle'?kk:0) }   // v0.266: mersul petului = cadre curate
   const busy=P.a==='attack'||P.a==='skill';
   if(C.state==='fight'){ P.cd-=dt; P.sk-=dt; const front=alive()[0];
     if(!busy){

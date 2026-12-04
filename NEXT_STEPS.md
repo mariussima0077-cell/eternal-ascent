@@ -1,3 +1,7 @@
+## ✅ 4 dec 2026 – v0.266.0 LIVE: fix „se văd două caractere când umblă” (Marius)
+- Cauza: la mers eroul pune cadrul de mers direct (`setFrame`), dar stratul de amestec (`.fxnx`) rămânea vizibil cu cadrul de idle → 2 eroi suprapuși. Acum `setFrame` stinge stratul, eroul nu se amestecă cât merge / aleargă, iar petul și monștrii se amestecă doar în idle (mersul = cadre curate).
+- Verificat cadru cu cadru (`/tmp/rec_walk.py`, mers între valuri, salvarea avansată): un singur erou; ff_test cont nou + avansat + Boss Rush: 0 erori.
+
 ## ✅ 3 dec 2026 – v0.265.0 LIVE pe `main` (Marius: „Ok live”) + fișa Ember actualizată. Fost preview `preview-smooth-dragon`: DRAGONUL FLUID (Marius: „de ce video poți face foarte fluid dar jocurile nu?” → „vreau din eternal”)
 - Ideea: aceleași poze ale lui Marius, dar **amestec între cadre** (al doilea strat `.fxnx` cu cadrul următor, opacitate = cât din cadru a trecut – `fxBlendInit` / `fxBlend`) + **mișcare calculată** pe `requestAnimationFrame`, ca în video-uri.
 - Dragonul (`dragonFly`): intră în picaj pe o curbă cu frână (`eOutBack`) și înclinare, inspiră (pieptul se umflă 7 %, capul înapoi), recul cât suflă, pleacă în arc cu nasul în sus; cadrele de zbor / gură amestecate.

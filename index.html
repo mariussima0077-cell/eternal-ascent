@@ -10588,7 +10588,7 @@ function awWingSet(){ const k=awWingKind(); AWW_K=k; if(!k){ awWingEl.style.disp
 function awWingAt(sheet,i,box){ if(!AWW) return; const A=AW_ANCH[sheet]||AW_ANCH[/_ult/.test(sheet)?'assets/hero_f1_ult.webp':'assets/hero_f1.webp']; /* formele noi sunt aliniate pe cadrele eroului de acum → aceleași puncte */ const a=A[i]||A[0], b=box||SKIN.box;
   const ax=b.x+a[0]*b.w+AWW.ox, ay=b.y+a[1]*b.h+AWW.oy;     // umerii, în fracții din erou
   awWingEl.style.left=((ax-AWW.rx*AWW.ww)*100).toFixed(2)+'%'; awWingEl.style.top=((ay-AWW.ry*AWW.h)*100).toFixed(2)+'%' }
-const AWN_SK={}; window.AW_F={v2:1,s2:1};   // formele gata (assets/hero_<f>.webp + _ult): v2 (★3); s2 (★2), s4 (★4), v3 (★5) vin pe rând
+const AWN_SK={}; window.AW_F={v2:1,s2:1,s4:1};   // formele gata (assets/hero_<f>.webp + _ult): v2 (★3); s2 (★2), s4 (★4), v3 (★5) vin pe rând
 function awnSkinReg(key,sheet,ult){ const B=HERO_SKINS[0]; if(AWN_SK[key]!=null) return AWN_SK[key];
   const S=JSON.parse(JSON.stringify(B)); S.sheet=sheet; S.ult=Object.assign({},B.ult,{sheet:ult}); HERO_SKINS.push(S); return AWN_SK[key]=HERO_SKINS.length-1 }
 const AWN_FORM={2:'s2',3:'v2',4:'s4',5:'v3'};   // ★2 #AW33, ★3 #AW2, ★4 #AW34, ★5 #AW3 – fiecare stea altă formă (Marius)

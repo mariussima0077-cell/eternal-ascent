@@ -188,7 +188,7 @@
 .knight .awwing{position:absolute;display:none;pointer-events:none;background-repeat:no-repeat;background-size:800% 100%;animation:awFlap 1.05s steps(8,jump-none) infinite}
 .knight .awwing[data-k=fire]{animation-duration:.95s}.knight .awwing[data-k=gold]{animation-duration:1.15s}
 @keyframes awFlap{from{background-position:0 0}to{background-position:100% 0}}
-.knight .awwing{transition:opacity .18s}.knight.dead .awwing{opacity:0}.knight.phxing .awwing{opacity:0}.phxwave{position:absolute;z-index:58;pointer-events:none;border-radius:50%;background:radial-gradient(62% 52% at 28% 50%,transparent 50%,rgba(255,250,210,1) 58%,rgba(255,200,60,.95) 64%,rgba(255,110,0,.75) 72%,rgba(255,60,0,0) 82%)}   /* aripile mici (★2, ★3) rămân și la skilluri (Marius, 3 dec: „îmi place, rămâne cu aripile”); ★4 și ★5 la fel (Marius, 4 dec: „cu skilluri și la aripi”) */
+.knight .awwing{transition:opacity .18s}.knight.dead .awwing{opacity:0}.knight.phxing .awwing{opacity:0}.phxwave{position:absolute;z-index:58;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 120'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%23ff5a00' stop-opacity='0'/><stop offset='.45' stop-color='%23ff8a10'/><stop offset='.8' stop-color='%23ffd860'/><stop offset='1' stop-color='%23fffbe8'/></linearGradient></defs><path d='M6 4C44 22 58 60 44 116C50 70 36 36 6 4z' fill='url(%23g)'/><path d='M20 16C46 36 54 66 46 104C48 70 40 44 20 16z' fill='%23fffbe8' opacity='.85'/></svg>") center/contain no-repeat}   /* aripile mici (★2, ★3) rămân și la skilluri (Marius, 3 dec: „îmi place, rămâne cu aripile”); ★4 și ★5 la fel (Marius, 4 dec: „cu skilluri și la aripi”) */
 body.lowfx .knight .awwing{animation-duration:2s}
 /* v0.259: AWAKENING */
 .hp-sk>button.awnb{background-color:#140a18!important;background-size:92% auto!important;background-position:50% 30%!important}
@@ -10596,26 +10596,31 @@ function awnSkinReg(key,sheet,ult){ const B=HERO_SKINS[0]; if(AWN_SK[key]!=null)
 /* v0.261: PHOENIX JUDGEMENT – skillul nou de la ★5 (Marius, 4 dec: „skill nou doar la ★5”, cifre aprobate: 300% ATK la toți, +10% HP, la 25 s).
    24 de cadre desenate de Marius (#AW74-#AW76, aripile de aur în animație) → assets/hero_v3_phx.webp (8x3, grila eroului; tools/aw_phoenix.py).
    Se joacă pe corpul eroului (aceeași cutie), stratul de aripi se ascunde cât ține (.phxing). Nu se suprapune cu Wrath / Berserk. */
-const PHX={sheet:'assets/hero_v3_phx.webp',cols:8,rows:3,frames:24,hit:12,cd:25,mult:3,heal:.1,lift:.3,waves:[10,12,14],
+const PHX={sheet:'assets/hero_v3_phx.webp',cols:8,rows:3,frames:24,hit:12,cd:25,mult:3,heal:.1,lift:.62,slashes:4,
   up:[0,0,0,0,0,.15,.45,.75,.92,1,1,1,1,1,1,1,1,1,.85,.6,.3,.08,0,0],   /* v0.262 (Marius: „să urce mai sus și să arunce cu unde de foc”): cât de sus zboară eroul pe fiecare cadru (× înălțimea eroului) */
   ds:[.09,.08,.08,.08,.08,.08,.08,.12, .08,.07,.06,.06,.1,.08,.08,.1, .08,.08,.08,.08,.1,.08,.08,.12]};
 function phxOn(){ return awnS()>=5&&window.AW_F&&window.AW_F.v3&&SKIN&&SKIN.sheet==='assets/hero_v3.webp' }
 function phxReady(stunned,dt){ if(!phxOn()||C.state!=='fight'||!alive().length) return false;
   C.phxCd=(C.phxCd==null?PHX.cd:C.phxCd)-dt; return C.phxCd<=0&&!stunned&&!(C.silence>0)&&!(C.anim&&C.anim.name==='attack')&&alive()[0].x<=slotX(0,alive()[0])+cellW()*.6 }
-function castPhoenix(){ C.phxCd=PHX.cd; C.phxE=0; C.phxI=-1; C.phxHit=false; C.phxW=0; C.phxY=0; C.phxH=heroEl.offsetHeight*PHX.lift; C.phxT=PHX.ds.reduce((a,b)=>a+b,0)+.05;
+function castPhoenix(){ C.phxCd=PHX.cd; C.phxE=0; C.phxI=-1; C.phxW=0; C.phxY=0; C.phxH=heroEl.offsetHeight*PHX.lift; C.phxQ=phxSeq(); C.phxT=C.phxQ.reduce((a,b)=>a+b.d,0)+.05; C.phxBars=heroEl.querySelector('.hbars');
   C.phxBg=[heroBody.style.backgroundImage,heroBody.style.backgroundSize,heroBody.style.backgroundPosition];
   heroBody.style.backgroundImage=`url(${PHX.sheet})`; heroBody.style.backgroundSize=`${PHX.cols*100}% ${PHX.rows*100}%`; heroEl.classList.add('phxing');
   heroBody.style.backgroundPosition=gridPos(0,PHX.cols,PHX.rows); try{ sfxStart() }catch(e){} }
-function phxStep(dt){ C.phxT-=dt; C.phxE+=dt; let t=0,i=PHX.frames-1; for(let k=0;k<PHX.frames;k++){ t+=PHX.ds[k]; if(C.phxE<t){ i=k; break } }
-  if(i!==C.phxI){ C.phxI=i; heroBody.style.backgroundPosition=gridPos(i,PHX.cols,PHX.rows) }
-  { const k=Math.min(PHX.frames-1,i), f=(C.phxE-PHX.ds.slice(0,k).reduce((a,b)=>a+b,0))/PHX.ds[k], u=PHX.up[k]+(PHX.up[Math.min(PHX.frames-1,k+1)]-PHX.up[k])*Math.max(0,Math.min(1,f));
-    C.phxY=u*C.phxH; heroBody.style.translate=`0 ${-C.phxY.toFixed(1)}px` }   // zborul: doar corpul urcă (umbra rămâne jos)
-  while(C.phxW<PHX.waves.length&&i>=PHX.waves[C.phxW]){ phxWave(C.phxW++) }
-  if(!C.phxHit&&i>=PHX.hit){ C.phxHit=true; phxHeal() }
+/* v0.263 (Marius: „mai sus, să stea câteva secunde și direct lame de foc cu sabia”): secvența = urcare (0-8), apoi sus, în aer,
+   tăieturile 9-14 de PHX.slashes ori (fiecare aruncă o lamă de foc), apoi coborâre (15-23). up = cât de sus e corpul (× PHX.lift × înălțimea eroului). */
+function phxSeq(){ const q=[], add=(f,d,u,b)=>q.push({f,d,u,b});
+  [0,1,2,3,4].forEach(f=>add(f,PHX.ds[f],0)); [[5,.25],[6,.55],[7,.85],[8,1]].forEach(([f,u])=>add(f,PHX.ds[f]+.04,u));
+  for(let n=0;n<PHX.slashes;n++) [9,10,11,12,13,14].forEach(f=>add(f,f===11?.07:.06,1,f===11));
+  [[15,1],[16,1],[17,.95],[18,.8],[19,.6],[20,.38],[21,.15],[22,0],[23,0]].forEach(([f,u])=>add(f,PHX.ds[f]+(f<22?.03:0),u));
+  return q }
+function phxStep(dt){ C.phxT-=dt; C.phxE+=dt; const Q=C.phxQ; let t=0,k=Q.length-1; for(let n=0;n<Q.length;n++){ t+=Q[n].d; if(C.phxE<t){ k=n; break } }
+  const q=Q[k]; if(k!==C.phxI){ C.phxI=k; heroBody.style.backgroundPosition=gridPos(q.f,PHX.cols,PHX.rows); if(q.b){ phxWave(C.phxW++); if(C.phxW===2) phxHeal() } }
+  const f=Math.max(0,Math.min(1,(C.phxE-(t-q.d))/q.d)), nx=Q[Math.min(Q.length-1,k+1)], u=q.u+(nx.u-q.u)*f; C.phxY=u*C.phxH;
+  const tr=`0 ${-C.phxY.toFixed(1)}px`; heroBody.style.translate=tr; if(C.phxBars) C.phxBars.style.translate=tr;   // corpul și barele lui urcă împreună (umbra rămâne jos)
   if(C.phxT<=0||C.state!=='fight') phxEnd() }
-function phxEnd(){ C.phxT=0; heroEl.classList.remove('phxing'); heroBody.style.translate=''; if(C.phxBg){ heroBody.style.backgroundImage=C.phxBg[0]; heroBody.style.backgroundSize=C.phxBg[1]; C.phxBg=null }
+function phxEnd(){ C.phxT=0; heroEl.classList.remove('phxing'); heroBody.style.translate=''; if(C.phxBars) C.phxBars.style.translate=''; if(C.phxBg){ heroBody.style.backgroundImage=C.phxBg[0]; heroBody.style.backgroundSize=C.phxBg[1]; C.phxBg=null }
   C.hero.cd=Math.min(C.hero.cd,.2); play('idle') }
-function phxWave(n){ const h=C.hero, list=alive().slice(), N=PHX.waves.length; addTrauma(.35); C.hstop=Math.max(C.hstop||0,.05);
+function phxWave(n){ const h=C.hero, list=alive().slice(), N=PHX.slashes; addTrauma(.35); C.hstop=Math.max(C.hstop||0,.05);
   const y0=heroEl.offsetTop+heroEl.offsetHeight*.42-C.phxY, gy=heroEl.offsetTop+heroEl.offsetHeight*.55;   // pleacă de la sabie (sus, unde zboară eroul) și coboară spre monștri
   if(!lowFx()){ const w=document.createElement('div'); w.className='phxwave'; const sz=cellW()*(.95+n*.12);
     w.style.left=(heroX()+cellW()*.25)+'px'; w.style.top=(y0-sz*.6)+'px'; w.style.width=(sz*.6)+'px'; w.style.height=(sz*1.2)+'px'; arena.appendChild(w);

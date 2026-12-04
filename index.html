@@ -3523,6 +3523,7 @@ button.ex-slot{cursor:pointer}
 .slot3 .s3fg .fgB{font-size:clamp(10px,3vw,13px)}
 .ibox .fgB.sm{position:absolute;right:1px;top:1px;z-index:3;font-size:10px;padding:.05em .3em}
 .is-forge .fgB.big{font-size:13px;margin-left:.2em}
+.fgRes{margin:6px 0 2px;padding:5px 8px;border-radius:8px;background:linear-gradient(90deg,rgba(120,80,255,.22),rgba(255,180,60,.12));border:1px solid rgba(200,170,255,.35);display:flex;flex-direction:column;gap:1px;font-size:11px;color:#cfc4ee}.fgRes b{font-size:12px;color:#fff;letter-spacing:.04em}.fgRes em{color:#ffd36a;font-style:normal}.fgRes .nx{color:#a99cc8}.fgRes .nx b{font-size:11px;color:#ffd36a}
 .fgMs{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11px;color:#a99cc8}.fgMs span{opacity:.6}.fgMs span.on{opacity:1;color:#e8e2ff}.fgMs span.nx{opacity:1;color:#ffd36a;flex-basis:100%}.fgMs small{color:#8d80ad}
 .is-forge{position:relative}
 .fgFx{position:absolute;width:0;height:0;pointer-events:none;z-index:6}
@@ -5913,6 +5914,14 @@ function forgeUp(s){ const c=forgeCost(s); if(slotF(s)>=forgeCap()||P_.gold<c.go
 function forgeMs(e){ return {m:Math.floor(e/10), s:Math.floor((e+5)/10)} }
 function forgeMain(s){ const e=slotF(s); return 1+.03*e+.05*forgeMs(e).m }
 function forgeSub(s){ const e=slotF(s); return 1+.015*e+.04*forgeMs(e).s }
+/* v0.268 (Discord, Sisyphus: „resonance when every slot hits 10, 20, 30…” + Marius „Ok”): FORGE RESONANCE – slotul cel mai slab decide treapta.
+   Toate 8 sloturile la +10 = treapta 1 … +100 = treapta 10. Fiecare treaptă +2 % ATK / HP; la +50 încă +5 %, la +100 încă +10 % (max +35 %). */
+const FRES_STEP=.02, FRES_MS=[[5,.05],[10,.10]];
+function fgResLv(){ return Math.min(...SLOTS.map(slotF)) }
+function fgResT(L){ return Math.floor((L==null?fgResLv():L)/10) }
+function fgResPct(t){ t=t==null?fgResT():t; return t*FRES_STEP+FRES_MS.reduce((a,[n,v])=>a+(t>=n?v:0),0) }
+function fgResHtml(){ const L=fgResLv(), t=fgResT(L), nx=t<10?(t+1)*10:0, ok=SLOTS.filter(s=>slotF(s)>=nx).length;
+  return `<div class="fgRes"><b>FORGE RESONANCE <em>${t?'+'+t*10:'—'}</em></b><span>All 8 slots at +${t*10||10}${t?`: <em>+${Math.round(fgResPct(t)*100)}% ATK / HP</em>`:' unlocks +2% ATK / HP'}</span>${nx?`<span class="nx">Next at <b>+${nx}</b>: ${ok}/8 slots · +${Math.round(fgResPct(t+1)*100)}% ATK / HP${t+1===5||t+1===10?' (BIG BONUS)':''}</span>`:'<span class="nx">MAX</span>'}</div>` }
 function forgeMsTxt(l){ return l%10===0?'Main stat +5%':'Bonus stats +4%' }
 /* culoarea + de pe slot: o culoare nouă la fiecare +10, la +100 auriu care curge (ca în Torque Empire) */
 const FORGE_COL=['#bdbdbd','#69f0ae','#40c4ff','#448aff','#b388ff','#ea5cff','#ff4081','#ff9100','#ff3d00','#ff1744','#ffd54a'];
@@ -5924,6 +5933,7 @@ let _gt=null;
 function gearTotals(){ if(_gt) return _gt; const o={};
   if(typeof P_!=='undefined' && P_.eq) Object.values(P_.eq).forEach(it=>{ if(!it) return; const s=itemStats(it); for(const k in s) o[k]=(o[k]||0)+s[k] });
   if(typeof GSET!=='undefined'){ const sb=setStats(); for(const k in sb) o[k]=(o[k]||0)+sb[k] }   // v0.244: GEAR SETS (2 / 4 piese)
+  if(typeof P_!=='undefined'){ const rp=fgResPct(); if(rp){ o.atkPct=(o.atkPct||0)+rp; o.hpPct=(o.hpPct||0)+rp } }   // v0.268: FORGE RESONANCE
   return _gt=o }
 function gearChanged(){ _gt=null; try{ setCheck() }catch(e){} saveP(); renderPowerChip(); if(!cscreen.hidden) renderChar() }
 function powerWith(eq){ const keep=P_.eq; P_.eq=eq; _gt=null; const p=heroPower(heroStats()); P_.eq=keep; _gt=null; return p }
@@ -7345,6 +7355,7 @@ function renderItemSheet(it){
     ex+=`<div class="is-forge"><div><b>${SLOT_NAME[it.s].toUpperCase()} SLOT FORGE ${forgeBadge(f,'big')||'<em>+0</em>'}<small> / ${cap}</small></b>
       ${f<cap?`<span>${STAT[k][0]} ${fmtStat(k,b[k])} → <em>${fmtStat(k,n[k])}</em></span><span><i class="${P_.gold>=c.gold?'':'short'}">${fmt(c.gold)} gold</i> · <i class="${(P_.fd|0)>=c.fd?'':'short'}"><i class="cg-dust"></i>${fmt(c.fd)} / ${fmt(P_.fd|0)} Forge Dust</i></span>`:`<span>${f>=FORGE_MAX?'MAX':`Max +${cap} for now: reach the next chapter for more`}</span>`}
       ${(()=>{ const ms=forgeMs(f), nx=f<FORGE_MAX?(Math.floor(f/5)+1)*5:0; return `<div class="fgMs"><span class="${ms.m?'on':''}">Main stat <em>+${ms.m*5}%</em> <small>${ms.m}/10</small></span><span class="${ms.s?'on':''}">Bonus stats <em>+${ms.s*4}%</em> <small>${ms.s}/10</small></span>${nx?`<span class="nx">Next BONUS at <b>+${nx}</b>: ${forgeMsTxt(nx)}</span>`:''}</div>` })()}
+      ${fgResHtml()}
       <small>Every +5 = a BONUS. Stays on the slot when you change the item. Forge Dust: <em>SALVAGE OLD</em> in the bag.</small></div>
       ${f<cap?`<button class="cg-b gold" id="isForge"><i class="cg-bi" style="background-image:url(assets/ui/cg/cgi_forge.webp)"></i>FORGE</button>`:''}</div>` }
   if(it.set!=null&&GSET[it.set]) ex=`<div class="is-set">${setHtml(it.set,setCounts()[it.set],true)}</div>`+ex;   // v0.244: setul itemului
@@ -7360,7 +7371,7 @@ function renderItemSheet(it){
     if(!isArm){ isArm=true; const b=q('isR'); b.classList.add('arm'); b.innerHTML='TAP AGAIN<small>to salvage</small>'; return }
     xHide(itemscreen); salvage([it]); refreshScreens() };
   isExtra.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{ sfxClick(); openItemSheet(P_.bag.find(x=>x.id===+b.dataset.sw)) });
-  { const fb=document.getElementById('isForge'); if(fb) fb.onclick=()=>{ const c=forgeCost(it.s); if(P_.gold<c.gold||(P_.fd|0)<c.fd){ toast('Not enough gold or Forge Dust (SALVAGE OLD in the bag)'); return } if(forgeUp(it.s)){ sfxShield(); const nf=slotF(it.s); _fgPop=it.s; toast(nf%5===0?`★ BONUS UNLOCKED! ${SLOT_NAME[it.s]} +${nf}: ${forgeMsTxt(nf)}`:`${SLOT_NAME[it.s]} slot +${nf}`); renderItemSheet(it); forgeFx(nf); if(!cscreen.hidden) renderChar() } } }
+  { const fb=document.getElementById('isForge'); if(fb) fb.onclick=()=>{ const c=forgeCost(it.s); if(P_.gold<c.gold||(P_.fd|0)<c.fd){ toast('Not enough gold or Forge Dust (SALVAGE OLD in the bag)'); return } const rt0=fgResT(); if(forgeUp(it.s)){ sfxShield(); const nf=slotF(it.s); _fgPop=it.s; const rt1=fgResT(); if(rt1>rt0) setTimeout(()=>toast(`✦ FORGE RESONANCE +${rt1*10}! All slots +${rt1*10}: +${Math.round(fgResPct(rt1)*100)}% ATK / HP`),900); toast(nf%5===0?`★ BONUS UNLOCKED! ${SLOT_NAME[it.s]} +${nf}: ${forgeMsTxt(nf)}`:`${SLOT_NAME[it.s]} slot +${nf}`); renderItemSheet(it); forgeFx(nf); if(!cscreen.hidden) renderChar() } } }
 }
 
 /* v0.200: efectul FORGE – badge-ul +N sare, scântei în culoarea treptei, la +5 / +10 … „BONUS!” */

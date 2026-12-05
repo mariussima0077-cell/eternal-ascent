@@ -10,7 +10,8 @@ ia N cadre pe secundă și scrie în rig/captures/<anim>/:
 Folosire (din rădăcina repo-ului):
   python tools/rig_capture.py attack --fps 30
   python tools/rig_capture.py idle walk attack --fps 30
-Opțiuni: --dur S (altă lungime), --wings off|small|fire|gold, --ground (linia de sol și pe planșa de cadre),
+Skill-urile lungi: <anim>_overview.png (rezumat) + <anim>_frames_pNN.png / <anim>_bones_pNN.png (câte --per-page cadre).
+Opțiuni: --per-page N, --dur S (altă lungime), --wings off|small|fire|gold, --ground (linia de sol și pe planșa de cadre),
          --cols N, --thumb PX, --min-sec S, --keep-frames (păstrează PNG-urile cadrelor), --out DIR.
 Lungimea implicită: idle 1,6 s și walk 0,72 s (un ciclu), mișcările până se termină în motor.
 Cere: Python Playwright (aceeași versiune ca browserul), Pillow, ffmpeg (pentru MP4).
@@ -134,10 +135,33 @@ def capture(pw, anim, a):
     small = lambda im, w=tw: crop(im).resize((w, round(w * VH * keep / VW)), Image.LANCZOS)
     name = anim.upper()
     info = f'{n} cadre · {a.fps} fps · {dur:.2f} s · {label} · rig/stage.html?anim={anim}&t=…' + (f' · aripi {wings}' if wings else '')
-    sz1 = sheet([([small(plain[i])], i + 1, t) for i, t in enumerate(times)], f'{name} – cadre', info, a.cols, os.path.join(out, f'{anim}_frames.png'))
-    sz2 = sheet([([small(plain[i], tw2), small(bones[i], tw2)], i + 1, t) for i, t in enumerate(times)], f'{name} – piese | oase',
-                info + ' · cyan = față, roz = spate, galben = coloană / cap, alb = sabie, verde = sol',
-                max(1, a.cols // 2), os.path.join(out, f'{anim}_bones.png'))
+    legend = ' · cyan = față, roz = spate, galben = coloană / cap, alb = sabie, verde = sol'
+    for f in os.listdir(out):                    # old pages of this anim
+        if f.startswith(f'{anim}_') and f.endswith('.png'):
+            os.remove(os.path.join(out, f))
+    cells_p = [([small(plain[i])], i + 1, t) for i, t in enumerate(times)]
+    cells_b = [([small(plain[i], tw2), small(bones[i], tw2)], i + 1, t) for i, t in enumerate(times)]
+    per, perb = max(1, a.per_page), max(1, a.per_page // 2)
+    sizes = []
+    if n <= per:                                 # short move: one sheet, like before
+        sizes.append(sheet(cells_p, f'{name} – cadre', info, a.cols, os.path.join(out, f'{anim}_frames.png')))
+    else:                                        # long skill: overview + readable pages
+        step = math.ceil(n / per)
+        ov = [cells_p[i] for i in range(0, n, step)]
+        sizes.append(sheet(ov, f'{name} – rezumat (1 din {step})', info, a.cols, os.path.join(out, f'{anim}_overview.png')))
+        pages = math.ceil(n / per)
+        for k in range(pages):
+            ch = cells_p[k * per:(k + 1) * per]
+            sizes.append(sheet(ch, f'{name} – cadre {ch[0][1]}–{ch[-1][1]} (pagina {k + 1}/{pages})', info, a.cols,
+                               os.path.join(out, f'{anim}_frames_p{k + 1:02d}.png')))
+    if n <= perb:
+        sizes.append(sheet(cells_b, f'{name} – piese | oase', info + legend, max(1, a.cols // 2), os.path.join(out, f'{anim}_bones.png')))
+    else:
+        pages = math.ceil(n / perb)
+        for k in range(pages):
+            ch = cells_b[k * perb:(k + 1) * perb]
+            sizes.append(sheet(ch, f'{name} – piese | oase {ch[0][1]}–{ch[-1][1]} (pagina {k + 1}/{pages})', info + legend,
+                               max(1, a.cols // 2), os.path.join(out, f'{anim}_bones_p{k + 1:02d}.png')))
 
     # GIF (360 px, adaptive palette per frame)
     gw = VW
@@ -170,7 +194,7 @@ def capture(pw, anim, a):
         p = os.path.join(out, f)
         if os.path.isfile(p):
             print(f'    {os.path.relpath(p, ROOT)}  {os.path.getsize(p) / 1024:.0f} KB')
-    print(f'    planșe: {sz1[0]}x{sz1[1]} și {sz2[0]}x{sz2[1]} px; MP4 ×{reps}')
+    print(f'    {len(sizes)} planșe (max {max(w for w, h in sizes)}x{max(h for w, h in sizes)} px); MP4 ×{reps}')
 
 
 def main():
@@ -180,8 +204,9 @@ def main():
     ap.add_argument('--dur', type=float, default=None, help='lungimea în secunde (implicit: din motor)')
     ap.add_argument('--wings', choices=['off', 'small', 'fire', 'gold'], default=None)
     ap.add_argument('--ground', action='store_true', help='linia de sol și pe planșa de cadre')
-    ap.add_argument('--cols', type=int, default=8, help='cadre pe rând (planșa de oase: jumătate)')
-    ap.add_argument('--thumb', type=int, default=200, help='lățimea unui cadru pe planșă (px)')
+    ap.add_argument('--cols', type=int, default=6, help='cadre pe rând (planșa de oase: jumătate)')
+    ap.add_argument('--thumb', type=int, default=280, help='lățimea unui cadru pe planșă (px)')
+    ap.add_argument('--per-page', type=int, default=24, help='cadre pe o pagină de planșă (skill-urile lungi se împart în pagini + rezumat)')
     ap.add_argument('--min-sec', type=float, default=3, help='MP4: repetă animația până la minim atâtea secunde')
     ap.add_argument('--keep-frames', action='store_true')
     ap.add_argument('--out', default=os.path.join(ROOT, 'rig', 'captures'))

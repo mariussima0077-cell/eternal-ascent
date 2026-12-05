@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><script>/* v0.165: pe ecran lat (PC) jocul se deschide în rama frame.html */try{if(window.top===window.self&&!/[?&]framed/.test(location.search)&&!/frame\.html$/.test(location.pathname)&&innerWidth>innerHeight*.8&&innerWidth>700)location.replace("frame.html")}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>html,body{margin:0;padding:0;background:#0b0708}/* v0.85 (1 dec, Marius: „șterge din joc VIP, PASS, ARENA, GUILD”): butoanele scoase. Codul rămâne oprit (salvările nu se pierd). */
 #sdPass,#sdVip,#tabArena,#tabGuild,#shVip,#evPs{display:none!important}
 /* v0.88 (1 dec, Marius: „șterge LOGIN, QUESTS, SHOP, FAST AFK, GUARDIANS și sistemele lor”) */
-#sdLogin,#sdQuest,#sdShop,#sdFast,#sdGuard,#tbPlusGems,#tbPlusGold,#evLg{display:none!important}
+#sdLogin,#sdQuest,#sdShop,#sdGuard,#tbPlusGems,#tbPlusGold,#evLg{display:none!important}
 /* v0.89 (1 dec, Marius: „scoți EVENTS, NEWS și EMAIL”) */
 #sideAnn,#sideEvent,#sideMail,#btnAnn,#ldAnn{display:none!important}
 
@@ -307,7 +307,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.275.0';
+window.EA_VER='0.276.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -333,6 +333,9 @@ window.EA_VER='0.275.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
+
+
 
 
 
@@ -3176,7 +3179,7 @@ button.ex-slot{cursor:pointer}
 /* bara de sus */
 .topbar{background:linear-gradient(180deg,rgba(28,20,44,.95),rgba(10,8,20,.95))!important;border-radius:3cqw;box-shadow:0 0 0 .4cqw var(--cgold),0 4px 10px rgba(0,0,0,.6)}
 #tbAvatar{background:url(assets/ui/av_hero.webp) center/cover no-repeat!important;border-radius:50%!important;box-shadow:0 0 0 .5cqw var(--cgold);height:84%!important;width:auto!important;aspect-ratio:1}
-#tbGems,#tbPlusGems,#tbPlusGold,.tb-shine{display:none!important}
+#tbPlusGems,#tbPlusGold,.tb-shine{display:none!important}
 #tbGold{left:auto!important;right:6%!important;padding-left:7cqw;font-size:4.4cqw!important;color:#ffe066!important;-webkit-text-fill-color:#ffe066!important;background:url(assets/ui/hero/hi_gold.webp) left center/6cqw no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;text-shadow:0 .3cqw .3cqw #000}
 /* bara de stage */
 .stagebar .sart{background:linear-gradient(180deg,rgba(28,20,44,.92),rgba(10,8,20,.92))!important;border-radius:99px;box-shadow:0 0 0 2px var(--cgold);inset:18% 8%!important}
@@ -3229,6 +3232,9 @@ button.ex-slot{cursor:pointer}
 /* v0.247 (Marius: „cifrele ies din chenar… la gold”): cifra mai mică, loc liber la capătul din dreapta, „bump” mai mic și din centru – nu mai atinge rama */
 #tbGold{left:66.05%!important;width:28.75%!important;font-size:4.3cqw!important;padding-right:1.8cqw!important;letter-spacing:-.02em;white-space:nowrap;overflow:visible}
 #tbGold.bump{animation:goldBump .5s ease!important}
+/* v0.276 DIAMANTE: contorul de 💎 pe rândul 2 al barei (între putere și placa de gold) */
+#tbGems{display:block!important;left:48.5%!important;right:auto!important;top:63%!important;width:16%!important;text-align:left!important;font:900 3.2cqw/1 var(--display)!important;color:#bfe9ff!important;-webkit-text-fill-color:#bfe9ff!important;padding-left:4.2cqw;box-sizing:border-box;background:url(assets/ui/ic_gem.webp) left center/3.6cqw no-repeat!important;text-shadow:0 1px 2px #000;white-space:nowrap;pointer-events:auto;cursor:pointer}
+#tbGems.bump{animation:goldBump .5s ease!important}
 @keyframes goldBump{40%{transform:translateY(-50%) scale(1.07)}}
 .tb-name{left:17.5%!important;top:34%!important;width:34%!important;text-align:left!important;font-size:3.9cqw!important}
 .tb-lv{left:17.5%!important;top:63%!important;width:12%!important;text-align:left!important;font-size:2.9cqw!important}
@@ -5049,6 +5055,7 @@ function giveChest(ch){ const r=resGift(2*BOX_K,ch); addRes(r);
   /* v0.159: cufărul de capitol – 1 item Epic+ din capitolul URMĂTOR + vinde singur itemele vechi mai slabe */
   const it=rollItem(pick(SLOTS),[2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,5][Math.floor(Math.random()*20)]+(Math.random()<.01?1:0),Math.min(ch+1,CH_MAX));
   const sold=sellWeak(true); P_.bag.push(it); const up=deltaFor(it)>0; if(up&&P_.aeq!==false) equip(it.id);
+  gemAdd(GEM_BAL.chFirst(ch),`Chapter ${ch} cleared`);   // v0.276: 💎 la prima trecere a capitolului
   saveP(); renderTop(true); chapterClearPanel(ch,r,{it,up,sold}) }
 function chapterClearPanel(ch,r,x){ setTimeout(()=>{ if(!wrapEl.hidden) return toast(`Chapter ${ch} cleared! Rewards added`);
   const it=x&&x.it, ex=it?`<p class="empty">Chapter chest – a <b style="color:${RAR[it.r].c}">${RAR[it.r].n}</b> item from Chapter ${it.ch}${isEquipped(it)?' (equipped)':x.up?' ▲':''}:</p>
@@ -5349,7 +5356,7 @@ const RF_N=7, RF_C=5, RF_TIME=60, RF_MOVES=20, RF_MAXT=5, RF_DAILY=3, RF_BOSS=2;
 const RF_COL=[{n:'fire',a:'#ffb070',b:'#ff3a1a',d:'#7a0d00'},{n:'ice',a:'#d8fbff',b:'#36c8ff',d:'#063a6b'},{n:'blood',a:'#ffb0d8',b:'#d0206a',d:'#4a0420'},
   {n:'nature',a:'#d6ffb0',b:'#3fcf4a',d:'#0b4a12'},{n:'gold',a:'#fff6c0',b:'#ffc21a',d:'#6b4300'}];
 function rfInit(){ const d=dayNum(); if(!P_.rf||typeof P_.rf!=='object') P_.rf={d:-1,t:0,best:0,plays:0};
-  if(P_.rf.d!==d){ P_.rf.d=d; P_.rf.t=Math.max(P_.rf.t|0,RF_DAILY); P_.rf.bd=0; P_.rf.bb=0 } P_.rf.bb=P_.rf.bb|0; P_.rdust=P_.rdust|0; return P_.rf }
+  if(P_.rf.d!==d){ P_.rf.d=d; P_.rf.t=Math.max(P_.rf.t|0,RF_DAILY); P_.rf.bd=0; P_.rf.bb=0; P_.rf.xb=0; P_.rf.gd=0 } P_.rf.bb=P_.rf.bb|0; P_.rdust=P_.rdust|0; return P_.rf }
 function rfBoss(){ const r=rfInit(); if(r.bb>=RF_BOSS||r.t>=RF_MAXT) return; r.t++; r.bb++; saveP(); rfDot(); try{ toast(`+1 RUNE FORGE TRY (${r.bb}/${RF_BOSS} today)`) }catch(e){} }
 function rfDot(){ const e=document.getElementById('rfDot'); if(e) e.hidden=!(rfInit().t>0) }
 (function(){ const st=document.createElement('style'); st.textContent=`
@@ -5497,10 +5504,11 @@ function rfMenu(){ const r=rfInit();
     <div class="rf-rw"><div>TRIES<b>${r.t} / ${RF_MAXT}</b></div><div>BEST<b>${fmt(r.best|0)}</b></div><div>TODAY<b>${fmt(r.bd|0)}</b></div><div>RELIC DUST<b>${fmt(P_.rdust|0)}</b></div></div>
     <p style="font-size:11px;opacity:.7">+${RF_DAILY} tries every day. +1 for every boss or mini boss you beat (max +${RF_BOSS} a day, today ${r.bb}/${RF_BOSS}). Max ${RF_MAXT} tries.</p>
     ${r.cur?`<p style="font-size:11px;color:#8ff09a">Your round is saved: <em>${fmt(r.cur.sc|0)}</em> points, <em>${r.cur.mv|0}</em> moves left.</p>`:''}
-    <button class="rf-btn ${r.t>0||r.cur?'':'rf-off'}" id="rfPlay">${r.cur?'CONTINUE':r.t>0?'PLAY':'NO TRIES LEFT'}</button><button class="rf-btn rf-dk" id="rfRel">RELICS · ${rlInit().inv.length}</button><button class="rf-btn rf-dk" id="rfRk">RANKING</button></div>`;
+    <button class="rf-btn ${r.t>0||r.cur?'':'rf-off'}" id="rfPlay">${r.cur?'CONTINUE':r.t>0?'PLAY':'NO TRIES LEFT'}</button>${gemXBtn('rfBuy',r)}<button class="rf-btn rf-dk" id="rfRel">RELICS · ${rlInit().inv.length}</button><button class="rf-btn rf-dk" id="rfRk">RANKING</button></div>`;
   rfEl.querySelector('#rfX').onclick=()=>{ sfxClick(); rfClose() };
   rfEl.querySelector('#rfQ').onclick=()=>{ sfxClick(); rfTut(true) };
   rfEl.querySelector('#rfPlay').onclick=()=>{ const r=rfInit(); if(r.t<=0&&!r.cur) return; sfxClick(); rfStart() };
+  gemXOn(rfEl,'rfBuy',r,()=>{ r.t++; rfDot(); rfMenu() });
   rfEl.querySelector('#rfRel').onclick=()=>{ sfxClick(); rlPage() };
   rfEl.querySelector('#rfRk').onclick=()=>{ sfxClick(); rfRank('runed') } }
 
@@ -5690,18 +5698,19 @@ function rfFx(f){ const cx=(f.x+.5)/RF_N*100, cy=(f.y+.5)/RF_N*100;
     setTimeout(()=>{ h.remove(); v.remove() },620) } }
 /* ---------- rewards ---------- */
 /* v0.256: iconițele recompenselor (Rune Forge + Egg Merge) – pozele existente ale jocului; Relic Dust = punga de praf colorată mov (deosebită de Forge Dust) */
-const RW_IC={dust:'assets/ui/cg/cgi_dust.webp',gold:'assets/ui/hero/hi_gold.webp',stones:'assets/ui/hero/hi_promo.webp',pe:'assets/ui/ic_pet.webp',dg:'assets/ui/ic_gear.webp',dem:'assets/ui/sp/sp_ember.webp'};
+const RW_IC={gems:'assets/ui/ic_gem.webp',dust:'assets/ui/cg/cgi_dust.webp',gold:'assets/ui/hero/hi_gold.webp',stones:'assets/ui/hero/hi_promo.webp',pe:'assets/ui/ic_pet.webp',dg:'assets/ui/ic_gear.webp',dem:'assets/ui/sp/sp_ember.webp'};
 const rwRow=(n,v,ic,cl)=>v?`<div class="rw-i">${ic?`<i class="rw-ic ${cl||''}" style="background-image:url(${ic})"></i>`:''}<span>${n}</span><b>+${fmt(v)}</b></div>`:'';
 function rfRewards(sc){ const ch=Math.max(1,posOf(Math.max(P_.best||1,1)).ch), u=sc/1700;   // v0.230: scaled for 20 moves
   const rw={dust:Math.min(60,Math.floor(sc/80)), gold:Math.round(400*incOf(ch-1)*u*goldMul()), stones:Math.round(Math.min(4,u)*3*Math.pow(1.3,ch-1))};
   if(petOn()) rw.pe=Math.min(30,Math.floor(sc/480)); if(droneOn()) rw.dg=Math.min(30,Math.floor(sc/480));
   rw.dem=sc>=6000?2:sc>=3000?1:0; return rw }
 function rfResult(){ const sc=RF.score, r=rfInit(), nb=sc>(r.best|0); delete r.cur; rfEl.classList.remove('rf-x2'); r.best=Math.max(r.best|0,sc); r.bd=Math.max(r.bd|0,sc);
-  const rw=rfRewards(sc); P_.rdust=(P_.rdust|0)+rw.dust; P_.gold+=rw.gold; P_.stones=(P_.stones||0)+rw.stones; if(rw.pe) P_.pe=(P_.pe||0)+rw.pe; if(rw.dg) P_.dg=(P_.dg||0)+rw.dg; if(rw.dem) P_.dem=(P_.dem|0)+rw.dem;
+  const rw=rfRewards(sc); if(!r.gd){ r.gd=1; rw.gems=GEM_BAL.mini; P_.gems=(P_.gems|0)+rw.gems }   // v0.276: prima rundă din zi = 💎
+  P_.rdust=(P_.rdust|0)+rw.dust; P_.gold+=rw.gold; P_.stones=(P_.stones||0)+rw.stones; if(rw.pe) P_.pe=(P_.pe||0)+rw.pe; if(rw.dg) P_.dg=(P_.dg||0)+rw.dg; if(rw.dem) P_.dem=(P_.dem|0)+rw.dem;
   saveP(); renderTop(true); try{ drgDots() }catch(e){} rfDot(); setTimeout(()=>{ try{ lbSub(true) }catch(e){} },300);   // v0.228: scorul merge în ranking
   const row=rwRow;   // v0.256 (Marius: „ar trebui să apară icoanele de la rewards”)
   rfEl.innerHTML=`<div class="rf-card"><h2>RUNE FORGE</h2><div class="rf-lbl">SCORE</div><div class="rf-big">${fmt(sc)}</div>${nb?'<span class="rf-nb">NEW BEST!</span>':`<p>Best: <em>${fmt(r.best)}</em></p>`}
-    <div class="rf-rw">${row('RELIC DUST',rw.dust,RW_IC.dust,'rw-rd')}${row('GOLD',rw.gold,RW_IC.gold)}${row('PROMO STONES',rw.stones,RW_IC.stones)}${row('PET ESSENCE',rw.pe,RW_IC.pe)}${row('DRONE PARTS',rw.dg,RW_IC.dg)}${row('DRAGON EMBERS',rw.dem,RW_IC.dem)}</div>
+    <div class="rf-rw">${row('RELIC DUST',rw.dust,RW_IC.dust,'rw-rd')}${row('GOLD',rw.gold,RW_IC.gold)}${row('PROMO STONES',rw.stones,RW_IC.stones)}${row('PET ESSENCE',rw.pe,RW_IC.pe)}${row('DRONE PARTS',rw.dg,RW_IC.dg)}${row('DRAGON EMBERS',rw.dem,RW_IC.dem)}${row('DIAMONDS',rw.gems,RW_IC.gems)}</div>
     <p style="font-size:11px;opacity:.75">Summon relics with Relic Dust at the altar (RELICS). Your best score goes to the RANKING.</p>
     <button class="rf-btn ${r.t>0?'':'rf-off'}" id="rfAgain">${r.t>0?`PLAY AGAIN (${r.t})`:'NO TRIES LEFT'}</button><button class="rf-btn rf-dk" id="rfBack">CLOSE</button></div>`;
   rfTone(523,.15,'triangle',.12,1); setTimeout(()=>rfTone(659,.15,'triangle',.12,1),140); setTimeout(()=>rfTone(784,.3,'triangle',.14,1.01),280);
@@ -6027,6 +6036,8 @@ function fmtStat(k,v){ return STAT[k][1] ? (v*100).toFixed(v<.1?1:0).replace(/\.
 function iconHtml(it,extra=''){ return `<span class="ibox r${it.r} ${extra}" style="--rc:${RAR[it.r].c}"><i class="ic uimg u-it_${it.s}"></i><i class="ifr uimg u-fr_${frameOf(it.r)}"></i>${it.set!=null&&GSET[it.set]?`<i class="iset" style="background-image:url(${setImg(it.set)})"></i>`:''}${isEquipped(it)?forgeBadge(slotF(it.s),'sm'):''}<i class="ich">${it.r===LTD?'LTD':'Ch.'+it.ch}</i></span>` }
 
 /* drops */
+/* v0.276 DIAMANTE – cifrele (Marius 5 dec); restul în modulul de la Awakening */
+const GEM_BAL={chFirst:ch=>30+5*ch, trial:[0,100,150,200,250,300], spire10:40, ach:{3:30,5:80}, mini:10, fast:{h:2,cost:[0,50,100,200]}, xtry:{cost:30,max:2}};
 const DROP={normal:{p:.05,w:[80,14,4,1.5,.2,.04,.01]},minion:{p:.03,w:[95,4.5,.5,0,0,0,0]},mini:{p:1,w:[18,44,28,7,2,.6,.4]},boss:{p:1,w:[0,24,42,24,7,2,1]}};   // v0.275 (Marius, 5 dec: „scădem șansele la echipamente”): normal 10 % → 5 %, Mythic+ mai rar (Mythic ~−42 %, Ascended ~−43 % pe oră), Forge Dust +25 % la salvage
 const DROP_MIX={mini:[6,36,38,14,3,1.2,.8],boss:[0,12,41,33,10,2.7,2]};   // Gauntlet (era mini [5,33,38,16,5,2,1], boss [0,10,38,33,13,4,2])   // v0.156: toate gradele pot cădea din capitolul 1 (Marius)
 function wpick(w){ let t=w.reduce((a,b)=>a+b,0)*Math.random(); for(let i=0;i<w.length;i++){ if((t-=w[i])<0) return i } return 0 }
@@ -7995,7 +8006,7 @@ function dgCleared(){ const d=DG, ch=storyCh(); if(d.sp){ dgEnd(true); return }
   if(d.kind==='spire'){ const f=d.floor;
     if(f>(P_.spire||0)){ const g=0;   /* v0.129: fără gems */ P_.spire=f;
       const fc=1+Math.floor((f-1)/10);   // v55: rewards straight away, no boxes
-      if(f%10===0) addRes(resGift(2*BOX_K,fc),d.earn);
+      if(f%10===0){ addRes(resGift(2*BOX_K,fc),d.earn); P_.gems=(P_.gems|0)+GEM_BAL.spire10; d.earn.gems=(d.earn.gems|0)+GEM_BAL.spire10 }   // v0.276: 💎 la fiecare 10 etaje
       if(f%50===0){ P_.bag.push(rollItem(pick(SLOTS),rollRar('itemL'),fc)); d.items=(d.items||0)+1 }
       if(f%100===0){ P_.bag.push(rollItem(pick(SLOTS),rollRar('itemX'),fc)); d.items=(d.items||0)+1 }
       if(f%50===0) asgSweep(true);
@@ -9719,13 +9730,15 @@ function rlAnim(r){ rlBusy=true; const cells=[...rouBox.querySelectorAll('[data-
   tick() }
 
 /* =============================== FAST AFK =============================== */
-function faMax(){ return 0 }   // v0.88: FAST AFK scos din joc
+function faMax(){ return GEM_BAL.fast.cost.length }   // v0.276: FAST AFK înapoi (2 h, prima gratis, apoi 💎)
 
 function faLeft(){ const F=P_.fa; if(F.d!==dayNum()){ F.d=dayNum(); F.n=0 } return faMax()-F.n }
-function fastAfk(){ if(faLeft()<=0) return null; P_.fa.n++; const r=afkGrant(META_BAL.fast.h*3600); qAdd('fafk'); saveP(); renderTop(true); return r }
-function openFastAfk(){ const n=faLeft(); openPanel(`<h2>FAST AFK</h2><p class="empty">Get <b>${META_BAL.fast.h} hour</b> of AFK rewards right now (gold, XP, equipment), from stage <b>${afkStage().ch}-${afkStage().st}</b>.</p>
-  <p class="empty">Uses today: <b>${faMax()-n}/${faMax()}</b> · more with the Monthly Card.</p><button class="lvbtn promo" id="faGo" ${n>0?'':'disabled'}>${n>0?'COLLECT NOW':'NO USES LEFT TODAY'}</button>`,'afkp');
-  const b=document.getElementById('faGo'); if(n>0) b.onclick=()=>{ const r=fastAfk(); if(!r) return; sfxStart(); closePanel();
+function faCost(){ const n=faMax()-faLeft(); return GEM_BAL.fast.cost[n]|0 }
+function fastAfk(){ if(faLeft()<=0) return null; const c=faCost(); if((P_.gems|0)<c) return null; P_.gems-=c; P_.fa.n++; const r=afkGrant(GEM_BAL.fast.h*3600); qAdd('fafk'); saveP(); renderTop(true); return r }
+function openFastAfk(){ if(!P_.fa) P_.fa={d:-1,n:0}; const n=faLeft(), c=n>0?faCost():0, can=n>0&&(P_.gems|0)>=c, st=afkStage();
+  openPanel(`<h2>FAST AFK</h2><p class="empty">Get <b>${GEM_BAL.fast.h} hours</b> of AFK rewards right now (gold, XP, equipment), from stage <b>${st.ch}-${st.st}</b>.</p>
+  <p class="empty">Today: <b>${faMax()-n}/${faMax()}</b> used · first one free, then ${GEM_BAL.fast.cost.slice(1).join(' / ')} 💎 · you have <b>${fmt(P_.gems|0)}</b> 💎</p><button class="lvbtn promo" id="faGo" ${can?'':'disabled'}>${n<=0?'NO USES LEFT TODAY':c?`COLLECT · ${c} 💎`:'COLLECT FREE'}</button>`,'afkp');
+  const b=document.getElementById('faGo'); if(can) b.onclick=()=>{ const r=fastAfk(); if(!r) return; sfxStart(); closePanel();
     setTimeout(()=>rwShow('FAST AFK',{gold:r.gold+r.salv.gold,xp:r.xp,es:r.salv.es}),120); metaDots() } }
 
 /* =============================== side buttons, badges, hooks =============================== */
@@ -10537,7 +10550,7 @@ const EGG_PTS=k=>2*(k+1)*(k+2);   // puncte când se naște oul k (0-9): 4, 12, 
 const EGG_DAILY=3, EGG_SPAWN=[34,28,20,12,6];
 const EGG_IMG=k=>`assets/ui/egg/egg_${k+1}.webp`;
 function egInit(){ const d=dayNum(); if(!P_.egg||typeof P_.egg!=='object') P_.egg={d:-1,t:0,best:0,bd:0,plays:0,hatch:0};
-  const e=P_.egg; if(e.d!==d){ e.d=d; e.t=EGG_DAILY; e.bd=0 } return e }
+  const e=P_.egg; if(e.d!==d){ e.d=d; e.t=EGG_DAILY; e.bd=0; e.xb=0; e.gd=0 } return e }
 function egDot(){ const e=document.getElementById('egDot'); if(e) e.hidden=!(egInit().t>0) }
 const egEl=document.createElement('div'); egEl.className='rf eg'; egEl.id='egscreen'; egEl.hidden=true; document.body.appendChild(egEl);
 try{ XS.push(egEl) }catch(e){}
@@ -10562,10 +10575,11 @@ function egMenu(){ const e=egInit();
     <p style="opacity:.85">Rewards: <em>Wyrm Shards</em> (dragon PROMOTE), gold, Promotion Stones and Dragon Embers.</p>
     <div class="rf-rw"><div>TICKETS<b>${e.t} / ${EGG_DAILY}</b></div><div>BEST<b>${fmt(e.best|0)}</b></div><div>TODAY<b>${fmt(e.bd|0)}</b></div><div>WYRM SHARDS<b>${fmt(P_.wyrm|0)}</b></div></div>
     <p style="font-size:11px;opacity:.7">${EGG_DAILY} tickets every day. Hatched dragons: ${e.hatch|0}.</p>
-    <button class="rf-btn ${e.t>0?'':'rf-off'}" id="egPlay">${e.t>0?'PLAY':'NO TICKETS – COME BACK TOMORROW'}</button><button class="rf-btn rf-dk" id="egDrg">THE DRAGON</button></div>`;
+    <button class="rf-btn ${e.t>0?'':'rf-off'}" id="egPlay">${e.t>0?'PLAY':'NO TICKETS LEFT'}</button>${gemXBtn('egBuy',e)}<button class="rf-btn rf-dk" id="egDrg">THE DRAGON</button></div>`;
   egEl.querySelector('#egX').onclick=()=>{ sfxClick(); egClose() };
   egEl.querySelector('#egQ').onclick=()=>{ sfxClick(); egTut(true) };
   egEl.querySelector('#egPlay').onclick=()=>{ if(egInit().t<=0) return; sfxClick(); egStart() };
+  gemXOn(egEl,'egBuy',e,()=>{ e.t++; egDot(); egMenu() });
   egEl.querySelector('#egDrg').onclick=()=>{ sfxClick(); egClose(); openDragon() } }
 /* ---------- joc ---------- */
 function egStart(){ const e=egInit(); if(e.t<=0) return; e.t--; e.plays=(e.plays|0)+1; saveP(); egDot();
@@ -10660,7 +10674,8 @@ function egDraw(now){ const X=EG.ctx, W=EG.W, H=EG.H; X.clearRect(0,0,W,H);
     if(o.k>=7){ X.shadowColor=EGG_T[o.k].c; X.shadowBlur=10+Math.sin(now/200+o.id)*4 }
     X.drawImage(EGI[o.k],-rr,-rr,rr*2,rr*2); X.restore() } }
 function egEnd(){ EG.on=false; const sc=EG.score, e=egInit(), nb=sc>(e.best|0); e.best=Math.max(e.best|0,sc); e.bd=Math.max(e.bd|0,sc); e.hatch=(e.hatch|0)+EG.hatch;
-  const rw=egRewards(sc,EG.hatch); P_.wyrm=(P_.wyrm|0)+rw.wyrm; P_.gold+=rw.gold; P_.stones=(P_.stones||0)+rw.stones; if(rw.dem) P_.dem=(P_.dem|0)+rw.dem;
+  const rw=egRewards(sc,EG.hatch); if(!e.gd){ e.gd=1; rw.gems=GEM_BAL.mini; P_.gems=(P_.gems|0)+rw.gems }   // v0.276: prima rundă din zi = 💎
+  P_.wyrm=(P_.wyrm|0)+rw.wyrm; P_.gold+=rw.gold; P_.stones=(P_.stones||0)+rw.stones; if(rw.dem) P_.dem=(P_.dem|0)+rw.dem;
   saveP(); renderTop(true); try{ drgDots() }catch(x){} egDot();
   /* animația de final: ouăle cad / se sparg pe rând, apoi fereastra */
   egBig('NEST FULL!','#ff5a3a'); rfBoom(.4,700);
@@ -10750,11 +10765,11 @@ function achKill(t){ if(t&&t.type==='soul') return; const A=achI(); A.k=(A.k|0)+
 function achSetSeen(){ const A=achI(), t=setLvT(4); if(t>(A.setT||0)) A.setT=t }   // v0.253: un singur set – progresul = capitolul setului complet (piesa cea mai slabă)
 function achDot(){ const d=document.getElementById('achDot'); if(d) d.hidden=!achAny(); try{ drgDots() }catch(e){} }
 function achClaim(i){ const a=ACH[i]; if(!achCan(a)) return; const A=achI(), tier=achGot(a.id)+1, rw=achRw(a,tier), fr0=FRAMES.map((f,k)=>frOk(k));
-  A.got[a.id]=tier; P_.gold+=rw.gold; P_.stones=(P_.stones||0)+rw.stones; saveP(); renderTop(true); achDot(); sfxShield();
+  A.got[a.id]=tier; P_.gold+=rw.gold; P_.stones=(P_.stones||0)+rw.stones; const gm=GEM_BAL.ach[tier]|0; if(gm){ P_.gems=(P_.gems|0)+gm; toast(`+${gm} 💎 · ${a.n} ${'★'.repeat(tier)} · +${fmt(rw.gold)} gold`) } saveP(); renderTop(true); achDot(); sfxShield();
   const newT=tier===3?a.id+'1':tier===5?a.id+'2':null, newF=FRAMES.map((f,k)=>!fr0[k]&&frOk(k)).indexOf(true);
   if(newF>0) evoFx({a:achFrameHtml(0),b:achFrameHtml(newF),t:'NEW AVATAR FRAME!',n:FRAMES[newF].n.toUpperCase(),s:'Tap it in ACHIEVEMENTS › FRAMES to wear it.',c:'#ffd36a'});
   else if(newT) evoFx({a:`<i class="evfx-crest" style="background-image:url(${achIc(i)})"></i>`,b:achTitleHtml(newT,true),t:'NEW TITLE!',n:TITLES[newT].n,s:'Wear it in ACHIEVEMENTS › TITLES – everybody sees it in the ranking.',c:TITLES[newT].c});
-  else toast(`${a.n} ${'★'.repeat(tier)} · +${fmt(rw.gold)} gold · +${fmt(rw.stones)} stones`);
+  else if(!gm) toast(`${a.n} ${'★'.repeat(tier)} · +${fmt(rw.gold)} gold · +${fmt(rw.stones)} stones`);
   openAch(achTab) }
 function achTitleHtml(id,big){ const T=TITLES[id]; if(!T) return ''; return `<b class="ach-tt ${T.fx}${big?' big':''}" style="--tc:${T.c}"><span>${T.n}</span></b>` }
 function achFrameHtml(k){ return `<i class="ach-fr f${k}"><i class="ach-av" style="background-image:url(assets/ui/av_hero.webp)"></i>${k?`<i class="ach-fi" style="background-image:url(${frImg(k)})"></i>`:'<i class="ach-f0"></i>'}</i>` }
@@ -10984,12 +10999,25 @@ function awnTrial(){ const n=awnS()+1; if(!AWN[n]||DG||switching) return;
   gameEl.classList.add('indg','insoul'); dgNext(true,true) }
 function awnTrialEnd(d,ok,left){ DG=null; C.state='switch'; gameEl.classList.remove('indg','resdg','insoul'); document.getElementById('tele').classList.remove('on');
   const n=d.star, win=!!ok&&!left;
-  if(win&&awnS()===n-1){ const A=awnI(); A.s=n; const C_=achI(); A.b=n<5?{k:C_.k|0,b:C_.b|0}:null; saveP(); awnApply(); if(C.hero) refreshHeroStats(); renderTop(true); renderPowerChip();
+  if(win&&awnS()===n-1){ const A=awnI(); A.s=n; P_.gems=(P_.gems|0)+GEM_BAL.trial[n];   // v0.276: 💎 la Soul Trial const C_=achI(); A.b=n<5?{k:C_.k|0,b:C_.b|0}:null; saveP(); awnApply(); if(C.hero) refreshHeroStats(); renderTop(true); renderPowerChip();
     const im=k=>`<img class="awn-evo" alt="" src="${awnImg(k)}">`;
-    evoFx({a:im(n-1||1),b:im(n),t:'AWAKENED!',n:`★${n} · ${AWN[n].n}`,s:`HP / ATK / DEF <em>+${Math.round(AWN[n].st*100)}%</em> · ${AWN[n].sk}`,c:AWN[n].col}) }
+    evoFx({a:im(n-1||1),b:im(n),t:'AWAKENED!',n:`★${n} · ${AWN[n].n}`,s:`HP / ATK / DEF <em>+${Math.round(AWN[n].st*100)}%</em> · <em>+${GEM_BAL.trial[n]} 💎</em> · ${AWN[n].sk}`,c:AWN[n].col}) }
   else toast(left?'You left the Soul Trial':'Your shadow won – get a bit stronger and try again');
   switching=false; nextBattle(false,true) }
 try{ awnI(); setTimeout(awnApply,0) }catch(e){}
+/* ===================== v0.276 DIAMANTE – pasul 1 din planul de economie (Marius, 5 dec 2026: „Ok”) =====================
+   Surse gratis: capitol trecut prima dată 30+5×cap, Soul Trial 100-300, Eternal Spire la fiecare 10 etaje 40, achievement ★3/★5 30/80,
+   prima rundă din zi la Rune Forge / Egg Merge 10. Cheltuieli: FAST AFK 2 h (prima gratis, apoi 50/100/200, max 4 pe zi),
+   încercare în plus la Rune Forge / Egg Merge 30 (max 2 pe zi la fiecare). Achievements și Soul Trial se dau și retroactiv (o dată, P_.gemV). */
+function gemAdd(n,why){ if(!(n>0)) return; P_.gems=(P_.gems|0)+n; renderTop(true); setTimeout(()=>toast(`+${n} 💎${why?' · '+why:''}`),900) }
+function gemXBtn(id,o){ if(o.t>0||o.cur) return ''; const left=GEM_BAL.xtry.max-(o.xb|0); return left>0?`<button class="rf-btn ${(P_.gems|0)>=GEM_BAL.xtry.cost?'':'rf-off'}" id="${id}">+1 TRY · ${GEM_BAL.xtry.cost} 💎</button><p style="font-size:11px;opacity:.7;margin:-4px 0 6px">${left} left today · you have ${fmt(P_.gems|0)} 💎</p>`:'' }
+function gemXOn(root,id,o,done){ const b=root.querySelector('#'+id); if(!b) return; b.onclick=()=>{ if((P_.gems|0)<GEM_BAL.xtry.cost){ toast('Not enough diamonds'); return } if((o.xb|0)>=GEM_BAL.xtry.max) return;
+  sfxClick(); P_.gems-=GEM_BAL.xtry.cost; o.xb=(o.xb|0)+1; saveP(); renderTop(true); done() } }
+(function gemMigrate(){ try{ if(P_.gemV>=1) return; let g=0; const n=awnS(); for(let k=1;k<=n;k++) g+=GEM_BAL.trial[k];
+  const A=achI(); for(const id in A.got){ const t=A.got[id]|0; if(t>=3) g+=GEM_BAL.ach[3]; if(t>=5) g+=GEM_BAL.ach[5] }
+  P_.gemV=1; if(!P_.fa) P_.fa={d:-1,n:0}; if(g>0){ P_.gems=(P_.gems|0)+g; setTimeout(()=>{ renderTop(true); toast(`+${g} 💎 for your Awakening and Achievements`) },4000) } saveP() }catch(e){} })();
+(()=>{ const t=document.getElementById('tbGems'); if(t) t.onclick=()=>{ sfxClick(); openFastAfk() } })();
+
 /* ===================== v0.260: AWAKENING – ARIPILE + eroul nou (Marius: „cât mai fluid, nu skilluri wow de mari, doar frumoase”) =====================
    Aripile = strat separat în spatele eroului (8 cadre, bat din aripi singure în buclă, CSS steps). Pe fiecare cadru al eroului se mută la umeri:
    AW_ANCH[foaie][cadru] = [x, y] = baza părului (gâtul) în celula cadrului, calculat cu tools/aw_anchor.py (pata compactă albă-gri).

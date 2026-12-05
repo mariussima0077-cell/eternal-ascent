@@ -625,3 +625,11 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - Pe oră (cap. 8, 20 kill/min): Mythic 1,8 → 1,05, Ascended .52 → .29, Transcendent .19 → .16, iteme total 144 → 84. Forge Dust la salvage ×1,25.
 - DROP RATES arată acum și 0,04 % / 0,01 % (nu „0 %”).
 - ⏭ Diamante (pasul 1 din planul de economie) – aștept ok pe cifre.
+
+## v0.276.0 (5 dec 2026) – LIVE: DIAMANTE (pasul 1 din planul de economie, Marius: „Ok”)
+- Contor 💎 în bara de sus (rândul 2, lângă putere; apăsat → FAST AFK). Iconița `assets/ui/ic_gem.webp` e DESENATĂ DIN COD (temporar) → de înlocuit cu poza lui Marius (#G1).
+- Surse (`GEM_BAL`, lângă `DROP`): capitol trecut prima dată 30+5×cap · Soul Trial 100/150/200/250/300 · Spire la 10 etaje 40 · achievement ★3 30 / ★5 80 · prima rundă din zi la Rune Forge și Egg Merge 10. Retroactiv o dată (`P_.gemV`): Soul Trial + achievements.
+- FAST AFK înapoi (butonul rotund din stânga): 2 h de AFK, prima pe zi gratis, apoi 50 / 100 / 200 💎 (max 4).
+- Rune Forge / Egg Merge: +1 încercare 30 💎, max 2 pe zi la fiecare (butonul apare când n-ai încercări).
+- Teste: salvare avansată (Fast AFK, +1 try, capitol, Soul Trial, achievement), migrare (690 = 100 + 450 + 140), cont nou 4 min accelerat (cap. 1 → 35 💎), flash_test 0 căderi, perf story 38 fps js 5.9 Layout .43, 0 erori.
+- ⏭ Pasul 2: intrări pe zi + Sweep la dungeons + Transcendent Vault (tabel întâi). 🖼 Lipsesc: #G1 iconița de diamant, #G2 butonul FAST AFK (acum cerc desenat din cod).

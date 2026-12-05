@@ -614,3 +614,8 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - Fix: `AWN` + `AWN_TRIAL` mutate înainte de `heroStats`. Testat cu reîncărcare reală: ★0/★1/★3/★4/★5 → 100 %, 0 erori.
 - REGULĂ nouă la teste: după orice sistem nou care intră în statistici, testează și o **reîncărcare a paginii cu salvarea care îl folosește** (nu doar setarea în pagină).
 - Bulina roșie pe butonul CHARACTER (Sisyphus): apare acum și când AWAKENING e gata (toate quests făcute) – `drgDots()` combină dragon + awakening + achievements, se actualizează la 4 s.
+
+## 5 dec 2026 – Plan economie (Marius: „Îmi place tot”), în așteptare
+- Pași: (1) diamante – surse gratis + Fast AFK + încercări în plus (cifrele propuse: capitol nou 30+5×cap, Soul Trial 100-300, Spire la 10 etaje 40, achievement ★3/★5 30/80, prima rundă Rune Forge / Egg 10; Fast AFK 2 h prima gratis apoi 50/100/200, max 4/zi; încercare în plus 30, max 2/zi) – așteaptă ok-ul lui Marius pe cifre; (2) intrări / Sweep dungeons + Transcendent Vault; (3) VIP; (4) Shop cu bani reali (la Google Play).
+- ❌ Marius (5 dec): NU scădem AFK-ul (rămâne ×4, 6 kill-uri/min). VIP dă doar în plus (ore de AFK, Fast AFK mai des), nu „înapoi”.
+- ×2 viteză rămâne gratis pentru toți cât testăm (Marius, 5 dec).

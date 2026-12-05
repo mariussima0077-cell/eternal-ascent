@@ -33,41 +33,48 @@ Rules: straight neutral pose for every limb part, rounded ends at the joints (sh
 
 ---
 
-# HERO 2.0 – eroul refăcut de la 0 pentru rig (5 dec 2026, seara)
+# HERO 2.0 – eroul refăcut pe STRATURI: corp de bază + armură (5 dec 2026, seara)
 
-De ce: RIG1 avea bucățile văzute din profil, dar eroul din joc e în 3/4 → în animație arăta ciudat; bucăți mari (pieptul și bazinul într-una, mantia dintr-o bucată, umerii lipiți de braț) → mișcare țeapănă. Acum: bucăți mai mici, același unghi ca în joc, capete rotunde la încheieturi, părțile ascunse desenate. Câte 6-9 bucăți pe o planșă (nu tot pe una), ca să iasă cu rezoluție mare.
+De ce: RIG1 avea bucățile din profil (eroul din joc e în 3/4), bucăți mari (piept+bazin într-una, mantia întreagă, umerii lipiți de braț) și nimic desenat sub alte bucăți → mișcare țeapănă / ciudată.
+Decizia lui Marius (5 dec seara, „Ok”): corp de bază într-un costum mov-negru lipit pe corp (NU piele goală) + armura în bucăți separate puse peste. Animațiile se fac o dată pe corp; fiecare formă de Awakening ★1–★5 schimbă doar armura. Eroul rămâne același (față, păr, sabie, roșu + auriu).
+Promptul H1 (corp cu armura lipită) a fost abandonat.
 
-Ordinea: H1 corp → H2 brațe + mâini + sabie → H3 picioare → H4 fețe (expresii). Un prompt odată.
+Ordinea (un prompt odată): **B1** corp sus → **B2** corp jos (picioare) → **A1** armura ★1 sus → **A2** armura ★1 jos + eșarfă + mantie → **S1** sabia → **F1** fețe.
 
-## H1 – HERO 2.0 BODY – ⏳ de făcut
-Mărime: **1536×1024 (landscape)**. Poza de referință: `art/rig/H1_hero2_body_ref.png`.
+## B1 – HERO 2.0 BASE BODY UPPER – ⏳ de făcut
+Mărime: **1536×1024 (landscape)**. Poza de referință: `art/rig/B1_hero2_base_upper_ref.png`.
 
 ```
-H1 – HERO 2.0 BODY (character parts sheet for 2D bone animation)
+B1 – HERO 2.0 BASE BODY UPPER (base body parts sheet for 2D bone animation)
 
-Style: chibi dark-fantasy mobile RPG art, exactly like the reference image – same hero, same face, same colors, bold clean dark outlines, rich painted shading, gold trim and red gems on dark plum-black armor, light coming from the top-left on every part.
+Style: chibi dark-fantasy mobile RPG art, exactly like the reference image – same hero, same face, same spiky silver hair, same chibi proportions (big head), bold clean dark outlines, rich painted shading, light coming from the top-left on every part.
 
-Draw the hero from the reference split into SEPARATE BODY PARTS for cut-out rigging. Every part is seen in 3/4 view facing RIGHT, exactly the same angle as the reference, and all parts are at the same scale as one character. Image size 1536x1024 landscape.
+Draw the hero from the reference WITHOUT ANY ARMOR, only his base body in a plain tight dark plum-black bodysuit (the same dark cloth that is under his armor), no gold, no gems, no scarf, no cape, no sword. The body is slimmer than in the reference because the armor is removed, but the same height and the same proportions. Split it into SEPARATE PARTS for cut-out rigging. Every part is seen in 3/4 view facing RIGHT, exactly the same angle as the reference, all at the same scale as one character. Image size 1536x1024 landscape.
 
-Parts (9 parts, each one complete and separate):
-1. Head with the spiky silver hair, red eyes, cheek scar and a calm neutral face (no neck armor, no scarf)
-2. Upper body: chest armor with the red gem, from the neck down to the waist (no belt, no arms, no shoulder pads, no head)
-3. Pelvis: the gold belt with the red gem, the hips and the top of the dark pants (no legs below the hips, no hip plates)
-4. Front shoulder pad alone (the big gold-trimmed one)
-5. Back shoulder pad alone (slightly darker, it is the far side)
-6. Scarf knot alone: the red scarf wrapped around the neck like a ring
-7. Scarf tail alone: the long red end of the scarf, flowing straight back
-8. Cape top half: the red cape from the shoulders down to the middle
-9. Cape bottom half: the lower red cape with the torn edge, so the two halves can bend in the middle
+Parts (10 parts, each one complete and separate):
+1. Head with the spiky silver hair, red eyes, cheek scar and a calm neutral face (no neck)
+2. Neck alone, short, skin color, a little longer than needed so it can hide under the head
+3. Chest in the bodysuit, from the neck down to the waist (no arms, no head)
+4. Pelvis in the bodysuit, from the waist to the top of the legs, with a simple dark waistband
+5. Front upper arm in the bodysuit
+6. Front forearm in the bodysuit
+7. Front hand in a dark glove, closed fist gripping an empty round handle hole
+8. Back upper arm in the bodysuit (slightly darker, it is the far side)
+9. Back forearm in the bodysuit (slightly darker)
+10. Back hand in a dark glove, closed fist (slightly darker)
 
-Rules: at least 40 px of empty green between parts, nothing overlapping, touching or cut by the image border. Where a part joins another one (neck, waist, shoulders, cape middle) it ends in a rounded edge with a little extra hidden material, so it can rotate without a gap. Draw the areas that are normally hidden behind other parts too, as if the part were alone. Flat pure green background #00FF00 everywhere, no shadows on the ground, no glow outside the parts, no text, no numbers, no labels.
+Rules: straight neutral pose for every arm part, at least 40 px of empty green between parts, nothing overlapping, touching or cut by the image border. At every joint (neck, shoulder, elbow, wrist, waist) the part ends in a rounded cap with a little extra hidden material, so it can rotate without a gap. Flat pure green background #00FF00 everywhere, no shadows on the ground, no glow, no text, no numbers, no labels.
 ```
 
-## H2 – HERO 2.0 ARMS + HANDS + SWORD – urmează (după H1)
-Brațul din față și din spate (umăr, antebraț, pumn care ține mânerul), mâna deschisă (pentru skilluri), sabia întreagă verticală.
+## B2 – HERO 2.0 BASE BODY LOWER – urmează
+Picioarele în costum: coapsă, gambă, laba piciorului – piciorul din față și cel din spate (mai închis).
 
-## H3 – HERO 2.0 LEGS – urmează
-Coapsă, gambă cu genunchiera, cizmă – piciorul din față și cel din spate separat, plăcile de pe șold separate.
+## A1 – HERO 2.0 ARMOR ★1 UPPER – urmează
+Armura ★1 pe bucăți: placa de piept, umărul din față / din spate, centura, mănușile (antebraț).
 
-## H4 – HERO 2.0 FACES – urmează
-Același cap de 6 ori, doar fața diferă: neutru, clipit, strigăt de atac, efort (dinți strânși), lovit, zâmbet sigur.
+## A2 – HERO 2.0 ARMOR ★1 LOWER – urmează
+Plăcile de pe șold, genunchierele, cizmele, eșarfa (nod + coadă), mantia (sus + jos).
+
+## S1 – HERO 2.0 SWORD – urmează
+## F1 – HERO 2.0 FACES – urmează
+Același cap de 6 ori: neutru, clipit, strigăt, efort, lovit, zâmbet.

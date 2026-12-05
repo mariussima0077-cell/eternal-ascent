@@ -229,10 +229,14 @@ body.lowfx .knight .awwing{animation-duration:2s}
 .hp-rail{left:3.61%;top:81.47%;width:92.19%;height:4.44%}
 .hp1 .c4-lt{left:22.95%;top:89.2%;max-width:34%;overflow:hidden;text-overflow:clip;font-size:4.6cqw;color:#ffe9b8;text-shadow:0 .3cqw .4cqw #000,0 0 1.2cqw rgba(0,0,0,.9)}
 .hp1 .c4-lvbtn{left:41.41%;top:89.66%;width:27.34%;height:3.66%}
-.hp1 .hp-cost{left:5.86%;top:90.35%;width:34.18%;height:3.5%;gap:.3cqw}
+.hp1 .hp-cost{left:5.4%;top:87.75%;width:35.2%;height:5.4%;gap:.8cqw}
 /* v0.271 (Sisyphus, Discord: „can never see it at all”): scris mai mare și mai clar în panoul LEVEL UP */
-.hp1 .hp-cost>span{font-size:3.9cqw;color:#fff;gap:1cqw;text-shadow:0 .3cqw .4cqw #000,0 0 1cqw rgba(0,0,0,.9);overflow:hidden;max-width:100%}
-.hp1 .hp-cost i{width:4.8cqw;height:4.8cqw;flex:none}.hp1 .hp-cost .short{color:#ff9b8c}
+.hp1 .hp-cost>span{font-size:5.4cqw;color:#fff;gap:1cqw;text-shadow:0 .3cqw .4cqw #000,0 0 1cqw rgba(0,0,0,.9);overflow:hidden;max-width:100%}
+.hp1 .hp-cost i{width:5.8cqw;height:5.8cqw;flex:none}
+.hp1 .c4-lvbtn:has(.c4-sub) .c4-big{top:35%;font-size:3.7cqw}
+.hp1 .hp-cost>span em{font:800 4.9cqw/1 var(--display);font-style:normal;color:#fff;white-space:nowrap}.hp1 .hp-cost>span em.short{color:#ff9b8c}
+.hp1 .c4-sub{position:absolute;left:50%;top:74%;max-width:86%;overflow:hidden;transform:translate(-50%,-50%);white-space:nowrap;font:900 2.5cqw/1 var(--display);letter-spacing:.02em;color:#3a1600;text-shadow:0 .2cqw 0 rgba(255,240,190,.6)}
+.hp1 .c4-lvbtn:disabled .c4-sub{opacity:.6}.hp1 .hp-cost .short{color:#ff9b8c}
 .hp1 .c4-max::before{font-size:5cqw}
 .hp1 .c4-max{left:73.24%;top:88.29%;width:23.44%;height:5.03%}
 /* v0.136 (#S1): fereastra de REZULTAT a dungeon-ului (Spire / Boss Rush) – assets/ui/dg_res.webp 852x924; pozițiile = pixelii pozei originale 1254 (crop 59,6 → 1136x1232) */
@@ -7168,13 +7172,11 @@ function renderChar(){
   const maxBtn=on=>`<button class="c4-max" id="btnLvMax" ${on?'':'disabled'} aria-label="Level up as many times as possible"></button>`;
   if(L>=MAX_LEVEL) A.innerHTML=`<div class="c4-lt">MAX LEVEL</div><div class="c4-lvbtn" aria-disabled="true"><b class="c4-big">LEGEND</b><span class="c4-cost"><em>A legend of the Eternal Tower</em></span></div>${maxBtn(false)}`;
   else if(L>=cap && !last){ const pc=promoCost(P_.cls);
-    A.innerHTML=`<div class="c4-lt">→ ${CLASSES[P_.cls].toUpperCase()}</div>
-      <button class="c4-lvbtn promo" id="btnPromo" ${canPromote()?'':'disabled'}><b class="c4-big">PROMOTE</b>
-        <span class="c4-cost"><i class="uimg u-hi_promo"></i><em class="${sh_(P_.stones||0,pc.stones)}">${fmt(P_.stones||0)} / ${fmt(pc.stones)}</em><u>/</u><i class="uimg u-hi_gold"></i><em class="${sh_(P_.gold,pc.gold)}">${fmt(pc.gold)} GOLD</em></span></button>${maxBtn(false)}`;
+    A.innerHTML=`<button class="c4-lvbtn promo" id="btnPromo" ${canPromote()?'':'disabled'}><b class="c4-big">PROMOTE</b><small class="c4-sub">${CLASSES[P_.cls].toUpperCase()}</small>
+        <span class="c4-cost"><i class="uimg u-hi_promo"></i><em class="${sh_(P_.stones||0,pc.stones)}">${fmt(P_.stones||0)}/${fmt(pc.stones)}</em><u>/</u><i class="uimg u-hi_gold"></i><em class="${sh_(P_.gold,pc.gold)}">${fmt(pc.gold)} GOLD</em></span></button>${maxBtn(false)}`;
   } else { const xc=xpCost(L), gc=goldCost(L);
-    A.innerHTML=`<div class="c4-lt">LV.${L} → ${L+1}</div>
-      <button class="c4-lvbtn" id="btnLv" ${canLevel()?'':'disabled'}><b class="c4-big">LEVEL UP</b>
-        <span class="c4-cost"><i class="uimg u-hi_xp"></i><em class="${sh_(P_.xp,xc)}">${fmt(Math.min(P_.xp,xc))} / ${fmt(xc)}</em><u>/</u><i class="uimg u-hi_gold"></i><em class="${sh_(P_.gold,gc)}">${fmt(gc)} GOLD</em></span></button>${maxBtn(canLevel())}`; }
+    A.innerHTML=`<button class="c4-lvbtn" id="btnLv" ${canLevel()?'':'disabled'}><b class="c4-big">LEVEL UP</b><small class="c4-sub">LV.${L} → ${L+1}</small>
+        <span class="c4-cost"><i class="uimg u-hi_xp"></i><em class="${sh_(P_.xp,xc)}">${fmt(Math.min(P_.xp,xc))}/${fmt(xc)}</em><u>/</u><i class="uimg u-hi_gold"></i><em class="${sh_(P_.gold,gc)}">${fmt(gc)} GOLD</em></span></button>${maxBtn(canLevel())}`; }
   const q=id=>document.getElementById(id);
   if(q('btnLv')) q('btnLv').onclick=()=>levelUp(false); if(q('btnLvMax')) q('btnLvMax').onclick=()=>levelUp(true); if(q('btnPromo')) q('btnPromo').onclick=promote;
   document.querySelector('.rl[data-d="bag"] .nbadge').hidden=!SLOTS.some(k=>P_.bag.some(x=>x.s===k&&deltaFor(x)>0));
@@ -7183,7 +7185,7 @@ function renderChar(){
   const pw=document.getElementById('csPower'); pw.className=pw.textContent.length>7?'sm':'';
   if(hpLastPow!=null && hpLastPow!==pw.textContent){ void pw.offsetWidth; pw.classList.add('pop') } hpLastPow=pw.textContent;
   requestAnimationFrame(()=>fitLine(A.querySelector('.c4-lt'),6));   // v0.246: PROMOTE · BLOOD TEMPLAR ieșea din ramă
-  const cost=A.querySelector('.c4-cost'); if(cost){ const d=document.createElement('div'); d.className='hp-cost'; d.innerHTML='<span>'+cost.innerHTML.split(/<u>\/<\/u>/).join('</span><span>')+'</span>'; cost.remove(); A.appendChild(d); requestAnimationFrame(()=>d.querySelectorAll('span').forEach(x=>fitLine(x,9))) }
+  const cost=A.querySelector('.c4-cost'); if(cost){ const d=document.createElement('div'); d.className='hp-cost'; d.innerHTML='<span>'+cost.innerHTML.split(/<u>\/<\/u>/).join('</span><span>')+'</span>'; cost.remove(); A.appendChild(d); requestAnimationFrame(()=>{ d.querySelectorAll('span').forEach(x=>fitLine(x,11)); fitLine(A.querySelector('.c4-sub'),7) }) }
 }
 /* v0.103: pagina eroului nouă – statistici, skilluri, eroul animat pe piedestal */
 let hpLastPow=null, hpTimer=0, hpF=0;

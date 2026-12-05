@@ -649,3 +649,7 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - REPARAT: în v0.276 un comentariu `//` tăia restul liniei la Soul Trial (awnApply / saveP nu rulau după câștig) – acum `/* */`.
 - Teste: intrare cumpărată, LEAVE (gratis fără câștig / folosită cu câștig), Sweep, Vault câștigat (Ch.7 boss, Epic + shard), craft (Transcendent ch.7 echipat), flash_test 0 căderi, 0 erori.
 - 🖼 #G3 VAULT = poza lui Marius (v0.280, `assets/ui/btn_vault.webp`). Lipsește: #G4 SWEEP (acum gold vechi în cerc).
+
+## Rig erou (5 dec seara)
+- Pagina de test `rig/stage.html` (bucățile RIG1) – îmbunătățită: mișcare secundară, respirație, picioare mai calme la atac.
+- **HERO 2.0**: eroul refăcut pe bucăți mai mici, în 3/4 ca în joc – prompturile în `PROMPTS_RIG.md`. Acum: **H1 BODY** (Marius îl face în ChatGPT). Apoi H2 brațe+sabie, H3 picioare, H4 fețe.

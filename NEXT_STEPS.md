@@ -1,3 +1,8 @@
+## ✅ 5 dec 2026 – v0.274.0 LIVE: panoul LEVEL UP și mai mare (Marius: „Poți mai mare?”)
+- Titlul de deasupra a ieșit din panou: `LV.138 → 139` (sau clasa la PROMOTE) e acum mic, în buton, sub LEVEL UP / PROMOTE (`.c4-sub`).
+- Tot panoul din stânga e pentru XP și GOLD: 3,9 → 4,9 cqw (de ~1,6× față de v0.269), iconițe 5,8 cqw, alb (roșu când nu ajunge), `fitLine` pe fiecare rând. Fără spații la „/” ca să încapă.
+- Testat 360 px, salvarea avansată, level up + promote: 0 erori. 🖼 Nu lipsesc poze.
+
 ## ✅ 5 dec 2026 – v0.273.0 LIVE: LAG „PESTE TOT, MEREU” (Marius: „jocul are lag mare” – peste tot, fără Awakening)
 - Cauza 1 – MEMORIA: la pornire se decodau toate ~300 de poze (foile de 3840 px) + 150 MB de pagini ținute decodate + capitolul următor mereu în memorie → renderer ~800 MB (măsurat). Acum: la pornire se decodează doar eroul + monștrii capitolului curent (restul doar se descarcă), paginile max 80 MB (formele PETS / DRONES primele, se oprește când e plin), capitolul următor doar în ultimele 3 etape. Renderer: 710 → 367 MB după loader, 800 → 615 MB în luptă.
 - Cauza 2 – ANIMAȚII CSS care redesenează toată zona la fiecare cadru (left / box-shadow / filter, infinite): sclipirile (sweep, rkshine, cShine, fgShine) → `transform`; badge-ul „+N” fără glow animat (sclipirea rămâne), în BAG fără animație (până la 120 de badge-uri); hpPlus, tbXpR (bara XP plină), rkglow, rkpulse, rfpulse → fără filter (scale / opacity). Pagina CHARACTER: 354 → 179 ms/s de lucru (desktop).

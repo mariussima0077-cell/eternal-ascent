@@ -307,7 +307,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.274.0';
+window.EA_VER='0.275.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -333,6 +333,8 @@ window.EA_VER='0.274.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
+
 
 
 
@@ -5032,7 +5034,7 @@ const tierList=o=>o.kind==='gold'?GOLD_TIERS:o.kind==='res'?RES_TIERS:RAR;
 
 function rollW(c){ const o=ODDS[c.type]; if(c.rolled) return; c.t=o.w[wpick(o.w.map(x=>x[1]))][0]; c.rolled=true; c.tries=0 }
 function resGift(k,ch){ return {xp:Math.round(150*k*incOf(ch-1)),stones:Math.max(1,Math.round(1.5*k*Math.pow(1.3,ch-1))),es:0,pe:Math.round(40*k*(1+.3*(ch-1))),dg:Math.round(30*k*(1+.3*(ch-1)))} }
-const pctTxt=v=>(v<1?v.toFixed(1):String(v)).replace(/\.0$/,'')+'%';
+const pctTxt=v=>(v>0&&v<.1?String(+v.toFixed(2)):v<1?v.toFixed(1):String(v)).replace(/\.0$/,'')+'%';   // v0.275: 0.04 % / 0.01 % nu mai apar ca 0 %
 function oddsTable(o){ const L=tierList(o); return `<div class="oddtab">${o.w.map(([t,p])=>`<span style="--oc:${L[t].c}"><b>${o.kind==='res'?L[t].n:L[t].n}</b><em>${pctTxt(p)}</em></span>`).join('')}</div>` }
 
 /* detailed treasure chest: oak planks, metal straps in the tier colour, rivets, corner plates.
@@ -6025,14 +6027,15 @@ function fmtStat(k,v){ return STAT[k][1] ? (v*100).toFixed(v<.1?1:0).replace(/\.
 function iconHtml(it,extra=''){ return `<span class="ibox r${it.r} ${extra}" style="--rc:${RAR[it.r].c}"><i class="ic uimg u-it_${it.s}"></i><i class="ifr uimg u-fr_${frameOf(it.r)}"></i>${it.set!=null&&GSET[it.set]?`<i class="iset" style="background-image:url(${setImg(it.set)})"></i>`:''}${isEquipped(it)?forgeBadge(slotF(it.s),'sm'):''}<i class="ich">${it.r===LTD?'LTD':'Ch.'+it.ch}</i></span>` }
 
 /* drops */
-const DROP={normal:{p:.10,w:[80,14,4,1.5,.4,.08,.02]},minion:{p:.03,w:[95,4.5,.5,0,0,0,0]},mini:{p:1,w:[15,42,28,10,3.5,1,.5]},boss:{p:1,w:[0,22,40,25,9,3,1]}};   // v0.156: toate gradele pot cădea din capitolul 1 (Marius)
+const DROP={normal:{p:.05,w:[80,14,4,1.5,.2,.04,.01]},minion:{p:.03,w:[95,4.5,.5,0,0,0,0]},mini:{p:1,w:[18,44,28,7,2,.6,.4]},boss:{p:1,w:[0,24,42,24,7,2,1]}};   // v0.275 (Marius, 5 dec: „scădem șansele la echipamente”): normal 10 % → 5 %, Mythic+ mai rar (Mythic ~−42 %, Ascended ~−43 % pe oră), Forge Dust +25 % la salvage
+const DROP_MIX={mini:[6,36,38,14,3,1.2,.8],boss:[0,12,41,33,10,2.7,2]};   // Gauntlet (era mini [5,33,38,16,5,2,1], boss [0,10,38,33,13,4,2])   // v0.156: toate gradele pot cădea din capitolul 1 (Marius)
 function wpick(w){ let t=w.reduce((a,b)=>a+b,0)*Math.random(); for(let i=0;i<w.length;i++){ if((t-=w[i])<0) return i } return 0 }
 /* v0.267 (Discord, Sisyphus + Marius): de la capitolul 5, Guardianul dă item după etapă: X-10 25 %, X-20 50 %, X-30 75 %, X-40 100 % (cap. 1-4 rămân 100 %) */
 function guP(ch,st){ return ch>=5&&st?Math.min(1,Math.max(.25,st/40)):1 }
 function dropItems(t,ch,mix,st){
   /* v0.156: fără artefacte (scoase) */
   const d=DROP[t.rank||'normal']; let n=Math.random()<d.p*(t.rank==='mini'?guP(ch,st):1)?1:0; if(t.rank==='boss'&&Math.random()<.5) n++;
-  let w=d.w; if(mix&&t.rank==='boss') w=[0,10,38,33,13,4,2]; else if(mix&&t.rank==='mini') w=[5,33,38,16,5,2,1];
+  let w=d.w; if(mix&&DROP_MIX[t.rank]) w=DROP_MIX[t.rank];
   const x=t.x+elW(t)/2, boss=!DG&&t.rank==='boss';
   for(let i=0;i<n;i++){ let r=wpick(w);
     if(boss&&i===0){ P_.pity=(P_.pity||0)+1; if(P_.pity>=PITY_N&&r<R_LEG) r=R_LEG }   // v0.159: PITY – al 10-lea boss fără Legendary dă sigur Legendary+
@@ -6181,7 +6184,7 @@ function dnNext(){ const it=DN.shift(); if(!it){ dnBusy=false; return } dnBusy=t
   setTimeout(()=>{ el.classList.remove('on'); setTimeout(dnNext,350) },2600) }
 
 /* salvage + enhance */
-function salvageValue(it){ return {es:0,gold:Math.round([5,20,60,150,400,900,2000,800][it.r]*incOf(it.ch-1)),fd:Math.round([1,3,8,20,50,120,300,80][it.r]*(1+.25*((it.ch||1)-1)))} }
+function salvageValue(it){ return {es:0,gold:Math.round([5,20,60,150,400,900,2000,800][it.r]*incOf(it.ch-1)),fd:Math.round([1,3,8,20,50,120,300,80][it.r]*1.25*(1+.25*((it.ch||1)-1)))} }   // v0.275: Forge Dust ×1,25 (mai puține iteme)
 function enhCost(it){ const e=slotE(it.s); return {gold:rnd2(400*BAL.ec*Math.pow(1.35,e)*incOf(it.ch-1)), es:Math.round(5*(e+1)*({4:1.5,5:2,6:2.5,7:1.5}[it.r]||1))} }
 function enhChance(it){ const e=slotE(it.s); return e<10?1:Math.max(.25,1-(e-9)*.13) }
 function allItems(){ return [...Object.values(P_.eq||{}).filter(Boolean),...(P_.bag||[])] }
@@ -7551,7 +7554,7 @@ function renderBag(){
 function openOdds(){ const ch=posOf(Math.max(battle,1)).ch, CHD=chapterOf(ch), cs=Math.pow(1.5,ch-1)*(CHD.mix?2:1);
   const rr=w=>{ const t=w.reduce((a,b)=>a+b,0); return w.map((p,i)=>p?`<span style="--oc:${RAR[i].c}"><b>${RAR[i].n}</b><em>${pctTxt(Math.round(p/t*1000)/10)}</em></span>`:'').join('') };
   const row=(n,rank,extra)=>{ const d=DROP[rank], base={normal:[20,12],mini:[200,120],boss:[600,400]}[rank];
-    const w=CHD.mix&&rank==='boss'?[0,10,38,33,13,4,2]:CHD.mix&&rank==='mini'?[5,33,38,16,5,2,1]:d.w;
+    const w=CHD.mix&&DROP_MIX[rank]?DROP_MIX[rank]:d.w;
     return `<div class="odd-r"><h4>${n}</h4><p>Item drop: <b>${pctTxt(d.p*100)}</b>${extra||''}${rank==='boss'?` · Pity: Legendary+ at most every <b>${PITY_N}</b> bosses (${P_.pity||0}/${PITY_N})`:''} · Gold <b>${fmt(base[1]*cs)}–${fmt(base[1]*cs*1.72)}</b> · XP <b>${fmt(base[0]*cs)}–${fmt(base[0]*cs*1.72)}</b></p>${oddsTable({w:w.map((p,i)=>[i,p]).filter(x=>x[1]>0),kind:'item'})}</div>` };
   openPanel(`<h2>DROP RATES</h2><p class="empty">Chapter ${ch}${CHD.mix?' (Gauntlet: x2 gold, XP and stones)':''}. This chapter has ${chLen(ch)} stages. Gold and XP grow with every stage.</p>
     ${row('Monster','normal')}${row('Guardian (every 10th stage)','mini',ch>=5?' at X-40 (X-10 25% · X-20 50% · X-30 75%)':'')}${row('Chapter Boss (last stage)','boss',' + 50% for a 2nd item')}

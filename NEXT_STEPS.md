@@ -619,3 +619,9 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - Pași: (1) diamante – surse gratis + Fast AFK + încercări în plus (cifrele propuse: capitol nou 30+5×cap, Soul Trial 100-300, Spire la 10 etaje 40, achievement ★3/★5 30/80, prima rundă Rune Forge / Egg 10; Fast AFK 2 h prima gratis apoi 50/100/200, max 4/zi; încercare în plus 30, max 2/zi) – așteaptă ok-ul lui Marius pe cifre; (2) intrări / Sweep dungeons + Transcendent Vault; (3) VIP; (4) Shop cu bani reali (la Google Play).
 - ❌ Marius (5 dec): NU scădem AFK-ul (rămâne ×4, 6 kill-uri/min). VIP dă doar în plus (ore de AFK, Fast AFK mai des), nu „înapoi”.
 - ×2 viteză rămâne gratis pentru toți cât testăm (Marius, 5 dec).
+
+## v0.275.0 (5 dec 2026) – LIVE: drop-uri de echipament mai mici (Marius: „Ok”)
+- Monștri: item 10 % → 5 %, Mythic .4→.2, Ascended .08→.04, Transcendent .02→.01. Guardian: Mythic 3,5→2, Ascended 1→.6, Transcendent .5→.4. Boss: Mythic 9→7, Ascended 3→2, Transcendent 1 (la fel). Gauntlet în `DROP_MIX`.
+- Pe oră (cap. 8, 20 kill/min): Mythic 1,8 → 1,05, Ascended .52 → .29, Transcendent .19 → .16, iteme total 144 → 84. Forge Dust la salvage ×1,25.
+- DROP RATES arată acum și 0,04 % / 0,01 % (nu „0 %”).
+- ⏭ Diamante (pasul 1 din planul de economie) – aștept ok pe cifre.

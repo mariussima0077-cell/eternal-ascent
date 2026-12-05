@@ -97,3 +97,28 @@ Plăcile de pe șold, genunchierele, cizmele, eșarfa (nod + coadă), mantia (su
 ## S1 – HERO 2.0 SWORD – urmează
 ## F1 – HERO 2.0 FACES – urmează
 Același cap de 6 ori: neutru, clipit, strigăt, efort, lovit, zâmbet.
+
+
+---
+
+# R1 – HERO RIG POSE (5 dec 2026, 20:30) – metoda nouă, înlocuiește planul pe straturi B/A
+De ce: bucățile cerute separat (RIG1, B1) ies din ChatGPT fiecare cu alt unghi / altă mărime / alt stil (pieptul din față, capul în 3/4, brațe prea lungi) → asamblate nu arată ca un erou. Marius: „nu merge nici așa”.
+Metoda nouă: O SINGURĂ poză cu eroul întreg (cu armura) într-o poză „deschisă” – brațele și picioarele depărtate, nimic peste corp – plus mantia și sabia separat pe aceeași planșă. Claude taie el bucățile din această poză (același desen → totul se potrivește) și le îndoaie pe oase (os + plasă moale la încheieturi). Fiecare formă de Awakening = aceeași poză cu altă armură.
+B1 rămâne în `art/rig/` doar ca arhivă.
+
+## R1 – HERO RIG POSE ★1 – ⏳ de făcut
+Mărime: **1536×1024 (landscape)**. Poza de referință: `art/rig/R1_hero_rig_pose_ref.png`.
+
+```
+R1 – HERO RIG POSE (one character sheet for 2D bone animation)
+
+Style: chibi dark-fantasy mobile RPG art, exactly like the reference image – same hero, same face, same spiky silver hair, same armor, same colors, bold clean dark outlines, rich painted shading, gold trim and red gems on dark plum-black armor, light coming from the top-left.
+
+Draw 3 separate things on one sheet, at the same scale, with a lot of empty green space between them. Image size 1536x1024 landscape.
+
+1. In the middle, big: the hero from the reference standing in a relaxed open pose for rigging, seen in 3/4 view facing RIGHT. Both arms hang slightly away from the body (about 25 degrees out to the sides), elbows almost straight, hands closed as empty fists, so the arms do NOT cover the chest or the belt. Legs straight and slightly apart, both feet flat on the ground, the gap between the legs clearly visible. NO cape on him and NO sword in his hands. The red scarf stays around his neck with only a short tail. Nothing overlaps the body.
+2. On the left: the red cape alone, hanging straight down, seen from behind the hero's shoulders.
+3. On the right: the big greatsword alone, vertical, blade pointing up, full length, glowing red cracks.
+
+Rules: same hero design and proportions as the reference, nothing touching or cut by the image border. Flat pure green background #00FF00 everywhere, no shadows on the ground, no glow outside the objects, no text, no numbers, no labels.
+```

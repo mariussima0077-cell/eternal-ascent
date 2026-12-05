@@ -595,3 +595,9 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - ✅ Urcat pe `main` (fast-forward din `preview-awakening`); fișa Ember actualizată (secțiunea Hero Awakening, scos din „Removed”).
 - ⏭ Discord (Sisyphus, 4 dec): rata Transcendent la Guardian 0,5 % / 1 % Gauntlet – propunere PITY Transcendent la 100 de bossi; tabel ÎNAINTE / DUPĂ de arătat lui Marius înainte.
 - 🖼 Lipsesc: nimic obligatoriu. Opțional #AW79 (zbor cu picioarele în mișcare), iconița Soul Trial.
+
+## v0.272.0 (5 dec 2026) – FIX URGENT: jocul rămânea la 0% (Sisyphus, Discord)
+- Cauza: v0.269 – `const AWN` (Hero Awakening) era definit DUPĂ prima calculare de statistici la pornire (`renderTop` → `heroStats` → `awnMul`). Orice jucător cu Awakening ★1+ primea `Cannot access 'AWN' before initialization` → ecranul de încărcare blocat la 0%. Conturile fără Awakening mergeau (de aceea nu s-a văzut la teste).
+- Fix: `AWN` + `AWN_TRIAL` mutate înainte de `heroStats`. Testat cu reîncărcare reală: ★0/★1/★3/★4/★5 → 100 %, 0 erori.
+- REGULĂ nouă la teste: după orice sistem nou care intră în statistici, testează și o **reîncărcare a paginii cu salvarea care îl folosește** (nu doar setarea în pagină).
+- Bulina roșie pe butonul CHARACTER (Sisyphus): apare acum și când AWAKENING e gata (toate quests făcute) – `drgDots()` combină dragon + awakening + achievements, se actualizează la 4 s.

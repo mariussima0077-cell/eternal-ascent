@@ -303,7 +303,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.271.0';
+window.EA_VER='0.272.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -329,6 +329,7 @@ window.EA_VER='0.271.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -4825,6 +4826,19 @@ function shSave(h){ if(h.hp>0||C.shUsed||C.state!=='fight') return; h.hp=1; C.sh
   popup('UNBREAKABLE!','block',heroX(),aH()-oT(heroEl)-oH(heroEl)*.05) }
 function skillShield(lv=P_.level,cls=P_.cls){ const gs=gearTotals().shield||0;
   return {pct:Math.min(.83,.35+.001*(lv-1)+.01*(cls-1)+gs+(typeof awnS==='function'&&awnS()>=4?.08:0)),cdMin:0,cdMax:0} }   // v0.259: AWAKENING IV +8%
+/* v0.272: datele AWAKENING trebuie definite ÎNAINTE de primul calcul de statistici (renderTop / clasament la pornire). */
+const AWN=[null,
+  {n:'AWAKENING I',col:'#ff5a3a',st:.08,sk:'Basic attacks can make enemies <em>bleed</em> (15%: 8% ATK per second for 4s)',
+   q:[{d:'Reach hero <em>Lv.25</em>',v:()=>P_.level|0,n:25},{d:'Reach <em>chapter 3</em>',v:()=>bestCh(),n:3},{d:'Defeat <em>300</em> monsters',c:'k',n:300},{d:'Pet <em>Lv.15</em>',v:()=>petOn()?P_.pet.lv|0:0,n:15}]},
+  {n:'AWAKENING II',col:'#ff3a6a',st:.18,sk:'<em>Dragonfire Wrath</em> deals <em>+25%</em> and breaks armor: enemies take <em>+15%</em> damage for 6s',
+   q:[{d:'Reach hero <em>Lv.40</em>',v:()=>P_.level|0,n:40},{d:'Reach <em>chapter 4</em>',v:()=>bestCh(),n:4},{d:'Defeat <em>10</em> bosses',c:'b',n:10},{d:'Drone <em>Lv.20</em>',v:()=>droneOn()?P_.drone.lv|0:0,n:20},{d:'FORGE a slot to <em>+10</em>',v:()=>Math.max(0,...SLOTS.map(slotF)),n:10}]},
+  {n:'AWAKENING III',col:'#ff8a2a',st:.30,sk:'<em>Bloodfire Berserk</em> lasts <em>+3s</em> with <em>+8%</em> lifesteal',
+   q:[{d:'Reach hero <em>Lv.55</em>',v:()=>P_.level|0,n:55},{d:'Reach <em>chapter 6</em>',v:()=>bestCh(),n:6},{d:'Dragon <em>Lv.10</em>',v:()=>drgLv(),n:10},{d:'RUNE FORGE score <em>2,000</em>',v:()=>(P_.rf&&P_.rf.best)|0,n:2000},{d:'Defeat <em>1,500</em> monsters',c:'k',n:1500}]},
+  {n:'AWAKENING IV',col:'#ffb03a',st:.44,sk:'<em>Indomitable Shield</em> <em>+8%</em> Max HP and sends back <em>25%</em> of the damage it blocks',
+   q:[{d:'Reach hero <em>Lv.70</em>',v:()=>P_.level|0,n:70},{d:'Reach <em>chapter 7</em>',v:()=>bestCh(),n:7},{d:'ETERNAL SPIRE floor <em>20</em>',v:()=>P_.spire|0,n:20},{d:'EGG MERGE score <em>3,000</em>',v:()=>(P_.egg&&P_.egg.best)|0,n:3000},{d:'Defeat <em>25</em> bosses',c:'b',n:25}]},
+  {n:'AWAKENED FORM',col:'#ffe27a',st:.60,sk:'<em>Dragonfire Wrath</em> stuns (1.5s, bosses 0.75s) and basic attacks <em>burn</em> instead of bleed (20%: 12% ATK per second for 5s). NEW SKILL <em>Phoenix Judgement</em>: every 25s flies up and hits all enemies for 300% ATK, heals 10% HP',
+   q:[{d:'Reach hero <em>Lv.85</em>',v:()=>P_.level|0,n:85},{d:'Reach <em>chapter 9</em>',v:()=>bestCh(),n:9},{d:'FORGE a slot to <em>+40</em>',v:()=>Math.max(0,...SLOTS.map(slotF)),n:40},{d:'Wear <em>2 Ascendant</em> set pieces',v:()=>setTiers().length,n:2},{d:'Defeat <em>4,000</em> monsters',c:'k',n:4000}]}];
+const AWN_TRIAL=[0,.78,.86,.94,1.02,1.1];   // puterea umbrei la fiecare stea (ca la Arena: 1 = la fel de puternic ca tine)
 function heroStats(lv=P_.level,cls=P_.cls,gear=true){const k=1+.06*(lv-1), m=Math.pow(1.2,cls-1);
   const g=gear?rlAdd(cgAdd(gearTotals())):{}, ab=gear&&window.__arOK?arBonus():{}, sb=gear&&window.__v60?sysBonus():{}, v=x=>(g[x]||0)+(ab[x]||0)+(/^(atk|hp|def)Pct$/.test(x)?0:(sb[x]||0));   // v60: + divine weapons, guild (their ATK/HP/DEF % multiply, see below)   // v54: + artifacts, relics, resonance
   const st={maxHp:Math.round((220+v('hp'))*k*m*(1+v('hpPct'))),atk:Math.round((14+v('atk'))*k*m*(1+v('atkPct'))),
@@ -5846,7 +5860,7 @@ const DRG_TUT=[
 function drgTut(){ if(P_.tutDrg||!P_.tut) return; if(tutEl||DG||xOpen()||!wrapEl.hidden||switching){ setTimeout(drgTut,3000); return }
   tutL=DRG_TUT; tutK='tutDrg'; tutOpen() }
 function drgAlert(){ const d=drgInit(); return (d.lv<drgCap()&&(P_.dem|0)>=drgCost(d.lv))||drgCanPromo() }
-function drgDots(){ const a=drgAlert(), c=document.getElementById('charDot'); if(c) c.hidden=!a;
+function drgDots(){ const a=drgAlert(), c=document.getElementById('charDot'); let aw=false, ac=false; try{ aw=awnReady() }catch(e){} try{ ac=achAny() }catch(e){} if(c) c.hidden=!(a||aw||ac);   // v0.272: bulina CHARACTER și pentru AWAKENING gata (Sisyphus) + achievements
   const b=document.getElementById('drgDot'); if(b) b.hidden=!a }
 function enterGame(){
   if(P_.chest){ P_.chests=(P_.chests||[]).concat([{type:'chapter',title:`Chapter ${P_.chest.ch} Chest`,ch:P_.chest.ch,t:P_.chest.r,tries:P_.chest.tries}]); P_.chest=null }
@@ -10727,7 +10741,7 @@ function achRw(a,tier){ const ch=Math.max(1,bestCh()); return {gold:rnd2(goldCos
 /* contoare: în loot() (doar story, nu dungeons) */
 function achKill(t){ if(t&&t.type==='soul') return; const A=achI(); A.k=(A.k|0)+1; if(t.rank==='boss'||t.rank==='mini') A.b=(A.b|0)+1; if(A.k%25===0||t.rank) achDot() }
 function achSetSeen(){ const A=achI(), t=setLvT(4); if(t>(A.setT||0)) A.setT=t }   // v0.253: un singur set – progresul = capitolul setului complet (piesa cea mai slabă)
-function achDot(){ const d=document.getElementById('achDot'); if(d) d.hidden=!achAny(); const c=document.getElementById('charDot'); if(c&&achAny()) c.hidden=false }
+function achDot(){ const d=document.getElementById('achDot'); if(d) d.hidden=!achAny(); try{ drgDots() }catch(e){} }
 function achClaim(i){ const a=ACH[i]; if(!achCan(a)) return; const A=achI(), tier=achGot(a.id)+1, rw=achRw(a,tier), fr0=FRAMES.map((f,k)=>frOk(k));
   A.got[a.id]=tier; P_.gold+=rw.gold; P_.stones=(P_.stones||0)+rw.stones; saveP(); renderTop(true); achDot(); sfxShield();
   const newT=tier===3?a.id+'1':tier===5?a.id+'2':null, newF=FRAMES.map((f,k)=>!fr0[k]&&frOk(k)).indexOf(true);
@@ -10815,6 +10829,7 @@ function achAvatar(){ const b=document.getElementById('tbAvatar'); if(!b) return
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#csAch')){ sfxClick(); openAch('list') } });
 FRAMES.forEach((f,k)=>{ if(k){ const i=new Image(); i.src=frImg(k) } }); ACH.forEach((a,i)=>{ const im=new Image(); im.src=achIc(i) });
 setTimeout(()=>{ try{ achI(); P_.title=achI().t||''; achAvatar(); tbXp(); achDot() }catch(e){} },1500);
+setInterval(()=>{ if(document.hidden) return; try{ drgDots() }catch(e){} },4000);   // v0.272: bulina CHARACTER se actualizează singură (level up, quests de Awakening)
 
 const EA_ASSETS=["assets/fx_phxblade.webp","assets/fx_phximpact.webp","assets/hero_v3_phx.webp","assets/op_tank.webp","assets/fx_opboom.webp","assets/fx_opproj.webp","assets/ui/op/ic_cannon.webp","assets/fx_meteor.webp","assets/fx_fboom.webp","assets/ui/drg/tier_1.webp","assets/ui/drg/tier_2.webp","assets/ui/drg/tier_3.webp","assets/ui/drg/tier_4.webp","assets/ui/drg/tier_5.webp","assets/ui/drg/wyrm.webp","assets/ui/egg/btn_egg.webp","assets/ui/rk/rk_bg.webp","assets/ui/rk/btn_rank.webp","assets/ui/rk/md1.webp","assets/ui/rk/md2.webp","assets/ui/rk/md3.webp","assets/ui/ui199/lock.webp","assets/ui/ui199/check.webp","assets/ui/ui199/bolt.webp","assets/ui/ui199/eqb.webp","assets/ui/ui199/close.webp","assets/ui/ui199/ring.webp","assets/ui/ui199/row.webp","assets/ui/ui199/box.webp","assets/ui/ui199/bar.webp","assets/ui/ui199/fill.webp","assets/ui/ui199/socket.webp","assets/ui/ui199/tab_dark.webp","assets/ui/ui199/tab_gold.webp","assets/ui/ui198/ui_frame.webp","assets/ui/ui198/btn_gold.webp","assets/ui/ui198/btn_dark.webp","assets/ui/ui198/btn_red.webp","assets/ui/cg/cg_bg.webp","assets/ui/dg_bg4.webp","assets/ui/cp_bg.webp","assets/ui/cp_stamp.webp","assets/ui/st_on.webp","assets/ui/st_knob.webp","assets/ui/st_sel.webp","assets/ui/st_bar.webp","assets/ui/st_bg.webp","assets/ui/rank/rk1.webp","assets/ui/rank/rk2.webp","assets/ui/rank/rk3.webp","assets/ui/rank/rk4.webp","assets/ui/rank/rk5.webp","assets/ui/rank/rk6.webp","assets/ui/rank/rk7.webp","assets/ui/rank/rk8.webp","assets/ui/rank/rk9.webp","assets/ui/rank/rk10.webp","assets/ui/rank/rk11.webp","assets/ui/rank/rk12.webp","assets/ui/rank/rk13.webp","assets/ui/rank/rk14.webp","assets/ui/rank/rk15.webp","assets/ui/pf_bg2.webp","assets/ui/drone_bg3.webp","assets/ui/ss_bg.webp","assets/ui/tut_box.webp","assets/ui/tut_hand.webp","assets/ui/tut_skip.webp","assets/ui/ss_done.webp","assets/ui/ss_cur.webp","assets/ui/ss_next.webp","assets/ui/ss_lock.webp","assets/ui/ss_boss.webp","assets/ui/ss_sel.webp","assets/fx_dbeam.webp","assets/ui/hero_pg2.webp","assets/ui/hero_pg.webp","assets/ui/hero/hi_pets.webp","assets/ui/hero/hi_drones.webp","assets/ui/hero/hi_bag.webp","assets/ui/hero/hi_xp.webp","assets/ui/hero/hi_gold.webp","assets/ui/hero/hi_promo.webp","assets/fx_dchain.webp","assets/fx_dhit.webp","assets/fx_dbolt.webp","assets/drone_f1.webp","assets/ui/drone/dsk_bolt.webp","assets/ui/drone/dsk_chain.webp","assets/ui/drone/dsk_lens.webp","assets/ui/drone/dsk_beam.webp","assets/ui/drone_poster2.webp","assets/ui/pet/psk_page.webp","assets/ui/pet/psk_claw.webp","assets/ui/pet/psk_barrier.webp","assets/ui/pet/psk_bond.webp","assets/ui/pet/psk_twin.webp","assets/ui/pet/psk_heal.webp","assets/ui/pet/psk_star.webp","assets/ui/drone_bg2.webp","assets/drone_f2.webp","assets/drone_f3.webp","assets/drone_f4.webp","assets/fx_petbarrier.webp","assets/fx_petclaw.webp","assets/pet1_f1.webp","assets/hero_f1.webp","assets/mon_goblin.webp","assets/ui/st_burn.webp","assets/fx_burn.webp","assets/fx_dragonfire.webp","assets/fx_dragon.webp","assets/fx_dstream.webp","assets/hero_f1_ult.webp","assets/map1.jpg","assets/map2.jpg","assets/map3.jpg","assets/map4.jpg","assets/map6.jpg","assets/map7.jpg","assets/ui/it_amulet.webp","assets/ui/it_armor.webp","assets/ui/it_boots.webp","assets/ui/it_cape.webp","assets/ui/it_gloves.webp","assets/ui/it_helm.webp","assets/ui/it_ring.webp","assets/ui/it_weapon.webp","assets/ui/pet_bg2.webp","assets/ui/pet_poster.webp","assets/ui/sk_berserk.webp","assets/ui/sk_shield.webp","assets/ui/sk_ult.webp","assets/ui/sk_dinf.webp","assets/ui/ult_icon.webp","assets/map5.jpg","assets/map_spire.jpg","assets/map_rush.jpg","assets/map_resdg.jpg","assets/mon_boss1.webp","assets/pet4_f4.webp","assets/fx_bskaura.webp","assets/fx_shdome.webp","assets/mon_orc.webp","assets/pet3_f3.webp","assets/pet2_f2.webp","assets/ui/av_hero.webp","assets/ui/hb_ult_fill.webp","assets/ui/hb_ult_frame.webp","assets/ui/pet_bg3.webp","assets/ui/hero/hs_cdmg.webp","assets/ui/hero/hs_def.webp","assets/ui/hero/hs_spd.webp","assets/ui/hero/hs_hp.webp","assets/ui/hero/hs_atk.webp","assets/ui/hero/hs_crit.webp","assets/ui/ic_pet.webp","assets/ui/ic_gear.webp","assets/ui/btn_char2.webp","assets/ui/btn_dung2.webp","assets/ui/sk_sword.webp","assets/ui/hud_top.webp","assets/ui/hud_stage.webp","assets/ui/hud_hero.webp","assets/ui/hud_mob.webp","assets/ui/hud_boss.webp","assets/ui/av_round.webp","assets/ui/loading2.webp","assets/ui/fr_0.webp","assets/ui/fr_1.webp","assets/ui/fr_2.webp","assets/ui/fr_3.webp","assets/ui/fr_4.webp","assets/ui/fr_5.webp","assets/ui/fr_6.webp","assets/ui/bag_bg.webp","assets/ui/dg_bg3.webp","assets/ui/is_bg2.webp","assets/ui/dg_res.webp","assets/ui/dg_leave.webp","assets/ui/dg_floor.webp","assets/mon_crawler.webp","assets/mon_troll.webp","assets/mon_bogking.webp","assets/mon_sentinel.webp","assets/mon_warden.webp","assets/mon_archon.webp","assets/ui/kill_double.webp","assets/ui/kill_triple.webp","assets/ui/kill_quad.webp","assets/ui/kill_penta.webp","assets/mon_dwarf.webp","assets/mon_cking.webp","assets/mon_golem.webp","assets/mon_scorp.webp","assets/mon_magma.webp","assets/mon_phoenix.webp","assets/mon_wolf.webp","assets/mon_igolem.webp","assets/mon_queen.webp","assets/mon_lgolem.webp","assets/mon_lizard.webp","assets/mon_stalker.webp","assets/mon_maw.webp","assets/mon_geode.webp","assets/mon_demon.webp","assets/mon_pirate.webp","assets/mon_coral.webp","assets/mon_levi.webp","assets/mon_sover.webp","assets/mon_prowler.webp","assets/ui/set/set_asc.webp","assets/map8.jpg","assets/mon_skel.webp","assets/mon_wraith.webp","assets/mon_bknight.webp","assets/mon_lich.webp"];
 /* v0.182 (cercetarea despre animații, 2 dec): foile monștrilor ocupă ~600 MB decodate (3840 px lățime fiecare).
@@ -10913,18 +10928,7 @@ function uiUrls(el){ const out=new Set(), add=v=>{ if(!v||v==='none') return; v.
    Fiecare stea: HP / ATK / DEF în plus + un skill al eroului se trezește + aura din jurul eroului. Look-ul nou (aripi, sabie, Awakened Form) =
    conceptul #AW1 (PROMPTS_AWAKEN.md) – pe pagină acum, în luptă după foile de animație. Salvarea: P_.awn = {s: stele, b: {k, b} contoarele la începutul stelei}.
    (Vechiul Awakening P_.awk / AWK / AWS rămâne neatins – nu mai e folosit.) */
-const AWN=[null,
-  {n:'AWAKENING I',col:'#ff5a3a',st:.08,sk:'Basic attacks can make enemies <em>bleed</em> (15%: 8% ATK per second for 4s)',
-   q:[{d:'Reach hero <em>Lv.25</em>',v:()=>P_.level|0,n:25},{d:'Reach <em>chapter 3</em>',v:()=>bestCh(),n:3},{d:'Defeat <em>300</em> monsters',c:'k',n:300},{d:'Pet <em>Lv.15</em>',v:()=>petOn()?P_.pet.lv|0:0,n:15}]},
-  {n:'AWAKENING II',col:'#ff3a6a',st:.18,sk:'<em>Dragonfire Wrath</em> deals <em>+25%</em> and breaks armor: enemies take <em>+15%</em> damage for 6s',
-   q:[{d:'Reach hero <em>Lv.40</em>',v:()=>P_.level|0,n:40},{d:'Reach <em>chapter 4</em>',v:()=>bestCh(),n:4},{d:'Defeat <em>10</em> bosses',c:'b',n:10},{d:'Drone <em>Lv.20</em>',v:()=>droneOn()?P_.drone.lv|0:0,n:20},{d:'FORGE a slot to <em>+10</em>',v:()=>Math.max(0,...SLOTS.map(slotF)),n:10}]},
-  {n:'AWAKENING III',col:'#ff8a2a',st:.30,sk:'<em>Bloodfire Berserk</em> lasts <em>+3s</em> with <em>+8%</em> lifesteal',
-   q:[{d:'Reach hero <em>Lv.55</em>',v:()=>P_.level|0,n:55},{d:'Reach <em>chapter 6</em>',v:()=>bestCh(),n:6},{d:'Dragon <em>Lv.10</em>',v:()=>drgLv(),n:10},{d:'RUNE FORGE score <em>2,000</em>',v:()=>(P_.rf&&P_.rf.best)|0,n:2000},{d:'Defeat <em>1,500</em> monsters',c:'k',n:1500}]},
-  {n:'AWAKENING IV',col:'#ffb03a',st:.44,sk:'<em>Indomitable Shield</em> <em>+8%</em> Max HP and sends back <em>25%</em> of the damage it blocks',
-   q:[{d:'Reach hero <em>Lv.70</em>',v:()=>P_.level|0,n:70},{d:'Reach <em>chapter 7</em>',v:()=>bestCh(),n:7},{d:'ETERNAL SPIRE floor <em>20</em>',v:()=>P_.spire|0,n:20},{d:'EGG MERGE score <em>3,000</em>',v:()=>(P_.egg&&P_.egg.best)|0,n:3000},{d:'Defeat <em>25</em> bosses',c:'b',n:25}]},
-  {n:'AWAKENED FORM',col:'#ffe27a',st:.60,sk:'<em>Dragonfire Wrath</em> stuns (1.5s, bosses 0.75s) and basic attacks <em>burn</em> instead of bleed (20%: 12% ATK per second for 5s). NEW SKILL <em>Phoenix Judgement</em>: every 25s flies up and hits all enemies for 300% ATK, heals 10% HP',
-   q:[{d:'Reach hero <em>Lv.85</em>',v:()=>P_.level|0,n:85},{d:'Reach <em>chapter 9</em>',v:()=>bestCh(),n:9},{d:'FORGE a slot to <em>+40</em>',v:()=>Math.max(0,...SLOTS.map(slotF)),n:40},{d:'Wear <em>2 Ascendant</em> set pieces',v:()=>setTiers().length,n:2},{d:'Defeat <em>4,000</em> monsters',c:'k',n:4000}]}];
-const AWN_TRIAL=[0,.78,.86,.94,1.02,1.1];   // puterea umbrei la fiecare stea (ca la Arena: 1 = la fel de puternic ca tine)
+/* AWN / AWN_TRIAL mutate mai sus (v0.272: altfel jocul rămânea la 0% la încărcare pentru jucătorii cu Awakening ★1+) */
 const awnImg=k=>`assets/ui/awn/hero_s${Math.max(1,Math.min(5,k))}.webp`;
 function awnI(){ if(!P_.awn||typeof P_.awn!=='object') P_.awn={s:0,b:null}; const A=P_.awn; A.s=Math.max(0,Math.min(5,A.s|0));
   if(!A.b&&A.s<5){ const C_=achI(); A.b={k:C_.k|0,b:C_.b|0} } return A }

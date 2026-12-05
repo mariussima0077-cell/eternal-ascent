@@ -21,7 +21,7 @@ function swirl(A, front, k) {   // fire ribbons orbiting the hero while charging
 const swk = t => t > .05 && t < .9 ? Math.min(1, (t - .05) / .3) * (t > .72 ? Math.max(0, (.9 - t) / .18) : 1) : 0;
 RIG.move({ id: 'dragonfire', label: 'DRAGONFIRE WRATH', button: 'SKILL', cls: 'ult', len: 2.0,
   pose: t => { const p = sampleK(KS, t); p.spin = p.spin % 360; if (t > .25 && t < .7) p.rootY += Math.sin(t * 40) * .8; return p; },
-  trail: t => t > 1.1 && t < 1.3, trailLen: 5,
+  trail: t => t > 1.18 && t < 1.3, trailLen: 5,
   back: A => { const k = swk(A.t); if (k > 0) swirl(A, false, .6 + k * .5); },
   front: A => { const k = swk(A.t), t = A.t; if (k > 0) swirl(A, true, .6 + k * .5);
     if (t > .15 && t < 1.6) { const a = Math.min(1, (t - .15) / .3, (1.6 - t) / .3), c = A.c;   // blazing sword

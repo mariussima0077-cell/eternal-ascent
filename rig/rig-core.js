@@ -10,8 +10,8 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const lerpA = (a, b, t) => a + ((((b - a) % 360) + 540) % 360 - 180) * t;
 const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const out = t => 1 - Math.pow(1 - t, 3);
-const LIN = ['rootX', 'rootY', 'spin'];
-const BASE = { spin: 0, rootX: 0, rootY: 0, torso: 0, head: 0, thighB: -2, shinB: 4, thighF: 4, shinF: 2, upB: 8, foreB: -15, upF: -20, foreF: -60, sword: -55, wingB: 0, wingF: 0 };
+const LIN = ['rootX', 'rootY', 'spin', 'breath'];
+const BASE = { spin: 0, rootX: 0, rootY: 0, breath: 0, torso: 0, head: 0, thighB: -2, shinB: 4, thighF: 4, shinF: 2, upB: 8, foreB: -15, upF: -20, foreF: -60, sword: -55, wingB: 0, wingF: 0 };
 const K = (t, e, o) => [t, e, Object.assign({}, BASE, o)];
 function mix(a, b, k) { const r = {}; for (const n in a) r[n] = LIN.includes(n) ? lerp(a[n], b[n], k) : lerpA(a[n], b[n], k); return r; }
 function sampleK(KS, u) {
@@ -26,7 +26,7 @@ const ok = i => i && (i.width || i.naturalWidth) && (i.complete !== false);
 /* ---------- base loops ---------- */
 function idle(t) {
   const b = Math.sin(t * 2 * Math.PI / 1.6), w = t * 2 * Math.PI / 1.3, y = 1.6 + 1.6 * b;
-  return Object.assign({}, BASE, { rootY: y, torso: b * 1.2, head: Math.sin(t * 2 * Math.PI / 1.6 + .7) * 2.2,
+  return Object.assign({}, BASE, { rootY: y, breath: b * .014, torso: b * 1.2, head: Math.sin(t * 2 * Math.PI / 1.6 + .7) * 2.2,
     thighB: -2 - y * 2, shinB: 4 + y * 4, thighF: 4 - y * 2, shinF: 2 + y * 4,
     upB: 8 + b * 2, upF: -20 + b * 3, wingB: Math.sin(w) * 9, wingF: Math.sin(w + .3) * 11 });
 }
@@ -128,7 +128,7 @@ function drawHero(c, P, S, HX, gy, sx, sy) {
     if (!back && parts.sword) {
       c.save(); c.translate(0, parts[h].len * .55); c.rotate(P.sword * D); part('sword');
       const m = c.getTransform(), L = parts.sword.len, at = k => [m.e + m.c * L * k, m.f + m.d * L * k];
-      R.tip = at(1); R.mid = at(.4); R.hilt = at(.18); R.bpt = at(.3);
+      R.tip = at(1); R.mid = at(.62); R.hilt = at(.18); R.bpt = at(.3);
       c.restore();
     }
     part(h);
@@ -155,8 +155,8 @@ function drawHero(c, P, S, HX, gy, sx, sy) {
   grp(() => { torso(); c.translate(pt.shB[0], pt.shB[1]); armChain(true); });
   grp(() => { hip(); c.translate(pt.hipB[0], pt.hipB[1]); legChain(P.thighB, P.shinB, true); });
   grp(() => { hip(); c.translate(pt.hipF[0], pt.hipF[1]); legChain(P.thighF, P.shinF, false); });
-  grp(() => { torso(); part('torso'); });
-  const a = ((P.upF % 360) + 360) % 360, raised = a > 110 && a < 235;   // arm over the head -> behind the head
+  grp(() => { torso(); c.scale(1 - P.breath * .4, 1 + P.breath); part('torso'); });
+  const a = ((P.upF % 360) + 360) % 360, raised = a > 100 && a < 268;   // arm over the head -> behind the head
   if (raised) grp(() => { torso(); c.translate(pt.shF[0], pt.shF[1]); armChain(false); });
   grp(() => { torso(); c.translate(pt.neck[0], pt.neck[1]); c.rotate(P.head * D); part('head'); });
   if (parts.scarf) grp(() => { torso(); c.translate(pt.neck[0] + 2, pt.neck[1] + 6); c.rotate(R.capeA * .25 * D); part('scarf'); });
@@ -182,7 +182,7 @@ function drawParticles(c, S) {
 
 function draw(c, P, W, H) {
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
-  const gy = H * .74, S0 = H * .56 / 260;
+  const gy = H * .74, S0 = Math.min(H * .56 / 260, W / 360);
   c.fillStyle = '#231e2c'; c.fillRect(0, gy, W, H - gy); c.fillStyle = '#463d55'; c.fillRect(0, gy, W, 3 * S0);
   c.fillStyle = '#2e2839'; const step = 70 * S0;
   for (let x = -((R.ground * S0) % step); x < W; x += step) { c.beginPath(); c.roundRect(x, gy + 12 * S0, step * .7, 10 * S0, 4 * S0); c.fill(); }
@@ -222,6 +222,23 @@ function draw(c, P, W, H) {
   }
 }
 
+/* ---------- follow-through (secondary motion) ---------- */
+// each channel chases its target like a spring: k = stiffness, z = damping (<1 overshoots a little)
+R.follow = { head: [140, .55], torso: [420, .7], upB: [260, .55], foreB: [200, .5], foreF: [520, .5], sword: [700, .48], shinF: [500, .7], shinB: [500, .7] };
+const SPR = {};
+function follow(pose, dt) {
+  const o = Object.assign({}, pose);
+  for (const n in R.follow) {
+    const [k, z] = R.follow[n], tg = pose[n]; let s = SPR[n];
+    if (!s || dt <= 0) { if (!s) SPR[n] = { x: tg, v: 0 }; continue; }
+    let d = ((((tg - s.x) % 360) + 540) % 360) - 180; s.x = tg - d;           // unwrap
+    const steps = Math.max(1, Math.ceil(dt / .004)), h = dt / steps, c = 2 * z * Math.sqrt(k);
+    for (let i = 0; i < steps; i++) { s.v += (k * (tg - s.x) - c * s.v) * h; s.x += s.v * h; }
+    o[n] = s.x;
+  }
+  return o;
+}
+
 /* ---------- main loop ---------- */
 R.mount = function (canvas) {
   R.cv = canvas; R.ctx = canvas.getContext('2d'); let lastT = performance.now(); const fr = [];
@@ -248,6 +265,7 @@ R.mount = function (canvas) {
     for (const p of R.parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; if (p.kind === 1) { p.vy += 25 * dt; p.vx *= .99; p.x += Math.sin(p.t * 5 + p.rot) * .6; } else { p.vx *= .97; p.vy *= .97; } }
     R.parts = R.parts.filter(p => p.t < p.life);
     if (R.fromPose && R.fadeT < 1) { R.fadeT = Math.min(1, R.fadeT + dt / .18); pose = mix(R.fromPose, pose, io(R.fadeT)); }
+    if (R.follow) pose = follow(pose, dt);
     R.current = pose; R.clock += dt;
     const vx = dt > 0 ? (pose.rootX - R.prevX) / dt : 0; R.prevX = pose.rootX;
     const extra = R.active && R.active.capeExtra ? R.active.capeExtra(R.activeT, R.clock) : 0;

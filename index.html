@@ -307,7 +307,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.278.0';
+window.EA_VER='0.279.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -333,6 +333,10 @@ window.EA_VER='0.278.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
+
+
+
 
 
 
@@ -3237,6 +3241,9 @@ button.ex-slot{cursor:pointer}
 /* v0.247 (Marius: „cifrele ies din chenar… la gold”): cifra mai mică, loc liber la capătul din dreapta, „bump” mai mic și din centru – nu mai atinge rama */
 #tbGold{left:66.05%!important;width:28.75%!important;font-size:4.3cqw!important;padding-right:1.8cqw!important;letter-spacing:-.02em;white-space:nowrap;overflow:visible}
 #tbGold.bump{animation:goldBump .5s ease!important}
+/* v0.279: SWEEP / VAULT în DUNGEONS (cercuri jos, lângă ENTER) */
+.dg3 .d3-cg.d3-sw{left:auto;right:3%;top:88%;width:12cqw;height:12cqw}.dg3 .d3-cg.d3-vt{left:3%;top:88%;width:12cqw;height:12cqw}
+.dg3 .d3-sw b,.dg3 .d3-vt b{font-size:2.4cqw}
 /* v0.276 DIAMANTE: contorul de 💎 pe rândul 2 al barei (între putere și placa de gold) */
 #tbGems{display:block!important;left:48.5%!important;right:auto!important;top:63%!important;width:16%!important;text-align:left!important;font:900 3.2cqw/1 var(--display)!important;color:#bfe9ff!important;-webkit-text-fill-color:#bfe9ff!important;padding-left:4.2cqw;box-sizing:border-box;background:url(assets/ui/ic_gem.webp) left center/3.6cqw no-repeat!important;text-shadow:0 1px 2px #000;white-space:nowrap;pointer-events:auto;cursor:pointer}
 #tbGems.bump{animation:goldBump .5s ease!important}
@@ -5178,7 +5185,7 @@ function combatStep(dt){
   const h=C.hero; if(!h) return;
   if(C.run){ runStep(dt); return }
   if(DG&&DG.kind==='res') resStep(dt);
-  if(window.__v60){ if(DG&&DG.sp&&DG.kind!=='soul') sysStep(dt); dwStep(dt); if(!DG&&C.state==='fight'&&alive().some(onStage)) C.ft=(C.ft||0)+dt }
+  if(window.__v60){ if(DG&&DG.sp&&DG.kind!=='soul'&&DG.kind!=='vault') sysStep(dt); dwStep(dt); if(!DG&&C.state==='fight'&&alive().some(onStage)) C.ft=(C.ft||0)+dt }
   // hero animation player
   if(C.anim && !(C.bsT>0)){ const A=ANIM[C.anim.name]; C.anim.t+=dt;   // v0.133: în timpul BERSERK cadrele le pune doar bskStep (altfel idle și berserk se amestecau)
     while(C.anim && C.anim.t>=fdur(A,C.anim)){ C.anim.t-=fdur(A,C.anim); C.anim.i++;
@@ -6042,7 +6049,7 @@ function iconHtml(it,extra=''){ return `<span class="ibox r${it.r} ${extra}" sty
 
 /* drops */
 /* v0.276 DIAMANTE – cifrele (Marius 5 dec); restul în modulul de la Awakening */
-const GEM_BAL={chFirst:ch=>30+5*ch, trial:[0,100,150,200,250,300], spire10:40, ach:{3:30,5:80}, mini:10, fast:{h:2,cost:[0,50,100,200]}, xtry:{cost:30,max:2}};
+const GEM_BAL={chFirst:ch=>30+5*ch, trial:[0,100,150,200,250,300], spire10:40, ach:{3:30,5:80}, mini:10, fast:{h:2,cost:[0,50,100,200]}, xtry:{cost:30,max:2}, dgx:[50,100], vault:{x:100, w:[0,10,35,30,15,7,3], hp:1.5, shards:30}};
 const DROP={normal:{p:.05,w:[80,14,4,1.5,.2,.04,.01]},minion:{p:.03,w:[95,4.5,.5,0,0,0,0]},mini:{p:1,w:[18,44,28,7,2,.6,.4]},boss:{p:1,w:[0,24,42,24,7,2,1]}};   // v0.275 (Marius, 5 dec: „scădem șansele la echipamente”): normal 10 % → 5 %, Mythic+ mai rar (Mythic ~−42 %, Ascended ~−43 % pe oră), Forge Dust +25 % la salvage
 const DROP_MIX={mini:[6,36,38,14,3,1.2,.8],boss:[0,12,41,33,10,2.7,2]};   // Gauntlet (era mini [5,33,38,16,5,2,1], boss [0,10,38,33,13,4,2])   // v0.156: toate gradele pot cădea din capitolul 1 (Marius)
 function wpick(w){ let t=w.reduce((a,b)=>a+b,0)*Math.random(); for(let i=0;i<w.length;i++){ if((t-=w[i])<0) return i } return 0 }
@@ -7860,7 +7867,9 @@ let DG=null, dgTab='spire';
 function resMax(){ return Math.max(1,storyCh()) }
 function resLv(){ const m=resMax(); let l=P_.resLv|0; if(l<1||l>m) l=m; return l }
 function dgCh(){ return DG&&(DG.kind==='res'||DG.kind==='comp')&&DG.ml?DG.ml:storyCh() }
-function dgDay(){ const t=todayKey(); if(!P_.dgd||P_.dgd.d!==t) P_.dgd={d:t,rush:0,res:0,comp:0}; P_.dgd.comp=P_.dgd.comp|0; return P_.dgd }
+function dgDay(){ const t=todayKey(); if(!P_.dgd||P_.dgd.d!==t) P_.dgd={d:t,rush:0,res:0,comp:0}; P_.dgd.comp=P_.dgd.comp|0; if(!P_.dgd.x) P_.dgd.x={}; return P_.dgd }
+function dgLeft(k){ const d=dgDay(); return Math.max(0,DG_TRIES+(d.x[k]|0)-(d[k]|0)) }   // v0.279: + intrările cumpărate cu 💎
+function dgXCost(k){ const n=dgDay().x[k]|0; return n<GEM_BAL.dgx.length?GEM_BAL.dgx[n]:0 }
 function storyCh(){ return posOf(Math.max(P_.best||1,P_.battle||1,battle||1)).ch }   // furthest chapter reached
 function dgPool(){ const ch=storyCh(), real=CHAPTERS.filter(c=>c.n<=ch); return real.length?real:[CHAPTERS[0]] }
 
@@ -7883,7 +7892,7 @@ function dgRwHtml(tab){ const r=dgRw(tab);
   return `<div class="d3-rw ${tab}" aria-label="Rewards"><b class="rw-t">🎁 ${r.t}</b><div class="rw-c">${r.c.map(c=>`<span><i class="uimg u-ic_${c.k}"></i><b>${c.v===''?'':'+'+fmt(c.v)}</b><small>${c.n}</small></span>`).join('')}</div><p class="rw-x">${r.x}</p></div>` }
 function openDungeons(tab){ if(tab) dgTab=tab; xShow(dgscreen); renderDungeons() }
 /* v0.132 (#R6): pagina DUNGEONS nouă pe tot ecranul – assets/ui/dg_bg3.webp (721x1536); vitrina = harta dungeon-ului ales */
-function renderDungeons(){ const day=dgDay(), left=k=>Math.max(0,DG_TRIES-(day[k]|0));
+function renderDungeons(){ const day=dgDay(), left=dgLeft;
   const b=P_.spire||0, T=[['spire','ETERNAL SPIRE'],['rush','BOSS RUSH'],['res','RESOURCE'],['comp','COMPANION']];   // v0.194: al 4-lea tab (provizoriu din cod, până vine poza cu 4 plăci)
   const D={spire:{map:'map_spire.jpg',t:'THE ETERNAL SPIRE',d:`Climb an endless tower: every floor is a little harder than the last. Big rewards every <em>10 floors</em>.`,
       sm:`Best floor <em>${b}</em> / ${SPIRE_MAX}`,go:b>=SPIRE_MAX?'CONQUERED':`ENTER FLOOR ${Math.min(b+1,SPIRE_MAX)}`},
@@ -7901,7 +7910,11 @@ function renderDungeons(){ const day=dgDay(), left=k=>Math.max(0,DG_TRIES-(day[k
     <div class="d3t d3-info"><span>${D.d}</span></div><div class="d3t d3-sm"><span>${D.sm}</span></div>
     ${dgTab==='res'?`<div class="d3t d3-lv"><button class="d3-lb" data-rl="-1" aria-label="Lower mine level" ${resLv()<=1?'disabled':''}>◀</button><span>MINE LV. <em>${resLv()}</em><small> / ${resMax()}</small></span><button class="d3-lb" data-rl="1" aria-label="Higher mine level" ${resLv()>=resMax()?'disabled':''}>▶</button></div>`:''}
     ${dgTab==='comp'&&cgOn()?`<div class="d3t d3-lv"><button class="d3-lb" data-cl="-1" data-rl="-1" aria-label="Lower trial level" ${cgLv()<=1?'disabled':''}>◀</button><span>TRIAL LV. <em>${cgLv()}</em><small> / ${cgLvMax()}</small></span><button class="d3-lb" data-cl="1" data-rl="1" aria-label="Higher trial level" ${cgLv()>=cgLvMax()?'disabled':''}>▶</button></div><button class="d3-cg" id="dgCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button>`:''}
-    <button class="hit3 d3t d3-go" id="dgEnter">${D.go}</button>`;
+    <button class="hit3 d3t d3-go" id="dgEnter">${dgTab!=='spire'&&(dgTab!=='comp'||cgOn())&&left(dgTab)<=0&&dgXCost(dgTab)?`ENTER · ${dgXCost(dgTab)} 💎`:D.go}</button>
+    ${dgTab==='res'&&left('res')>0&&P_.dgLast&&P_.dgLast.res?`<button class="d3-cg d3-sw" id="dgSweep" aria-label="Sweep"><i style="background-image:url(assets/ui/hero/hi_gold.webp)"></i><b>SWEEP</b></button>`:''}
+    ${vaultOn()?`<button class="d3-cg d3-vt" id="dgVault" aria-label="Transcendent Vault"><i style="background-image:url(assets/ui/ic_gem.webp)"></i><b>VAULT</b>${vaultLeft()>0?'<span class="badge" style="position:absolute;right:4%;top:4%">!</span>':''}</button>`:''}`;
+  { const w=document.getElementById('dgSweep'); if(w) w.onclick=()=>{ sfxClick(); dgSweep() } }
+  { const v=document.getElementById('dgVault'); if(v) v.onclick=()=>{ sfxClick(); openVault() } }
   dgBox.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{ sfxClick(); if(b.dataset.cl) P_.cgLv=Math.max(1,Math.min(cgLvMax(),cgLv()+(+b.dataset.cl))); else P_.resLv=Math.max(1,Math.min(resMax(),resLv()+(+b.dataset.rl))); saveP(); renderDungeons() });
   { const g=document.getElementById('dgCg'); if(g) g.onclick=()=>{ sfxClick(); xHide(dgscreen); openCG() } }
   dgBox.querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>{ sfxClick(); dgTab=b.dataset.dg; renderDungeons() });
@@ -7909,7 +7922,8 @@ function renderDungeons(){ const day=dgDay(), left=k=>Math.max(0,DG_TRIES-(day[k
   document.getElementById('dgEnter').onclick=()=>{ sfxStart();
     if(dgTab==='spire'&&b>=SPIRE_MAX) return;
     if(dgTab==='comp'&&!cgOn()){ toast('Unlock the pet and the drone first'); return }
-    if(dgTab!=='spire'&&left(dgTab)<=0){ toast('No entries left today. Come back tomorrow!'); return }
+    if(dgTab!=='spire'&&left(dgTab)<=0){ const c=dgXCost(dgTab); if(!c){ toast('No entries left today. Come back tomorrow!'); return }
+      if((P_.gems|0)<c){ toast('Not enough diamonds'); return } P_.gems-=c; dgDay().x[dgTab]=(dgDay().x[dgTab]|0)+1; saveP(); renderTop(true) }
     dgStart(dgTab) };
 }
 function openSpire(){ xShow(spirescreen); const b=P_.spire||0;
@@ -8043,11 +8057,14 @@ function dgLoot(t){ const d=DG, ch=dgCh(), rank=t.rank||'normal'; if(d.sp) retur
   const E=d.earn; E.xp+=xp; E.gold+=gold; E.stones+=stones; E.es+=es; E.pe+=pe; E.dg=(E.dg||0)+dg; E.ac=(E.ac||0)+ac; saveP(); renderTop(true);
   const x=t.x+elW(t)/2, y=aH()-oT(t.el)-oH(t.el)*.55;
   dropItems(t,d.kind==='spire'?(1+Math.floor((d.floor-1)/10)):ch,false) }
-function dgEnd(ok,left){ const d=DG; if(!d) return; if(d.kind==='soul') return awnTrialEnd(d,ok,left); if(d.sp) return sysEnd(d,ok,left); DG=null; dgUnwarm(); C.state='switch'; gameEl.classList.remove('indg','resdg','incomp'); document.getElementById('tele').classList.remove('on');
+function dgEnd(ok,left){ const d=DG; if(!d) return; if(d.kind==='soul') return awnTrialEnd(d,ok,left); if(d.kind==='vault') return vaultEnd(d,ok,left); if(d.sp) return sysEnd(d,ok,left);
+  if(left&&d.kind!=='spire'&&dgNoGain(d)){ const day=dgDay(); day[d.kind]=Math.max(0,(day[d.kind]|0)-1); setTimeout(()=>toast('You left before winning anything – the entry was not used'),700) }   /* v0.279 (Discord): LEAVE fără nimic câștigat nu consumă intrarea */
+  DG=null; dgUnwarm(); C.state='switch'; gameEl.classList.remove('indg','resdg','incomp'); document.getElementById('tele').classList.remove('on');
   const ch=storyCh();
   if(d.kind==='comp'&&d.n>0&&(d.ml||1)>(P_.cgBest||0)&&d.n>=CG_WAVES) P_.cgBest=d.ml||1;
   if(d.kind==='rush'){ if(d.n>(P_.rush||0)) P_.rush=d.n }
   if(d.kind==='res'&&d.rd>0&&d.need0){ const f=Math.min(1,d.rd/resNeed(d.rl||1)), g=resLvGift(d.rl||1,d.ml||ch), part={}; for(const k in g) part[k]=Math.floor(g[k]*f); addRes(part,d.earn) }   // v55: the unfinished bar still pays its share
+  if(d.kind==='res'&&!left&&(d.rl||1)>1){ const L={}; for(const k of ['xp','gold','stones','es','pe','dg']) if(d.earn[k]) L[k]=d.earn[k]; P_.dgLast=P_.dgLast||{}; P_.dgLast.res=L }   // v0.279: SWEEP = aceeași pradă ca ultima rundă
   saveP(); renderTop(true);
   const E=d.earn, title={spire:'ETERNAL SPIRE',rush:'BOSS RUSH',res:'RESOURCE DUNGEON',comp:'COMPANION TRIAL'}[d.kind];
   const head=d.kind==='spire'?`Highest floor: <b>${P_.spire||0}</b>`:d.kind==='rush'?`Bosses defeated: <b>${d.n}</b> · Best: <b>${P_.rush||0}</b>`:`Golem level reached: <b>${d.rl||1}</b> · Best: <b>${P_.resBest||1}</b>`;
@@ -11004,7 +11021,7 @@ function awnTrial(){ const n=awnS()+1; if(!AWN[n]||DG||switching) return;
   gameEl.classList.add('indg','insoul'); dgNext(true,true) }
 function awnTrialEnd(d,ok,left){ DG=null; C.state='switch'; gameEl.classList.remove('indg','resdg','insoul'); document.getElementById('tele').classList.remove('on');
   const n=d.star, win=!!ok&&!left;
-  if(win&&awnS()===n-1){ const A=awnI(); A.s=n; P_.gems=(P_.gems|0)+GEM_BAL.trial[n];   // v0.276: 💎 la Soul Trial const C_=achI(); A.b=n<5?{k:C_.k|0,b:C_.b|0}:null; saveP(); awnApply(); if(C.hero) refreshHeroStats(); renderTop(true); renderPowerChip();
+  if(win&&awnS()===n-1){ const A=awnI(); A.s=n; P_.gems=(P_.gems|0)+GEM_BAL.trial[n];   /* v0.276: 💎 la Soul Trial (v0.279: comentariul // tăia restul liniei – awnApply / saveP nu mai rulau) */ const C_=achI(); A.b=n<5?{k:C_.k|0,b:C_.b|0}:null; saveP(); awnApply(); if(C.hero) refreshHeroStats(); renderTop(true); renderPowerChip();
     const im=k=>`<img class="awn-evo" alt="" src="${awnImg(k)}">`;
     evoFx({a:im(n-1||1),b:im(n),t:'AWAKENED!',n:`★${n} · ${AWN[n].n}`,s:`HP / ATK / DEF <em>+${Math.round(AWN[n].st*100)}%</em> · <em>+${GEM_BAL.trial[n]} 💎</em> · ${AWN[n].sk}`,c:AWN[n].col}) }
   else toast(left?'You left the Soul Trial':'Your shadow won – get a bit stronger and try again');
@@ -11022,6 +11039,47 @@ function gemXOn(root,id,o,done){ const b=root.querySelector('#'+id); if(!b) retu
   const A=achI(); for(const id in A.got){ const t=A.got[id]|0; if(t>=3) g+=GEM_BAL.ach[3]; if(t>=5) g+=GEM_BAL.ach[5] }
   P_.gemV=1; if(!P_.fa) P_.fa={d:-1,n:0}; if(g>0){ P_.gems=(P_.gems|0)+g; setTimeout(()=>{ renderTop(true); toast(`+${g} 💎 for your Awakening and Achievements`) },4000) } saveP() }catch(e){} })();
 (()=>{ const t=document.getElementById('tbGems'); if(t) t.onclick=()=>{ sfxClick(); openFastAfk() } })();
+/* ===================== v0.279 DUNGEONS – pasul 2 (Marius, 5 dec: „Ok fără tabel”) =====================
+   Intrări în plus 50 / 100 💎 (Boss Rush, Resource, Companion), SWEEP la Resource (aceeași pradă ca ultima rundă, folosește o intrare),
+   LEAVE fără nimic câștigat = intrarea nu se consumă, TRANSCENDENT VAULT: 1 intrare pe zi (+1 cu 100 💎), bossul ultimului capitol trecut ×1,5,
+   item sigur cu Transcendent 3 %, +1 Vault Shard; 30 de shard-uri = o piesă Transcendent la alegere. */
+function dgNoGain(d){ const E=d.earn||{}; return !(d.n>0)&&!(d.rl>1)&&!(d.items>0)&&!Object.keys(E).some(k=>E[k]>0) }
+function dgSweep(){ const L=P_.dgLast&&P_.dgLast.res; if(!L||dgLeft('res')<=0) return; dgDay().res++; const g={}; for(const k in L) g[k]=L[k]; addRes(g); saveP(); renderTop(true); renderDungeons();
+  rwShow('SWEEP · RESOURCE',g) }
+function vaultCh(){ const b=Math.max(1,P_.best||1), p=posOf(b); return P_.allDone?CH_MAX:Math.max(1,p.ch-1) }
+function vaultOn(){ return (P_.best||1)>chLen(1) }
+function vaultI(){ const d=todayKey(); if(!P_.vt||P_.vt.d!==d) P_.vt={d,n:0,x:0,sh:(P_.vt&&P_.vt.sh)|0}; return P_.vt }
+function vaultLeft(){ const V=vaultI(); return Math.max(0,1+(V.x|0)-(V.n|0)) }
+function openVault(){ if(!vaultOn()) return; const V=vaultI(), ch=vaultCh(), CHD=chapterOf(ch), left=vaultLeft(), W=GEM_BAL.vault.w, t=W.reduce((a,b)=>a+b,0);
+  const bossN=(CHD.boss&&CHD.boss.tag)||(CHD.bosses&&CHD.bosses[0]&&CHD.bosses[0].tag)||'CHAPTER BOSS';
+  openPanel(`<h2>TRANSCENDENT VAULT</h2><p class="empty">Fight the <b>Chapter ${ch}</b> boss (<b>×${GEM_BAL.vault.hp}</b> HP). Win = <b>1 item for sure</b> + <b>1 Vault Shard</b>.</p>
+    ${oddsTable({w:W.map((p,i)=>[i,Math.round(p/t*1000)/10]).filter(x=>x[1]>0),kind:'item'})}
+    <p class="empty">Vault Shards: <b>${V.sh|0} / ${GEM_BAL.vault.shards}</b> – at ${GEM_BAL.vault.shards} you craft a <b>Transcendent</b> piece of your choice (chapter ${ch}).</p>
+    <p class="empty">Entries today: <b>${left}</b> · 1 free every day${(V.x|0)<1?`, +1 for ${GEM_BAL.vault.x} 💎`:''}. Leaving before the boss dies gives the entry back.</p>
+    <div class="btn-row"><button class="lvbtn promo" id="vtGo" ${left>0||(V.x|0)<1?'':'disabled'}>${left>0?'FIGHT':(V.x|0)<1?`FIGHT · ${GEM_BAL.vault.x} 💎`:'COME BACK TOMORROW'}</button>
+    ${(V.sh|0)>=GEM_BAL.vault.shards?'<button class="lvbtn" id="vtCraft">CRAFT TRANSCENDENT</button>':''}</div>`,'vault');
+  const g=document.getElementById('vtGo'); if(g) g.onclick=()=>{ if(vaultLeft()<=0){ if((V.x|0)>=1) return; if((P_.gems|0)<GEM_BAL.vault.x){ toast('Not enough diamonds'); return } P_.gems-=GEM_BAL.vault.x; V.x=1; renderTop(true) }
+    sfxStart(); V.n++; saveP(); closePanel(); vaultStart(ch) };
+  const c=document.getElementById('vtCraft'); if(c) c.onclick=()=>{ sfxClick(); vaultCraft() } }
+function vaultCraft(){ const ch=vaultCh(); openPanel(`<h2>CRAFT TRANSCENDENT</h2><p class="empty">Pick the slot. ${GEM_BAL.vault.shards} Vault Shards → 1 <b style="color:${RAR[6].c}">Transcendent</b> piece, chapter ${ch}.</p>
+  <div class="btn-row" style="flex-wrap:wrap">${SLOTS.map(sl=>`<button class="lvbtn" data-vs="${sl}">${(SLOT_NAME[sl]||sl).toUpperCase()}</button>`).join('')}</div>`,'vault');
+  document.querySelectorAll('[data-vs]').forEach(b=>b.onclick=()=>{ const V=vaultI(); if((V.sh|0)<GEM_BAL.vault.shards) return; V.sh-=GEM_BAL.vault.shards; const it=rollItem(b.dataset.vs,6,ch);
+    if(P_.bag.length>=BAG_MAX) sellWeak(true); P_.bag.push(it); if(deltaFor(it)>0&&P_.aeq!==false) equip(it.id); saveP(); renderTop(true); sfxStart(); closePanel(); toast(`TRANSCENDENT ${it.name||''} crafted!`) }) }
+function vaultStart(ch){ if(DG||switching) return; XS.forEach(e=>{ if(!e.hidden) xHide(e) }); if(!cscreen.hidden) closeChar(); if(!petscreen.hidden) closePets();
+  const CHD=chapterOf(ch), len=chLen(ch), H=GEM_BAL.vault.hp; try{ eaWarm(ch) }catch(e){}
+  const list=CHD.mix&&CHD.bosses?CHD.bosses.slice(0,2).map((b,j)=>({...b,rank:'boss',scale:j?.6:.64,hp:b.hp*.6*H,atk:b.atk*.65,slow:1.35,depth:j?-.34:.02}))
+    :[{...CHD.boss,hp:CHD.boss.hp*BAL.bossHp*H,scale:1,rank:'boss'}];
+  DG={kind:'vault',n:0,floor:0,hp:null,earn:{xp:0,gold:0,stones:0,es:0,pe:0,gems:0,dg:0,ac:0},t:0,vch:ch,
+      sp:{field:stageFieldOf(ch,len),k:stageK(ch,len),list,label:`VAULT · CH. ${ch}`}};
+  gameEl.classList.add('indg'); dgNext(true,true) }
+function vaultEnd(d,ok,left){ DG=null; C.state='switch'; gameEl.classList.remove('indg','resdg'); document.getElementById('tele').classList.remove('on');
+  const V=vaultI();
+  if(ok&&!left){ const W=GEM_BAL.vault.w, r=wpick(W), it=rollItem(pick(SLOTS),r,d.vch); if(P_.bag.length>=BAG_MAX) sellWeak(true); P_.bag.push(it); const up=deltaFor(it)>0; if(up&&P_.aeq!==false) equip(it.id);
+    V.sh=(V.sh|0)+1; saveP(); renderTop(true);
+    setTimeout(()=>{ openPanel(`<h2>VAULT CLEARED!</h2><div style="display:flex;justify-content:center;margin:8px 0">${iconHtml(it)}</div><p class="empty"><b style="color:${RAR[it.r].c}">${RAR[it.r].n.toUpperCase()}</b>${up?' · EQUIPPED ▲':''}</p><p class="empty">+1 Vault Shard (<b>${V.sh}/${GEM_BAL.vault.shards}</b>)</p>`,'vault') },700) }
+  else { if(left&&dgNoGain(d)){ V.n=Math.max(0,(V.n|0)-1); saveP() } toast(left?(dgNoGain(d)?'You left the Vault – the entry was not used':'You left the Vault'):'The Vault keeper won – get stronger and try again') }
+  switching=false; nextBattle(false,true) }
+
 
 /* ===================== v0.260: AWAKENING – ARIPILE + eroul nou (Marius: „cât mai fluid, nu skilluri wow de mari, doar frumoase”) =====================
    Aripile = strat separat în spatele eroului (8 cadre, bat din aripi singure în buclă, CSS steps). Pe fiecare cadru al eroului se mută la umeri:

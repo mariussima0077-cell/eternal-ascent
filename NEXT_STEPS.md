@@ -633,3 +633,12 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - Rune Forge / Egg Merge: +1 încercare 30 💎, max 2 pe zi la fiecare (butonul apare când n-ai încercări).
 - Teste: salvare avansată (Fast AFK, +1 try, capitol, Soul Trial, achievement), migrare (690 = 100 + 450 + 140), cont nou 4 min accelerat (cap. 1 → 35 💎), flash_test 0 căderi, perf story 38 fps js 5.9 Layout .43, 0 erori.
 - ⏭ Pasul 2: intrări pe zi + Sweep la dungeons + Transcendent Vault (tabel întâi). 🖼 #G2 butonul FAST AFK = poza lui Marius (v0.278, `assets/ui/btn_fastafk.webp`, original `art/ui/G2_fastafk.png`). Nu mai lipsește nimic pentru pasul 1.
+
+## v0.279.0 (5 dec 2026) – LIVE: DUNGEONS pasul 2 (Marius: „Ok fără tabel”) + LEAVE (Discord)
+- Intrări în plus la Boss Rush / Resource / Companion: 50 apoi 100 💎 (max 2 pe zi, `GEM_BAL.dgx`, `dgLeft`) – butonul ENTER arată „ENTER · 50 💎” când n-ai intrări.
+- SWEEP (cercul din dreapta jos, doar Resource): aceeași pradă ca ultima ta rundă terminată (`P_.dgLast.res`), folosește o intrare.
+- LEAVE fără nimic câștigat (nicio pradă / niciun nivel) → intrarea NU se consumă (cerut pe Discord). Dacă ai câștigat ceva, intrarea rămâne folosită (altfel s-ar putea farma la infinit).
+- TRANSCENDENT VAULT (cercul din stânga jos, după capitolul 1): 1 intrare / zi (+1 cu 100 💎), bossul ultimului capitol trecut ×1,5 HP, item sigur (Transcendent 3 %), +1 Vault Shard; 30 shard-uri = piesă Transcendent la alegere (slot). `vaultStart` / `vaultEnd`, `P_.vt`.
+- REPARAT: în v0.276 un comentariu `//` tăia restul liniei la Soul Trial (awnApply / saveP nu rulau după câștig) – acum `/* */`.
+- Teste: intrare cumpărată, LEAVE (gratis fără câștig / folosită cu câștig), Sweep, Vault câștigat (Ch.7 boss, Epic + shard), craft (Transcendent ch.7 echipat), flash_test 0 căderi, 0 erori.
+- 🖼 Lipsesc: iconițele #G3 VAULT și #G4 SWEEP (acum diamant / gold vechi în cerc).

@@ -632,4 +632,4 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - FAST AFK înapoi (butonul rotund din stânga): 2 h de AFK, prima pe zi gratis, apoi 50 / 100 / 200 💎 (max 4).
 - Rune Forge / Egg Merge: +1 încercare 30 💎, max 2 pe zi la fiecare (butonul apare când n-ai încercări).
 - Teste: salvare avansată (Fast AFK, +1 try, capitol, Soul Trial, achievement), migrare (690 = 100 + 450 + 140), cont nou 4 min accelerat (cap. 1 → 35 💎), flash_test 0 căderi, perf story 38 fps js 5.9 Layout .43, 0 erori.
-- ⏭ Pasul 2: intrări pe zi + Sweep la dungeons + Transcendent Vault (tabel întâi). 🖼 Lipsesc: #G2 butonul FAST AFK (acum cerc desenat din cod).
+- ⏭ Pasul 2: intrări pe zi + Sweep la dungeons + Transcendent Vault (tabel întâi). 🖼 #G2 butonul FAST AFK = poza lui Marius (v0.278, `assets/ui/btn_fastafk.webp`, original `art/ui/G2_fastafk.png`). Nu mai lipsește nimic pentru pasul 1.

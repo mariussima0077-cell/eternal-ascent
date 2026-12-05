@@ -307,7 +307,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.277.0';
+window.EA_VER='0.278.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -333,6 +333,7 @@ window.EA_VER='0.277.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -2790,6 +2791,9 @@ button.ex-slot{cursor:pointer}
 .side2 button:nth-child(4){animation-delay:-.6s}.side2 button:nth-child(5){animation-delay:-2s}.side2 button:nth-child(6){animation-delay:-3.1s}
 .side .slab{bottom:-2%}
 .side2 .fastbtn{border-radius:50%;background:radial-gradient(circle at 50% 40%,#ffe59a,#d4880f 55%,#5a2a02);box-shadow:0 0 10px rgba(255,190,80,.7),inset 0 0 0 2px #fff0c0;aspect-ratio:1;width:84%;margin:2px auto 8px}
+/* v0.278: butonul FAST AFK = poza lui Marius #G2 */
+.side2 .fastbtn{background:url(assets/ui/btn_fastafk.webp) center/100% no-repeat!important;box-shadow:none!important;width:92%!important}
+.side2 .fastbtn>b:first-child{display:none}
 .side2 .fastbtn>b:first-child{font:900 clamp(15px,5vw,22px)/1 var(--display);color:#fff;text-shadow:0 0 6px #ff7a00}
 .skip{display:none!important}body.dev .skip{display:block!important}
 #tbAvatar[data-vf="1"]{box-shadow:0 0 0 2px #cfd8e6,0 0 10px #cfd8e6;border-radius:50%}

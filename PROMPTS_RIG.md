@@ -106,7 +106,7 @@ De ce: bucățile cerute separat (RIG1, B1) ies din ChatGPT fiecare cu alt unghi
 Metoda nouă: O SINGURĂ poză cu eroul întreg (cu armura) într-o poză „deschisă” – brațele și picioarele depărtate, nimic peste corp – plus mantia și sabia separat pe aceeași planșă. Claude taie el bucățile din această poză (același desen → totul se potrivește) și le îndoaie pe oase (os + plasă moale la încheieturi). Fiecare formă de Awakening = aceeași poză cu altă armură.
 B1 rămâne în `art/rig/` doar ca arhivă.
 
-## R1 – HERO RIG POSE ★1 – ⏳ de făcut
+## R1 – HERO RIG POSE ★1 – ✅ făcut (5 dec, 20:29), poza: `art/rig/R1_hero_rig_pose.png` → animat în `rig/hero2/` (idle, mers, atac)
 Mărime: **1536×1024 (landscape)**. Poza de referință: `art/rig/R1_hero_rig_pose_ref.png`.
 
 ```

@@ -653,4 +653,4 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 ## Rig erou (5 dec seara)
 - Pagina de test `rig/stage.html` (bucățile RIG1) – îmbunătățită: mișcare secundară, respirație, picioare mai calme la atac.
 - Planul pe straturi (B1/B2/A1…) OPRIT: bucățile cerute separat ies cu unghiuri/mărimi diferite. B1 păstrat ca arhivă.
-- **Acum: R1 HERO RIG POSE** (o singură poză cu eroul întreg în poză deschisă + mantia + sabia; Claude taie bucățile din ea). Promptul în `PROMPTS_RIG.md`.
+- **R1 HERO RIG POSE ✅** → `rig/hero2/` (o singură poză, bucățile tăiate de Claude, plasă moale pe oase, WebGL): IDLE, MERS, ATAC verificate cadru cu cadru. `src.html` + `build.py` (pune pozele în `index.html`). Urmează: păreri Marius, apoi SKILL / ULTIMATE pe noul erou.

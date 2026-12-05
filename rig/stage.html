@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rig Stage</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: animation review booth — dark, calm, the hero is the only bright thing.
+   IDEA: a crypt stage in a phone frame, like the game's battle screen.
+   PICTURE: the rigged winged knight, live, filling the stage.
+   COLOUR and TYPE: crypt night #15121d, stone #2a2533, ember #ff8a3d, bone #efe6d6; Cinzel title, Inter text.
+   LAYOUT: one centred column — title, stage, controls. */
+:root{color-scheme:dark;--bg:#15121d;--panel:#1f1b29;--line:#3a3347;--ink:#efe6d6;--mute:#a99fb6;--ember:#ff8a3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.col{max-width:440px;margin:0 auto;padding:16px 14px 40px}
+h1{font:700 clamp(24px,6vw,32px)/1.1 Cinzel,serif;margin:0 0 4px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+.phone{position:relative;width:100%;aspect-ratio:9/14;border-radius:26px;border:6px solid #08070b;overflow:hidden;
+ box-shadow:0 0 0 1px var(--line),0 18px 44px #0009;background:radial-gradient(ellipse at 50% 28%,#3d3150 0,#1c1726 55%,#0e0c13 100%)}
+.phone canvas{position:absolute;inset:0;width:100%;height:100%}
+.fps{position:absolute;top:10px;right:12px;font:600 12px ui-monospace,monospace;color:var(--mute)}
+.state{position:absolute;top:10px;left:12px;font:600 12px Inter;color:var(--ember)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row+.row{margin-top:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#2b2537;color:inherit;font:600 15px Inter;cursor:pointer}
+.btn:hover{border-color:var(--ember)}.btn:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.btn.ult{background:linear-gradient(#ffb347,#e2551a);color:#2a0a05;border-color:#ffb347}
+.btn.on{background:var(--ember);color:#1a1210;border-color:var(--ember)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+<main class="col">
+  <h1 id="ttl">Rig stage</h1>
+  <p class="sub" id="sub">Painted parts on bones. Separate test page; the game is not touched.</p>
+  <div class="phone"><canvas id="cv"></canvas><span class="state" id="st">IDLE</span><span class="fps" id="fps">– fps</span></div>
+  <div class="card">
+    <div class="row" id="moves"><button class="btn on" data-s="idle">Idle</button><button class="btn" data-s="walk">Walk</button></div>
+    <div class="row" id="acts"></div>
+    <div class="row" id="wingsel"><button class="btn" data-w="off">No wings</button><button class="btn on" data-w="small">Wings ★2</button><button class="btn" data-w="fire">Fire ★4</button><button class="btn" data-w="gold">Gold ★5</button></div>
+    <div class="row"><span id="speeds" class="row"><button class="btn on" data-v="1">1×</button><button class="btn" data-v=".5">0.5×</button><button class="btn" data-v=".25">0.25× slow-mo</button></span></div>
+    <p class="note">Every move blends into the next, so there are no frame jumps. Slow-mo lets you check each moment.</p>
+  </div>
+</main>
+<script src="rig-core.js"></script>
+<script src="character.js"></script>
+<script src="moves/index.js"></script>
+<script>
+{
+const acts = document.getElementById('acts'), st = document.getElementById('st'), fpsEl = document.getElementById('fps');
+let loop = false;
+RIG.onRegister = m => { if (m.button === false) return; const b = document.createElement('button'); b.className = 'btn' + (m.cls ? ' ' + m.cls : ''); b.textContent = m.button || m.id; b.dataset.m = m.id;
+  b.onclick = () => RIG.start(m.id); acts.appendChild(b);
+  if (m.id === 'attack') { const l = document.createElement('button'); l.className = 'btn'; l.textContent = 'Attack loop'; l.onclick = () => { loop = !loop; l.classList.toggle('on', loop); if (loop) RIG.start('attack'); }; acts.appendChild(l);
+    m.after = () => { if (loop) setTimeout(() => RIG.start('attack'), 120); }; } };
+(window.RIG_MOVES || []).forEach(id => { const s = document.createElement('script'); s.src = 'moves/' + id + '.js'; s.async = false; document.body.appendChild(s); });
+RIG.onFrame = R => { st.textContent = R.label; fpsEl.textContent = R.fps + ' fps'; };
+RIG.mount(document.getElementById('cv'));
+const mv = document.querySelectorAll('#moves [data-s]');
+mv.forEach(b => b.onclick = () => { mv.forEach(x => x.classList.toggle('on', x === b)); RIG.setBase(b.dataset.s); });
+const wb = document.querySelectorAll('#wingsel [data-w]');
+wb.forEach(b => b.onclick = () => { wb.forEach(x => x.classList.toggle('on', x === b)); RIG.wingSel = b.dataset.w; });
+const sp = document.querySelectorAll('#speeds [data-v]');
+sp.forEach(b => b.onclick = () => { sp.forEach(x => x.classList.toggle('on', x === b)); RIG.speed = +b.dataset.v; });
+}
+</script>
+</body>
+</html>

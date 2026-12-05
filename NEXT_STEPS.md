@@ -1,3 +1,10 @@
+## 🧪 5 dec 2026 – ANIMAȚII CU OASE (test separat, NU în joc): `rig/` + skillul rig-animation-studio
+- Marius a vrut animații mai fluide (a încercat Rive). Rive nu se poate exporta de aici, așa că eroul e pus pe oase în cod (aceeași idee ca Rive, 60 fps): planșa RIG1 (14 bucăți pe verde, `PROMPTS_RIG.md`, `art/rig/`) → `rig/parts/`.
+- Pagina de test: `rig/stage.html` – Idle, Walk, Attack, SKILL (DRAGONFIRE WRATH: încărcare, săritură cu rotire, lovitură), ULTIMATE (DRAGON'S INFERNO cu dragonul din joc), PHOENIX JUDGEMENT (urcă în aer cu aripile, 3×3 lame de foc + lama uriașă), aripile ★2 / ★4 / ★5. Marius: „mi se pare super”, „a ieșit mai bine ca în joc”.
+- Lucrul se face cu skillul **rig-animation-studio** (planificator: singur sau echipă de agenți; motor fix `rig-core.js`, câte un fișier pe mișcare, verificare cadru cu cadru la 360 px). Testul Rive (Rive Test Lab) a rămas doar ca artefact.
+- Următorii pași propuși: (1) Hit, Death, Revive; (2) în joc ca opțiune „Hero animation: Classic / Smooth (beta)” cu fallback (doar când zice Marius); (3) RIG2–RIG5 pentru formele de Awakening; (4) apoi boși / pet / dronă.
+- 🖼 Lipsesc (pentru pasul 3): planșele RIG2–RIG5.
+
 ## ✅ 5 dec 2026 – v0.274.0 LIVE: panoul LEVEL UP și mai mare (Marius: „Poți mai mare?”)
 - Titlul de deasupra a ieșit din panou: `LV.138 → 139` (sau clasa la PROMOTE) e acum mic, în buton, sub LEVEL UP / PROMOTE (`.c4-sub`).
 - Tot panoul din stânga e pentru XP și GOLD: 3,9 → 4,9 cqw (de ~1,6× față de v0.269), iconițe 5,8 cqw, alb (roșu când nu ajunge), `fitLine` pe fiecare rând. Fără spații la „/” ca să încapă.

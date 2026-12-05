@@ -41,7 +41,8 @@ Promptul H1 (corp cu armura lipită) a fost abandonat.
 
 Ordinea (un prompt odată): **B1** corp sus → **B2** corp jos (picioare) → **A1** armura ★1 sus → **A2** armura ★1 jos + eșarfă + mantie → **S1** sabia → **F1** fețe.
 
-## B1 – HERO 2.0 BASE BODY UPPER – ⏳ de făcut
+## B1 – HERO 2.0 BASE BODY UPPER – ✅ făcut (5 dec seara), poza: `art/rig/B1_hero2_base_upper.png`, bucățile tăiate: `art/rig/hero2_parts/`
+Verificat: 10 bucăți, capul în 3/4; pieptul și bazinul ies mai mult din față (acceptat – armura A1 trebuie făcută la același unghi ca pieptul din B1); bazinul are începutul coapselor.
 Mărime: **1536×1024 (landscape)**. Poza de referință: `art/rig/B1_hero2_base_upper_ref.png`.
 
 ```
@@ -66,8 +67,26 @@ Parts (10 parts, each one complete and separate):
 Rules: straight neutral pose for every arm part, at least 40 px of empty green between parts, nothing overlapping, touching or cut by the image border. At every joint (neck, shoulder, elbow, wrist, waist) the part ends in a rounded cap with a little extra hidden material, so it can rotate without a gap. Flat pure green background #00FF00 everywhere, no shadows on the ground, no glow, no text, no numbers, no labels.
 ```
 
-## B2 – HERO 2.0 BASE BODY LOWER – urmează
-Picioarele în costum: coapsă, gambă, laba piciorului – piciorul din față și cel din spate (mai închis).
+## B2 – HERO 2.0 BASE BODY LOWER – ⏳ de făcut
+Mărime: **1536×1024 (landscape)**. Poza de referință: `art/rig/B2_hero2_base_lower_ref.png` (planșa B1 + eroul).
+
+```
+B2 – HERO 2.0 BASE BODY LOWER (base body parts sheet for 2D bone animation)
+
+Style: chibi dark-fantasy mobile RPG art, exactly like the reference image – the same base body parts sheet as the one shown in the reference (same plain tight dark plum-black bodysuit, same colors, same bold clean dark outlines, same painted shading, light coming from the top-left), same chibi proportions as the hero on the right.
+
+Draw the LEGS of this base body, WITHOUT ANY ARMOR (no gold, no gems, no knee guards, no armored boots), at the same scale as the parts in the reference sheet, so they fit under the pelvis part of the reference (same width as the leg openings of that pelvis). Split them into SEPARATE PARTS for cut-out rigging, seen in 3/4 view facing RIGHT. Image size 1536x1024 landscape.
+
+Parts (6 parts, each one complete and separate, all standing straight up):
+1. Front thigh in the bodysuit
+2. Front shin in the bodysuit
+3. Front foot in a simple dark soft shoe, seen from the side, toes pointing RIGHT
+4. Back thigh in the bodysuit (slightly darker, it is the far side)
+5. Back shin in the bodysuit (slightly darker)
+6. Back foot in a simple dark soft shoe, toes pointing RIGHT (slightly darker)
+
+Rules: straight neutral pose, at least 40 px of empty green between parts, nothing overlapping, touching or cut by the image border. At every joint (hip, knee, ankle) the part ends in a rounded cap with a little extra hidden material, so it can rotate without a gap. Flat pure green background #00FF00 everywhere, no shadows on the ground, no glow, no text, no numbers, no labels.
+```
 
 ## A1 – HERO 2.0 ARMOR ★1 UPPER – urmează
 Armura ★1 pe bucăți: placa de piept, umărul din față / din spate, centura, mănușile (antebraț).

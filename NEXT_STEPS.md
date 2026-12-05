@@ -652,4 +652,4 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 
 ## Rig erou (5 dec seara)
 - Pagina de test `rig/stage.html` (bucățile RIG1) – îmbunătățită: mișcare secundară, respirație, picioare mai calme la atac.
-- **HERO 2.0 pe straturi** (decis de Marius): corp de bază în costum + armura separată (Awakening ★1–★5 = doar altă armură). Prompturile în `PROMPTS_RIG.md`. Acum: **B1** (corp sus). Apoi B2, A1, A2, S1, F1.
+- **HERO 2.0 pe straturi** (decis de Marius): corp de bază în costum + armura separată (Awakening ★1–★5 = doar altă armură). Prompturile în `PROMPTS_RIG.md`. B1 ✅ (corp sus, tăiat în `art/rig/hero2_parts/`). Acum: **B2** (picioare). Apoi A1, A2, S1, F1.

@@ -641,4 +641,4 @@ Metoda: jocul pornit pe telefon simulat, pe fiecare ecran listate pozele VIZIBIL
 - TRANSCENDENT VAULT (cercul din stânga jos, după capitolul 1): 1 intrare / zi (+1 cu 100 💎), bossul ultimului capitol trecut ×1,5 HP, item sigur (Transcendent 3 %), +1 Vault Shard; 30 shard-uri = piesă Transcendent la alegere (slot). `vaultStart` / `vaultEnd`, `P_.vt`.
 - REPARAT: în v0.276 un comentariu `//` tăia restul liniei la Soul Trial (awnApply / saveP nu rulau după câștig) – acum `/* */`.
 - Teste: intrare cumpărată, LEAVE (gratis fără câștig / folosită cu câștig), Sweep, Vault câștigat (Ch.7 boss, Epic + shard), craft (Transcendent ch.7 echipat), flash_test 0 căderi, 0 erori.
-- 🖼 Lipsesc: iconițele #G3 VAULT și #G4 SWEEP (acum diamant / gold vechi în cerc).
+- 🖼 #G3 VAULT = poza lui Marius (v0.280, `assets/ui/btn_vault.webp`). Lipsește: #G4 SWEEP (acum gold vechi în cerc).

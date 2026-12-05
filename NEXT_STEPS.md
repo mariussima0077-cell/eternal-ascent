@@ -1,3 +1,9 @@
+## 🧪 5 dec 2026 – UNEALTĂ DE CAPTURĂ pentru rig (test separat, NU în joc)
+- `rig/stage.html` primește parametri în adresă: `?anim=idle|walk|attack|dragonfire|inferno|phoenix`, `&t=0.4` (îngheață exact la acel moment: ceas virtual + seed fix, același URL = același cadru), `&bones=1` (oase + articulații peste piese), `&ground=1` (linia de sol), `&wings=off|small|fire|gold`. `rig-core.js` neschimbat.
+- `python tools/rig_capture.py attack --fps 30` (sau `idle walk attack`) → `rig/captures/<anim>/`: planșa de cadre (numerotate + timpul), planșa piese | oase, GIF (360 px), MP4 (720 px, repetat la min. 3 s). Cere Playwright Python (aceeași versiune ca browserul), Pillow, ffmpeg.
+- Testat pe idle (48 cadre), walk (22), attack (23): oasele cad exact pe piese, același URL dă poza identică, pagina live / înghețată fără erori (și pe PHOENIX). Walk la 30 fps are o mică săritură la reluarea GIF-ului (pasul = 0,72 s); `--fps 25` iese exact.
+- 🖼 Nu lipsesc poze pentru acest pas. Pentru rig rămân: RIG2–RIG5.
+
 ## 🧪 5 dec 2026 – ANIMAȚII CU OASE (test separat, NU în joc): `rig/` + skillul rig-animation-studio
 - Marius a vrut animații mai fluide (a încercat Rive). Rive nu se poate exporta de aici, așa că eroul e pus pe oase în cod (aceeași idee ca Rive, 60 fps): planșa RIG1 (14 bucăți pe verde, `PROMPTS_RIG.md`, `art/rig/`) → `rig/parts/`.
 - Pagina de test: `rig/stage.html` – Idle, Walk, Attack, SKILL (DRAGONFIRE WRATH: încărcare, săritură cu rotire, lovitură), ULTIMATE (DRAGON'S INFERNO cu dragonul din joc), PHOENIX JUDGEMENT (urcă în aer cu aripile, 3×3 lame de foc + lama uriașă), aripile ★2 / ★4 / ★5. Marius: „mi se pare super”, „a ieșit mai bine ca în joc”.

@@ -36,6 +36,11 @@ h1{font:700 clamp(24px,6vw,32px)/1.1 Cinzel,serif;margin:0 0 4px}
 .btn.ult{background:linear-gradient(#ffb347,#e2551a);color:#2a0a05;border-color:#ffb347}
 .btn.on{background:var(--ember);color:#1a1210;border-color:var(--ember)}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0}
+/* URL capture mode (?t=…): frozen frame; &cap=1 = only the stage, filling the window (for tools/rig_capture.py) */
+body.frozen .card,body.frozen .fps{display:none}
+body.cap .col{max-width:none;padding:0}
+body.cap h1,body.cap .sub,body.cap .fps,body.cap .state{display:none}
+body.cap .phone{width:100vw;height:100vh;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
 </style>
 <main class="col">
   <h1 id="ttl">Rig stage</h1>
@@ -49,6 +54,26 @@ h1{font:700 clamp(24px,6vw,32px)/1.1 Cinzel,serif;margin:0 0 4px}
     <p class="note">Every move blends into the next, so there are no frame jumps. Slow-mo lets you check each moment.</p>
   </div>
 </main>
+<script>
+/* URL parameters (test page only; the game never loads this page):
+   ?anim=idle|walk|attack|dragonfire|inferno|phoenix  start this animation (moves loop)
+   &t=SECONDS   freeze at exactly this moment: virtual clock + fixed random seed, so the same URL always gives the same frame
+   &bones=1     draw bones and joints over the parts      &ground=1  draw the ground line
+   &wings=off|small|fire|gold   &cap=1  stage only, filling the window (used by tools/rig_capture.py)   &seed=N */
+window.CAPQ = (() => {
+  const q = new URLSearchParams(location.search);
+  const o = { anim: (q.get('anim') || '').toLowerCase(), t: q.has('t') ? Math.max(0, parseFloat(q.get('t')) || 0) : null,
+    bones: q.get('bones') === '1', ground: q.get('ground') === '1', cap: q.get('cap') === '1', wings: q.get('wings'), cb: null, now: 0, imgs: [] };
+  if (o.t !== null) {
+    let s = (parseInt(q.get('seed'), 10) || 1) >>> 0;   // mulberry32: same seed -> same sparks / damage numbers
+    Math.random = () => { s = (s + 0x6D2B79F5) >>> 0; let r = Math.imul(s ^ (s >>> 15), 1 | s); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
+    performance.now = () => o.now;                         // the engine reads time only from here
+    window.requestAnimationFrame = cb => { o.cb = cb; return 1; };   // frames advance only when we step them
+    const I = window.Image; window.Image = function (w, h) { const i = new I(w, h); o.imgs.push(i); return i; }; window.Image.prototype = I.prototype;
+  }
+  return o;
+})();
+</script>
 <script src="rig-core.js"></script>
 <script src="character.js"></script>
 <script src="moves/index.js"></script>
@@ -61,8 +86,97 @@ RIG.onRegister = m => { if (m.button === false) return; const b = document.creat
   if (m.id === 'attack') { const l = document.createElement('button'); l.className = 'btn'; l.textContent = 'Attack loop'; l.onclick = () => { loop = !loop; l.classList.toggle('on', loop); if (loop) RIG.start('attack'); }; acts.appendChild(l);
     m.after = () => { if (loop) setTimeout(() => RIG.start('attack'), 120); }; } };
 (window.RIG_MOVES || []).forEach(id => { const s = document.createElement('script'); s.src = 'moves/' + id + '.js'; s.async = false; document.body.appendChild(s); });
-RIG.onFrame = R => { st.textContent = R.label; fpsEl.textContent = R.fps + ' fps'; };
-RIG.mount(document.getElementById('cv'));
+const C = window.CAPQ, cv = document.getElementById('cv'), BASES = ['idle', 'walk'];
+
+/* ---- overlays (drawn after the engine, from the same pose; rig-core.js is not changed) ---- */
+function drawGround(c) {
+  const L = RIG.last, W = c.canvas.width, k = W / 360; if (!L.gy) return;
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+  c.fillStyle = '#0b2a10'; c.fillRect(0, L.gy - 2 * k, W, 4 * k); c.fillStyle = '#7dff5a'; c.fillRect(0, L.gy - 1 * k, W, 2 * k);
+  c.font = `600 ${Math.round(10 * k)}px Inter, sans-serif`; c.fillStyle = '#7dff5a'; c.fillText('GROUND', 6 * k, L.gy - 5 * k); c.restore();
+}
+function drawBones(c) {
+  const ch = RIG.char; if (!ch || ch.ready < ch.total) return;
+  const P = RIG.current, L = RIG.last, parts = ch.cfg.parts, pt = ch.pt, D = Math.PI / 180, S = L.S;
+  const segs = [], joints = [], tips = [];
+  const at = (x, y) => { const m = c.getTransform(); return [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]; };
+  const seg = (x, y, col, w) => { const a = at(0, 0), b = at(x, y); segs.push([a, b, col, w || 1]); joints.push([a, col]); return b; };
+  const grp = f => { c.save(); f(); c.restore(); };
+  const hip = () => { c.translate(P.rootX, -RIG.LEG_H() + P.rootY); if (P.spin) { c.translate(0, -18); c.rotate(P.spin * D); c.translate(0, 18); } };
+  const torso = () => { hip(); c.rotate(P.torso * D); };
+  const FRONT = '#3df2ff', BACK = '#ff5ad1', MID = '#ffe14d', SOFT = '#b9a7ff';
+  c.save(); c.setTransform(S, 0, 0, S, L.HX + (L.sx || 0), L.gy + (L.sy || 0));
+  const arm = back => grp(() => { const col = back ? BACK : FRONT, u = back ? 'upB' : 'upF', f = back ? 'foreB' : 'foreF', h = back ? 'fistB' : 'fistF';
+    torso(); c.translate(...(back ? pt.shB : pt.shF));
+    c.rotate((back ? P.upB : P.upF) * D); seg(0, parts[u].len * .92, col); c.translate(0, parts[u].len * .92);
+    c.rotate((back ? P.foreB : P.foreF) * D); seg(0, parts[f].len * .9, col); c.translate(0, parts[f].len * .9);
+    if (!back && parts.sword) grp(() => { c.translate(0, parts[h].len * .55); c.rotate(P.sword * D); tips.push(seg(0, parts.sword.len, '#ffffff', .7)); });
+    tips.push(seg(0, parts[h].len, col)); });
+  const leg = (th, sh, back) => grp(() => { const col = back ? BACK : FRONT; hip(); c.translate(...(back ? pt.hipB : pt.hipF));
+    c.rotate(th * D); seg(0, parts.thigh.len * .9, col); c.translate(0, parts.thigh.len * .9);
+    c.rotate(sh * D); seg(0, parts.shin.len * .9, col); c.translate(0, parts.shin.len * .9);
+    c.rotate(-(th + sh) * D * .7); tips.push(seg(0, parts.boot.len, col)); });
+  grp(() => { torso(); c.translate(...pt.wing); joints.push([at(0, 0), SOFT]); });
+  if (parts.cape) grp(() => { torso(); c.translate(...pt.cape); c.rotate(RIG.capeA * .7 * D); tips.push(seg(0, parts.cape.len, SOFT, .7)); });
+  arm(true); leg(P.thighB, P.shinB, true);
+  grp(() => { hip(); seg(...pt.hipB, MID, .7); seg(...pt.hipF, MID, .7); });           // pelvis
+  grp(() => { torso(); seg(...pt.neck, MID); c.translate(...pt.neck); seg(...pt.shB.map((v, i) => v - pt.neck[i]), MID, .7); seg(...pt.shF.map((v, i) => v - pt.neck[i]), MID, .7);
+    c.rotate(P.head * D); tips.push(seg(0, -parts.head.len, MID)); });
+  leg(P.thighF, P.shinF, false); arm(false);
+  const root = (() => { c.setTransform(S, 0, 0, S, L.HX + (L.sx || 0), L.gy + (L.sy || 0)); return at(P.rootX, 0); })();
+  c.restore();
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.lineCap = 'round';
+  const lw = Math.max(1.5, 1.25 * S), r = Math.max(2.5, 2.3 * S);
+  for (const [a, b, col, w] of segs) { c.lineWidth = lw * w + 2.5; c.strokeStyle = '#0a0710d0'; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke();
+    c.lineWidth = lw * w; c.strokeStyle = col; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
+  for (const [p, col] of joints) { c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = Math.max(1.2, r * .55); c.strokeStyle = col; c.stroke(); }
+  for (const p of tips) { c.beginPath(); c.arc(p[0], p[1], r * .6, 0, 7); c.fillStyle = '#0a0710'; c.fill(); }
+  c.lineWidth = 2; c.strokeStyle = '#7dff5a'; c.beginPath(); c.moveTo(root[0] - r * 2, root[1]); c.lineTo(root[0] + r * 2, root[1]); c.moveTo(root[0], root[1] - r * 2); c.lineTo(root[0], root[1] + r * 2); c.stroke();
+  c.restore();
+}
+const overlay = (c, o) => { if (o.ground) drawGround(c); if (o.bones) drawBones(c); };
+
+if (C.wings && document.querySelector(`#wingsel [data-w="${C.wings}"]`)) document.querySelector(`#wingsel [data-w="${C.wings}"]`).click();
+
+if (C.t === null) {
+  /* live page: optional start animation + live overlays */
+  RIG.onFrame = R => { st.textContent = R.label; fpsEl.textContent = R.fps + ' fps'; if (C.bones || C.ground) overlay(R.ctx, C); };
+  RIG.mount(cv);
+  if (C.anim) addEventListener('load', () => {
+    if (BASES.includes(C.anim)) { const b = document.querySelector(`#moves [data-s="${C.anim}"]`); if (b) b.click(); return; }
+    const m = RIG.moves[C.anim]; if (!m) return;
+    const prev = m.after; m.after = () => { if (prev) prev(); setTimeout(() => RIG.start(C.anim), 400); }; RIG.start(C.anim);
+  });
+} else {
+  /* frozen page: step the engine with a virtual clock to exactly t, keep the plain frame, draw overlays on request */
+  document.body.classList.add('frozen'); if (C.cap) document.body.classList.add('cap');
+  const isBase = BASES.includes(C.anim) || !C.anim;
+  if (isBase) { RIG.base = C.anim || 'idle'; RIG.baseT = 0; }         // straight into the loop, no idle->walk blend
+  RIG.onFrame = R => { st.textContent = R.label; };
+  RIG.mount(cv);
+  const H = 1 / 240;                                                   // engine step: 240 per second, then one exact step to t
+  const step = (t, from) => { let i = Math.floor(from / H + 1e-9) + 1, cur = from;
+    while (cur < t - 1e-12) { const nt = Math.min(t, i * H); C.now = nt * 1000; const cb = C.cb; C.cb = null; cb(C.now); cur = nt; i++; } return cur; };
+  const plain = document.createElement('canvas');
+  const CAP = window.RIG_CAP = { ready: false, error: null, t: C.t, anim: C.anim || 'idle',
+    show(o) { const c = RIG.ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.drawImage(plain, 0, 0); overlay(c, o || {}); return true; },
+    /* length of the animation in seconds: base loops = one cycle; moves = until the engine ends them (call on a throwaway page) */
+    measure() { if (isBase) return RIG.base === 'walk' ? .72 : 1.6; let t = C.t; while (RIG.active && t < 20) t = step(t + .05, t); return +t.toFixed(3); } };
+  const imgsDone = () => C.imgs.every(i => i.complete) && RIG.char && RIG.char.ready >= RIG.char.total;
+  addEventListener('load', async () => {
+    try {
+      for (let n = 0; !imgsDone(); n++) { if (n > 400) throw new Error('images did not load'); await new Promise(r => setTimeout(r, 25)); }
+      if (document.fonts) await document.fonts.ready;
+      C.cb(0);                                                          // frame at t = 0 (dt = 0)
+      if (!isBase) { if (!RIG.moves[C.anim]) throw new Error('unknown anim: ' + C.anim); RIG.start(C.anim); }
+      step(C.t, 0);
+      plain.width = cv.width; plain.height = cv.height; plain.getContext('2d').drawImage(cv, 0, 0);
+      CAP.label = isBase ? RIG.base.toUpperCase() : (RIG.moves[C.anim].label || C.anim.toUpperCase()); CAP.show(C); st.textContent = `${RIG.label} · t = ${C.t.toFixed(3)} s`;
+      if (!C.cap) document.getElementById('sub').textContent = `Frozen at t = ${C.t} s (remove &t from the address to play live).`;
+    } catch (e) { CAP.error = String(e); }
+    CAP.ready = true;
+  });
+}
 const mv = document.querySelectorAll('#moves [data-s]');
 mv.forEach(b => b.onclick = () => { mv.forEach(x => x.classList.toggle('on', x === b)); RIG.setBase(b.dataset.s); });
 const wb = document.querySelectorAll('#wingsel [data-w]');

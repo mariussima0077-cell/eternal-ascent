@@ -307,7 +307,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.282.0';
+window.EA_VER='0.283.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -333,6 +333,7 @@ window.EA_VER='0.282.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -1372,7 +1373,7 @@ body.calm .ann-title,body.calm .ann-open{animation:none!important}
 .lumiw .limg{position:absolute;inset:0;background:url(assets/sp_lumi.webp) 0 0/1600% 100% no-repeat}
 .starorb{position:absolute;z-index:63;pointer-events:none;background:url(assets/fx_star.webp) 0 0/400% 200% no-repeat;mix-blend-mode:screen}
 /* v0.259 TANCUL DRONEI (stânga-jos, în spatele eroului). Cu tancul, eroul și monștrii stau puțin mai sus (--ground + .15 cellh). */
-.game.hasop .arena{--ground:calc(env(safe-area-inset-bottom,0px) + 15dvh + var(--cellh) * .15)}
+.game.hasop.oldtank .arena{--ground:calc(env(safe-area-inset-bottom,0px) + 15dvh + var(--cellh) * .15)}   /* v0.283: golemul nu mai cere spațiu dedesubt */
 .optk{position:absolute;left:0;pointer-events:none;display:none;will-change:transform;background-repeat:no-repeat;bottom:calc(var(--ground) - var(--cellh) * .2);z-index:61;background-image:url(assets/op_tank.webp);background-size:800% 500%}
 .game.hasop .optk{display:block}
 .opfx{position:absolute;pointer-events:none;z-index:66;background:url(assets/fx_opboom.webp) 0 0/400% 200% no-repeat;mix-blend-mode:screen}
@@ -1389,20 +1390,20 @@ body.calm .ann-title,body.calm .ann-open{animation:none!important}
 body.lowfx .opbeam,body.lowfx .opheal{box-shadow:none}
 /* pagina */
 .op-p{text-align:center}.op-p h2{display:flex;align-items:center;justify-content:center;gap:8px}
-.op-h{display:inline-block;width:40px;height:40px;background:url(assets/ui/op/ic_cannon.webp) center/contain no-repeat}
+.op-h{display:inline-block;width:40px;height:40px;background:url(assets/ui/op/ic_golem.webp) center/contain no-repeat}
 .op-show{position:relative;margin:6px auto 0;width:min(78vw,300px);aspect-ratio:384/250;border-radius:14px;overflow:hidden;
   background:radial-gradient(120% 80% at 50% 100%,rgba(90,180,255,.25),transparent 60%),url(assets/ui/ui198/show_dragon.jpg) center/cover;box-shadow:inset 0 0 0 2px #d9a94a,inset 0 0 30px rgba(0,0,0,.6)}
-.op-timg{position:absolute;display:block;background:url(assets/op_tank.webp) 0 0/800% 500% no-repeat}
-.op-show .op-timg{left:50%;bottom:6%;height:78%;aspect-ratio:253/220;transform:translateX(-50%)}
+.op-timg{position:absolute;display:block;background:url(assets/golem_pg.webp) 0 0/100% 500% no-repeat}   /* v0.283: golemul (#GL1) în locul tancului */
+.op-show .op-timg{left:50%;bottom:6%;height:78%;aspect-ratio:1/1;transform:translateX(-50%)}
 .op-tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0}
 .op-tiers span{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;filter:grayscale(1) brightness(.55)}
 .op-tiers span.on{filter:none}.op-tiers span.cur .op-timg{filter:drop-shadow(0 0 6px #7fd8ff)}
-.op-tiers .op-timg{position:relative;width:100%;aspect-ratio:253/220}
+.op-tiers .op-timg{position:relative;width:100%;aspect-ratio:1/1}
 .op-tiers small{font:800 7.5px var(--display);color:#cfc4e8;letter-spacing:0;white-space:nowrap;max-width:100%;overflow:hidden}
 .op-sk{display:flex;gap:10px;align-items:center;text-align:left;margin:6px 0;padding:6px 8px;border-radius:10px}
 .op-sk.lk{opacity:.5}.op-sk b{font:900 13px var(--display);color:#fff3cf;letter-spacing:.06em}.op-sk p{margin:2px 0 0;font:600 12px/1.35 var(--display);color:#d9d0ee}.op-sk em{font-style:normal;color:#ffd36a}
 .op-ic{flex:none;width:44px;height:44px;background:center/contain no-repeat}
-.evfx-op{position:relative;display:block;width:100%;height:100%}.evfx-op .op-timg{left:50%;bottom:4%;height:80%;aspect-ratio:253/220;transform:translateX(-50%)}
+.evfx-op{position:relative;display:block;width:100%;height:100%}.evfx-op .op-timg{left:50%;bottom:4%;height:80%;aspect-ratio:1/1;transform:translateX(-50%)}
 .cg-open.sp3{left:4%;top:37%!important}
 .bladefx{position:absolute;z-index:63;pointer-events:none;background:url(assets/fx_blade.webp) 0 0/400% 200% no-repeat;mix-blend-mode:screen}
 .burnfx{position:absolute;left:-15%;width:130%;bottom:2%;height:115%;z-index:5;pointer-events:none;background-repeat:no-repeat;opacity:.9}
@@ -2461,6 +2462,15 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .slashfx.arcane{filter:hue-rotate(170deg) saturate(1.6) brightness(1.2)}
 .dronew{position:absolute;left:0;bottom:calc(var(--ground) + var(--cellh) * .62);z-index:64;pointer-events:none;will-change:transform;display:none}
 .game.hasdrone .dronew{display:block}
+/* v0.283: COMPANIONS 2.0 – țestoasa pe sol (fără plutire / umbră), golemul pe linia eroului, efectele #FXT1/#FXT2/#FXG1 */
+.dronew.tort{bottom:var(--ground);z-index:60}.dronew.tort .dimg{filter:none}.dronew.tort.fire .dimg{animation:none}
+.tshot{position:absolute;width:calc(var(--cellh) * .42);aspect-ratio:1;z-index:61;pointer-events:none;background:url(assets/fx_c2shot.webp) 0 33.333%/400% 400% no-repeat;transform-origin:0 0;transform:rotate(var(--a)) translate(-62%,-50%);animation:dbolt .26s linear forwards,tshotf .2s steps(4) infinite}
+@keyframes tshotf{to{background-position-x:133.333%}}
+.c2fx{position:absolute;z-index:66;pointer-events:none;background-repeat:no-repeat;background-size:400% 400%;will-change:transform}
+.optk.golem{background-image:url(assets/golem_l1.webp);z-index:61;bottom:calc(var(--ground) + var(--cellh) * .05)}
+.optk .glbar{position:absolute;left:22%;right:30%;top:-6%;height:5px;border-radius:3px;background:rgba(10,8,20,.75);box-shadow:0 0 0 1px rgba(0,0,0,.6);overflow:hidden}
+.optk .glbar i{position:absolute;inset:0;transform-origin:0 50%;background:linear-gradient(#7fe0ff,#2f8fe0)}
+.optk.down .glbar,.optk.full .glbar{opacity:0}
 .dronew .dimg{position:absolute;inset:0;background-repeat:no-repeat;background-size:100% 100%;filter:drop-shadow(0 0 6px rgba(80,180,255,.6))}
 .dronew.fire .dimg{animation:dfire .25s ease-out}
 @keyframes dfire{40%{transform:translateX(-6%) scale(1.04)}}
@@ -5166,7 +5176,7 @@ function hurtHero(dmg,cls){ const h=C.hero; if(!h||C.state!=='fight') return; co
     heroEl.classList.add('hurt'); setTimeout(()=>heroEl.classList.remove('hurt'),110); heroFlinch() }
   updateBars();
   if(h.hp<=0){ C.state='lost'; heroEl.classList.add('dead'); heroKO(); toast('Defeated. Try again'); setTimeout(()=>{ if(C.state==='lost') nextBattle(false,'lost') },1600) } }
-function goblinHit(g,heavy){ const h=C.hero; if(!h||C.state!=='fight') return; chargeUlt(ULT.perHurt);
+function goblinHit(g,heavy){ const h=C.hero; if(!h||C.state!=='fight') return; if(glTake(g,heavy)) return; chargeUlt(ULT.perHurt);   // v0.283: golemul ia loviturile lui
   let dmg=Math.round(g.atk*(g.raging>0?1.5:1)*(heavy===true?2.4:(heavy||1))*rnd(.85,1.15)); const hx=heroX(), top=topOf(heroEl)+0;
   dmg=Math.max(1,Math.round(dmg*BAL.dk*C.k/(BAL.dk*C.k+h.def*(C.melt>0?.5:1)))); if(setWard()) return; dmg=setHurt(dmg);   // v0.244: AMETHYST 4, FROSTBOUND 4   // v53: DEF vs the monster's strength (halved while melted)
   if(C.dwDr>0){ dmg=Math.max(1,Math.round(dmg*.7)); if(C.dwRf){ const back=Math.max(1,Math.round(dmg*C.dwRf)); setTimeout(()=>{ if(!g.dead&&C.state==='fight') hitEnemy(g,back,false,false,'dot') },110) } }   // v60 Aegis of Dawn
@@ -8230,14 +8240,29 @@ function renderAwaken(){ const cur=P_.awk||0, have=P_.ac||0, A=AWK[cur];
     awakenNow(); sfxStart(); renderAwaken(); const fl=document.createElement('div'); fl.className='awk-flash'; awkBox.appendChild(fl); setTimeout(()=>fl.remove(),1200);
     toast(`${AWK[P_.awk].n}! HP / ATK / DEF +${Math.round((AWK[P_.awk].m-1)*100)}% · Crit DMG +${Math.round(AWK[P_.awk].cd*100)}% · new look, skills and ultimate`) }) }
 
+/* ===================== v0.283: COMPANIONS 2.0 – CRYSTAL TORTOISE (în locul dronei) + RUNE GOLEM (în locul tancului) =====================
+   Marius, 6 dec 2026: „drona și tancul nu au legătură cu jocul” → țestoasă cu tun de rune (stă pe loc, trage de la distanță) + golem de piatră
+   pe linia eroului (HP, monștrii se împart, KO + revine după 10 s). Planșele lui (art/sheets: GA..., TA...), aceeași mărime în toate animațiile,
+   cadre intermediare „60 fps” calculate dinainte: tools/build_companions2.py → assets/golem_l1.webp, tort_f1.webp. Efecte: fx_c2shot / fx_c2star / fx_c2wave. */
+const C2={"golem":{"cw":222,"ch":184,"cols":18,"rows":7,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"walk":{"f":[32,33,34,35,36,37,38,39],"d":[0.11,0.11,0.11,0.11,0.11,0.11,0.11,0.11],"src":[1,2,3,4,5,6,7,8]},"atk":{"f":[40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"skill":{"f":[67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"hurt":{"f":[93,94,95,96],"d":[0.06,0.06,0.06,0.06],"src":[1,2,3,4]},"ko":{"f":[97,98,99,100,101,102,103,104,105,106,107,108],"d":[0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085],"src":[5,6,7,8,9,10,11,12,13,14,15,16]}},"foot":0.9561,"cx":0.4064,"bodyH":0.902,"bodyTop":0.0541,"right":0.6564},"tort":{"cw":155,"ch":174,"cols":25,"rows":4,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"atk":{"f":[32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"skill":{"f":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.1,0.04,0.04,0.04,0.04,0.1,0.08,0.08,0.1,0.04,0.04,0.04,0.04,0.08],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,8,8,9,9,10,11,12,13,14,14,15,15,16],"shots":[7,10,13]}},"foot":0.9842,"cx":0.5036,"bodyH":0.8829,"bodyTop":0.1013,"right":0.9466}}, TM=C2.tort, GM=C2.golem, TORT={h:.5,eye:[.93,.17],sfMul:.8}, GL={h:.54,dx:.34,hpMul:.9,rev:10,slam:1.6};
+function c2Set(el,M,k){ el.style.backgroundPosition=`${((k%M.cols)/Math.max(1,M.cols-1)*100).toFixed(3)}% ${(Math.floor(k/M.cols)/Math.max(1,M.rows-1)*100).toFixed(3)}%` }
+function c2Play(P,an,hit,end){ P.an=an; P.i=0; P.t=0; P.hit=hit||null; P.end=end||null; P.fired={} }
+function c2Tick(P,M,el,dt){ const A=M.anims[P.an]; if(!A) return; P.t+=dt; let g=0;
+  while(P.t>=A.d[P.i]&&g++<40){ P.t-=A.d[P.i]; P.i++;
+    if(P.i>=A.f.length){ if(P.end){ const e=P.end; P.end=null; P.hit=null; P.i=A.f.length-1; e(); if(P.an!==undefined&&M.anims[P.an]&&M.anims[P.an]!==A) return c2Tick(P,M,el,0); return } P.i=0 }
+    const sr=A.src[P.i]; if(P.hit&&!P.fired[sr]&&(A.hit===sr||(A.shots&&A.shots.includes(sr)))){ P.fired[sr]=1; try{ P.hit(sr) }catch(e){} } }
+  c2Set(el,M,A.f[Math.min(P.i,A.f.length-1)]) }
+function c2Fx(sheet,frames,x,y,w,h,fd,cls){ if(lowFx()) return null; const el=document.createElement('div'); el.className='c2fx'+(cls?' '+cls:'');
+  el.style.cssText=`left:${(x-w/2).toFixed(1)}px;top:${(y-h/2).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;background-image:url(${sheet})`;
+  arena.appendChild(el); let i=0; const st=()=>{ if(i>=frames.length){ el.remove(); return } el.style.backgroundPosition=gridPos(frames[i++],4,4); setTimeout(st,fd) }; st(); return el }
 /* ===================== v51: DRONE (Arcane Sphere) =====================
    Unlocks after Chapter 1. Levels with Drone Gears (Resource Dungeon, Resource Boxes), evolves at Lv.30 / 60 / 100.
    It hovers behind the hero and fires arcane bolts. */
-const DRONE_FORMS=[   // v0.84: formele noi ale lui Marius (#D1), o poză fiecare (animațiile vin mai târziu); s = înălțimea în luptă (× --cellh), ph = înălțimea pe pagină (px din 1536)
-  {n:'Arcane Sphere',lv:1,cap:50,stars:1,sheet:"assets/drone_f1.webp",cols:8,nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.8,.5],fw:336,fh:244,s:.48,ph:268},
-  {n:'Arcane Drone',lv:50,cap:100,stars:3,sheet:"assets/drone_f2.webp",cols:8,nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.7,.52],fw:354,fh:317,s:.5,ph:273},
-  {n:'Arcane Exemplar',lv:100,cap:150,stars:5,sheet:"assets/drone_f3.webp",cols:8,nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.72,.52],fw:359,fh:336,s:.515,ph:293},
-  {n:'Arcane Overdrive',lv:150,cap:300,stars:6,sheet:"assets/drone_f4.webp",cols:8,nf:16,idle:8,atk:{a:8,n:8,shot:3},eye:[.72,.56],fw:388,fh:411,s:.525,ph:308}];
+const DRONE_FORMS=[   // v0.283 (Marius, 6 dec: „drona nu are legătură cu jocul”): CRYSTAL TORTOISE cu tun de rune (#ST2) în locul dronei. Lupta: assets/tort_f1.webp (C2), paginile: tort_pgN.webp
+  {n:'Crystal Tortoise',lv:1,cap:50,stars:1,sheet:"assets/tort_pg0.webp",cols:1,nf:1,fw:315,fh:367,s:.48,ph:268},
+  {n:'Rune Tortoise',lv:50,cap:100,stars:3,sheet:"assets/tort_pg1.webp",cols:1,nf:1,fw:467,fh:490,s:.5,ph:273},
+  {n:'Starlight Tortoise',lv:100,cap:150,stars:5,sheet:"assets/tort_pg2.webp",cols:1,nf:1,fw:467,fh:490,s:.515,ph:293},
+  {n:'Celestial Tortoise',lv:150,cap:300,stars:6,sheet:"assets/tort_pg3.webp",cols:1,nf:1,fw:640,fh:607,s:.525,ph:308}];
 const DRONE_EVO=[{dg:1500,gold:rnd2(goldCost(60)*15)},{dg:6000,gold:rnd2(goldCost(130)*15)},{dg:15000,gold:rnd2(goldCost(200)*15)}], DRONE_STARTER=150, DRONE_MAX=300;   // v53: Lv.300, upgrades at Lv.50 / 100 / 150
 if(P_.dg==null) P_.dg=0;
 function droneOn(){ return !!(P_.drone&&P_.drone.lv) }
@@ -8252,37 +8277,47 @@ function canDroneUp(){ return droneOn() && P_.drone.lv<droneCap() && (P_.dg||0)>
 function canDroneEvo(){ if(!droneOn()||P_.drone.f>=3||P_.drone.lv<droneCap()) return false; const c=DRONE_EVO[P_.drone.f]; return (P_.dg||0)>=c.dg && P_.gold>=c.gold }
 function droneAlert(){ return canDroneUp()||canDroneEvo() }
 const DRONE_SK=[
-  {n:'Arcane Bolt',lv:1,ic:'bolt',t:()=>`Every <em>${droneCd()}s</em> fires a bolt at the front enemy for <em>${pctS(droneAtkPct())}</em> of your ATK. Also gives you <em>+${pctS(droneBond())} ATK</em>.${compBonus().drone>0?` Artifacts, relics and collection: <em>+${pctS(compBonus().drone)}</em> drone damage.`:''}`},
-  {n:'Chain Spark',lv:50,ic:'chain',t:()=>`Every <em>3rd</em> bolt jumps to <em>2 more</em> enemies for <em>60%</em> of its damage.`},
+  {n:'Crystal Shot',lv:1,ic:'bolt',t:()=>`Every <em>${droneCd()}s</em> its rune cannon fires a crystal at the front enemy for <em>${pctS(droneAtkPct())}</em> of your ATK. Also gives you <em>+${pctS(droneBond())} ATK</em>.${compBonus().drone>0?` Artifacts, relics and collection: <em>+${pctS(compBonus().drone)}</em> drone damage.`:''}`},
+  {n:'Chain Spark',lv:50,ic:'chain',t:()=>`Every <em>3rd</em> crystal jumps to <em>2 more</em> enemies for <em>60%</em> of its damage.`},
   {n:'Focus Lens',lv:100,ic:'lens',t:()=>`Your <em>Crit Rate +8%</em> and <em>Crit DMG +20%</em>.`},
-  {n:'Arcane Overdrive',lv:150,ic:'beam',t:()=>`Every <em>12s</em> a beam hits <em>all enemies</em> for <em>250%</em> ATK and charges your ultimate by <em>25%</em>.`}];
+  {n:'Crystal Overdrive',lv:150,ic:'beam',t:()=>`Every <em>12s</em> a beam hits <em>all enemies</em> for <em>250%</em> ATK and charges your ultimate by <em>25%</em>.`}];
 const DSK_ICON=Object.fromEntries(['bolt','chain','lens','beam'].map(k=>[k,`<i class="dski" style="background-image:url(assets/ui/drone/dsk_${k}.webp)"></i>`]));   // v0.92.0: iconițele lui Marius (#D4)
 const droneEl=document.getElementById('droneW'), droneImg=document.getElementById('droneImg'); _GX.push(droneEl);
-function droneSync(){ const on=droneOn()&&!away('drone'); gameEl.classList.toggle('hasdrone',on); if(!on) return; const F=droneForm();
-  droneImg.style.backgroundImage=`url(${F.sheet})`; droneImg.style.backgroundSize=shSize(F.nf||1,F.cols); droneImg.style.backgroundPosition='0 0'; droneEl.style.height=`calc(var(--cellh) * ${F.s})`; droneEl.style.aspectRatio=`${F.fw}/${F.fh}`;
-  if(!C.dr_) C.dr_={cd:1.5,ov:6,n:0,x:null,t:0,i:0} }
+function droneSync(){ const on=droneOn()&&!away('drone'); gameEl.classList.toggle('hasdrone',on); if(!on) return;   // v0.283: țestoasa
+  droneEl.classList.add('tort'); droneImg.style.backgroundImage='url(assets/tort_f1.webp)'; droneImg.style.backgroundSize=`${TM.cols*100}% ${TM.rows*100}%`; droneEl.style.aspectRatio=`${TM.cw}/${TM.ch}`;
+  if(!C.dr_) C.dr_={cd:1.5,ov:6,n:0,x:null,t:0,i:0}; if(!C.dr_.P){ C.dr_.P={}; c2Play(C.dr_.P,'idle') } C.dr_.hk=null; c2Set(droneImg,TM,TM.anims.idle.f[0]) }
 function droneReset(){ if(!droneOn()||away('drone')) return; droneSync(); Object.assign(C.dr_,{cd:1.2,ov:6,n:0}) }
 const DHITFX={sheet:"assets/fx_dhit.webp",cols:4,rows:2,frames:8,fd:.05,h:.95};   // impactul boltului (#D8), lumină pe monstru
-function droneHitFx(x,y,t){ if(lowFx()||!t.el) return; const fh=oH(t.el)*DHITFX.h, fw=fh*.75, el=document.createElement('div'); el.className='ultfx petfx';
-  el.style.cssText=`width:${fw}px;height:${fh}px;left:${x-fw/2}px;top:${y-fh/2}px;background-image:url(${DHITFX.sheet});background-size:400% 200%`;
-  arena.appendChild(el); let i=0; const step=()=>{ if(i>=DHITFX.frames){ el.remove(); return } el.style.backgroundPosition=gridPos(i,4,2); i++; setTimeout(step,DHITFX.fd*1000) }; step() }
+function droneHitFx(x,y,t){ if(!t.el) return; const z=oH(t.el)*.95; c2Fx('assets/fx_c2shot.webp',[8,9,10,11,12,13,14],x,y,z,z,45) }   // v0.283: cristalul se sparge (#FXT1)
+function tortFlash(x,y){ const z=heroH()*.42; c2Fx('assets/fx_c2shot.webp',[0,1,2,3],x+z*.12,y,z,z,40) }
+/* STARFALL BARRAGE (în locul BLADE DASH): 3 tiruri în sus (#TA4, cadrele 7 / 10 / 13), cristalele cad ca o ploaie pe monștri (#FXT2) */
+function tortStar(k){ const live=alive().filter(onStage); if(!live.length||!C.hero) return; const t=live[k%live.length];
+  const P=()=>({x:t.x+(t.knock||0)+elW(t)*.5, y:oT(t.el)+(t.y||0)+oH(t.el)}), z=heroH()*.75, el=document.createElement('div'); el.className='c2fx';
+  const p0=P(); el.style.cssText=`left:0;top:0;width:${(z*.8).toFixed(1)}px;height:${(z*.8).toFixed(1)}px;background-image:url(assets/fx_c2star.webp)`; if(lowFx()){ setTimeout(hit,450); return }
+  el.style.opacity=0; arena.appendChild(el); let T0=0; const D=380, sx=p0.x-heroH()*.9, sy=p0.y-heroH()*2.3; let last=p0;
+  const st=now=>{ if(!el.isConnected) return; if(!T0) T0=now; el.style.opacity=1; const q=Math.min(1,(now-T0)/D), tp=t.dead?last:(last=P()), x=sx+(tp.x-sx)*q, y=sy+(tp.y-z*.42-sy)*q*(.6+.4*q);
+    el.style.transform=`translate3d(${(x-z*.4).toFixed(1)}px,${(y-z*.4).toFixed(1)}px,0)`; el.style.backgroundPosition=gridPos(((now-T0)/60|0)%4,4,4);
+    if(q<1) requestAnimationFrame(st); else { el.remove(); hit() } };
+  setTimeout(()=>requestAnimationFrame(st),180);
+  function hit(){ if(C.state!=='fight'||!C.hero) return; const p=t.dead?last:P(); c2Fx('assets/fx_c2star.webp',[4,5,6,7,8,9,10,11,12,13,14,15],p.x,p.y-z*.4,z,z,50); addTrauma(.18); if(t.dead) return;
+    const h=C.hero, crit=Math.random()<h.crit; hitEnemy(t,Math.max(1,Math.round(h.atk*droneAtkPct()*TORT.sfMul*(crit?h.critDmg:1)*rnd(.92,1.08))),crit,true,'drone'); sfxHit(true) } }
 function droneChainFx(x0,y0,x1,y1){ if(lowFx()) return; const L=Math.hypot(x1-x0,y1-y0)*1.06, el=document.createElement('div'); el.className='dchain';   // fulgerul CHAIN SPARK (#D9)
   el.style.cssText=`left:${x0}px;top:${y0}px;width:${L}px;transform:translate(-3%,-50%) rotate(${Math.atan2(y1-y0,x1-x0)*180/Math.PI}deg)`;
   arena.appendChild(el); let i=0; const step=()=>{ if(i>=8){ el.remove(); return } el.style.backgroundPosition=`${i*100/7}% 0`; i++; setTimeout(step,45) }; step() }
 function droneBolt(){ const live=alive().filter(onStage); if(!live.length||!C.hero) return; const D=C.dr_; D.n++;
   const dmg=C.hero.atk*droneAtkPct(), chain=P_.drone.f>=1&&D.n%3===0, list=[live[0],...(chain?live.slice(1,3):[])];
-  const r=droneEl.getBoundingClientRect(), a=arena.getBoundingClientRect(), E=droneForm().eye||[.62,.45], sx=r.left-a.left+r.width*E[0], sy=r.top-a.top+r.height*E[1];
+  const r=droneEl.getBoundingClientRect(), a=arena.getBoundingClientRect(), E=TORT.eye, sx=r.left-a.left+r.width*E[0], sy=r.top-a.top+r.height*E[1]; tortFlash(sx,sy);
   const pt=t=>[t.x+elW(t)*.45+(t.knock||0), oT(t.el)+(t.y||0)+oH(t.el)*.45], [fx,fy]=pt(list[0]);
   const hit=(t,j,tx,ty)=>{ if(t.dead||C.state!=='fight') return; droneHitFx(tx,ty,t); if(chain&&j===0) addTrauma(.22); const crit=Math.random()<C.hero.crit;
     hitEnemy(t,Math.max(1,Math.round(dmg*(j?.6:1)*(crit?C.hero.critDmg:1)*rnd(.9,1.1))),crit,false,'drone') };
-  const b=document.createElement('div'); b.className='dbolt'; b.style.left=sx+'px'; b.style.top=sy+'px';
+  const b=document.createElement('div'); b.className='tshot'; b.style.left=sx+'px'; b.style.top=sy+'px';
   b.style.setProperty('--dx',(fx-sx)+'px'); b.style.setProperty('--dy',(fy-sy)+'px'); b.style.setProperty('--a',Math.atan2(fy-sy,fx-sx)*180/Math.PI+'deg');
   arena.appendChild(b); setTimeout(()=>{ b.remove(); hit(list[0],0,fx,fy) },260);
   // CHAIN SPARK: de la primul monstru, fulgerul sare la următorii (60 % damage)
   list.slice(1).forEach((t,k)=>{ setTimeout(()=>{ if(t.dead||C.state!=='fight') return; const [tx,ty]=pt(t), [ox,oy]=k?pt(list[k]):[fx,fy];
     droneChainFx(ox,oy,tx,ty); setTimeout(()=>hit(t,k+1,tx,ty),110) },260+k*150) }) }
 function droneBeam(){ const live=alive().filter(onStage); if(!live.length||!C.hero) return; const dmg=C.hero.atk*2.5;
-  const r=droneEl.getBoundingClientRect(), a=arena.getBoundingClientRect(), E=droneForm().eye||[.6,.45], sx=r.left-a.left+r.width*E[0], sy=r.top-a.top+r.height*E[1];
+  const r=droneEl.getBoundingClientRect(), a=arena.getBoundingClientRect(), E=TORT.eye, sx=r.left-a.left+r.width*E[0], sy=r.top-a.top+r.height*E[1];
   const b=document.createElement('div'); b.className='dbeam'; b.style.left=sx+'px'; b.style.top=sy+'px'; const t0=live[0], ty=t0.el.offsetTop+(t0.y||0)+t0.el.offsetHeight*.5, tx=t0.x+t0.el.offsetWidth*.5+(t0.knock||0), ang=Math.atan2(ty-sy,Math.max(40,tx-sx)); b.style.width=((vw()-sx)/Math.cos(ang))+'px'; b.style.transform=`translateY(-50%) rotate(${ang*180/Math.PI}deg)`; arena.appendChild(b); setTimeout(()=>b.remove(),650);
   popup('ARCANE OVERDRIVE','drone',sx+60,aH()-sy+20); sfxShield();
   setTimeout(()=>{ if(C.state!=='fight') return; live.forEach(t=>{ const crit=Math.random()<C.hero.crit; hitEnemy(t,Math.round(dmg*(crit?C.hero.critDmg:1)*rnd(.92,1.08)),crit,true,'drone') }); chargeUlt(25) },220) }
@@ -8302,20 +8337,17 @@ function bladeTick(D,dt){ const S=D.dash; S.t+=dt; const t=S.tg, G=BLADE.go, Hd=
   else if(S.t<G+Hd+B){ const k=(S.t-G-Hd)/B, e=k*k*(3-2*k), home=S.home??(S.home=D.homeX); x=S.tx+(home-S.tx)*e; y=S.ty*(1-e); rot=-k*180 }
   else { D.dash=null; return false }
   D.x=x; const w=oW(droneEl); droneEl.style.transform=`translate3d(${(x-w*.5).toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(0)}deg)`; return true }
-function droneStep(dt){ if(!droneOn()||away('drone')||!C.hero||!C.dr_) return; const D=C.dr_, F=droneForm();
-  if(F.nf>1){ const pos=k=>droneImg.style.backgroundPosition=shPos(k,F.nf,F.cols);   // plutirea (#D5) + atacul ARCANE BOLT (#D6)
-    if(D.ai!=null){ D.at+=dt; if(D.at>=.065){ D.at=0; D.ai++; if(D.ai===F.atk.shot&&!D.shot){ D.shot=true; if(C.state==='fight') droneBolt() } if(D.ai>=F.atk.n){ D.ai=null; D.i=0 } } if(D.ai!=null) pos(F.atk.a+D.ai) }
-    if(D.ai==null){ D.t+=dt; if(D.t>=.11){ D.t=0; D.i=(D.i+1)%(F.idle||F.nf); pos(D.i) } }
-    if(D.ai!=null) fxB(droneImg,shPos(F.atk.a+D.ai,F.nf,F.cols),shPos(F.atk.a+Math.min(D.ai+1,F.atk.n-1),F.nf,F.cols),0);   // v0.265 FLUID
-    else fxB(droneImg,shPos(D.i,F.nf,F.cols),shPos((D.i+1)%(F.idle||F.nf),F.nf,F.cols),D.t/.11) }
-    if(C.state==='fight'){ D.cd-=dt; if(P_.drone.f>=3) D.ov-=dt; const front=alive()[0];
-    if(D.cd<=0 && onStage(front)){ D.cd=droneCd(); if(F.atk){ D.ai=0; D.at=0; D.shot=false; droneImg.style.backgroundPosition=shPos(F.atk.a,F.nf,F.cols) } else { droneBolt(); droneEl.classList.remove('fire'); void droneEl.offsetWidth; droneEl.classList.add('fire') } }
-    if(P_.drone.f>=3 && D.ov<=0 && onStage(front)){ D.ov=12; droneBeam() }
-    D.bd=(D.bd??3)-dt; if(D.bd<=0 && !D.dash && front && front.el && onStage(front)){ D.bd=BLADE.cd; bladeStart(D,front) } }
+function droneStep(dt){ if(!droneOn()||away('drone')||!C.hero||!C.dr_) return; const D=C.dr_, P=D.P||(D.P={},c2Play(D.P,'idle'),D.P);   // v0.283: țestoasa stă pe sol în spatele eroului
+  const hh=heroH(), th=hh*TORT.h/TM.bodyH, k=th.toFixed(1); if(D.hk!==k){ D.hk=k; droneEl.style.height=k+'px'; droneEl.style.marginBottom=(-(1-TM.foot)*th).toFixed(1)+'px' }
+  c2Tick(P,TM,droneImg,dt);
+  if(C.state==='fight'){ D.cd-=dt; if(P_.drone.f>=3) D.ov-=dt; D.bd=(D.bd??3)-dt; const front=alive()[0], free=P.an==='idle';
+    if(free&&D.bd<=0&&front&&front.el&&onStage(front)){ D.bd=BLADE.cd; c2Play(P,'skill',sr=>{ if(C.state==='fight') tortStar([7,10,13].indexOf(sr)) },()=>c2Play(P,'idle')) }
+    else if(free&&D.cd<=0&&onStage(front)){ D.cd=droneCd(); c2Play(P,'atk',()=>{ if(C.state==='fight') droneBolt() },()=>c2Play(P,'idle')) }
+    if(P_.drone.f>=3 && D.ov<=0 && onStage(front)){ D.ov=12; droneBeam() } }
+  else if(P.an!=='idle'&&!P.end) c2Play(P,'idle');
   const w=oW(droneEl), tx=C.run?heroX()-cellW()*.92:Math.max(w*.5+2,heroX()-cellW()*.92); D.homeX=tx;
-  if(D.dash){ if(C.state!=='fight') D.dash=null; else if(bladeTick(D,dt)) return }
-  D.x=D.x==null?tx:D.x+(tx-D.x)*Math.min(1,dt*4); D.b=(D.b||0)+dt;
-  droneEl.style.transform=`translate3d(${(D.x-w*.5).toFixed(1)}px,${(Math.sin(D.b*2.2)*5).toFixed(1)}px,0)` }
+  D.x=D.x==null?tx:D.x+(tx-D.x)*Math.min(1,dt*4); const mv=Math.min(1,Math.abs(tx-D.x)/20); D.b=(D.b||0)+dt*(1+mv*6);
+  droneEl.style.transform=`translate3d(${(D.x-w*.5).toFixed(1)}px,${(-Math.abs(Math.sin(D.b*3))*4*mv).toFixed(1)}px,0)` }
 /* ===================== v0.197: PET DE SUPORT „LUMI, THE STAR OWL” (Marius: „pet de support dar să atace de la distanță”) =====================
    Al doilea pet: stă în SPATELE eroului, plutește și aruncă STAR ORB (#SP2 idle, #SP3 atac, #SP4 steaua) de la distanță.
    Se deblochează când petul principal ajunge la Lv.50. Damage = 55 % din damage-ul petului principal (urcă odată cu el) + PET DMG din Companion Gear. */
@@ -8359,7 +8391,7 @@ function lumiStep(dt){ if(!lumiOn()||!C.hero||(typeof away==='function'&&away('p
   { const lp=i=>`${(i/(LUMI.nf-1)*100).toFixed(3)}% 0`;   // v0.265 FLUID
     if(L.ai!=null) fxB(lumiImg,lp(LUMI.idle+L.ai),lp(LUMI.idle+Math.min(L.ai+1,LUMI.atk-1)),0); else fxB(lumiImg,lp(L.i),lp((L.i+1)%LUMI.idle),L.t/.1) }
   if(C.state==='fight'){ L.cd-=dt; const front=alive()[0]; if(L.cd<=0&&L.ai==null&&front&&onStage(front)){ L.cd=LUMI.cd; L.ai=0; L.at=0; L.thrown=false; lumiPos(LUMI.idle) }
-    L.hc=(L.hc??3)-dt; if(L.hc<=0){ const lw=oW(lumiW); L.hc=opHeal(lumiHealPct(),(L.x||heroX())+lw*.1,oT(lumiW)+oH(lumiW)*.45)?LUMI.healCd:1 }
+    L.hc=(L.hc??3)-dt; if(L.hc<=0){ const lw=oW(lumiW), a1=opHeal(lumiHealPct(),(L.x||heroX())+lw*.1,oT(lumiW)+oH(lumiW)*.45), a2=glHeal(lumiHealPct()); L.hc=(a1||a2)?LUMI.healCd:1 }   // v0.283: și golemul
     if(lumiShOn()){ L.sc=(L.sc??6)-dt; if(L.sc<=0&&front&&onStage(front)){ L.sc=OP.shCd; opShield() } } }
   if(C.opSh>0) C.opSh-=dt;
   const w=oW(lumiW), tx=heroX()-cellW()*.62; L.x=L.x==null?tx:L.x+(tx-L.x)*Math.min(1,dt*4); L.b+=dt;
@@ -8372,8 +8404,8 @@ function openLumi(){ const on=lumiOn(), lv=P_.pet?P_.pet.lv|0:0;
     <div class="sp-sk"><i class="sp-ic star"></i><div><b>STAR ORB</b><p>Every ${LUMI.cd}s Lumi throws a star from behind the hero: <em>${Math.round(LUMI.mult*100)}%</em> of your pet's damage${petOn()?` (<em>${pctS(petAtkPct()*LUMI.mult)}</em> ATK)`:''}. Grows with your pet's level and with <em>PET DMG</em> from Companion Gear.</p></div></div>
     <div class="sp-sk op-sk"><i class="op-ic" style="background-image:url(assets/ui/op/ic_heal.webp)"></i><div><b>HEAL LIGHT</b><p>Every <em>${LUMI.healCd}s</em> Lumi heals your hero for <em>${(lumiHealPct()*100).toFixed(1)}%</em> max HP (3% → 7% with your pet's level${cgT('healPct')?`, <em>+${Math.round(cgT('healPct')*100)}%</em> from Soul Orbs`:''}).</p></div></div>
     <div class="sp-sk op-sk ${lumiShOn()?'':'lk'}"><i class="op-ic" style="background-image:url(assets/ui/op/ic_shield.webp)"></i><div><b>RUNE SHIELD</b><p>${lumiShOn()?`Every <em>${OP.shCd}s</em> your hero takes <em>-${(lumiShRed()*100).toFixed(1).replace(/\.0$/,'')}%</em> damage for <em>${OP.shT}s</em>.`:`Unlocks at <em>Pet Lv.${LUMI.shLv}</em>: every ${OP.shCd}s, -${OP.shRed*100}% damage for ${OP.shT}s.`}</p></div></div></div>`,'spp') }
-function openBlade(){ openPanel(`<div class="sp-p"><div class="sp-h"><i class="sp-ic blade big"></i><div><b>BLADE DASH</b><small>Drone skill · all forms</small></div></div>
-    <p class="sp-tx">Every <em>${BLADE.cd}s</em> your drone dashes to the first enemy, cuts it for <em>${Math.round(BLADE.mult*100)}%</em> of the drone's damage${droneOn()?` (<em>${pctS(droneAtkPct()*BLADE.mult)}</em> ATK)`:''} and flies back. Grows with the drone's level and with <em>DRONE DMG</em> from Companion Gear.</p></div>`,'spp') }
+function openBlade(){ openPanel(`<div class="sp-p"><div class="sp-h"><i class="sp-ic blade big" style="background-image:url(assets/ui/sp/sp_starfall.webp)"></i><div><b>STARFALL BARRAGE</b><small>Tortoise skill · all forms</small></div></div>
+    <p class="sp-tx">Every <em>${BLADE.cd}s</em> your tortoise fires its rune cannon into the sky <em>3 times</em>: 3 star crystals fall on the enemies, each for <em>${Math.round(TORT.sfMul*100)}%</em> of the tortoise's damage${droneOn()?` (<em>${pctS(droneAtkPct()*TORT.sfMul)}</em> ATK)`:''}. Grows with the tortoise's level and with <em>DRONE DMG</em> from Companion Gear.</p></div>`,'spp') }
 /* ===================== v0.259: TANCUL DRONEI (Marius, 3 dec: „un mini tanc care trage foarte tare și dă heal la erou cu o rază;
    la fiecare upgrade tanc diferit și skills mai bune și diferite, cu lasere”; baza a fost scoasă: „baza nu îmi place, lasă doar tancul, puțin mai mare”).
    Pozele #OP2-#OP10 (ChatGPT, făcute de Claude): assets/op_tank.webp (5 tancuri × 8 cadre de tragere), fx_opboom.webp (explozie 0-3, heal 4-7),
@@ -8383,9 +8415,9 @@ const OP={unlock:20,cd:4,bfCd:10,bfT:4,bf:[.10,.14,.18,.22,.25],bfCrit:.1,shCd:1
   /* v0.262 (Marius: „tankul pe attack și buff, pet support pe heal”): tancul = lovitura + OVERCHARGE (+ATK erou, Titan și +CRIT); HEAL BEAM și RUNE SHIELD s-au mutat la Lumi. */
   /* v0.259 (Marius: „așa vreau și tancul” = ca Lumi, fără upgrade separat; „delete la resursa nouă”): tancul crește cu drona – damage = 3 × damage-ul dronei
      (nivelul dronei + DRONE DMG din Companion Gear), tanc nou la Drone Lv.20 / 50 / 90 / 130 / 170. Fără Iron Cores. */
-  tiers:[{lv:20,tank:'CANNON TANK',w:'cannon',sk:'CANNON SHOT',heal:.03},{lv:50,tank:'LASER TANK',w:'laser',sk:'PIERCING LASER',heal:.04},
-         {lv:90,tank:'ROCKET TANK',w:'rockets',sk:'ROCKET SALVO',heal:.05},{lv:130,tank:'PLASMA TANK',w:'plasma',sk:'PLASMA BURST',heal:.06},
-         {lv:170,tank:'TITAN TANK',w:'titan',sk:'TWIN LASERS',heal:.075}],
+  tiers:[{lv:20,tank:'STONE GOLEM',w:'cannon',sk:'GROUND SLAM',heal:.03},{lv:50,tank:'RUNE GOLEM',w:'laser',sk:'GROUND SLAM',heal:.04},   // v0.283: golemii (numele interne rămân)
+         {lv:90,tank:'CRYSTAL GOLEM',w:'rockets',sk:'GROUND SLAM',heal:.05},{lv:130,tank:'ARCANE GOLEM',w:'plasma',sk:'GROUND SLAM',heal:.06},
+         {lv:170,tank:'TITAN GOLEM',w:'titan',sk:'GROUND SLAM',heal:.075}],
   tmul:[1,1.1,1.2,1.35,1.5], tar:253/220, th:.66, fireF:3, fd:.07};
 const opOn=()=>droneOn()&&(P_.drone.lv|0)>=OP.unlock&&!away('drone');
 const opTier=(lv=droneOn()?P_.drone.lv|0:0)=>{ let t=0; OP.tiers.forEach((T,i)=>{ if(lv>=T.lv) t=i }); return t };
@@ -8395,14 +8427,37 @@ const opBuffPct=()=>OP.bf[opTier()]+cgT('ovcPct');
 const opTk=document.createElement('div'); _GX.push(opTk); opTk.className='optk'; opTk.setAttribute('aria-hidden','true');
 arena.appendChild(opTk);
 const opTkPos=i=>opTk.style.backgroundPosition=`${(i/7*100).toFixed(3)}% ${(opTier()/4*100).toFixed(3)}%`;
-function opSync(){ const on=opOn(); gameEl.classList.toggle('hasop',on); if(!on) return; const t=opTier();
-  opTkPos(0);
-  if(!C.op) C.op={cd:1.2,hc:2.5,sc:6,ai:null,at:0,fired:false,hx:null} }
-function opPlace(){ const ch=heroH(), hx=(C.run?C.op.hx:C.hx)??C.hx; if(!C.run) C.op.hx=C.hx;
-  const th=ch*OP.th, tw=th*OP.tar, tx=Math.max(2,hx-cellW()*.42-tw);
-  const k=`${ch.toFixed(1)}|${tx.toFixed(1)}`; if(C.op.k!==k){ C.op.k=k;
-    opTk.style.height=th.toFixed(1)+'px'; opTk.style.width=tw.toFixed(1)+'px'; opTk.style.transform=`translate3d(${tx.toFixed(1)}px,0,0)`;
-    C.op.tx=tx; C.op.tw=tw; C.op.th=th } }
+function opSync(){ const on=opOn(); gameEl.classList.toggle('hasop',on); if(!on) return;   // v0.283: RUNE GOLEM
+  if(!opTk.classList.contains('golem')){ opTk.classList.add('golem'); opTk.style.backgroundSize=`${GM.cols*100}% ${GM.rows*100}%`; opTk.innerHTML='<div class="glbar"><i></i></div>'; opTk._bar=opTk.firstChild.firstChild }
+  if(!C.op) C.op={cd:1.2,hc:3,sc:6,P:null,hp:null,dead:false,rev:0}; if(!C.op.P){ C.op.P={}; c2Play(C.op.P,'idle') } C.op.k=null }
+const glMax=()=>C.hero?Math.round(C.hero.maxHp*GL.hpMul*(1+.15*opTier())):1;
+function glBar(){ const o=C.op; if(o) opTk.classList.toggle('full',(o.hp||0)>=(o.max||1)); if(o&&opTk._bar) opTk._bar.style.transform=`scaleX(${Math.max(0,Math.min(1,(o.hp||0)/Math.max(1,o.max||1))).toFixed(3)})` }
+function opPlace(){ const o=C.op, hh=heroH(), th=hh*GL.h/GM.bodyH, tw=th*GM.cw/GM.ch, gx=C.hx+cellW()*GL.dx, tx=gx-tw*GM.cx;
+  const k=`${th.toFixed(1)}|${tx.toFixed(1)}`; if(o.k!==k){ o.k=k;
+    opTk.style.height=th.toFixed(1)+'px'; opTk.style.width=tw.toFixed(1)+'px'; opTk.style.marginBottom=(-(1-GM.foot)*th).toFixed(1)+'px'; opTk.style.transform=`translate3d(${tx.toFixed(1)}px,0,0)`;
+    o.tx=tx; o.tw=tw; o.th=th; o.gx=gx } }
+/* golemul primește loviturile: monștrii de aproape se împart pe rând (golem / erou), cei de la distanță și boșii lovesc golemul,
+   skill-urile mari (heavy===true) îi lovesc pe amândoi; golemul KO → toți pe erou până revine (GL.rev s) */
+function glTake(g,heavy){ const o=C.op; if(!opOn()||!o||o.dead||o.hp==null||!C.hero) return false;
+  if(g.tgt==null){ const T=g.T||{}; g.tgt=(g.rank==='boss'||g.rank==='mini'||T.ranged||T.range||T.shoot)?'gl':((C.glN=(C.glN|0)+1)%2?'gl':'h') }
+  const both=heavy===true; if(g.tgt!=='gl'&&!both) return false;
+  let d=Math.round(g.atk*(g.raging>0?1.5:1)*(heavy===true?2.4:(heavy||1))*rnd(.85,1.15)); d=Math.max(1,Math.round(d*BAL.dk*C.k/(BAL.dk*C.k+C.hero.def)));
+  glHurt(d); return !both }
+function glHurt(d){ const o=C.op; o.hp-=d; glBar(); popup('-'+fmt(d),'enemy',o.gx,aH()-oT(opTk)-o.th*.15);
+  if(o.hp<=0){ o.hp=0; o.dead=true; o.rev=GL.rev; opTk.classList.add('down'); c2Play(o.P,'ko',null,()=>{ o.P.an='down' }); sfxBlock&&sfxBlock(); return }
+  if(o.P.an==='idle'||o.P.an==='walk') c2Play(o.P,'hurt',null,()=>c2Play(o.P,'idle')) }
+function glHeal(pct){ const o=C.op; if(!opOn()||!o||o.dead||o.hp==null||o.hp>=o.max) return false; const a=Math.min(o.max-o.hp,Math.round(o.max*pct)); if(a<=0) return false;
+  setTimeout(()=>{ if(o.dead) return; o.hp=Math.min(o.max,o.hp+a); glBar(); popup('+'+fmt(a),'heal',o.gx,aH()-oT(opTk)-o.th*.3) },260); return true }
+function glPunch(){ const t=alive().filter(onStage)[0], o=C.op; if(!t||C.state!=='fight') return; const z=heroH()*.55;
+  c2Fx('assets/fx_c2shot.webp',[8,9,10,11,12],o.tx+o.tw*(GM.right+.08),oT(opTk)+o.th*.42,z,z,40); opDmg(t,1); C.hstop=Math.max(C.hstop||0,.04) }
+function glSlam(){ const o=C.op; if(C.state!=='fight') return; const z=heroH()*1.05, x0=o.tx+o.tw*(GM.right+.05), gy=oT(opTk)+o.th*GM.foot-z*.38;
+  c2Fx('assets/fx_c2wave.webp',[0,1,2,3],x0,gy,z,z,55); addTrauma(.3); sfxHit(true);
+  const X1=vw()+z*.3, D=560;
+  if(!lowFx()){ const el=document.createElement('div'); el.className='c2fx'; el.style.cssText=`left:0;top:${gy-z/2}px;width:${z}px;height:${z}px;background-image:url(assets/fx_c2wave.webp)`; arena.appendChild(el);
+    const T0=performance.now()+180; const st=now=>{ if(!el.isConnected) return; const q=(now-T0)/D; if(q<0){ el.style.opacity=0; requestAnimationFrame(st); return } el.style.opacity=1;
+      if(q>=1){ el.remove(); return } el.style.transform=`translate3d(${(x0+(X1-x0)*q-z/2).toFixed(1)}px,0,0)`; el.style.backgroundPosition=gridPos(4+((now-T0)/60|0)%8,4,4); requestAnimationFrame(st) }; requestAnimationFrame(st) }
+  alive().filter(onStage).forEach(t=>{ const q=Math.max(0,Math.min(1,(t.x+elW(t)*.3-x0)/Math.max(1,X1-x0))); setTimeout(()=>{ if(!t.dead&&C.state==='fight'){ opDmg(t,GL.slam); t.knock=(t.knock||0)+cellW()*.06 } },180+q*D) });
+  setTimeout(()=>{ if(C.state==='fight') opBuff() },420) }
 function opFx(cls,x,y,w,h,frames,fd,op){ const el=document.createElement('div'); el.className='opfx '+cls; el.style.cssText=`left:${(x-w/2).toFixed(1)}px;top:${(y-h/2).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px${op?';opacity:'+op:''}`;
   arena.appendChild(el); let i=0; const st=()=>{ if(i>=frames.length){ el.remove(); return } el.style.backgroundPosition=gridPos(frames[i++],4,2); setTimeout(st,fd) }; st(); return el }
 function opTgt(n){ return alive().filter(onStage).slice(0,n) }
@@ -8438,20 +8493,24 @@ function opBuff(){ const o=C.op, t=opTier(); C.ovc=OP.bfT; C.ovcA=opBuffPct(); C
   setTimeout(()=>{ if(!C.hero) return; heroEl.classList.add('ovc'); popup(`OVERCHARGE +${Math.round(C.ovcA*100)}% ATK`,'rage',heroX(),aH()-oT(heroEl)+10);
     opFx('proj',heroX(),oT(heroEl)+heroH()*.5,heroH()*.6,heroH()*.8,[3],260,.7); sfxShield() },260) }
 function opShield(){ C.opSh=OP.shT; const s=heroH()*1.25; const el=opFx('shield',heroX(),oT(heroEl)+heroH()*.52,s*.75,s,[4,5,6,6,6,6,6,6,6,6,6,6,7],OP.shT*1000/13,.55); sfxShield() }
-function opStep(dt){ if(!opOn()||!C.hero){ if(gameEl.classList.contains('hasop')) gameEl.classList.remove('hasop'); return }
-  if(!gameEl.classList.contains('hasop')||!C.op) opSync(); const o=C.op; opPlace();
+function opStep(dt){ if(!opOn()||!C.hero){ if(gameEl.classList.contains('hasop')) gameEl.classList.remove('hasop'); return }   // v0.283: golemul
+  if(!gameEl.classList.contains('hasop')||!C.op||!C.op.P) opSync(); const o=C.op, P=o.P;
+  if(o.hero!==C.hero){ o.hero=C.hero; o.max=glMax(); o.hp=o.max; o.dead=false; opTk.classList.remove('down'); if(P.an==='down'||P.an==='ko') c2Play(P,'idle'); glBar() }
+  opPlace();
   if(C.ovc>0){ C.ovc-=dt; if(C.ovc<=0){ C.ovc=0; heroEl.classList.remove('ovc') } }
-  if(o.ai!=null){ o.at+=dt; if(o.at>=OP.fd){ o.at=0; o.ai++; if(o.ai===OP.fireF&&!o.fired){ o.fired=true; if(C.state==='fight') opFire() } if(o.ai>=8){ o.ai=null; opTkPos(0) } else opTkPos(o.ai) } }
-  { const tp=i=>`${(i/7*100).toFixed(3)}% ${(opTier()/4*100).toFixed(3)}%`; if(o.ai!=null) fxB(opTk,tp(o.ai),tp(Math.min(o.ai+1,7)),0); else fxB(opTk,tp(0),tp(0),0) }   // v0.265 FLUID
-  if(C.state==='fight'){ o.cd-=dt; o.hc-=dt; const front=alive()[0];
-    if(o.cd<=0&&o.ai==null&&front&&onStage(front)){ o.cd=OP.cd; o.ai=0; o.at=0; o.fired=false; opTkPos(0) }
-    if(o.hc<=0&&front&&onStage(front)){ o.hc=OP.bfCd; opBuff() } } }
+  if(o.dead){ o.rev-=dt; if(o.rev<=0&&P.an==='down'){ const K=GM.anims.ko; GM.anims.rise=GM.anims.rise||{f:[...K.f].reverse(),d:[...K.d].reverse().map(x=>x*.8),src:[...K.src].reverse()};
+      c2Play(P,'rise',null,()=>{ o.dead=false; o.max=glMax(); o.hp=o.max; opTk.classList.remove('down'); glBar(); c2Play(P,'idle') }) } }
+  else if(C.state==='fight'){ o.cd-=dt; o.hc-=dt; const front=alive()[0], free=P.an==='idle'||P.an==='walk'||P.an==='hurt';
+    if(free&&o.hc<=0&&front&&onStage(front)){ o.hc=OP.bfCd; c2Play(P,'skill',()=>glSlam(),()=>c2Play(P,'idle')) }
+    else if(free&&o.cd<=0&&front&&onStage(front)){ o.cd=OP.cd; c2Play(P,'atk',()=>glPunch(),()=>c2Play(P,'idle')) } }
+  if(!o.dead){ const mv=!!C.run&&C.state!=='fight'; if(mv&&P.an==='idle') c2Play(P,'walk'); else if(!mv&&P.an==='walk') c2Play(P,'idle') }
+  if(P.an!=='down') c2Tick(P,GM,opTk,dt); else c2Set(opTk,GM,GM.anims.ko.f[GM.anims.ko.f.length-1]) }
 
 /* ---------- deblocare + ghid ---------- */
 const OP_TUT=[
-  {t:'NEW: BATTLE TANK',d:`Your drone reached <em>Lv.${OP.unlock}</em>! A <em>mini tank</em> now fights behind your hero.`},
-  {t:'THE TANK',d:`Every <em>${OP.cd}s</em> the tank fires a heavy shot, and every <em>${OP.bfCd}s</em> its <em>OVERCHARGE</em> beam gives your hero <em>+ATK</em>.`},
-  {t:'MAKE IT STRONGER',d:'It grows with your <em>drone</em>: level up the drone and get <em>DRONE DMG</em> from Companion Gear. At <em>Drone Lv.50, 90, 130, 170</em> it becomes a new tank with a new weapon (laser, rockets, plasma, twin lasers + more crit).'}];
+  {t:'NEW: STONE GOLEM',d:`Your tortoise reached <em>Lv.${OP.unlock}</em>! A <em>stone golem</em> now fights in front of your hero and takes hits for him.`},
+  {t:'THE GOLEM',d:`It has its own <em>HP</em>: enemies split between the golem and your hero. Every <em>${OP.cd}s</em> it punches, and every <em>${OP.bfCd}s</em> its <em>GROUND SLAM</em> hits all enemies and gives your hero <em>+ATK</em>. Knocked out? It rebuilds itself after <em>${GL.rev}s</em>.`},
+  {t:'MAKE IT STRONGER',d:'It grows with your <em>tortoise</em>: level it up and get <em>DRONE DMG</em> from Companion Gear. At <em>Lv.50, 90, 130, 170</em> the golem gets stronger (more HP, damage, and more crit at the end).'}];
 function tryOpUnlock(){ if(P_.tutOp||!opOn()||gameEl.hidden) return;
   if(!wrapEl.hidden||C.lock||!cscreen.hidden||switching||tutEl||(typeof DG!=='undefined'&&DG)){ setTimeout(tryOpUnlock,2500); return }
   C.op=null; opSync(); sfxStart(); setTimeout(()=>{ if(tutEl) return; tutL=OP_TUT; tutK='tutOp'; tutOpen() },900) }
@@ -8462,31 +8521,32 @@ const opTankImg=(t,cls='')=>`<i class="op-timg ${cls}" style="background-positio
 let _opPg=null;
 function openOutpost(){ const on=opOn(), dl=droneOn()?P_.drone.lv|0:0, first=wrapEl.hidden||!document.querySelector('.op-p');
   const t=opTier(), T=OP.tiers[t], nx=OP.tiers[t+1];
-  const sk=[[T.w==='titan'?'laser':T.w,T.sk,{cannon:'A heavy shell',laser:'A laser that pierces <em>2</em> enemies',rockets:'A salvo of <em>3</em> rockets',plasma:'A plasma ball, <em>+50%</em> vs bosses',titan:'Twin lasers that pierce <em>3</em> enemies'}[T.w]+` every <em>${OP.cd}s</em>: <em>${Math.round(OP.mult*OP.tmul[t]*100)}%</em> of your drone's damage${droneOn()?` (<em>${pctS(opAtk())}</em> ATK)`:''}.`],
-    ['plasma','OVERCHARGE',`Every <em>${OP.bfCd}s</em> a blue beam gives your hero <em>+${Math.round(opBuffPct()*100)}% ATK</em> for <em>${OP.bfT}s</em> (+10% → +25% with each tank).`],
+  const sk=[['fist','STONE FIST',`Every <em>${OP.cd}s</em> a heavy punch on the first enemy: <em>${Math.round(OP.mult*OP.tmul[t]*100)}%</em> of your tortoise's damage${droneOn()?` (<em>${pctS(opAtk())}</em> ATK)`:''}.`],
+    ['slam','GROUND SLAM',`Every <em>${OP.bfCd}s</em> a rune wave hits <em>all enemies</em> for <em>${Math.round(GL.slam*100)}%</em> and gives your hero <em>+${Math.round(opBuffPct()*100)}% ATK</em> for <em>${OP.bfT}s</em> (+10% → +25% with each golem).`],
+    ['golem','STONE GUARD',`It has <em>${Math.round(GL.hpMul*(1+.15*t)*100)}%</em> of your hero's HP. Enemies split between the golem and your hero; bosses and ranged enemies hit the golem. If it falls, it rebuilds itself after <em>${GL.rev}s</em>. Lumi heals it too.`],
     ...(cgT('tankDmg')||cgT('ovcPct')?[['rockets','SOUL ORBS',`From your equipped Companion Gear orbs: <em>TANK DMG +${(cgT('tankDmg')*100).toFixed(1)}%</em>, <em>OVERCHARGE +${(cgT('ovcPct')*100).toFixed(1)}% ATK</em>.`]]:[]),
-    ['laser','TITAN CORE',t>=4?`During OVERCHARGE your hero also gets <em>+${OP.bfCrit*100}% CRIT</em>.`:`Unlocks with the <em>TITAN TANK</em> (Drone Lv.${OP.tiers[4].lv}): <em>+${OP.bfCrit*100}% CRIT</em> during OVERCHARGE.`,t<4]];
+    ['laser','TITAN CORE',t>=4?`During the ATK boost your hero also gets <em>+${OP.bfCrit*100}% CRIT</em>.`:`Unlocks with the <em>TITAN GOLEM</em> (Lv.${OP.tiers[4].lv}): <em>+${OP.bfCrit*100}% CRIT</em> during the ATK boost.`,t<4]];
   openPanel(`<div class="op-p">
     <h2><i class="op-h"></i>${T.tank}</h2>
     <div class="op-show">${opTankImg(t,'anim')}</div>
-    <p class="sp-st ${on?'on':''}">${on?'<i class="i7 check"></i> Fights with you':`<i class="i7 lock"></i> Unlocks at <em>Drone Lv.${OP.unlock}</em> (now Lv.${dl})`}</p>
-    <div class="op-tiers">${OP.tiers.map((X,i)=>`<span class="${on&&i<=t?'on':''} ${on&&i===t?'cur':''}">${opTankImg(i)}<small>${on&&i<=t?X.tank.replace(' TANK',''):'Lv.'+X.lv}</small></span>`).join('')}</div>
-    ${nx?`<p class="drg-tx">At <em>Drone Lv.${nx.lv}</em>: <b>${nx.tank}</b> (${nx.sk}${nx.w==='titan'?' + TITAN CORE':''}).</p>`:''}
+    <p class="sp-st ${on?'on':''}">${on?'<i class="i7 check"></i> Fights with you':`<i class="i7 lock"></i> Unlocks at <em>Tortoise Lv.${OP.unlock}</em> (now Lv.${dl})`}</p>
+    <div class="op-tiers">${OP.tiers.map((X,i)=>`<span class="${on&&i<=t?'on':''} ${on&&i===t?'cur':''}">${opTankImg(i)}<small>${on&&i<=t?X.tank.replace(' GOLEM',''):'Lv.'+X.lv}</small></span>`).join('')}</div>
+    ${nx?`<p class="drg-tx">At <em>Tortoise Lv.${nx.lv}</em>: <b>${nx.tank}</b> (more HP and damage${nx.w==='titan'?' + TITAN CORE':''}).</p>`:''}
     ${sk.map(([ic_,n,d,lk])=>`<div class="sp-sk op-sk ${lk?'lk':''}"><i class="op-ic" style="background-image:url(assets/ui/op/ic_${ic_}.webp)"></i><div><b>${n}</b><p>${d}</p></div></div>`).join('')}
-    <p class="drg-note">The tank grows with your <em>drone</em>: drone level and <em>DRONE DMG</em> from Companion Gear.</p></div>`,'drg opp');
+    <p class="drg-note">The golem grows with your <em>tortoise</em>: its level and <em>DRONE DMG</em> from Companion Gear.</p></div>`,'drg opp');
   const p=document.querySelector('.op-p'); if(!p) return; if(first){ panel.scrollTop=0; requestAnimationFrame(()=>panel.scrollTop=0); setTimeout(()=>panel.scrollTop=0,60) }
   const tk=p.querySelector('.op-timg.anim'); let f=0; clearInterval(_opPg); _opPg=setInterval(()=>{ if(!document.body.contains(tk)){ clearInterval(_opPg); return } f=(f+1)%24; tk.style.backgroundPosition=`${((f<8?f:0)/7*100).toFixed(3)}% ${(t/4*100).toFixed(3)}%` },OP.fd*1000) }
 /* evoluția tancului când drona trece pragul (Drone Lv.50 / 90 / 130 / 170) */
 let _opT=null; setInterval(()=>{ if(!opOn()){ _opT=null; return } const t=opTier(); if(_opT!=null&&t>_opT){ const X=OP.tiers[t]; C.op&&(C.op.k=null); opSync();
-  evoFx({a:`<i class="evfx-op">${opTankImg(_opT)}</i>`,b:`<i class="evfx-op">${opTankImg(t)}</i>`,t:'TANK EVOLVED!',n:X.tank,s:`New weapon: <em>${X.sk}</em>${X.w==='titan'?' + <em>TITAN CORE</em>':''}`,c:'#7fd8ff'}) } _opT=t },1500);
+  evoFx({a:`<i class="evfx-op">${opTankImg(_opT)}</i>`,b:`<i class="evfx-op">${opTankImg(t)}</i>`,t:'GOLEM EVOLVED!',n:X.tank,s:`More HP and damage${X.w==='titan'?' + <em>TITAN CORE</em>':''}`,c:'#7fd8ff'}) } _opT=t },1500);
 
 function tryDroneUnlock(){ if(droneOn()||gameEl.hidden||posOf(Math.max(P_.best||1,1)).ch<2) return;
   if(!wrapEl.hidden||C.lock||!cscreen.hidden||switching||!petOn()){ setTimeout(tryDroneUnlock,1700); return } droneUnlock() }
 function droneUnlock(){ if(droneOn()) return; P_.drone={lv:1,f:0}; P_.dg=(P_.dg||0)+DRONE_STARTER; saveP(); droneReset(); renderPowerChip(); sfxStart();
-  openPanel(`<h2>NEW DRONE!</h2><div class="poster dposter uimg u-drone_poster" role="img" aria-label="Arcane Sphere, your assist drone. Upgrades at Lv.50, Lv.100 and Lv.150"></div>
+  openPanel(`<h2>NEW COMPANION!</h2><div class="poster dposter" style="background:url(assets/tort_poster.webp) center/contain no-repeat" role="img" aria-label="Crystal Tortoise, your companion. Upgrades at Lv.50, Lv.100 and Lv.150"></div>
     <p class="gift"><i class="uimg u-ic_gear"></i>+${DRONE_STARTER} Drone Gears</p>
-    <p style="text-align:center;margin:0">Arcane Sphere now flies at your side. Upgrade it in <b>Character › Drones</b>.</p>
-    <button class="lvbtn promo" id="droneGo">OPEN DRONES</button>`,'petnew');
+    <p style="text-align:center;margin:0">The Crystal Tortoise now fights at your side with its rune cannon. Upgrade it in <b>Character › Drones</b>.</p>
+    <button class="lvbtn promo" id="droneGo">OPEN TORTOISE</button>`,'petnew');
   document.getElementById('droneGo').onclick=()=>{ sfxClick(); closePanel(); openDrones() } }
 function droneSprite(f,cls=''){ const F=DRONE_FORMS[f], n=F.nf||1; return `<i class="dsprite ${cls}" ${n>1?`data-nf="${F.idle||n}" data-nt="${n}" data-c="${F.cols||n}"`:''} style="background-image:url(${F.sheet});background-size:${shSize(n,F.cols)};aspect-ratio:${F.fw}/${F.fh}"></i>` }
 let _df=0; setInterval(()=>{ if(dronescreen.hidden) return; _df++; dronescreen.querySelectorAll('.dsprite[data-nf]').forEach(e=>{ const n=+e.dataset.nf; e.style.backgroundPosition=shPos(_df%n,+e.dataset.nt||n,+e.dataset.c||0) }) },110);
@@ -8499,14 +8559,14 @@ function renderDrones(){ const d=P_.drone, f=d.f, F=DRONE_FORMS[f], view=droneVi
   const atCap=d.lv>=cap, atMax=d.lv>=DRONE_MAX&&f>=3, evo=f<3?DRONE_EVO[f]:null, cost=droneLvCost(d.lv), canUp=canDroneUp(), canEvo=canDroneEvo();
   const PH=V.ph*1.25, bh=PH/15.36, bw=PH*V.fw/V.fh/7.36, prev=f?DRONE_FORMS[f-1].cap:0, pct=atMax?100:Math.min(100,(d.lv-prev)/Math.max(1,cap-prev)*100);
   dnBox.classList.add('dn3');   /* v0.175 (#D17): pagina DRONES nouă PE TOT ECRANUL – assets/ui/drone_bg3.webp (736x1536) */
-  dnBox.innerHTML=`<button class="cg-open" id="dnCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button><button class="cg-open sp2" id="dnBlade" aria-label="Blade Dash"><i style="background-image:url(assets/ui/sp/sp_blade.webp)"></i><b>BLADE</b></button>${opOn()?`<button class="cg-open sp2 sp3" id="dnOp" aria-label="Tank"><i style="background-image:url(assets/ui/op/ic_cannon.webp)"></i><b>TANK</b></button>`:''}<b class="dn-t dn-title">DRONE</b><button class="hit3" id="dnX" style="left:88.7%;top:3.4%;width:9.5%;height:4.6%;border-radius:50%" aria-label="Close"></button>
+  dnBox.innerHTML=`<button class="cg-open" id="dnCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button><button class="cg-open sp2" id="dnBlade" aria-label="Starfall Barrage"><i style="background-image:url(assets/ui/sp/sp_starfall.webp)"></i><b>STARFALL</b></button>${opOn()?`<button class="cg-open sp2 sp3" id="dnOp" aria-label="Golem"><i style="background-image:url(assets/golem_pg.webp);background-size:100% 500%;background-position:0 0"></i><b>GOLEM</b></button>`:''}<b class="dn-t dn-title">TORTOISE</b><button class="hit3" id="dnX" style="left:88.7%;top:3.4%;width:9.5%;height:4.6%;border-radius:50%" aria-label="Close"></button>
     <b class="dn-t dn-name">${V.n.toUpperCase()}</b><b class="dn-t dn-stars">${'★'.repeat(V.stars)}</b>
     <div class="dn-big ${view>f?'locked':''}" style="width:${bw.toFixed(2)}%;height:${bh.toFixed(2)}%;left:${(50-bw/2).toFixed(2)}%;top:${((520-PH/2)/15.36).toFixed(2)}%">${droneSprite(view)}</div>
     ${view>f?`<div class="dn-lock"><i class="i7 lock big"></i><br>UPGRADES AT LV.${V.lv}</div>`:''}
     <button class="hit3" id="dnL" style="left:1.8%;top:29.5%;width:8.7%;height:4.2%;border-radius:50%" aria-label="Previous form"></button>
     <button class="hit3" id="dnR" style="left:89.5%;top:29.5%;width:8.7%;height:4.2%;border-radius:50%" aria-label="Next form"></button>
     ${DRONE_FORMS.map((G,i)=>`<button class="dn-evs ${i===f?'cur':''} ${i===view?'view':''} ${i>f?'lock':''}" data-dv="${i}" style="left:${[6.8,29.6,53,76.1][i]}%" aria-label="${G.n}">${droneSprite(i)}<small>${i>f?'🔒 ':''}LV.${G.lv}</small></button>`).join('')}
-    <div class="dn-t dn-lvp"><em>Lv.${d.lv}<span> / ${cap}</span></em><div class="dn-bar"><i style="width:${pct.toFixed(1)}%"></i></div><span>+${pctS(droneBond())} ATK · BOLT ${pctS(droneAtkPct())}</span></div>
+    <div class="dn-t dn-lvp"><em>Lv.${d.lv}<span> / ${cap}</span></em><div class="dn-bar"><i style="width:${pct.toFixed(1)}%"></i></div><span>+${pctS(droneBond())} ATK · SHOT ${pctS(droneAtkPct())}</span></div>
     <b class="dn-t dn-uph">UPGRADE</b>
     <div class="dn-t dn-lv">Lv.${d.lv} <u>»</u> <em>${atMax?'MAX':atCap?'EVOLVE':'Lv.'+(d.lv+1)}</em></div>
     ${atMax?`<div class="dn-t dn-msg">Max level reached</div>`:atCap?`<div class="dn-t dn-msg">${evo?`<i class="uimg u-ic_gear"></i><span class="${dg>=evo.dg?'':'short'}">${fmt(evo.dg)}</span> + <span class="${P_.gold>=evo.gold?'':'short'}">${fmt(evo.gold)}</span> gold`:''}</div>`

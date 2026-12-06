@@ -35,6 +35,7 @@ def main():
     ap.add_argument('--times', default='', help='"n:sec,..." per-frame durations')
     ap.add_argument('--scale', type=float, default=1.25); ap.add_argument('--loops', type=int, default=3)
     ap.add_argument('--out', default='')
+    ap.add_argument('--anchor', default='foot', help='foot (back foot fixed: attacks) | head (body fixed: walk/run in place)')
     a = ap.parse_args()
     out = a.out or f'/tmp/sheet_{a.name}'; os.makedirs(out + '/f', exist_ok=True); os.makedirs(out + '/v', exist_ok=True)
 
@@ -52,7 +53,9 @@ def main():
             c = rgba.crop((xs[i], ys[j], xs[i + 1], ys[j + 1])); al = np.array(c)[..., 3]
             yy, xx = np.where(al > 128)
             if not len(yy): continue
-            bt = yy.max(); fr.append((c, bt, xx[yy > bt - 25].min()))
+            bt = yy.max(); fx = xx[yy > bt - 25].min()
+            if a.anchor == 'head': fx = int(xx[yy < yy.min() + 60].mean()) - 100   # walk/run: keep the head/body still
+            fr.append((c, bt, fx))
     n = len(fr)
 
     CW, CH, BASE, AX = 520, 400, 360, 200           # check sheet
@@ -78,8 +81,8 @@ def main():
     font = ImageFont.truetype(fp, 40) if os.path.exists(fp) else ImageFont.load_default()
     VW, VH, GY, VX = 720, 560, 440, 140
     for f in glob.glob(out + '/v/*.png'): os.remove(f)
-    seq = [(k, dur[k]) for _ in range(a.loops) for k in list(range(1, n + 1)) + [1]]
-    seq = [(k, (.5 if i % (n + 1) == n else dd)) for i, (k, dd) in enumerate(seq)]
+    seq = [(k, dur[k]) for _ in range(a.loops) for k in list(range(1, n + 1)) + ([1] if a.impact else [])]
+    seq = [(k, (.5 if a.impact and i % (n + 1) == n else dd)) for i, (k, dd) in enumerate(seq)]
     idx, T, hit = 0, 0.0, None
     for k, dd in seq:
         c, bt, fx = fr[k - 1]; c2 = c.resize((int(c.width * a.scale), int(c.height * a.scale)), Image.LANCZOS)

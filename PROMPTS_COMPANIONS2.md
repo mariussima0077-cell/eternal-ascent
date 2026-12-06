@@ -240,3 +240,43 @@ Animation: the golem raises both fists and slams the ground in front of it (to t
 Slow wind-up, very fast slam, clear impact on frame 9. Do NOT draw the shockwave.
 Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline; whole golem with raised fists inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows.
 ```
+
+## 6 dec: primite #GA1b, #GA4b, #GA3b (profil). Urmează #GA5 HIT+KO (profil) + efecte pe NEGRU: #FXT1 tir tun, #FXT2 Starfall, #FXG1 unda golemului.
+
+### #GA5 – GOLEM HIT + KO (profil) – referință `art/ref/GA_golem_l1_side_ref.jpg`
+```
+#GA5 – RUNE GOLEM level 1 – HIT + KO, 16 frames, SIDE VIEW
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #GA-SIDE.
+Use the attached image as the exact character reference, in the SAME pure side view facing RIGHT. Do NOT redesign it: same stone golem, glowing blue eye, blue runes, gold star crystal on the chest, big fists, short thick legs.
+VERY IMPORTANT: pure SIDE VIEW in all 16 frames – the golem never turns toward the camera.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom. Two separate animations:
+HIT (frames 1-4): 1 ready pose, 2 hit from the RIGHT – the golem rocks back, head pushed back, a few small stone chips fly off the chest, 3 still leaning back, runes flicker dim, 4 back to the ready pose.
+KO (frames 5-16): 5 a heavy hit – the golem staggers back, 6-7 knees buckle, it drops to one knee, runes flicker, 8-9 the stone blocks start to crack apart and loosen, the eye dims, 10-12 the golem collapses into a pile of loose stones (head, fists and body blocks fall and roll a little), the chest star stays on top of the pile and glows faintly, 13-16 the pile settles, the runes fade out, only the star keeps a soft blue glow (frame 16 = calm pile of stones with the glowing star – it will rebuild from this pile).
+Rules for every cell: same camera, same scale, same pivot point; everything on the same baseline at the bottom; the whole golem / pile inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows, no enemy.
+```
+
+### #FXT1 – TIR TUN (pe NEGRU)
+```
+#FXT1 CRYSTAL CANNON SHOT effect – Eternal Ascent. Mobile game visual effect sprite sheet, glossy painted dark-fantasy RPG style, glowing blue-white crystal magic with small gold sparks (same magic as a gold-and-blue rune cannon). Size 1024x1024, flat pure black #000000 background, a 4x4 grid = 16 frames of 256x256, the effect centered in every cell and fully inside it, everything flying to the RIGHT. Do NOT draw the cell lines, numbers or labels.
+Frames 1-4 MUZZLE FLASH: 1 a small bright star spark, 2 a burst of blue-white light shaped like a crystal flower, 3 biggest flash with gold sparks, 4 fading sparks.
+Frames 5-8 FLYING CRYSTAL (loop): a sharp glowing blue crystal shard flying to the right with a short bright trail of light and tiny sparkles, slightly different trail in each frame.
+Frames 9-16 IMPACT: 9 the crystal hits – a bright white-blue flash, 10-11 the crystal shatters into many small glowing shards bursting outward, 12 a ring of blue light, 13-14 shards and sparkles fall and fade, 15-16 a few faint sparks, almost gone.
+Only the effect – no tortoise, no cannon, no enemy. No text, no letters, no watermark.
+```
+
+### #FXT2 – STARFALL BARRAGE (pe NEGRU)
+```
+#FXT2 STARFALL BARRAGE effect – Eternal Ascent. Mobile game visual effect sprite sheet, glossy painted dark-fantasy RPG style, glowing blue-white crystal magic with gold star sparks. Size 1024x1024, flat pure black #000000 background, a 4x4 grid = 16 frames of 256x256, the effect centered in every cell and fully inside it. Do NOT draw the cell lines, numbers or labels.
+Frames 1-4 FALLING STAR CRYSTAL (loop): a big glowing blue crystal with a star inside, falling steeply DOWN (from upper-left to lower-right), with a long bright comet trail of blue light and gold sparkles.
+Frames 5-16 GROUND IMPACT (seen from the side, the impact point at the bottom center of the cell): 5 the crystal touches the ground – a bright flash, 6-7 a burst of light and a dome of blue energy, crystal shards flying up and outward, 8-9 a wide ring of blue light spreading along the ground with small crystal spikes popping up from the ground, 10-12 the spikes shatter into sparkles, 13-16 glowing dust and gold sparks slowly fade, almost gone.
+Only the effect – no tortoise, no enemy. No text, no letters, no watermark.
+```
+
+### #FXG1 – UNDA DE RUNE A GOLEMULUI (pe NEGRU)
+```
+#FXG1 RUNE SHOCKWAVE effect – Eternal Ascent. Mobile game visual effect sprite sheet, glossy painted dark-fantasy RPG style, glowing blue rune energy with grey stone chips (from a stone rune golem slamming the ground). Size 1024x1024, flat pure black #000000 background, a 4x4 grid = 16 frames of 256x256, the effect sitting on the BOTTOM of every cell (ground level, seen from the side), fully inside the cell. Do NOT draw the cell lines, numbers or labels.
+Frames 1-4 SLAM: 1 a bright blue flash on the ground, 2 a burst of light with stone chips flying up, 3 a glowing blue rune circle appears flat on the ground, 4 cracks of blue light spread from it.
+Frames 5-12 WAVE (loop, this part is moved to the right by the game): a low wave of blue rune energy rolling along the ground toward the RIGHT, with glowing rune symbols inside it, small rocks bursting up from the ground in front of it and falling behind it, slightly different in each frame.
+Frames 13-16 FADE: the wave breaks into glowing dust, rocks fall down, the runes fade, almost gone.
+Only the effect – no golem, no enemy. No text, no letters, no watermark.
+```

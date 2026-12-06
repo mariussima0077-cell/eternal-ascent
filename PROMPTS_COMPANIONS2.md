@@ -132,3 +132,45 @@ Rules for every cell: same camera, same scale, same pivot point; feet on the sam
 ```
 
 ## Reguli golem (6 dec) – vezi NEXT_STEPS.md (tank pe linia eroului, HP, monștrii se împart, revine după ~10 s).
+
+## ✅ 6 dec: primite #GA1-3 și #TA1-3 (`art/sheets/`), verificate cu `sheet_anim.py` (MP4 trimis). Marius: „golemul un basic attack și un skill, la fel țestoasa” →
+- GOLEM: basic = PUMN (#GA4, nou), skill = GROUND SLAM (#GA3 existent)
+- ȚESTOASA: basic = TIR CU TUNUL (#TA3 existent), skill = STARFALL BARRAGE (#TA4, nou: 3 tiruri în sus care cad ca ploaie de cristale pe monștri)
+
+### #GA4 – GOLEM LEVEL 1 – BASIC PUNCH (impact pe cadrul 9) – referință `art/ref/GA_golem_l1_ref.jpg`
+```
+#GA4 – RUNE GOLEM level 1 – BASIC ATTACK (punch), 16 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #GA.
+Use the attached image as the exact character reference. Do NOT redesign it: same stone golem, glowing blue eyes, blue runes, gold star crystal on the chest, big fists, short thick legs, same proportions in every frame.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: one heavy straight PUNCH with the front (right) fist toward an enemy on the RIGHT, side 3/4 view.
+1-2: ready pose (same as the reference)
+3-6: wind-up (slow) – the golem turns its upper body back, pulls the right fist far back at shoulder height, the runes on that arm light up
+7-8: fast punch – big step forward with the front foot, the fist shoots forward
+9: IMPACT – the right arm fully extended forward, body leaning into the hit, the fist glowing blue
+10-12: hold – the fist stays out for a moment, small stone dust around the fist
+13-16: recovery – the arm comes back and the golem returns smoothly to the ready pose of frame 1
+Keep it readable: slow wind-up, very fast punch, clear impact pose on frame 9. No hit effect, no enemy.
+Rules for every cell: same camera, same scale, same pivot point (back foot stays fixed); feet on the same baseline; whole golem and extended fist inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows.
+```
+
+### #TA4 – TORTOISE FORM 1 – SKILL STARFALL BARRAGE (tiruri pe cadrele 7, 10, 13) – referință `art/ref/TA_tortoise_f1_ref.jpg`
+```
+#TA4 – CRYSTAL TORTOISE form 1 – SKILL "STARFALL BARRAGE", 16 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #TA.
+Use the attached image as the exact character reference. Do NOT redesign it: same tortoise, face, eyes, crescent-moon mark, skin colors, shell, same small rune cannon on the shell, same proportions in every frame.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: the tortoise braces itself and fires its cannon HIGH into the sky three times in a row (the crystals will rain down on the enemies far to the RIGHT – they are added separately). Side 3/4 view, facing RIGHT.
+1-2: ready pose (same as the reference)
+3-5: brace – the tortoise digs its feet in, lowers its body, the cannon turns UP to a steep angle (about 60 degrees), all runes on the shell and the cannon light up, determined face
+6: the muzzle crystal glows very bright
+7: SHOT 1 – recoil: the cannon kicks back, the shell is pushed down, a bright blue-white flash at the muzzle
+8-9: quick reload – the cannon slides back, the muzzle glows again
+10: SHOT 2 – same recoil and flash
+11-12: quick reload
+13: SHOT 3 – the strongest recoil and the biggest flash, front legs lift a little
+14: blue sparkle smoke at the muzzle, the tortoise smiles proudly
+15-16: the cannon lowers and the tortoise returns smoothly to the ready pose of frame 1
+Do NOT draw the flying crystals. Only the small muzzle flash.
+Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline; whole tortoise and raised cannon inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows.
+```

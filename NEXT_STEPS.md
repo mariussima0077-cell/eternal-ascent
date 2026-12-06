@@ -1,7 +1,8 @@
 ## 🧑 6 dec 2026 – EROUL REFĂCUT ★1 „basic” după metoda nouă (Marius: „întâi basic, nu așa echipat, puțină armură”)
 - Pasul 1 = conceptul: prompt **#B1** în `PROMPTS_HERO.md`, referință `art/ref/B1_hero_base_ref.jpg` (doar fața / cicatricea / părul / ochii / fularul / proporțiile din `01b`). Armură ușoară: piele + un umăr de fier, pelerină scurtă, sabie simplă de oțel, fără pietre / foc / aur.
 - După ce vine poza #B1 (→ `art/B1_hero_base_concept.png`): planșele 4×4 pe rând – IDLE → WALK → ATTACK → HIT/KO → skill-urile. Nimic în joc fără acordul lui Marius. Formele ★2–★5 rămân cum sunt.
-- 🖼 Lipsește: poza #B1 (concept).
+- Prompturile planșelor (pregătite 6 dec, `PROMPTS_HERO.md`): **#B2 IDLE**, **#B3 WALK** (pe loc), **#B4 BASIC ATTACK** (impact cadrul 9) – 1024x1024, 4×4, referință = poza #B1.
+- 🖼 Lipsesc: poza #B1 (concept), planșele #B2, #B3, #B4.
 
 ## 🎬 6 dec 2026 – METODA NOUĂ DE ANIMAȚIE: planșe de cadre ChatGPT (rig-ul pe pauză)
 - Decizia lui Marius: rig-ul cu oase (`rig/`) e pus pe pauză (piesele nu au legătură la articulații, nu se mișcă natural). Animațiile se fac cu **planșe 4×4 dintr-o singură generare** + efecte separate pe negru (regulile complete în `CLAUDE.md`, „Metoda de animație”).

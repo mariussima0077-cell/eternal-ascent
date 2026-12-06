@@ -1002,3 +1002,81 @@ Layout (same as the reference): 3 full-body poses side by side – front 3/4 vie
 All three poses at the same scale, feet on the same baseline, full body inside the image, nothing cut off.
 Background: plain flat pure green (#00FF00), no shadows, no text, no numbers, no grid lines.
 ```
+
+## #B2 / #B3 / #B4 – planșele eroului ★1 basic (6 dec 2026) – referință = poza **#B1** primită (pose-ul din mijloc, din profil spre dreapta)
+Mărime: **1024x1024** (pătrat, 4×4 = 16 cadre de 256 px). Fiecare prompt în alt chat ChatGPT (sau unul după altul), cu poza #B1 atașată. După primire: `tools/sheet_anim.py` → check.png + MP4.
+
+### #B2 – HERO BASE IDLE (buclă)
+```
+#B2 – HERO BASE ★1 – IDLE (loop), 16 frames
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions, clean dark outlines, soft cel shading, dark fantasy – exactly like the attached image.
+
+Use the attached image as the exact character reference (use the middle side-view pose). Do NOT redesign the character: same face, scar, silver hair, red eyes, red scarf, leather armor, one iron shoulder guard, short red cloak, plain steel longsword, same chibi proportions in every frame.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: IDLE battle stance, facing RIGHT, side view, sword held in both hands in front, ready to fight.
+Frames:
+1-4: slow breath in – chest and shoulders rise slightly, sword tip lifts a little
+5-8: top of the breath – hair, scarf and cloak drift gently backwards
+9-12: slow breath out – shoulders lower, sword tip lowers a little
+13-16: back to the exact pose of frame 1 (the loop must be seamless: frame 16 flows into frame 1)
+Movement is SMALL and soft (a few pixels), feet do NOT move.
+
+Rules for every cell:
+- same camera, same scale, character centered on the same pivot point
+- feet on the same baseline at the bottom of each cell, full body and sword inside the cell, nothing cut off
+- plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
+- no effects, no glow, no fire
+```
+
+### #B3 – HERO BASE WALK (buclă, pe loc)
+```
+#B3 – HERO BASE ★1 – WALK (loop), 16 frames
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions, clean dark outlines, soft cel shading, dark fantasy – exactly like the attached image.
+
+Use the attached image as the exact character reference (use the middle side-view pose). Do NOT redesign the character: same face, scar, silver hair, red eyes, red scarf, leather armor, one iron shoulder guard, short red cloak, plain steel longsword, same chibi proportions in every frame.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: determined WALK cycle IN PLACE (no forward travel), facing RIGHT, side view, sword held low in the right hand, pointing forward-down.
+Frames (one full cycle = 2 steps):
+1: contact – right foot forward touching the ground, left foot back
+2-4: right foot takes the weight, body dips down, then passes over it
+5: passing – left leg swings past the right leg, body at its highest
+6-8: left foot reaches forward
+9: contact – left foot forward touching the ground, right foot back (mirror of frame 1)
+10-12: left foot takes the weight, body dips, then passes over it
+13: passing – right leg swings past, body at its highest
+14-16: right foot reaches forward, back to frame 1 (seamless loop)
+Arms swing opposite to the legs, cloak, scarf and hair bounce slightly with each step.
+
+Rules for every cell:
+- same camera, same scale, character centered on the same pivot point (the body does NOT travel across the cell)
+- the foot on the ground always touches the same baseline at the bottom of each cell, full body and sword inside the cell, nothing cut off
+- plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
+- no effects, no dust, no glow
+```
+
+### #B4 – HERO BASE BASIC ATTACK (impact pe cadrul 9)
+```
+#B4 – HERO BASE ★1 – BASIC ATTACK, 16 frames
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions, clean dark outlines, soft cel shading, dark fantasy – exactly like the attached image.
+
+Use the attached image as the exact character reference (use the middle side-view pose). Do NOT redesign the character: same face, scar, silver hair, red eyes, red scarf, leather armor, one iron shoulder guard, short red cloak, plain steel longsword, same chibi proportions in every frame.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: one strong diagonal sword SLASH, facing RIGHT, side view.
+Frames:
+1-2: ready stance, sword in both hands in front (same as the idle pose)
+3-6: anticipation (slow) – hero steps back a little, raises the sword high over his right shoulder, body twisted back, knees bent
+7-8: fast swing – big step forward with the front foot, sword cuts from high-back down to low-front
+9: IMPACT – sword fully extended forward and down, body leaning into the hit, cloak and scarf flying forward
+10-12: follow-through – sword continues low behind the front leg, hero holds the pose for a moment
+13-16: recovery – hero steps back and returns smoothly to the ready stance of frame 1
+Keep the motion readable: slow wind-up, very fast strike, clear impact pose on frame 9, smooth return.
+
+Rules for every cell:
+- same camera, same scale, character centered on the same pivot point
+- feet on the same baseline at the bottom of each cell, full body and the whole sword inside the cell, nothing cut off
+- plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
+- NO slash trail, no sparks, no glow (the effect is added separately in the game)
+```

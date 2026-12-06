@@ -25,3 +25,108 @@ No text, no letters, no ground drawn, no shadow on the background, crisp clean e
 
 ✅ 6 dec: #GL1 și #ST1 primite din prima (`art/sp/GL1_golem_levels.png`, `art/sp/ST1_tortoise_forms.png`). Nimic în joc încă.
 ✅ 6 dec: #ST2 (cu tun de rune, bronz-aur, trage cristale) primit – `art/sp/ST2_tortoise_cannon.png`. De ales între ST1 și ST2.
+
+## Animații 4×4 (6 dec 2026) – Marius a ales țestoasa CU TUN (#ST2). Întâi forma 1 / nivelul 1. 1024x1024, 16 cadre, verde. Efectele (lovitura tunului, unda golemului) vin pe planșe separate pe negru, după.
+Referințe: `art/ref/TA_tortoise_f1_ref.jpg` (#TA1-3), `art/ref/GA_golem_l1_ref.jpg` (#GA1-3).
+
+### #TA1 – TORTOISE FORM 1 – IDLE
+```
+#TA1 – CRYSTAL TORTOISE form 1 – IDLE (loop), 16 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #TA.
+Use the attached image as the exact character reference. Do NOT redesign it: same tortoise, same face, eyes, crescent-moon mark, skin colors, dark blue shell with gold rim and blue runes, same small bronze-and-gold rune cannon on the shell with the crystal flower muzzle, same proportions in every frame.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: calm IDLE, facing RIGHT, side 3/4 view, standing on its 4 legs.
+1-4: slow breath in – shell rises a tiny bit, head lifts slightly
+5-8: blinks once (frames 6-7 eyes closed), the crystal in the cannon muzzle pulses a little brighter
+9-12: slow breath out – shell lowers, head lowers slightly
+13-16: back to the exact pose of frame 1 (seamless loop)
+Movement is SMALL and soft (a few pixels), the feet do NOT move, the cannon stays fixed on the shell.
+Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline at the bottom of each cell; the whole tortoise and cannon inside the cell, nothing cut off; plain flat pure green background (#00FF00), identical in all cells; no grid lines, no text, no numbers, no shadows, no extra effects.
+```
+
+### #TA2 – TORTOISE FORM 1 – WALK
+```
+#TA2 – CRYSTAL TORTOISE form 1 – WALK (loop, in place), 16 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #TA.
+Use the attached image as the exact character reference. Do NOT redesign it: same tortoise, face, eyes, crescent-moon mark, skin colors, shell, same small rune cannon on the shell, same proportions in every frame.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: cute steady tortoise WALK cycle IN PLACE (no forward travel), facing RIGHT, side 3/4 view. Diagonal legs move together (front-right with back-left, then front-left with back-right).
+1: front-right and back-left legs forward touching the ground
+2-4: weight moves onto them, shell dips slightly
+5: passing – the other two legs lift and swing forward, shell at its highest
+6-8: they reach forward
+9: front-left and back-right legs forward touching the ground (mirror of frame 1)
+10-12: weight moves onto them, shell dips slightly
+13: passing – the first pair lifts and swings forward
+14-16: back to frame 1 (seamless loop)
+The head bobs gently with each step, the tail sways a little, the cannon stays fixed on the shell and only rocks with the shell.
+Rules for every cell: same camera, same scale, same pivot point (the body does NOT travel across the cell); feet on the ground touch the same baseline; whole tortoise and cannon inside the cell; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows, no dust, no effects.
+```
+
+### #TA3 – TORTOISE FORM 1 – CANNON SHOT (tir pe cadrul 9)
+```
+#TA3 – CRYSTAL TORTOISE form 1 – CANNON ATTACK, 16 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #TA.
+Use the attached image as the exact character reference. Do NOT redesign it: same tortoise, face, eyes, crescent-moon mark, skin colors, shell, same small rune cannon on the shell, same proportions in every frame.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: the tortoise fires its rune cannon to the RIGHT, side 3/4 view.
+1-2: ready pose (same as the reference)
+3-6: aim (slow) – the tortoise plants its feet and lowers its body, the cannon tilts up slightly, the runes on the cannon light up one by one from back to front, the muzzle crystal glows brighter and brighter, the tortoise narrows its eyes, focused
+7-8: last charge – the muzzle crystal is at its brightest
+9: FIRE – strong recoil: the cannon kicks backwards, the shell is pushed back, the front legs lift a little, a small bright blue-white flash right at the muzzle
+10-12: recoil settles – the cannon slides back to its place, a small puff of blue sparkle smoke at the muzzle, the tortoise smiles proudly
+13-16: recovery – runes dim, back smoothly to the ready pose of frame 1
+Keep it readable: slow charge, very fast shot, clear recoil on frame 9. Do NOT draw the flying projectile (it is added separately).
+Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline; whole tortoise and cannon inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows.
+```
+
+### #GA1 – GOLEM LEVEL 1 – IDLE
+```
+#GA1 – RUNE GOLEM level 1 – IDLE (loop), 16 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #GA.
+Use the attached image as the exact character reference. Do NOT redesign it: same grey-blue stone golem, same glowing blue eyes, same blue rune circles and cracks, same gold star crystal on the chest, big fists, short thick legs, same proportions in every frame.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: heavy guardian IDLE, facing RIGHT, side 3/4 view, fists down and ready.
+1-4: slow heavy breath in – shoulders and fists rise slightly, the stone blocks shift a tiny bit
+5-8: the runes and the chest star glow a little brighter, the eyes flicker once
+9-12: slow breath out – shoulders and fists lower
+13-16: back to the exact pose of frame 1 (seamless loop)
+Movement is SMALL and heavy (a few pixels), the feet do NOT move.
+Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline at the bottom of each cell; whole golem inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows, no extra effects.
+```
+
+### #GA2 – GOLEM LEVEL 1 – WALK
+```
+#GA2 – RUNE GOLEM level 1 – WALK (loop, in place), 16 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #GA.
+Use the attached image as the exact character reference. Do NOT redesign it: same stone golem, glowing blue eyes, blue runes, gold star crystal on the chest, big fists, short thick legs, same proportions in every frame.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: heavy stomping WALK cycle IN PLACE (no forward travel), facing RIGHT, side 3/4 view.
+1: contact – right foot forward touching the ground, left foot back
+2-4: heavy step – the body drops down on the right foot, big fists swing
+5: passing – left leg lifts and swings past, body at its highest
+6-8: left foot reaches forward
+9: contact – left foot forward touching the ground (mirror of frame 1)
+10-12: heavy step – the body drops down on the left foot
+13: passing – right leg lifts and swings past
+14-16: back to frame 1 (seamless loop)
+Arms swing opposite to the legs, the body sways slightly side to side, it feels heavy and strong.
+Rules for every cell: same camera, same scale, same pivot point (the body does NOT travel across the cell); the foot on the ground always touches the same baseline; whole golem inside the cell; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows, no dust, no effects.
+```
+
+### #GA3 – GOLEM LEVEL 1 – GROUND SLAM (impact pe cadrul 9)
+```
+#GA3 – RUNE GOLEM level 1 – GROUND SLAM ATTACK, 16 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #GA.
+Use the attached image as the exact character reference. Do NOT redesign it: same stone golem, glowing blue eyes, blue runes, gold star crystal on the chest, big fists, short thick legs, same proportions in every frame.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: the golem raises both fists and slams the ground in front of it (facing RIGHT, side 3/4 view) – the slam sends a rune wave along the ground toward the enemies (the wave is added separately).
+1-2: ready pose (same as the reference)
+3-6: wind-up (slow) – the golem leans back, lifts both fists high above its head, the runes and the chest star light up brighter and brighter
+7-8: fast fall – both fists come down hard, body leaning forward
+9: IMPACT – both fists hit the ground in front of it, body bent forward, knees bent, the runes at their brightest
+10-12: hold – fists stay on the ground, small stone chips bounce up around the fists
+13-16: recovery – the golem straightens up and returns smoothly to the ready pose of frame 1
+Keep it readable: slow wind-up, very fast slam, clear impact pose on frame 9. Do NOT draw the shockwave.
+Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline; whole golem with raised fists inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows.
+```

@@ -1,3 +1,5 @@
+## 🧪 6 dec 2026 – eroul ★1 basic: preview v0.282.0 pe branch `preview-hero-b1` (detalii în NEXT_STEPS de pe acel branch) – așteaptă OK-ul lui Marius pentru live.
+
 ## 🧑 6 dec 2026 – EROUL REFĂCUT ★1 „basic” după metoda nouă (Marius: „întâi basic, nu așa echipat, puțină armură”)
 - Pasul 1 = conceptul: prompt **#B1** în `PROMPTS_HERO.md`, referință `art/ref/B1_hero_base_ref.jpg` (doar fața / cicatricea / părul / ochii / fularul / proporțiile din `01b`). Armură ușoară: piele + un umăr de fier, pelerină scurtă, sabie simplă de oțel, fără pietre / foc / aur.
 - După ce vine poza #B1 (→ `art/B1_hero_base_concept.png`): planșele 4×4 pe rând – IDLE → WALK → ATTACK → HIT/KO → skill-urile. Nimic în joc fără acordul lui Marius. Formele ★2–★5 rămân cum sunt.

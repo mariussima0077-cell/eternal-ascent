@@ -280,3 +280,5 @@ Frames 5-12 WAVE (loop, this part is moved to the right by the game): a low wave
 Frames 13-16 FADE: the wave breaks into glowing dust, rocks fall down, the runes fade, almost gone.
 Only the effect – no golem, no enemy. No text, no letters, no watermark.
 ```
+
+✅ 6 dec: primite #GA5 (HIT+KO), #FXT1, #FXT2, #FXG1 (`art/fx/`). Lipsește doar #TA4 (skill țestoasă) pentru preview-ul nivelului 1.

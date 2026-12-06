@@ -5,7 +5,8 @@ Reguli GOLEM (Marius: „golemul să aibă HP, în aceeași linie cu eroul”, �
 - monștrii de aproape se împart pe rând (unul la golem, următorul la erou); cei de la distanță trag în cel mai apropiat; boșii: atac normal pe golem, skill-urile mari pe amândoi
 - golemul cade → se prăbușește în pietre, revine după ~10 s; între timp toți merg pe erou
 - GROUND SLAM de aproape + unda de rune împinge puțin monștrii; Lumi îl vindecă și pe el; HP / damage cresc cu țestoasa (fără pagină separată); echilibrul se reglează din HP-ul golemului (Sisyphus: jocul e deja ușor)
-- ⏭ Prompturi date: #TA1-3 (țestoasa f1 idle / walk / tun), #GA1-3 (golem L1 idle / walk / slam). De dat după ce le primesc: golem HIT + KO, FX pe negru (cristalul din tun, unda golemului).
+- ✅ 6 dec seara: TOATE planșele nivelului 1 primite (`art/sheets/`): golem din PROFIL (Marius: „să fie la fel toate”) – GA1b idle, GA2b walk (8 cadre, ghid de poze), GA4b pumn = basic, GA3b ground slam = skill, GA5 HIT+KO (KO invers = revenirea); țestoasa (3/4, FĂRĂ mers – stă pe loc) – TA1 idle, TA3 tun = basic, TA4 Starfall = skill; efecte `art/fx/` FXT1 tir, FXT2 starfall, FXG1 unda de rune. Vechile GA1 / GA2 / GA3 (3/4) nu se mai folosesc.
+- ⏭ URMEAZĂ: integrare în joc pe ramură PREVIEW (nu live): țestoasa în locul dronei (formele: dronă 1 → T1, 2+3 → T2, 4 → T3; paginile / Companion Gear rămân, doar numele + pozele), golemul în locul tancului (pe linia eroului, HP, monștrii se împart, KO + revenire ~10 s, Lumi îl vindecă), 60 fps (`smooth60.py`), FX sincronizate. Apoi formele 2-3 / nivelele 2-3.
 
 ## ✅ 6 dec 2026 – v0.282.0 LIVE: FARM ÎN FUNDAL la 50 % (Discord, Sisyphus: „I used to farm while watching my anime, now it just stops”; Marius: „poți face activ dar mai scădem %”)
 - Cauza: când fereastra jocului e acoperită / minimizată, browserul oprește `requestAnimationFrame` (nu era o pauză în cod).

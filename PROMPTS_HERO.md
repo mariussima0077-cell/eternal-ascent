@@ -955,3 +955,29 @@ Change ONLY the fire slash trail: it is a DOWNWARD cut, the blade travels in a b
 No text, no numbers, no extra objects, no ground shadow.
 ```
 ✅ #A3 primit 2 dec (`art/A3_slash.png` → `cut_free … 2 1.343 0 grid` → `tools/place_a3.py` potrivește corpul (fără flacără) pe vechile A1[4] / A2[3]). **v0.178.0:** tăietura de sus în jos în joc (A1 5-8 + A2 1-4 înlocuite; vechile în `art/hero/f1_atkA1_v167`, `f1_atkA2_v167`). Verificat pe 360 px.
+
+
+## #S1 – DRAGONFIRE WRATH, planșă 4×4 dintr-o singură generare (6 dec 2026) – referință `art/01b_hero_concept_chibi.png` – primit: `art/sheets/S1_dragonfire_wrath_16.png` ✅
+```
+Use the attached image as the exact character reference (use the middle side-view pose). Do NOT redesign the character: same face, scar, silver hair, dark purple and gold armor, red scarf, red cape, same crimson sword, same chibi proportions in every frame. No wings.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: sword skill "DRAGONFIRE WRATH", facing RIGHT, side view.
+
+Frames:
+1-2: ready stance, sword in both hands
+3-5: anticipation – hero crouches, pulls the sword back behind him, fire starts to wrap around the blade
+6-8: power up – flames grow along the blade and swirl around the hero, cape and hair lifted by the heat
+9-10: fast forward lunge, sword swinging from high-back to low-front
+11: IMPACT – sword fully extended forward, biggest fire slash in front of the hero
+12-13: follow-through, flames trailing behind the blade, hero leaning forward
+14-16: recovery back to the ready stance of frame 1, flames fading out
+
+Rules for every cell:
+- same camera, same scale, character centered on the same pivot point
+- feet on the same baseline at the bottom of each cell, full body and flames inside the cell, nothing cut off
+- plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows on the background
+- fire stays close to the sword and the hero (no huge explosions filling the cell)
+
+Keep the motion readable: slow build-up, very fast strike, clear impact pose on frame 11, smooth return. Normalize style, size and consistency across all 16 frames while keeping the poses.
+```

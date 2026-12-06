@@ -1,3 +1,9 @@
+## 🎬 6 dec 2026 – METODA NOUĂ DE ANIMAȚIE: planșe de cadre ChatGPT (rig-ul pe pauză)
+- Decizia lui Marius: rig-ul cu oase (`rig/`) e pus pe pauză (piesele nu au legătură la articulații, nu se mișcă natural). Animațiile se fac cu **planșe 4×4 dintr-o singură generare** + efecte separate pe negru (regulile complete în `CLAUDE.md`, „Metoda de animație”).
+- Primul test reușit: **DRAGONFIRE WRATH** – planșa `art/sheets/S1_dragonfire_wrath_16.png` (16 cadre, eroul identic în toate), tăiată și aliniată cu `tools/sheet_anim.py ... --impact 11` (încărcare lentă, lovitură rapidă, hit-stop + tremurat + damage pe cadrul 11). NU e în joc – doar test.
+- Următorul pas propus: refacem DRAGONFIRE WRATH cu **eroul fără foc** (verde) + **efectul de foc separat** (negru), apoi îl punem în joc în locul skill-ului actual **doar cu acordul lui Marius**.
+- 🖼 Lipsesc: planșa eroului fără foc (#S1b) și planșa efectului de foc (#S1-FX) – prompturile se dau când zice Marius.
+
 ## ✅ 6 dec 2026 – v0.281.0 LIVE: DUNGEONS – LEAVE nu mai pierde intrarea (Discord, Sisyphus: „the dungeons are still using the tries if we leave”)
 - Înainte (v0.279): LEAVE dădea intrarea înapoi doar dacă nu câștigai NIMIC. Acum, la BOSS RUSH / RESOURCE / COMPANION: LEAVE după ce ai câștigat ceva = runda se **păstrează** (ca la Rune Forge). În DUNGEONS butonul devine **CONTINUE** („Saved run: Boss 4 / Golem Lv.3 / Wave 3/5 · no entry needed”) și reiei exact de unde ai rămas (bossul + HP-ul eroului la Rush, nivelul golemului + bara + furia la Resource, valul la Companion), fără intrare nouă.
 - Fără exploatare: prada se dă tot pe loc la fiecare kill, reluarea nu dă nimic în plus; bara neterminată a golemului nu se mai plătește la LEAVE dacă runda e păstrată (se plătește la final). O rundă reluată nu mai dă intrarea înapoi la un nou LEAVE (rămâne păstrată).

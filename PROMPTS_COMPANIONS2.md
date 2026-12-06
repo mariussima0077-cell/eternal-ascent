@@ -22,3 +22,5 @@ The character: a cute chibi magic tortoise companion that attacks from far away 
 3 FORM 3 – biggest and epic, a large shining crystal spire on the shell with a small gold ring floating around it, gold crown-like plates on the head, glowing star patterns all over the shell, crystal tips on the tail.
 No text, no letters, no ground drawn, no shadow on the background, crisp clean edges, high detail, no watermark.
 ```
+
+✅ 6 dec: #GL1 și #ST1 primite din prima (`art/sp/GL1_golem_levels.png`, `art/sp/ST1_tortoise_forms.png`). Nimic în joc încă.

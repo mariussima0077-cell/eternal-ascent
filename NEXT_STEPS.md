@@ -1,3 +1,5 @@
+## 🧪 6 dec 2026 – preview v0.282.0 (branch `preview-hero-b1`): eroul ★1 complet (idle / walk / attack / HIT / KO) + pets / drone / boss cap. 1 „60 fps”. Metoda „60 fps” scrisă în `CLAUDE.md`. Așteaptă OK-ul lui Marius pentru live.
+
 ## 🎨 6 dec 2026 – Marius despre eroul ★1 în joc (preview v0.282.0): „wow”. Prompt **#B5 HIT + KO** dat (`PROMPTS_HERO.md`). 🖼 Lipsește: planșa #B5.
 
 ## 🧪 6 dec 2026 – eroul ★1 basic: preview v0.282.0 pe branch `preview-hero-b1` (detalii în NEXT_STEPS de pe acel branch) – așteaptă OK-ul lui Marius pentru live.

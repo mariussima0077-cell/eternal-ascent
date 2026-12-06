@@ -1,3 +1,7 @@
+## ✅ 6 dec 2026 – v0.284.0 LIVE: doar 3 ÎNFĂȚIȘĂRI (Marius: „3 nivele, nu mai multe” → a ales „doar 3 aspecte”, progresul și puterea rămân)
+- Țestoasa: T1 Lv.1, T2 Lv.50 (și Lv.100, tot „Rune Tortoise”), T3 Lv.150. Golemul: STONE Lv.20 (și 50), CRYSTAL Lv.90 (și 130), TITAN Lv.170 – `GL_LOOK`, pagina arată 3 golemi, „GOLEM EVOLVED” doar când se schimbă înfățișarea. Puterea crește tot la cele 5 praguri.
+- ⏭ Planșele de luptă pentru T2 / T3 și golemul 2 / 3 (acum în luptă toți au forma 1).
+
 ## ✅ 6 dec 2026 – v0.283.0 LIVE: COMPANIONS 2.0 – CRYSTAL TORTOISE (în locul dronei) + RUNE GOLEM (în locul tancului) (Marius: „bagă pe live dar vezi să fie aceeași mărime între cadre”)
 - Foile de luptă: `tools/build_companions2.py` → `assets/golem_l1.webp` (109 cadre), `assets/tort_f1.webp` (85 cadre), meta în `art/comp2.json` (copiată inline în index.html ca `C2`). ACEEAȘI MĂRIME: toate animațiile scalate la înălțimea idle-ului (mersul #GA2b era ~35 % mai mare, ×0.742) și centrate pe același punct. Cadre intermediare cu `tools/smooth60_c2.py` (regulile 60 fps).
 - Țestoasa (cod: tot `drone`): stă pe sol în spatele eroului (`.dronew.tort`), CRYSTAL SHOT (`droneBolt`, proiectil `.tshot` + spargere #FXT1), STARFALL BARRAGE în locul BLADE DASH (`tortStar`, 3 comete #FXT2 la cadrele 7/10/13 din #TA4, 80 % fiecare), Overdrive / Chain neschimbate. Paginile: `tort_pgN.webp` (din #ST2), nume noi (Crystal / Rune / Starlight / Celestial Tortoise), titlul paginii TORTOISE, butonul STARFALL.

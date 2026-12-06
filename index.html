@@ -307,7 +307,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.283.0';
+window.EA_VER='0.284.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -333,6 +333,8 @@ window.EA_VER='0.283.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
+
 
 
 
@@ -1395,7 +1397,7 @@ body.lowfx .opbeam,body.lowfx .opheal{box-shadow:none}
   background:radial-gradient(120% 80% at 50% 100%,rgba(90,180,255,.25),transparent 60%),url(assets/ui/ui198/show_dragon.jpg) center/cover;box-shadow:inset 0 0 0 2px #d9a94a,inset 0 0 30px rgba(0,0,0,.6)}
 .op-timg{position:absolute;display:block;background:url(assets/golem_pg.webp) 0 0/100% 500% no-repeat}   /* v0.283: golemul (#GL1) în locul tancului */
 .op-show .op-timg{left:50%;bottom:6%;height:78%;aspect-ratio:1/1;transform:translateX(-50%)}
-.op-tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0}
+.op-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px auto;max-width:62%}
 .op-tiers span{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;filter:grayscale(1) brightness(.55)}
 .op-tiers span.on{filter:none}.op-tiers span.cur .op-timg{filter:drop-shadow(0 0 6px #7fd8ff)}
 .op-tiers .op-timg{position:relative;width:100%;aspect-ratio:1/1}
@@ -8261,7 +8263,7 @@ function c2Fx(sheet,frames,x,y,w,h,fd,cls){ if(lowFx()) return null; const el=do
 const DRONE_FORMS=[   // v0.283 (Marius, 6 dec: „drona nu are legătură cu jocul”): CRYSTAL TORTOISE cu tun de rune (#ST2) în locul dronei. Lupta: assets/tort_f1.webp (C2), paginile: tort_pgN.webp
   {n:'Crystal Tortoise',lv:1,cap:50,stars:1,sheet:"assets/tort_pg0.webp",cols:1,nf:1,fw:315,fh:367,s:.48,ph:268},
   {n:'Rune Tortoise',lv:50,cap:100,stars:3,sheet:"assets/tort_pg1.webp",cols:1,nf:1,fw:467,fh:490,s:.5,ph:273},
-  {n:'Starlight Tortoise',lv:100,cap:150,stars:5,sheet:"assets/tort_pg2.webp",cols:1,nf:1,fw:467,fh:490,s:.515,ph:293},
+  {n:'Rune Tortoise',lv:100,cap:150,stars:5,sheet:"assets/tort_pg2.webp",cols:1,nf:1,fw:467,fh:490,s:.515,ph:293},
   {n:'Celestial Tortoise',lv:150,cap:300,stars:6,sheet:"assets/tort_pg3.webp",cols:1,nf:1,fw:640,fh:607,s:.525,ph:308}];
 const DRONE_EVO=[{dg:1500,gold:rnd2(goldCost(60)*15)},{dg:6000,gold:rnd2(goldCost(130)*15)},{dg:15000,gold:rnd2(goldCost(200)*15)}], DRONE_STARTER=150, DRONE_MAX=300;   // v53: Lv.300, upgrades at Lv.50 / 100 / 150
 if(P_.dg==null) P_.dg=0;
@@ -8415,13 +8417,14 @@ const OP={unlock:20,cd:4,bfCd:10,bfT:4,bf:[.10,.14,.18,.22,.25],bfCrit:.1,shCd:1
   /* v0.262 (Marius: „tankul pe attack și buff, pet support pe heal”): tancul = lovitura + OVERCHARGE (+ATK erou, Titan și +CRIT); HEAL BEAM și RUNE SHIELD s-au mutat la Lumi. */
   /* v0.259 (Marius: „așa vreau și tancul” = ca Lumi, fără upgrade separat; „delete la resursa nouă”): tancul crește cu drona – damage = 3 × damage-ul dronei
      (nivelul dronei + DRONE DMG din Companion Gear), tanc nou la Drone Lv.20 / 50 / 90 / 130 / 170. Fără Iron Cores. */
-  tiers:[{lv:20,tank:'STONE GOLEM',w:'cannon',sk:'GROUND SLAM',heal:.03},{lv:50,tank:'RUNE GOLEM',w:'laser',sk:'GROUND SLAM',heal:.04},   // v0.283: golemii (numele interne rămân)
-         {lv:90,tank:'CRYSTAL GOLEM',w:'rockets',sk:'GROUND SLAM',heal:.05},{lv:130,tank:'ARCANE GOLEM',w:'plasma',sk:'GROUND SLAM',heal:.06},
+  tiers:[{lv:20,tank:'STONE GOLEM',w:'cannon',sk:'GROUND SLAM',heal:.03},{lv:50,tank:'STONE GOLEM',w:'laser',sk:'GROUND SLAM',heal:.04},   // Marius: „3 nivele, nu mai multe” = 3 înfățișări (Lv.20 / 90 / 170), puterea crește tot la 5 praguri   // v0.283: golemii (numele interne rămân)
+         {lv:90,tank:'CRYSTAL GOLEM',w:'rockets',sk:'GROUND SLAM',heal:.05},{lv:130,tank:'CRYSTAL GOLEM',w:'plasma',sk:'GROUND SLAM',heal:.06},
          {lv:170,tank:'TITAN GOLEM',w:'titan',sk:'GROUND SLAM',heal:.075}],
   tmul:[1,1.1,1.2,1.35,1.5], tar:253/220, th:.66, fireF:3, fd:.07};
 const opOn=()=>droneOn()&&(P_.drone.lv|0)>=OP.unlock&&!away('drone');
 const opTier=(lv=droneOn()?P_.drone.lv|0:0)=>{ let t=0; OP.tiers.forEach((T,i)=>{ if(lv>=T.lv) t=i }); return t };
 const opAtk=()=>droneAtkPct()*OP.mult*OP.tmul[opTier()];
+const GL_LOOK=[0,0,1,1,2], GL_LOOKT=[0,2,4], glLook=(t=opTier())=>GL_LOOK[t];
 const opBuffPct=()=>OP.bf[opTier()]+cgT('ovcPct');
 
 const opTk=document.createElement('div'); _GX.push(opTk); opTk.className='optk'; opTk.setAttribute('aria-hidden','true');
@@ -8510,7 +8513,7 @@ function opStep(dt){ if(!opOn()||!C.hero){ if(gameEl.classList.contains('hasop')
 const OP_TUT=[
   {t:'NEW: STONE GOLEM',d:`Your tortoise reached <em>Lv.${OP.unlock}</em>! A <em>stone golem</em> now fights in front of your hero and takes hits for him.`},
   {t:'THE GOLEM',d:`It has its own <em>HP</em>: enemies split between the golem and your hero. Every <em>${OP.cd}s</em> it punches, and every <em>${OP.bfCd}s</em> its <em>GROUND SLAM</em> hits all enemies and gives your hero <em>+ATK</em>. Knocked out? It rebuilds itself after <em>${GL.rev}s</em>.`},
-  {t:'MAKE IT STRONGER',d:'It grows with your <em>tortoise</em>: level it up and get <em>DRONE DMG</em> from Companion Gear. At <em>Lv.50, 90, 130, 170</em> the golem gets stronger (more HP, damage, and more crit at the end).'}];
+  {t:'MAKE IT STRONGER',d:'It grows with your <em>tortoise</em>: level it up and get <em>DRONE DMG</em> from Companion Gear. At <em>Lv.50, 90, 130, 170</em> the golem gets stronger, with a new look at <em>Lv.90</em> and <em>Lv.170</em>.'}];
 function tryOpUnlock(){ if(P_.tutOp||!opOn()||gameEl.hidden) return;
   if(!wrapEl.hidden||C.lock||!cscreen.hidden||switching||tutEl||(typeof DG!=='undefined'&&DG)){ setTimeout(tryOpUnlock,2500); return }
   C.op=null; opSync(); sfxStart(); setTimeout(()=>{ if(tutEl) return; tutL=OP_TUT; tutK='tutOp'; tutOpen() },900) }
@@ -8530,14 +8533,14 @@ function openOutpost(){ const on=opOn(), dl=droneOn()?P_.drone.lv|0:0, first=wra
     <h2><i class="op-h"></i>${T.tank}</h2>
     <div class="op-show">${opTankImg(t,'anim')}</div>
     <p class="sp-st ${on?'on':''}">${on?'<i class="i7 check"></i> Fights with you':`<i class="i7 lock"></i> Unlocks at <em>Tortoise Lv.${OP.unlock}</em> (now Lv.${dl})`}</p>
-    <div class="op-tiers">${OP.tiers.map((X,i)=>`<span class="${on&&i<=t?'on':''} ${on&&i===t?'cur':''}">${opTankImg(i)}<small>${on&&i<=t?X.tank.replace(' GOLEM',''):'Lv.'+X.lv}</small></span>`).join('')}</div>
-    ${nx?`<p class="drg-tx">At <em>Tortoise Lv.${nx.lv}</em>: <b>${nx.tank}</b> (more HP and damage${nx.w==='titan'?' + TITAN CORE':''}).</p>`:''}
+    <div class="op-tiers">${GL_LOOKT.map((i,j)=>{ const X=OP.tiers[i]; return `<span class="${on&&i<=t?'on':''} ${on&&glLook(t)===j?'cur':''}">${opTankImg(i)}<small>${on&&i<=t?X.tank.replace(' GOLEM',''):'Lv.'+X.lv}</small></span>` }).join('')}</div>
+    ${nx?`<p class="drg-tx">At <em>Tortoise Lv.${nx.lv}</em>: ${nx.tank!==T.tank?`<b>${nx.tank}</b> – new look, `:''}more HP and damage${nx.w==='titan'?' + TITAN CORE':''}.</p>`:''}
     ${sk.map(([ic_,n,d,lk])=>`<div class="sp-sk op-sk ${lk?'lk':''}"><i class="op-ic" style="background-image:url(assets/ui/op/ic_${ic_}.webp)"></i><div><b>${n}</b><p>${d}</p></div></div>`).join('')}
     <p class="drg-note">The golem grows with your <em>tortoise</em>: its level and <em>DRONE DMG</em> from Companion Gear.</p></div>`,'drg opp');
   const p=document.querySelector('.op-p'); if(!p) return; if(first){ panel.scrollTop=0; requestAnimationFrame(()=>panel.scrollTop=0); setTimeout(()=>panel.scrollTop=0,60) }
   const tk=p.querySelector('.op-timg.anim'); let f=0; clearInterval(_opPg); _opPg=setInterval(()=>{ if(!document.body.contains(tk)){ clearInterval(_opPg); return } f=(f+1)%24; tk.style.backgroundPosition=`${((f<8?f:0)/7*100).toFixed(3)}% ${(t/4*100).toFixed(3)}%` },OP.fd*1000) }
 /* evoluția tancului când drona trece pragul (Drone Lv.50 / 90 / 130 / 170) */
-let _opT=null; setInterval(()=>{ if(!opOn()){ _opT=null; return } const t=opTier(); if(_opT!=null&&t>_opT){ const X=OP.tiers[t]; C.op&&(C.op.k=null); opSync();
+let _opT=null; setInterval(()=>{ if(!opOn()){ _opT=null; return } const t=opTier(); if(_opT!=null&&t>_opT&&glLook(t)===glLook(_opT)){ C.op&&(C.op.k=null); _opT=t; return } if(_opT!=null&&t>_opT){ const X=OP.tiers[t]; C.op&&(C.op.k=null); opSync();
   evoFx({a:`<i class="evfx-op">${opTankImg(_opT)}</i>`,b:`<i class="evfx-op">${opTankImg(t)}</i>`,t:'GOLEM EVOLVED!',n:X.tank,s:`More HP and damage${X.w==='titan'?' + <em>TITAN CORE</em>':''}`,c:'#7fd8ff'}) } _opT=t },1500);
 
 function tryDroneUnlock(){ if(droneOn()||gameEl.hidden||posOf(Math.max(P_.best||1,1)).ch<2) return;

@@ -1,20 +1,10 @@
-## 🧪 6 dec 2026 – v0.282.0 PREVIEW (branch `preview-hero-b1`) – adăugat: HIT + KO erou, PETS / DRONE / BOSS cap. 1 „60 fps”
-- Marius: „încearcă pets și drona la 60 fps, alege un boss, să vedem un battle” + planșa **#B5 HIT + KO** (`art/sheets/B5_hero_base_hit_ko_16.png`).
-- Eroul: `hero_b1.webp` acum 10×12 (118 cadre): + HIT (cadrele 1-4, 0,045 s) și KO (5-16, 0,045 s, ultimul rămâne). Celule egale cu aceeași mutare ca primul cadru (cade spre stânga, camera fixă). `.knight.dead .body` se estompează după 1,3 s (era 0,9 s – se pierdea căderea).
-- `tools/smooth60.py`: foi noi doar pentru luptă (`PET_FORMS[i].bt`, `DRONE_FORMS[i].bt` → `petBF()` / `droneBF()`; paginile pe foaia veche).
-  - PETS: doar IDLE ×3 (toate 4 formele) + WALK ×3 la Celestial Moon Wolf; walk / attack / skill originale – planșele au salturi mari (warp_err 13-33 → fantome). Pentru pets 100 % fluizi trebuie planșe noi 4×4.
-  - DRONE: toate 4 formele – plutire ×3 (0,037 s), atac ×2 (15 cadre, 0,0325 s, shot pe cadrul 6).
-  - BOSS cap. 1 BLOODAXE WARLORD (`mon_boss1_s.webp`, 384×320): mers ×3, atac / EARTHSPLITTER cu intermediare doar unde nu ies fantome (ds din monDur), hurt / die originale.
-- Testat (emulare 360 px): ff_test cont nou + salvarea avansată + pet/dronă forma 4 – 0 erori; perf_phone story 58,2 fps / 2,47 ms. Video: luptă cu bossul cap. 1 (erou + pet + Lumi + dronă + tanc), HIT → KO.
-- ⏭ După OK: merge în main (`git pull`, versiune > main, build), fișa Ember. Apoi skill-ul basic al eroului ★1; mai târziu: planșe 4×4 noi pentru petii (walk / attack), restul boșilor cu `smooth60.py`.
+## ⚔ 6 dec 2026 – prompturile skill-ului eroului ★1: **#B6 WHIRLWIND SLASH** (eroul, verde, lovituri pe cadrele 8 și 12) + **#B6-FX** (efectul, negru) în `PROMPTS_HERO.md`. Va înlocui skill-ul automat (acum animația veche hero_f1_ult). 🖼 Lipsesc: planșele #B6 și #B6-FX.
 
-## 🧪 6 dec 2026 – v0.282.0 PREVIEW (branch `preview-hero-b1`, NU pe main): EROUL ★1 BASIC în joc, „60 fps”
-- Marius: „poți face deocamdată ce avem cap-coadă”. Foaia nouă `assets/hero_b1.webp` (10×10, 384×320/cadru, 94 cadre) făcută cu `tools/build_hero_b1.py` din #B2 / #B3b / #B4: cadre intermediare calculate dinainte cu optical flow (OpenCV DIS) – telefonul doar le afișează.
-  - IDLE 28 cadre (1,4 s), WALK 40 cadre (0,75 s / 2 pași, cadrele 2-8,10-16), ATTACK 26 cadre (impact = cadrul 13 = #B4 cadrul 9, ținut 0,12 s; tăietura 7→8→9 curată; fără intermediar la 5→6 și 13→14 – fluxul nu prinde mișcarea, ar ieși fantome: test `warp_err` > 8).
-  - Aceeași poziție / box ca hero_f1. Cod: `HERO_SKINS.push(...)`, `HERO_B1`, `FORM_SKIN=[HERO_B1,HERO_B1,1,2,3]`. Formele de Awakening ★2-★5 neschimbate.
-- Încă din eroul vechi (vin planșele noi): ULTIMATE (hero_f1_ult), activarea BERSERK (acum doar titlul din cod), HIT = cadrul idle, KO = fără animație; scena AFK (`ak-hero`) arată eroul vechi.
-- Testat (emulare 360 px): ff_test cont nou + salvarea avansată (berserk, hurt, HP 0, dragon) – 0 erori JS; perf_phone story 58,8 fps / 2,31 ms (main 58,8 / 2,76). Video din luptă trimis lui Marius.
-- ⏭ După OK: merge în main, `git pull` + versiune > main, build, push; fișa Ember (eroul arată altfel). Apoi: planșa HIT + KO, apoi un skill mic pentru eroul basic.
+## 🧪 6 dec 2026 – preview v0.282.0 (branch `preview-hero-b1`): eroul ★1 complet (idle / walk / attack / HIT / KO) + pets / drone / boss cap. 1 „60 fps”. Metoda „60 fps” scrisă în `CLAUDE.md`. Așteaptă OK-ul lui Marius pentru live.
+
+## 🎨 6 dec 2026 – Marius despre eroul ★1 în joc (preview v0.282.0): „wow”. Prompt **#B5 HIT + KO** dat (`PROMPTS_HERO.md`). 🖼 Lipsește: planșa #B5.
+
+## 🧪 6 dec 2026 – eroul ★1 basic: preview v0.282.0 pe branch `preview-hero-b1` (detalii în NEXT_STEPS de pe acel branch) – așteaptă OK-ul lui Marius pentru live.
 
 ## 🧑 6 dec 2026 – EROUL REFĂCUT ★1 „basic” după metoda nouă (Marius: „întâi basic, nu așa echipat, puțină armură”)
 - Pasul 1 = conceptul: prompt **#B1** în `PROMPTS_HERO.md`, referință `art/ref/B1_hero_base_ref.jpg` (doar fața / cicatricea / părul / ochii / fularul / proporțiile din `01b`). Armură ușoară: piele + un umăr de fier, pelerină scurtă, sabie simplă de oțel, fără pietre / foc / aur.

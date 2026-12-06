@@ -1104,3 +1104,76 @@ Rules for every cell:
 - plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
 - no effects, no dust, no glow
 ```
+
+### #B5 – HERO BASE HIT + KO (6 dec 2026) – referință = poza #B1 (sau un cadru din #B2 idle)
+Mărime **1024x1024**, 4×4. Cadrele 1-4 = lovit (în joc când îl lovește un monstru), 5-16 = KO (cade pe spate, spre STÂNGA, departe de monștri; ultimul cadru rămâne pe ecran).
+```
+#B5 – HERO BASE ★1 – HIT + KO, 16 frames
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions, clean dark outlines, soft cel shading, dark fantasy – exactly like the attached image.
+
+Use the attached image as the exact character reference (use the side-view pose). Do NOT redesign the character: same face, scar, silver hair, red eyes, red scarf, leather armor, one iron shoulder guard, short red cloak, plain steel longsword, same chibi proportions in every frame.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Facing RIGHT, side view (the enemy is on the right).
+Frames:
+1: ready stance with the sword in both hands in front (same as idle)
+2: HIT – head and upper body snap backwards, eyes squeezed shut in pain, sword pushed back, cloak and scarf flying forward
+3: recoil – small step back with one foot, body still leaning back
+4: recovering – back to the ready stance of frame 1, gritting his teeth
+5-6: heavy hit – he staggers backwards, knees bending, sword dropping low
+7-8: he loses balance, falls backwards to the LEFT, one hand reaching back, sword slipping from his hand
+9-10: back hits the ground, small bounce, legs lifted
+11-12: lying on his back on the ground (head on the LEFT, feet on the RIGHT), sword on the ground next to him
+13-16: lying still, eyes closed, only the cloak and scarf settle slowly (frame 16 = final pose that stays on screen)
+
+Rules for every cell:
+- same camera, same scale, the character's feet / body always touch the same baseline at the bottom of each cell
+- the fallen body in frames 9-16 stays INSIDE the cell (lying flat, not cut off), centered on the same spot as the standing pose
+- plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
+- no blood, no effects, no glow, no stars
+```
+
+## #B6 – skill-ul eroului ★1 basic: WHIRLWIND SLASH (6 dec 2026) – 2 planșe (metoda: eroul pe verde, efectul pe negru)
+Marius: „un mic skill de basic erou, ceva standard, ușor și fain”. Înlocuiește skill-ul care vine singur la câteva secunde (acum animația veche cu armura grea). 2 lovituri: cadrul 8 și cadrul 12. Referință: poza #B1 (eroul de bază). Mărime: **1024x1024** fiecare.
+
+### #B6 – HERO BASE WHIRLWIND SLASH (eroul, verde)
+```
+#B6 – HERO BASE ★1 – SKILL "WHIRLWIND SLASH", 16 frames
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions, clean dark outlines, soft cel shading, dark fantasy – exactly like the attached image.
+
+Use the attached image as the exact character reference (use the side-view pose). Do NOT redesign the character: same face, scar, silver hair, red eyes, red scarf, leather armor, one iron shoulder guard, short red cloak, plain steel longsword, same chibi proportions in every frame.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Facing RIGHT, side view (the enemy is on the right). One quick spinning sword combo with TWO hits.
+Frames:
+1-2: ready stance, sword in both hands in front (same as idle)
+3-4: anticipation – he crouches low, twists his body back, sword held flat behind him at waist height
+5-6: he steps forward and starts to spin, cloak and scarf swirling around him
+7: mid-spin – we briefly see his back, sword flat and fully extended
+8: HIT 1 – facing right again, sword sweeping horizontally in front of him at chest height, arm fully extended
+9-10: he keeps turning, raises the sword high above his head with both hands
+11: fast downward swing
+12: HIT 2 – sword slammed down in front of him, body leaning forward, knees bent, cloak flying forward
+13-14: he holds the pose for a moment, then straightens up
+15-16: back to the ready stance of frame 1
+Keep the motion readable: slow crouch, fast spin, clear poses on frames 8 and 12, smooth return.
+
+Rules for every cell:
+- same camera, same scale, character centered on the same pivot point
+- feet on the same baseline at the bottom of each cell, full body and the whole sword inside the cell, nothing cut off
+- plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
+- NO slash trails, no wind, no sparks, no glow (the effect is a separate sheet)
+```
+
+### #B6-FX – WHIRLWIND SLASH efect (negru)
+```
+#B6-FX – WHIRLWIND SLASH – EFFECT SHEET, 16 frames
+Style: polished painted 2D mobile RPG effect, glossy, bright, clean shapes, dark fantasy, matches a chibi-heroic sword fighter.
+
+Create ONE effect sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom. ONLY the effect – no character, no sword.
+Frames 1-8: a wide horizontal CRESCENT SLASH of steel-white light with a pale icy-blue edge, moving from left to right:
+  1-2 thin sharp line appears on the left, 3-4 it grows into a big glowing crescent arc, 5 brightest and widest, 6-8 it breaks into small white wind streaks and fades out
+Frames 9-16: a VERTICAL downward slash wave that hits the ground:
+  9-10 thin bright line from top to bottom, 11-12 thick glowing arc + a small white shockwave on the ground with a few sparks and dust, 13-14 the shockwave spreads left and right, 15-16 fades out completely
+Rules: effect centered in each cell, same scale, nothing cut off; pure flat black background (#000000), identical in all cells, no grid lines, no text, no numbers; no fire, no smoke clouds, no character.
+```

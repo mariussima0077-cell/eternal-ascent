@@ -1,3 +1,5 @@
+## 🎨 6 dec 2026 – Marius despre eroul ★1 în joc (preview v0.282.0): „wow”. Prompt **#B5 HIT + KO** dat (`PROMPTS_HERO.md`). 🖼 Lipsește: planșa #B5.
+
 ## 🧪 6 dec 2026 – eroul ★1 basic: preview v0.282.0 pe branch `preview-hero-b1` (detalii în NEXT_STEPS de pe acel branch) – așteaptă OK-ul lui Marius pentru live.
 
 ## 🧑 6 dec 2026 – EROUL REFĂCUT ★1 „basic” după metoda nouă (Marius: „întâi basic, nu așa echipat, puțină armură”)

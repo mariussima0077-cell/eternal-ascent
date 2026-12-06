@@ -307,7 +307,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.280.0';
+window.EA_VER='0.281.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -333,6 +333,7 @@ window.EA_VER='0.280.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -7871,6 +7872,16 @@ function resLv(){ const m=resMax(); let l=P_.resLv|0; if(l<1||l>m) l=m; return l
 function dgCh(){ return DG&&(DG.kind==='res'||DG.kind==='comp')&&DG.ml?DG.ml:storyCh() }
 function dgDay(){ const t=todayKey(); if(!P_.dgd||P_.dgd.d!==t) P_.dgd={d:t,rush:0,res:0,comp:0}; P_.dgd.comp=P_.dgd.comp|0; if(!P_.dgd.x) P_.dgd.x={}; return P_.dgd }
 function dgLeft(k){ const d=dgDay(); return Math.max(0,DG_TRIES+(d.x[k]|0)-(d[k]|0)) }   // v0.279: + intrările cumpărate cu 💎
+/* v0.281 (Discord, Sisyphus: „the dungeons are still using the tries if we leave”): LEAVE după ce ai câștigat ceva = runda se PĂSTREAZĂ
+   (ca la Rune Forge): în DUNGEONS apare CONTINUE și reiei de unde ai rămas (bossul / nivelul golemului / valul), fără intrare nouă.
+   Prada se dă tot pe loc (la fiecare kill), deci reluarea nu dă nimic în plus. Același lucru dacă jocul se închide în mijlocul rundei (P_.dgRun). */
+const DG_KEEP=k=>k==='rush'||k==='res'||k==='comp';
+function dgSnap(d){ const h=(typeof C!=='undefined'&&C.hero&&!C.hero.dead&&C.hero.hp>0)?C.hero.hp:d.hp; return {kind:d.kind,ml:d.ml,n:d.n|0,hp:h,rl:d.rl||1,rd:d.rd||0,rt:d.rt||0,g:!dgNoGain(d),resumed:d.resumed?1:0,day:todayKey()} }
+function dgResOf(k){ return P_.dgRes&&P_.dgRes[k]||null }
+setTimeout(()=>{ try{ const r=P_.dgRun; if(!r) return; P_.dgRun=null;
+  if(r.g||r.resumed){ (P_.dgRes=P_.dgRes||{})[r.kind]=r } else if(r.day===todayKey()){ const day=dgDay(); day[r.kind]=Math.max(0,(day[r.kind]|0)-1) }
+  saveP() }catch(e){} },0);
+setInterval(()=>{ if(DG&&DG_KEEP(DG.kind)&&!DG.sp){ P_.dgRun=dgSnap(DG); saveSoon() } },3000);
 function dgXCost(k){ const n=dgDay().x[k]|0; return n<GEM_BAL.dgx.length?GEM_BAL.dgx[n]:0 }
 function storyCh(){ return posOf(Math.max(P_.best||1,P_.battle||1,battle||1)).ch }   // furthest chapter reached
 function dgPool(){ const ch=storyCh(), real=CHAPTERS.filter(c=>c.n<=ch); return real.length?real:[CHAPTERS[0]] }
@@ -7909,10 +7920,10 @@ function renderDungeons(){ const day=dgDay(), left=dgLeft;
     ${T.map(([k,n],i)=>`<button class="hit3 d3t d3-tab d3-tab4 ${dgTab===k?'on':''}" data-dg="${k}" style="left:${[4.3,27.9,51,74.2][i]}%" aria-pressed="${dgTab===k}">${n}</button>`).join('')}
     ${dgRwHtml(dgTab)}
     <b class="d3t d3-name">${D.t}</b>
-    <div class="d3t d3-info"><span>${D.d}</span></div><div class="d3t d3-sm"><span>${D.sm}</span></div>
+    <div class="d3t d3-info"><span>${D.d}</span></div><div class="d3t d3-sm"><span>${dgResOf(dgTab)?`Saved run: <em>${dgResTxt(dgTab)}</em> · no entry needed`:D.sm}</span></div>
     ${dgTab==='res'?`<div class="d3t d3-lv"><button class="d3-lb" data-rl="-1" aria-label="Lower mine level" ${resLv()<=1?'disabled':''}>◀</button><span>MINE LV. <em>${resLv()}</em><small> / ${resMax()}</small></span><button class="d3-lb" data-rl="1" aria-label="Higher mine level" ${resLv()>=resMax()?'disabled':''}>▶</button></div>`:''}
     ${dgTab==='comp'&&cgOn()?`<div class="d3t d3-lv"><button class="d3-lb" data-cl="-1" data-rl="-1" aria-label="Lower trial level" ${cgLv()<=1?'disabled':''}>◀</button><span>TRIAL LV. <em>${cgLv()}</em><small> / ${cgLvMax()}</small></span><button class="d3-lb" data-cl="1" data-rl="1" aria-label="Higher trial level" ${cgLv()>=cgLvMax()?'disabled':''}>▶</button></div><button class="d3-cg" id="dgCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button>`:''}
-    <button class="hit3 d3t d3-go" id="dgEnter">${dgTab!=='spire'&&(dgTab!=='comp'||cgOn())&&left(dgTab)<=0&&dgXCost(dgTab)?`ENTER · ${dgXCost(dgTab)} 💎`:D.go}</button>
+    <button class="hit3 d3t d3-go" id="dgEnter">${dgResOf(dgTab)?'CONTINUE':dgTab!=='spire'&&(dgTab!=='comp'||cgOn())&&left(dgTab)<=0&&dgXCost(dgTab)?`ENTER · ${dgXCost(dgTab)} 💎`:D.go}</button>
     ${dgTab==='res'&&left('res')>0&&P_.dgLast&&P_.dgLast.res?`<button class="d3-cg d3-sw" id="dgSweep" aria-label="Sweep"><i style="background-image:url(assets/ui/hero/hi_gold.webp)"></i><b>SWEEP</b></button>`:''}
     ${vaultOn()?`<button class="d3-cg d3-vt" id="dgVault" aria-label="Transcendent Vault"><i style="background-image:url(assets/ui/ic_gem.webp)"></i><b>VAULT</b>${vaultLeft()>0?'<span class="badge" style="position:absolute;right:4%;top:4%">!</span>':''}</button>`:''}`;
   { const w=document.getElementById('dgSweep'); if(w) w.onclick=()=>{ sfxClick(); dgSweep() } }
@@ -7924,10 +7935,11 @@ function renderDungeons(){ const day=dgDay(), left=dgLeft;
   document.getElementById('dgEnter').onclick=()=>{ sfxStart();
     if(dgTab==='spire'&&b>=SPIRE_MAX) return;
     if(dgTab==='comp'&&!cgOn()){ toast('Unlock the pet and the drone first'); return }
-    if(dgTab!=='spire'&&left(dgTab)<=0){ const c=dgXCost(dgTab); if(!c){ toast('No entries left today. Come back tomorrow!'); return }
+    if(dgTab!=='spire'&&!dgResOf(dgTab)&&left(dgTab)<=0){ const c=dgXCost(dgTab); if(!c){ toast('No entries left today. Come back tomorrow!'); return }
       if((P_.gems|0)<c){ toast('Not enough diamonds'); return } P_.gems-=c; dgDay().x[dgTab]=(dgDay().x[dgTab]|0)+1; saveP(); renderTop(true) }
     dgStart(dgTab) };
 }
+function dgResTxt(k){ const r=dgResOf(k); return k==='rush'?`Boss ${(r.n|0)+1}`:k==='res'?`Golem Lv.${r.rl||1}`:`Wave ${Math.min(CG_WAVES,(r.n|0)+1)}/${CG_WAVES}` }   // v0.281
 function openSpire(){ xShow(spirescreen); const b=P_.spire||0;
   spBox.innerHTML=`<b class="sp-title">ETERNAL SPIRE</b><b class="sp-num cur">${Math.min(b+1,SPIRE_MAX)}</b><b class="sp-max">${b>=SPIRE_MAX?'CONQUERED':`FLOOR ${Math.min(b+1,SPIRE_MAX)} / ${SPIRE_MAX}`}</b><b class="sp-num hi">${b}</b>
     <button class="hit3" id="spX" style="left:91.3%;top:5.8%;width:6.8%;height:6.2%;border-radius:50%" aria-label="Close"></button>
@@ -7958,9 +7970,10 @@ function renderRanking(){ const me=rkMode==='spire'?(P_.spire||0):(P_.rush||0), 
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function dgStart(kind){ if(kind==='spire'&&(P_.spire||0)>=SPIRE_MAX){ toast('You conquered all 500 floors!'); return } XS.forEach(e=>{ if(!e.hidden) xHide(e) }); if(!cscreen.hidden) closeChar(); if(!petscreen.hidden) closePets();
   if(switching) return;
-  if(kind!=='spire'){ dgDay()[kind]++; }
+  const RS=DG_KEEP(kind)?dgResOf(kind):null;   // v0.281: runda păstrată → fără intrare nouă
+  if(kind!=='spire'&&!RS){ dgDay()[kind]++; }
   if(kind==='rush'&&(P_.rush||0)>=RUSH_MAX){ toast('Boss Rush complete: all 500 stages!'); return }
-  DG={kind,ml:kind==='res'?resLv():kind==='comp'?cgLv():0,n:kind==='rush'?rushCp():0,floor:(P_.spire||0)+1,hp:null,earn:{xp:0,gold:0,stones:0,es:0,pe:0,gems:0,dg:0,ac:0},rl:1,rd:0,rt:0}; saveP();
+  DG={kind,ml:kind==='res'?resLv():kind==='comp'?cgLv():0,n:kind==='rush'?rushCp():0,floor:(P_.spire||0)+1,hp:null,earn:{xp:0,gold:0,stones:0,es:0,pe:0,gems:0,dg:0,ac:0},rl:1,rd:0,rt:0}; if(RS){ Object.assign(DG,{ml:RS.ml,n:RS.n|0,hp:RS.hp||null,rl:RS.rl||1,rd:RS.rd||0,rt:RS.rt||0,resumed:1}); delete P_.dgRes[kind] } if(DG_KEEP(kind)) P_.dgRun=dgSnap(DG); saveP();
   try{ dgWarm(kind) }catch(e){}
   gameEl.classList.add('indg'); gameEl.classList.toggle('resdg',kind==='res'); gameEl.classList.toggle('incomp',kind==='comp'); resBarUI(); dgNext(true,true) }
 const SPIRE_MAX=500, RUSH_MAX=500;   // v53: Boss Rush ends at stage 500 (checkpoint every 10 stages)
@@ -8060,12 +8073,14 @@ function dgLoot(t){ const d=DG, ch=dgCh(), rank=t.rank||'normal'; if(d.sp) retur
   const x=t.x+elW(t)/2, y=aH()-oT(t.el)-oH(t.el)*.55;
   dropItems(t,d.kind==='spire'?(1+Math.floor((d.floor-1)/10)):ch,false) }
 function dgEnd(ok,left){ const d=DG; if(!d) return; if(d.kind==='soul') return awnTrialEnd(d,ok,left); if(d.kind==='vault') return vaultEnd(d,ok,left); if(d.sp) return sysEnd(d,ok,left);
-  if(left&&d.kind!=='spire'&&dgNoGain(d)){ const day=dgDay(); day[d.kind]=Math.max(0,(day[d.kind]|0)-1); setTimeout(()=>toast('You left before winning anything – the entry was not used'),700) }   /* v0.279 (Discord): LEAVE fără nimic câștigat nu consumă intrarea */
+  let kept=false; P_.dgRun=null;
+  if(left&&d.kind!=='spire'&&!d.resumed&&dgNoGain(d)){ const day=dgDay(); day[d.kind]=Math.max(0,(day[d.kind]|0)-1); setTimeout(()=>toast('You left before winning anything – the entry was not used'),700) }   /* v0.279 (Discord): LEAVE fără nimic câștigat nu consumă intrarea */
+  else if(left&&DG_KEEP(d.kind)){ kept=true; (P_.dgRes=P_.dgRes||{})[d.kind]=dgSnap(d); setTimeout(()=>toast('Run saved – tap CONTINUE in Dungeons to go on (no new entry)'),700) }   /* v0.281 */
   DG=null; dgUnwarm(); C.state='switch'; gameEl.classList.remove('indg','resdg','incomp'); document.getElementById('tele').classList.remove('on');
   const ch=storyCh();
   if(d.kind==='comp'&&d.n>0&&(d.ml||1)>(P_.cgBest||0)&&d.n>=CG_WAVES) P_.cgBest=d.ml||1;
   if(d.kind==='rush'){ if(d.n>(P_.rush||0)) P_.rush=d.n }
-  if(d.kind==='res'&&d.rd>0&&d.need0){ const f=Math.min(1,d.rd/resNeed(d.rl||1)), g=resLvGift(d.rl||1,d.ml||ch), part={}; for(const k in g) part[k]=Math.floor(g[k]*f); addRes(part,d.earn) }   // v55: the unfinished bar still pays its share
+  if(d.kind==='res'&&d.rd>0&&d.need0&&!kept){ const f=Math.min(1,d.rd/resNeed(d.rl||1)), g=resLvGift(d.rl||1,d.ml||ch), part={}; for(const k in g) part[k]=Math.floor(g[k]*f); addRes(part,d.earn) }   // v55: the unfinished bar still pays its share
   if(d.kind==='res'&&!left&&(d.rl||1)>1){ const L={}; for(const k of ['xp','gold','stones','es','pe','dg']) if(d.earn[k]) L[k]=d.earn[k]; P_.dgLast=P_.dgLast||{}; P_.dgLast.res=L }   // v0.279: SWEEP = aceeași pradă ca ultima rundă
   saveP(); renderTop(true);
   const E=d.earn, title={spire:'ETERNAL SPIRE',rush:'BOSS RUSH',res:'RESOURCE DUNGEON',comp:'COMPANION TRIAL'}[d.kind];

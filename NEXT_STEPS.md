@@ -3,6 +3,7 @@
 - După ce vine poza #B1 (→ `art/B1_hero_base_concept.png`): planșele 4×4 pe rând – IDLE → WALK → ATTACK → HIT/KO → skill-urile. Nimic în joc fără acordul lui Marius. Formele ★2–★5 rămân cum sunt.
 - Prompturile planșelor (pregătite 6 dec, `PROMPTS_HERO.md`): **#B2 IDLE**, **#B3 WALK** (pe loc), **#B4 BASIC ATTACK** (impact cadrul 9) – 1024x1024, 4×4, referință = poza #B1.
 - ✅ 6 dec: primite planșele `art/sheets/B2_hero_base_idle_16.png`, `B3_hero_base_walk_16.png`, `B4_hero_base_attack_16.png` (eroul identic în toate). Verificate cu `sheet_anim.py`: idle – capul stă pe loc (±3 px), respiră ~10 px; walk – tăiat cu `--anchor head` (nou: corpul fix, picioarele se mișcă; aliniat pe talpă tremura ~65 px); attack – impact pe cadrul 9, talpa din spate fixă, fandare naturală. MP4 de test trimis lui Marius. `sheet_anim.py`: buclele fără pauza de 0,5 s (pauza doar la atacuri).
+- 6 dec (Marius: mersul „se oprește și pleacă iar”): cadrul 16 ≈ cadrul 1 (diferență 3,9 %) și 9 ≈ 8 → la bucla stătea pe loc. Mersul folosește acum cadrele **1-8, 10-15** (14 cadre) cu timp după cât se schimbă poza (0,05–0,09 s, ~1 s pe 2 pași). `sheet_anim.py --order` nou.
 - ⏭ Dacă Marius zice OK: le pun în joc ca eroul ★1 (în locul animațiilor vechi idle / walk / atac) + dâra loviturii din cod pe cadrul 9 – test 360 px, cont nou + salvare avansată, apoi live doar cu acordul lui.
 - 🖼 Lipsesc: poza #B1 în repo (conceptul – trimite-o dacă vrei păstrată), HIT/KO, skill-urile.
 

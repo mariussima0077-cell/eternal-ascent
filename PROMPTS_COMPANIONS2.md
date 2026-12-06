@@ -24,3 +24,4 @@ No text, no letters, no ground drawn, no shadow on the background, crisp clean e
 ```
 
 ✅ 6 dec: #GL1 și #ST1 primite din prima (`art/sp/GL1_golem_levels.png`, `art/sp/ST1_tortoise_forms.png`). Nimic în joc încă.
+✅ 6 dec: #ST2 (cu tun de rune, bronz-aur, trage cristale) primit – `art/sp/ST2_tortoise_cannon.png`. De ales între ST1 și ST2.

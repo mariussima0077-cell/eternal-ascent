@@ -981,3 +981,24 @@ Rules for every cell:
 
 Keep the motion readable: slow build-up, very fast strike, clear impact pose on frame 11, smooth return. Normalize style, size and consistency across all 16 frames while keeping the poses.
 ```
+
+## #B1 – HERO BASE ★1 (eroul refăcut, armură ușoară) – CONCEPT (6 dec 2026) – referință `art/ref/B1_hero_base_ref.jpg`
+Marius: „refacem caracterul principal după noua metodă – întâi basic, nu așa echipat, puțină armură”. Mărime: **1536x1024** (landscape), fond verde. Din poza primită fac apoi planșele 4×4 (idle, walk, attack…) după metoda nouă.
+```
+#B1 – HERO BASE ★1 – CHARACTER CONCEPT SHEET
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions (head about 1/4 of the body), clean dark outlines, soft cel shading, glossy highlights, dark fantasy.
+
+Use the attached image ONLY for the character's identity: same face, same scar on the left cheek, same silver-white spiky hair, same glowing red eyes, same red scarf, same chibi proportions and same art style.
+Do NOT copy his heavy armor, cape or big sword – this is the SAME hero at the very beginning of his journey, a young adventurer with LIGHT, simple gear:
+- dark brown leather jerkin over a dark purple cloth tunic, simple leather belt with a small iron buckle
+- ONE plain iron shoulder guard (left shoulder only), worn leather bracers, fingerless dark gloves
+- dark trousers, simple brown leather boots with small iron toe caps
+- short, slightly torn dark red cloak (only to the waist), no gold pattern
+- a plain steel longsword with a simple iron cross-guard and leather grip, no gems, no glow, no fire
+- very little gold: only one small gold clasp on the scarf
+- no crown, no wings, no helmet, no gems
+
+Layout (same as the reference): 3 full-body poses side by side – front 3/4 view, SIDE view facing RIGHT holding the sword in a ready fighting stance (this is the main pose for the animations), back view with the sword on his back – plus a small face portrait in the top-right corner.
+All three poses at the same scale, feet on the same baseline, full body inside the image, nothing cut off.
+Background: plain flat pure green (#00FF00), no shadows, no text, no numbers, no grid lines.
+```

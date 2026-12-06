@@ -1,3 +1,13 @@
+## 🧪 6 dec 2026 – v0.282.0 PREVIEW (branch `preview-hero-b1`) – adăugat: HIT + KO erou, PETS / DRONE / BOSS cap. 1 „60 fps”
+- Marius: „încearcă pets și drona la 60 fps, alege un boss, să vedem un battle” + planșa **#B5 HIT + KO** (`art/sheets/B5_hero_base_hit_ko_16.png`).
+- Eroul: `hero_b1.webp` acum 10×12 (118 cadre): + HIT (cadrele 1-4, 0,045 s) și KO (5-16, 0,045 s, ultimul rămâne). Celule egale cu aceeași mutare ca primul cadru (cade spre stânga, camera fixă). `.knight.dead .body` se estompează după 1,3 s (era 0,9 s – se pierdea căderea).
+- `tools/smooth60.py`: foi noi doar pentru luptă (`PET_FORMS[i].bt`, `DRONE_FORMS[i].bt` → `petBF()` / `droneBF()`; paginile pe foaia veche).
+  - PETS: doar IDLE ×3 (toate 4 formele) + WALK ×3 la Celestial Moon Wolf; walk / attack / skill originale – planșele au salturi mari (warp_err 13-33 → fantome). Pentru pets 100 % fluizi trebuie planșe noi 4×4.
+  - DRONE: toate 4 formele – plutire ×3 (0,037 s), atac ×2 (15 cadre, 0,0325 s, shot pe cadrul 6).
+  - BOSS cap. 1 BLOODAXE WARLORD (`mon_boss1_s.webp`, 384×320): mers ×3, atac / EARTHSPLITTER cu intermediare doar unde nu ies fantome (ds din monDur), hurt / die originale.
+- Testat (emulare 360 px): ff_test cont nou + salvarea avansată + pet/dronă forma 4 – 0 erori; perf_phone story 58,2 fps / 2,47 ms. Video: luptă cu bossul cap. 1 (erou + pet + Lumi + dronă + tanc), HIT → KO.
+- ⏭ După OK: merge în main (`git pull`, versiune > main, build), fișa Ember. Apoi skill-ul basic al eroului ★1; mai târziu: planșe 4×4 noi pentru petii (walk / attack), restul boșilor cu `smooth60.py`.
+
 ## 🧪 6 dec 2026 – v0.282.0 PREVIEW (branch `preview-hero-b1`, NU pe main): EROUL ★1 BASIC în joc, „60 fps”
 - Marius: „poți face deocamdată ce avem cap-coadă”. Foaia nouă `assets/hero_b1.webp` (10×10, 384×320/cadru, 94 cadre) făcută cu `tools/build_hero_b1.py` din #B2 / #B3b / #B4: cadre intermediare calculate dinainte cu optical flow (OpenCV DIS) – telefonul doar le afișează.
   - IDLE 28 cadre (1,4 s), WALK 40 cadre (0,75 s / 2 pași, cadrele 2-8,10-16), ATTACK 26 cadre (impact = cadrul 13 = #B4 cadrul 9, ținut 0,12 s; tăietura 7→8→9 curată; fără intermediar la 5→6 și 13→14 – fluxul nu prinde mișcarea, ar ieși fantome: test `warp_err` > 8).

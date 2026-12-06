@@ -14,7 +14,7 @@ import json, os, sys
 import numpy as np, cv2
 from PIL import Image
 
-CW, CH, COLS, ROWS = 384, 320, 10, 10
+CW, CH, COLS, ROWS = 384, 320, 10, 12
 SRC_BASE, SRC_HEAD = 360, 300           # în cadrele tăiate de sheet_anim (520×400)
 DST_BASE, DST_HEAD = 373 / 400 * CH, 235 / 480 * CW
 SC = 0.85 * CW / 480
@@ -62,6 +62,25 @@ def resample(d, order, times, n_out, name):
         out.append(place(inter(fr[a], fr[b], t, (name, a, b))))
     return out, T / n_out
 
+
+def grid_cells(path, cols=4, rows=4):
+    """#B5: celule EGALE (nu aliniate fiecare) – eroul cade pe jos, deci toate cadrele primesc aceeași mutare ca primul (camera fixă)."""
+    src = np.array(Image.open(path).convert('RGB')).astype(np.float32)
+    r, g, b = src[..., 0], src[..., 1], src[..., 2]; gk = g - np.maximum(r, b); al = np.clip(1 - (gk - 30) / 90, 0, 1)
+    rgba = np.dstack([r, np.minimum(g, np.maximum(r, b)), b, al * 255]) / 255
+    H, W = al.shape; ch, cw = H // rows, W // cols
+    cells = [rgba[(k // cols) * ch:(k // cols + 1) * ch, (k % cols) * cw:(k % cols + 1) * cw].astype(np.float32) for k in range(cols * rows)]
+    for c in cells:   # resturi din celula vecină (vârful unei săbii etc.): păstrăm doar bucățile mari
+        n, lab, st, _ = cv2.connectedComponentsWithStats((c[..., 3] > .1).astype(np.uint8), 8)
+        for q in range(1, n):
+            if st[q, cv2.CC_STAT_AREA] < 400: c[lab == q] = 0
+    a0 = cells[0][..., 3]; ys, xs = np.nonzero(a0 > .5); top = ys.min(); hx = xs[ys < top + 60].mean(); bt = ys.max()
+    out = []
+    for c in cells:   # în cadrul 520×400 al sheet_anim: capul cadrului 1 pe x 300, tălpile pe 360
+        M = np.float32([[1, 0, 300 - hx], [0, 1, 360 - bt]])
+        out.append(cv2.warpAffine(c, M, (520, 400), flags=cv2.INTER_LINEAR, borderValue=0))
+    return out
+
 def main():
     cells, meta = [], {}
     # IDLE: 16 cadre, respirație de 1,4 s (timp de joc) → 28 cadre
@@ -84,6 +103,24 @@ def main():
         if split: seq.append(place(inter(fr[k], fr[k + 1], .5, ('atk', k, k + 1)))); ds.append(dur[k] / 2)
     meta['atk'] = [{'f': list(range(len(cells), len(cells) + len(seq))), 'hit': hit, 'd': .045, 'ds': [round(x, 4) for x in ds]}]
     cells += seq
+    # HIT (#B5 cadrele 2-4) și KO (5-16, ultimul rămâne): intermediare doar unde fluxul nu face fantome, pas egal (cadrul ținut altfel)
+    G = grid_cells('art/sheets/B5_hero_base_hit_ko_16.png')
+    def even(idx, key):
+        L = []
+        for p, k in enumerate(idx):
+            L.append(place(inter(G[k], G[k], 0, None)))
+            if p < len(idx) - 1:
+                nx = idx[p + 1]
+                L.append(place(inter(G[k], G[nx], .5, (key, k, nx))) if warp_err(G[k], G[nx]) < 8 else L[-1])
+        return L
+    def put(L):   # cadrul ținut = același index (nu ocupă loc în foaie)
+        ids, seen = [], {}
+        for im in L:
+            if id(im) not in seen: seen[id(im)] = len(cells); cells.append(im)
+            ids.append(seen[id(im)])
+        return ids
+    meta['hurt'] = put(even([0, 1, 2, 3], 'hurt')); meta['hurtD'] = .045
+    meta['ko'] = put(even(list(range(4, 16)), 'ko')); meta['koD'] = .045
     assert len(cells) <= COLS * ROWS, len(cells)
     sheet = Image.new('RGBA', (COLS * CW, ROWS * CH), (0, 0, 0, 0))
     for i, c in enumerate(cells): sheet.paste(c, ((i % COLS) * CW, (i // COLS) * CH))

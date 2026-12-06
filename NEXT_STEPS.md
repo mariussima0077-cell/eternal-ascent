@@ -1,3 +1,10 @@
+## ✅ 6 dec 2026 – v0.282.0 LIVE: FARM ÎN FUNDAL la 50 % (Discord, Sisyphus: „I used to farm while watching my anime, now it just stops”; Marius: „poți face activ dar mai scădem %”)
+- Cauza: când fereastra jocului e acoperită / minimizată, browserul oprește `requestAnimationFrame` (nu era o pauză în cod).
+- Acum: un Web Worker trimite un tic la 250 ms; dacă n-a mai fost un cadru real > 0,7 s, lupta din STORY continuă din tic (pași .05 s, aceeași viteză, trece și etape), dar prada e la `BG_LOOT` = 50 % (gold, XP, stones, șansa de iteme). Fără fereastră AFK la întoarcere pentru timpul jucat în fundal. Dungeons și tutorialele NU merg în fundal. Pauză > 30 s (PC adormit, telefonul îngheață pagina) → AFK ca înainte.
+- Tabel arătat lui Marius înainte (gold/min AFK → activ): cap.1 81→312, cap.4 251→602, cap.8 1 260→3 710, cap.12 12 762→34 741. În fundal acum ≈ jumătate din activ (≈1,2–1,9× AFK-ul).
+- Testat (Chromium simulat, timp real): vizibil 144 gold/min → fundal 72 gold/min (50 % exact), lupta merge, 0 noduri DOM în plus, fără fereastră AFK; jocul activ neschimbat (cap. 8: ~3 500 gold/min); 0 erori JS.
+- Cod: `BG_LOOT`, `EA_BG`, workerul de lângă `loop()`, `loot()`.
+
 ## 📢 6 dec 2026 – Discord #announcements: video BEFORE / AFTER al eroului (idle, mers, atac, skill WHIRLWIND SLASH, 60 fps) postat de Torque Bot (`discord/posts/eternal-hero-60fps/` în repo-ul Torque Empire). Textul spune „vine în următorul update” – eroul nou e încă doar pe preview v0.282.0.
 
 ## ⚔ 6 dec 2026 – prompturile skill-ului eroului ★1: **#B6 WHIRLWIND SLASH** (eroul, verde, lovituri pe cadrele 8 și 12) + **#B6-FX** (efectul, negru) în `PROMPTS_HERO.md`. Va înlocui skill-ul automat (acum animația veche hero_f1_ult). 🖼 Lipsesc: planșele #B6 și #B6-FX.

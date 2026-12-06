@@ -307,7 +307,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.281.0';
+window.EA_VER='0.282.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -333,6 +333,7 @@ window.EA_VER='0.281.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -5023,13 +5024,14 @@ function loot(t){
   const {ch,st,len}=posOf(battle), CHD=chapterOf(ch);
   const cs=incOf(ch-1)*(CHD.mix?2:1), sf=Math.pow(BAL.G,(st-1)/len), rank=t.rank||'normal';
   const base={normal:[20,12],mini:[200,120],boss:[600,400],minion:[6,3]}[rank];
-  const xp=Math.round(base[0]*cs*sf), gold=Math.round(base[1]*cs*sf*goldMul());   // v60: guild gold bonus
+  let xp=Math.round(base[0]*cs*sf), gold=Math.round(base[1]*cs*sf*goldMul());   // v60: guild gold bonus
   let stones=rank==='boss'?3+Math.floor(Math.random()*3):rank==='mini'?1+Math.floor(Math.random()*2):(rank==='normal'&&Math.random()<.03?1:0);
   if(stones) stones=Math.max(1,Math.round(stones*Math.pow(1.3,ch-1)));   // stones scale with the chapter
   if(CHD.mix) stones*=2;
+  if(window.EA_BG){ xp=Math.round(xp*BG_LOOT); gold=Math.round(gold*BG_LOOT); stones=Math.floor(stones*BG_LOOT+Math.random()) }   // v0.282: în fundal prada e la 50 %
   P_.xp+=xp; P_.gold+=gold; P_.stones=(P_.stones||0)+stones; saveSoon(); renderTop(true);
   const x=t.x+elW(t)/2, y=aH()-oT(t.el)-oH(t.el)*.55;
-  dropItems(t,ch,CHD.mix,st);
+  if(!window.EA_BG||Math.random()<BG_LOOT) dropItems(t,ch,CHD.mix,st);
   if(!cscreen.hidden) renderChar();
 }
 
@@ -5336,6 +5338,21 @@ function loop(now){ if(gameEl.hidden){loopOn=false;C.last=0;TRAUMA=0;shakeTick(0
   if(C.hstop>0){ C.hstop-=dt }   // v0.166: HIT-STOP – la impactul atacului de bază totul îngheață ~55 ms (crit ~85 ms), lovitura „se simte”
   else if(!tutEl){ _lf++; _inLoop=true; try{ combatStep(dt*SLOWMO*(window.__v61?vipSpeedNow():1)*CAM.ts) } finally{ _inLoop=false } }   // v52: slight slow motion   // v0.179 (Marius): lupta merge și cu paginile / meniurile deschise (doar tutorialul o oprește)
   requestAnimationFrame(loop)}
+/* v0.282 (Discord, Sisyphus: „I used to farm while watching my anime, now it just stops”; Marius: „poți face activ dar mai scădem %”):
+   când fereastra e acoperită / minimizată, browserul oprește requestAnimationFrame. Un Web Worker (timerele lui nu sunt încetinite)
+   trimite un „tic” la 250 ms; dacă n-a mai fost un cadru real de > 0,7 s, lupta din STORY merge mai departe din tic (pași de .05 s),
+   dar prada (gold / XP / stones / iteme) e la BG_LOOT (50 %). Dungeons și tutorialul nu merg în fundal. O pauză lungă (> 30 s, ex. PC adormit
+   sau telefonul care îngheață pagina) → recompense AFK ca înainte. */
+const BG_LOOT=.5; window.EA_BG=0;
+(()=>{ try{ const wk=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),250)'],{type:'text/javascript'}))); let last=0;
+  wk.onmessage=()=>{ const now=Date.now();
+    if(gameEl.hidden||DG||tutEl||now-window.EA_LF<700){ last=0; window.EA_BG=0; return }
+    const from=last||window.EA_LF, gap=now-from; last=now;
+    if(gap>30000){ window.EA_BG=0; if(gap>=AFK_MIN*1000){ try{ afkGrant(gap/1000); renderTop(true) }catch(e){} } window.EA_LF=now; P_.afkT=now; saveSoon(); return }
+    window.EA_BG=1; window.EA_LF=now; P_.afkT=now;   // timpul ăsta s-a jucat → fără fereastră AFK la întoarcere
+    let sec=gap/1000; _inLoop=true;
+    try{ while(sec>0){ const d=Math.min(.05,sec); sec-=d; _lf++; if(C.hstop>0){ C.hstop-=d; continue } combatStep(d*SLOWMO*(window.__v61?vipSpeedNow():1)) } }catch(e){} finally{ _inLoop=false; C.last=0 } };
+}catch(e){} })();
 /* v0.165 (Discord, Sisyphus: „we need some tutorials… would make it easier to navigate”): ghid scurt, o singură dată (P_.tut).
    Atingi oriunde → pasul următor; SKIP îl închide. Lupta stă pe pauză cât e deschis. */
 const TUT=[

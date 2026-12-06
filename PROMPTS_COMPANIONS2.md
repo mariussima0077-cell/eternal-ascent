@@ -186,3 +186,57 @@ Both legs must always be clearly visible: the far leg (light grey in the guide) 
 Frame 1 = right foot forward / left foot back, frame 5 = the exact mirror (left foot forward / right foot back), frames 3 and 7 = one foot lifted passing the other leg. Frame 8 flows smoothly into frame 1.
 Rules for every cell: same camera, same scale; the foot on the ground always touches the same baseline at the bottom; whole golem inside the cell, nothing cut off; plain flat pure green background (#00FF00), identical in all cells; no grid lines, no text, no numbers, no shadows, no dust, no effects. Do NOT copy the grey figures' look – they are only a pose guide.
 ```
+
+## 6 dec: Marius „să fie la fel toate” → tot golemul din PROFIL ca mersul #GA2b. Referință nouă `art/ref/GA_golem_l1_side_ref.jpg` (#GA-SIDE, din cadrul 2 al mersului). Se refac: #GA1b idle, #GA4b pumn (basic), #GA3b ground slam (skill). Vechile #GA1 / #GA3 nu se mai folosesc.
+
+### #GA1b – IDLE (profil)
+```
+#GA1b – RUNE GOLEM level 1 – IDLE (loop), 16 frames, SIDE VIEW
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #GA-SIDE.
+Use the attached image as the exact character reference, in the SAME pure side view facing RIGHT. Do NOT redesign it: same stone golem, glowing blue eye, blue runes, gold star crystal on the chest, big fists, short thick legs, same proportions in every frame.
+VERY IMPORTANT: pure SIDE VIEW in all 16 frames – the head, chest and shoulders keep exactly the same angle as the reference, the golem never turns toward the camera.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: heavy guardian IDLE, standing on both feet (front foot a little forward), fists down and ready.
+1-4: slow heavy breath in – shoulders and fists rise slightly
+5-8: the runes and the chest star glow a little brighter, the eye flickers once
+9-12: slow breath out – shoulders and fists lower
+13-16: back to the exact pose of frame 1 (seamless loop)
+Movement is SMALL and heavy (a few pixels), the feet do NOT move.
+Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline at the bottom of each cell; whole golem inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows, no extra effects.
+```
+
+### #GA4b – BASIC PUNCH (profil, impact pe cadrul 9)
+```
+#GA4b – RUNE GOLEM level 1 – BASIC ATTACK (punch), 16 frames, SIDE VIEW
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #GA-SIDE.
+Use the attached image as the exact character reference, in the SAME pure side view facing RIGHT. Do NOT redesign it: same stone golem, glowing blue eye, blue runes, gold star crystal on the chest, big fists, short thick legs, same proportions in every frame.
+VERY IMPORTANT: pure SIDE VIEW in all 16 frames – the golem never turns toward the camera.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: one heavy straight PUNCH toward an enemy on the RIGHT.
+1-2: ready pose (same as the reference)
+3-6: wind-up (slow) – the golem leans back, pulls the near fist far back at shoulder height, the runes on that arm light up
+7-8: fast punch – step forward with the front foot, the fist shoots forward
+9: IMPACT – arm fully extended forward, body leaning into the hit, the fist glowing blue
+10-12: hold – the fist stays out for a moment, a little stone dust around the fist
+13-16: recovery – the arm comes back and the golem returns smoothly to the ready pose of frame 1
+Slow wind-up, very fast punch, clear impact pose on frame 9. No hit effect, no enemy.
+Rules for every cell: same camera, same scale, same pivot point (back foot stays fixed); feet on the same baseline; whole golem and extended fist inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows.
+```
+
+### #GA3b – SKILL GROUND SLAM (profil, impact pe cadrul 9)
+```
+#GA3b – RUNE GOLEM level 1 – SKILL GROUND SLAM, 16 frames, SIDE VIEW
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #GA-SIDE.
+Use the attached image as the exact character reference, in the SAME pure side view facing RIGHT. Do NOT redesign it: same stone golem, glowing blue eye, blue runes, gold star crystal on the chest, big fists, short thick legs, same proportions in every frame.
+VERY IMPORTANT: pure SIDE VIEW in all 16 frames – the golem never turns toward the camera.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: the golem raises both fists and slams the ground in front of it (to the RIGHT) – the slam sends a rune wave along the ground (the wave is added separately).
+1-2: ready pose (same as the reference)
+3-6: wind-up (slow) – the golem leans back, lifts both fists high above its head, the runes and the chest star light up brighter and brighter
+7-8: fast fall – both fists come down hard, body leaning forward
+9: IMPACT – both fists hit the ground in front of it, body bent forward, knees bent, runes at their brightest
+10-12: hold – fists stay on the ground, small stone chips bounce up around the fists
+13-16: recovery – the golem straightens up and returns smoothly to the ready pose of frame 1
+Slow wind-up, very fast slam, clear impact on frame 9. Do NOT draw the shockwave.
+Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline; whole golem with raised fists inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows.
+```

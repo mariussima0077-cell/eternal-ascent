@@ -46,9 +46,9 @@ def warp_err(A, B):
     wb = cv2.remap(pmB, (gx + f[..., 0]).astype(np.float32), (gy + f[..., 1]).astype(np.float32), cv2.INTER_LINEAR)
     m = (A[..., 3] > .1) | (B[..., 3] > .1); return float(np.abs(wb - pmA)[m].mean() * 100)
 
-def place(pm):
+def place(pm, dx=0):
     """premultiplicat 520×400 → celulă CW×CH RGBA (aceeași poziție ca eroul vechi)."""
-    M = np.float32([[SC, 0, DST_HEAD - SRC_HEAD * SC], [0, SC, DST_BASE - SRC_BASE * SC]])
+    M = np.float32([[SC, 0, DST_HEAD - (SRC_HEAD - dx) * SC], [0, SC, DST_BASE - SRC_BASE * SC]])
     out = cv2.warpAffine(pm, M, (CW, CH), flags=cv2.INTER_AREA, borderValue=0)
     a = out[..., 3:]; rgb = np.where(a > 1e-4, out[..., :3] / np.maximum(a, 1e-4), 0)
     return Image.fromarray((np.dstack([np.clip(rgb, 0, 1), np.clip(a, 0, 1)]) * 255).astype(np.uint8), 'RGBA')
@@ -130,4 +130,29 @@ def main():
     meta.update(sheet='assets/hero_b1.webp', cols=COLS, rows=ROWS)
     print(json.dumps(meta)); print(len(cells), 'cadre, atk', len(seq), 'hit', hit, 'sum ds', round(sum(ds), 3), file=sys.stderr)
 
-if __name__ == '__main__': main()
+
+def skill():
+    """#B6 WHIRLWIND SLASH (skill-ul automat al eroului ★1) → assets/hero_b1_sk.webp; lovituri pe cadrele 8 și 12 din planșă.
+    python3 tools/sheet_anim.py art/sheets/B6_hero_base_whirlwind_16.png --name B6 --impact 8  (întâi)"""
+    d = '/tmp/sheet_B6'; fr = {k: load(d, k) for k in range(1, 17)}; dx = 16   # capul cadrului 1 pe x 284 → ca la idle (300)
+    dur = {1: .07, 2: .07, 3: .08, 4: .08, 5: .08, 6: .04, 7: .04, 8: .12, 9: .05, 10: .07, 11: .035, 12: .14, 13: .07, 14: .07, 15: .06, 16: .06}
+    clean = {6, 7, 10, 11}   # rotirea și lovitura în jos rămân curate
+    cells, ds, hits = [], [], []
+    for k in range(1, 17):
+        if k in (8, 12): hits.append(len(cells))
+        cells.append(place(inter(fr[k], fr[k], 0, None), dx))
+        nx = k + 1
+        if k < 16 and k not in clean and k not in (8, 12) and warp_err(fr[k], fr[nx]) < 8:
+            ds.append(dur[k] / 2); cells.append(place(inter(fr[k], fr[nx], .5, ('sk', k, nx)), dx)); ds.append(dur[k] / 2)
+        else: ds.append(dur[k])
+    cols = 8; rows = -(-len(cells) // cols)
+    sh = Image.new('RGBA', (cols * CW, rows * CH), (0, 0, 0, 0))
+    for i, c in enumerate(cells): sh.paste(c, ((i % cols) * CW, (i // cols) * CH))
+    sh.save('assets/hero_b1_sk.webp', quality=88, method=6)
+    os.makedirs('/tmp/hero_b1_sk', exist_ok=True)
+    for i, c in enumerate(cells): c.save(f'/tmp/hero_b1_sk/{i:03d}.png')
+    print(json.dumps({'sheet': 'assets/hero_b1_sk.webp', 'frames': len(cells), 'cols': cols, 'rows': rows, 'fd': .06,
+                      'ds': [round(x, 4) for x in ds], 'hit': hits[0], 'hits': hits}))
+    print(len(cells), 'cadre skill, hits', hits, 'total', round(sum(ds), 3), file=sys.stderr)
+
+if __name__ == '__main__': skill() if sys.argv[1:] == ['skill'] else main()

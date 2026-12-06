@@ -1,3 +1,9 @@
+## ⚔ 6 dec 2026 – v0.282.0 PREVIEW (branch `preview-hero-b1`): skill-ul eroului ★1 **WHIRLWIND SLASH** în joc
+- Planșele lui Marius: `art/sheets/B6_hero_base_whirlwind_16.png` (eroul) + `B6_fx_whirlwind_16.png` (efectul pe negru → `assets/fx_whirlwind.webp`, `tools/fx_black.py`).
+- `python3 tools/build_hero_b1.py skill` → `assets/hero_b1_sk.webp` (22 cadre, 1,135 s; intermediare la pregătire / revenire; rotirea și loviturile curate). Lovituri pe cadrele 10 și 14 (#B6 8 și 12), fiecare = ½ din damage-ul skillului (același total ca DRAGONFIRE WRATH, pe toți monștrii), hit-stop + tremurat.
+- Efectul: semiluna (cadrele 0-7) între erou și primul monstru, tăietura în pământ (8-15) pe primul monstru (`wwFx`, `wwHit`, `ULT.hits`, `ULT.fxs`). Formele ★2-★5 neschimbate (`hits`/`fxs` = null).
+- Testat (emulare): cont nou + salvarea avansată (skill forțat), 0 erori; perf_phone story 58,6 fps / 1,73 ms. Video trimis lui Marius (normal + încetinit ×4).
+
 ## ⚔ 6 dec 2026 – prompturile skill-ului eroului ★1: **#B6 WHIRLWIND SLASH** (eroul, verde, lovituri pe cadrele 8 și 12) + **#B6-FX** (efectul, negru) în `PROMPTS_HERO.md`. Va înlocui skill-ul automat (acum animația veche hero_f1_ult). 🖼 Lipsesc: planșele #B6 și #B6-FX.
 
 ## 🧪 6 dec 2026 – preview v0.282.0 (branch `preview-hero-b1`): eroul ★1 complet (idle / walk / attack / HIT / KO) + pets / drone / boss cap. 1 „60 fps”. Metoda „60 fps” scrisă în `CLAUDE.md`. Așteaptă OK-ul lui Marius pentru live.

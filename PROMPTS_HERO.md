@@ -1080,3 +1080,27 @@ Rules for every cell:
 - plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
 - NO slash trail, no sparks, no glow (the effect is added separately in the game)
 ```
+
+### #B3b – HERO BASE WALK refăcut cu AMBELE picioare (6 dec 2026)
+Marius: „nici în poză nu am văzut piciorul din spatele lui, de aceea nu umbla cum trebuie”. În #B3 piciorul din partea cealaltă e ascuns aproape în toate cadrele. Atașezi **2 poze**: (1) poza #B1 (eroul) și (2) `art/ref/B3b_walk_pose_guide.png` (ghid de poziții: albastru = piciorul din față, gri = piciorul din spate, VIZIBIL). Sabia pe umăr, ca să nu acopere picioarele. Mărime: **1024x1024**.
+```
+#B3b – HERO BASE ★1 – WALK (loop), 16 frames, BOTH LEGS VISIBLE
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions, clean dark outlines, soft cel shading, dark fantasy – exactly like the first attached image.
+
+Image 1 = the character. Do NOT redesign him: same face, scar, silver hair, red eyes, red scarf, leather armor, one iron shoulder guard, short red cloak, plain steel longsword, same chibi proportions in every frame.
+Image 2 = POSE GUIDE for the legs and arms, frame by frame (blue = near leg and arm, dark gray = far leg and arm). Copy the leg and arm positions of each numbered cell exactly. Do not copy its colors or shapes – draw the real character.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: calm, confident WALK cycle IN PLACE (no forward travel), facing RIGHT, pure side view.
+- The sword rests on his RIGHT shoulder (blade pointing up-back), held by one hand, so it never covers the legs.
+- The FAR leg (the other side of the body) must be CLEARLY VISIBLE in EVERY frame: draw it slightly darker (in shadow) and behind the near leg, but never hidden behind the near leg or the cloak.
+- The two legs move in opposite directions: when the near leg is forward, the far leg is back, and they cross each other in frames 1 and 9.
+- The free arm swings opposite to the near leg. The body bobs slightly: lowest when both feet touch the ground, highest when one leg passes the other.
+- Every frame is a different pose: no two frames are the same. Frame 16 flows smoothly into frame 1 (seamless loop).
+
+Rules for every cell:
+- same camera, same scale, the body (head and torso) stays on the same spot in every cell, it does NOT travel
+- the foot on the ground always touches the same baseline at the bottom of each cell, full body and sword inside the cell, nothing cut off
+- plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
+- no effects, no dust, no glow
+```

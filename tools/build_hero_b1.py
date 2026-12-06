@@ -1,0 +1,96 @@
+"""Eroul ★1 basic (6 dec 2026): planșele #B2 idle, #B3b walk, #B4 attack → assets/hero_b1.webp (10×10 cadre, 384×320).
+Cadrele intermediare (efect „60 fps”) sunt calculate aici cu optical flow (OpenCV DIS) – telefonul doar le afișează.
+
+Pași:
+  python3 tools/sheet_anim.py art/sheets/B2_hero_base_idle_16.png --name B2_hero_base_idle
+  python3 tools/sheet_anim.py art/sheets/B3b_hero_base_walk_16.png --name B3b --anchor head
+  python3 tools/sheet_anim.py art/sheets/B4_hero_base_attack_16.png --name B4_hero_base_attack --impact 9
+  python3 tools/build_hero_b1.py            → assets/hero_b1.webp + JSON pentru HERO_SKINS (tipărit)
+
+Poziția în celulă = aceeași ca eroul vechi (hero_f1.webp): tălpile pe y 373/400, capul pe x 235/480, înălțimea ×0.85,
+deci `box` din HERO_SKINS rămâne același.
+"""
+import json, os, sys
+import numpy as np, cv2
+from PIL import Image
+
+CW, CH, COLS, ROWS = 384, 320, 10, 10
+SRC_BASE, SRC_HEAD = 360, 300           # în cadrele tăiate de sheet_anim (520×400)
+DST_BASE, DST_HEAD = 373 / 400 * CH, 235 / 480 * CW
+SC = 0.85 * CW / 480
+
+def load(d, k): return np.array(Image.open(f'{d}/f/{k:02d}.png').convert('RGBA')).astype(np.float32) / 255
+
+DIS = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+def gray(a):   # personajul peste gri, ca fluxul să vadă și marginile
+    rgb = a[..., :3] * a[..., 3:] + .5 * (1 - a[..., 3:])
+    return cv2.cvtColor((rgb * 255).astype(np.uint8), cv2.COLOR_RGB2GRAY)
+def warp(a, flow, t):
+    h, w = flow.shape[:2]; gx, gy = np.meshgrid(np.arange(w), np.arange(h))
+    mx = (gx - t * flow[..., 0]).astype(np.float32); my = (gy - t * flow[..., 1]).astype(np.float32)
+    pm = np.dstack([a[..., :3] * a[..., 3:], a[..., 3:]])          # premultiplicat
+    return cv2.remap(pm, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+_fc = {}
+def inter(A, B, t, key):
+    if t <= 1e-3: return np.dstack([A[..., :3] * A[..., 3:], A[..., 3:]])
+    if t >= 1 - 1e-3: return np.dstack([B[..., :3] * B[..., 3:], B[..., 3:]])
+    if key not in _fc:
+        ga, gb = gray(A), gray(B); _fc[key] = (DIS.calc(ga, gb, None), DIS.calc(gb, ga, None))
+    fab, fba = _fc[key]
+    return (1 - t) * warp(A, fab, t) + t * warp(B, fba, 1 - t)
+
+def warp_err(A, B):
+    """cât de bine „vede” fluxul mișcarea A→B (%). > 8 = mișcare prea mare (ex. sabia întoarsă) → cadrul intermediar ar avea fantome."""
+    f = DIS.calc(gray(A), gray(B), None); h, w = f.shape[:2]; gx, gy = np.meshgrid(np.arange(w), np.arange(h))
+    pmB = np.dstack([B[..., :3] * B[..., 3:], B[..., 3:]]); pmA = np.dstack([A[..., :3] * A[..., 3:], A[..., 3:]])
+    wb = cv2.remap(pmB, (gx + f[..., 0]).astype(np.float32), (gy + f[..., 1]).astype(np.float32), cv2.INTER_LINEAR)
+    m = (A[..., 3] > .1) | (B[..., 3] > .1); return float(np.abs(wb - pmA)[m].mean() * 100)
+
+def place(pm):
+    """premultiplicat 520×400 → celulă CW×CH RGBA (aceeași poziție ca eroul vechi)."""
+    M = np.float32([[SC, 0, DST_HEAD - SRC_HEAD * SC], [0, SC, DST_BASE - SRC_BASE * SC]])
+    out = cv2.warpAffine(pm, M, (CW, CH), flags=cv2.INTER_AREA, borderValue=0)
+    a = out[..., 3:]; rgb = np.where(a > 1e-4, out[..., :3] / np.maximum(a, 1e-4), 0)
+    return Image.fromarray((np.dstack([np.clip(rgb, 0, 1), np.clip(a, 0, 1)]) * 255).astype(np.uint8), 'RGBA')
+
+def resample(d, order, times, n_out, name):
+    """buclă: n_out cadre la pași egali de timp pe cronologia (cadre sursă + durate) → mișcare cu ritmul ales."""
+    fr = {k: load(d, k) for k in order}; T = sum(times); starts = np.cumsum([0] + times[:-1]); out = []
+    for i in range(n_out):
+        x = i * T / n_out; j = int(np.searchsorted(starts, x, 'right') - 1); t = (x - starts[j]) / times[j]
+        a, b = order[j], order[(j + 1) % len(order)]
+        out.append(place(inter(fr[a], fr[b], t, (name, a, b))))
+    return out, T / n_out
+
+def main():
+    cells, meta = [], {}
+    # IDLE: 16 cadre, respirație de 1,4 s (timp de joc) → 28 cadre
+    idle, idleD = resample('/tmp/sheet_B2_hero_base_idle', list(range(1, 17)), [1.4 / 16] * 16, 28, 'idle')
+    meta['idle'] = list(range(len(cells), len(cells) + len(idle))); meta['idleD'] = round(idleD, 4); cells += idle
+    # WALK: #B3b cadrele 2-8,10-16 (1 și 9 erau dublate), ritmul după cât se schimbă poza, 0,75 s / 2 pași → 40 cadre
+    order = list(range(2, 9)) + list(range(10, 17))
+    tm = {2:.072,3:.084,4:.077,5:.068,6:.067,7:.061,8:.064,10:.071,11:.076,12:.072,13:.081,14:.079,15:.07,16:.067}
+    tw = [tm[k] for k in order]; s = .75 / sum(tw); tw = [x * s for x in tw]
+    walk, walkD = resample('/tmp/sheet_B3b', order, tw, 40, 'walk')
+    meta['walk'] = list(range(len(cells), len(cells) + len(walk))); meta['walkD'] = round(walkD, 4); cells += walk
+    # ATTACK: cadrele 1-16 + câte un cadru intermediar la pregătire (1→7) și la revenire (9→16); tăietura 7→8→9 rămâne curată
+    d = '/tmp/sheet_B4_hero_base_attack'; fr = {k: load(d, k) for k in range(1, 17)}
+    seq, ds, hit = [], [], None
+    dur = {k: (.06 if k <= 6 else .035 if k <= 8 else .12 if k == 9 else .045) for k in range(1, 17)}
+    for k in range(1, 17):
+        split = (k <= 6 or 10 <= k <= 15) and warp_err(fr[k], fr[k + 1]) < 8   # 5→6 și 13→14: fără cadru intermediar (fantome)
+        if k == 9: hit = len(seq)
+        seq.append(place(inter(fr[k], fr[k], 0, None))); ds.append(dur[k] / (2 if split else 1))
+        if split: seq.append(place(inter(fr[k], fr[k + 1], .5, ('atk', k, k + 1)))); ds.append(dur[k] / 2)
+    meta['atk'] = [{'f': list(range(len(cells), len(cells) + len(seq))), 'hit': hit, 'd': .045, 'ds': [round(x, 4) for x in ds]}]
+    cells += seq
+    assert len(cells) <= COLS * ROWS, len(cells)
+    sheet = Image.new('RGBA', (COLS * CW, ROWS * CH), (0, 0, 0, 0))
+    for i, c in enumerate(cells): sheet.paste(c, ((i % COLS) * CW, (i // COLS) * CH))
+    os.makedirs('assets', exist_ok=True); sheet.save('assets/hero_b1.webp', quality=88, method=6)
+    os.makedirs('/tmp/hero_b1', exist_ok=True)
+    for i, c in enumerate(cells): c.save(f'/tmp/hero_b1/{i:03d}.png')
+    meta.update(sheet='assets/hero_b1.webp', cols=COLS, rows=ROWS)
+    print(json.dumps(meta)); print(len(cells), 'cadre, atk', len(seq), 'hit', hit, 'sum ds', round(sum(ds), 3), file=sys.stderr)
+
+if __name__ == '__main__': main()

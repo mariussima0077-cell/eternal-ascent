@@ -1,3 +1,11 @@
+## 🧪 6 dec 2026 – v0.282.0 PREVIEW (branch `preview-hero-b1`, NU pe main): EROUL ★1 BASIC în joc, „60 fps”
+- Marius: „poți face deocamdată ce avem cap-coadă”. Foaia nouă `assets/hero_b1.webp` (10×10, 384×320/cadru, 94 cadre) făcută cu `tools/build_hero_b1.py` din #B2 / #B3b / #B4: cadre intermediare calculate dinainte cu optical flow (OpenCV DIS) – telefonul doar le afișează.
+  - IDLE 28 cadre (1,4 s), WALK 40 cadre (0,75 s / 2 pași, cadrele 2-8,10-16), ATTACK 26 cadre (impact = cadrul 13 = #B4 cadrul 9, ținut 0,12 s; tăietura 7→8→9 curată; fără intermediar la 5→6 și 13→14 – fluxul nu prinde mișcarea, ar ieși fantome: test `warp_err` > 8).
+  - Aceeași poziție / box ca hero_f1. Cod: `HERO_SKINS.push(...)`, `HERO_B1`, `FORM_SKIN=[HERO_B1,HERO_B1,1,2,3]`. Formele de Awakening ★2-★5 neschimbate.
+- Încă din eroul vechi (vin planșele noi): ULTIMATE (hero_f1_ult), activarea BERSERK (acum doar titlul din cod), HIT = cadrul idle, KO = fără animație; scena AFK (`ak-hero`) arată eroul vechi.
+- Testat (emulare 360 px): ff_test cont nou + salvarea avansată (berserk, hurt, HP 0, dragon) – 0 erori JS; perf_phone story 58,8 fps / 2,31 ms (main 58,8 / 2,76). Video din luptă trimis lui Marius.
+- ⏭ După OK: merge în main, `git pull` + versiune > main, build, push; fișa Ember (eroul arată altfel). Apoi: planșa HIT + KO, apoi un skill mic pentru eroul basic.
+
 ## 🧑 6 dec 2026 – EROUL REFĂCUT ★1 „basic” după metoda nouă (Marius: „întâi basic, nu așa echipat, puțină armură”)
 - Pasul 1 = conceptul: prompt **#B1** în `PROMPTS_HERO.md`, referință `art/ref/B1_hero_base_ref.jpg` (doar fața / cicatricea / părul / ochii / fularul / proporțiile din `01b`). Armură ușoară: piele + un umăr de fier, pelerină scurtă, sabie simplă de oțel, fără pietre / foc / aur.
 - După ce vine poza #B1 (→ `art/B1_hero_base_concept.png`): planșele 4×4 pe rând – IDLE → WALK → ATTACK → HIT/KO → skill-urile. Nimic în joc fără acordul lui Marius. Formele ★2–★5 rămân cum sunt.

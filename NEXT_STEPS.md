@@ -1,3 +1,12 @@
+## 🎨 6 dec 2026 (seara) – ÎNSOȚITORI NOI, FANTASY (doar concepte + prompturi, NIMIC în joc încă) – detalii în `PROMPTS_COMPANIONS2.md`
+Marius: „drona și tancul nu au legătură cu jocul” → **Crystal Tortoise CU TUN de rune** (#ST2, în locul dronei; 3 forme: drona forma 1 → T1, 2+3 → T2, 4 → T3) + **Rune Golem** (#GL1, în locul tancului, 3 nivele, crește cu țestoasa). Lumi rămâne.
+Reguli GOLEM (Marius: „golemul să aibă HP, în aceeași linie cu eroul”, „monștrii se pot împărți” → „Yes”):
+- stă puțin ÎN FAȚA eroului, mai jos / lateral, eroul rămâne mereu vizibil; are HP și bară proprie
+- monștrii de aproape se împart pe rând (unul la golem, următorul la erou); cei de la distanță trag în cel mai apropiat; boșii: atac normal pe golem, skill-urile mari pe amândoi
+- golemul cade → se prăbușește în pietre, revine după ~10 s; între timp toți merg pe erou
+- GROUND SLAM de aproape + unda de rune împinge puțin monștrii; Lumi îl vindecă și pe el; HP / damage cresc cu țestoasa (fără pagină separată); echilibrul se reglează din HP-ul golemului (Sisyphus: jocul e deja ușor)
+- ⏭ Prompturi date: #TA1-3 (țestoasa f1 idle / walk / tun), #GA1-3 (golem L1 idle / walk / slam). De dat după ce le primesc: golem HIT + KO, FX pe negru (cristalul din tun, unda golemului).
+
 ## ✅ 6 dec 2026 – v0.282.0 LIVE: FARM ÎN FUNDAL la 50 % (Discord, Sisyphus: „I used to farm while watching my anime, now it just stops”; Marius: „poți face activ dar mai scădem %”)
 - Cauza: când fereastra jocului e acoperită / minimizată, browserul oprește `requestAnimationFrame` (nu era o pauză în cod).
 - Acum: un Web Worker trimite un tic la 250 ms; dacă n-a mai fost un cadru real > 0,7 s, lupta din STORY continuă din tic (pași .05 s, aceeași viteză, trece și etape), dar prada e la `BG_LOOT` = 50 % (gold, XP, stones, șansa de iteme). Fără fereastră AFK la întoarcere pentru timpul jucat în fundal. Dungeons și tutorialele NU merg în fundal. Pauză > 30 s (PC adormit, telefonul îngheață pagina) → AFK ca înainte.

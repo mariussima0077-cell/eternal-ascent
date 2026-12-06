@@ -130,3 +130,5 @@ Animation: the golem raises both fists and slams the ground in front of it (faci
 Keep it readable: slow wind-up, very fast slam, clear impact pose on frame 9. Do NOT draw the shockwave.
 Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline; whole golem with raised fists inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows.
 ```
+
+## Reguli golem (6 dec) – vezi NEXT_STEPS.md (tank pe linia eroului, HP, monștrii se împart, revine după ~10 s).

@@ -1,3 +1,5 @@
+## 📢 6 dec 2026 – Discord #announcements: video BEFORE / AFTER al eroului (idle, mers, atac, skill WHIRLWIND SLASH, 60 fps) postat de Torque Bot (`discord/posts/eternal-hero-60fps/` în repo-ul Torque Empire). Textul spune „vine în următorul update” – eroul nou e încă doar pe preview v0.282.0.
+
 ## ⚔ 6 dec 2026 – prompturile skill-ului eroului ★1: **#B6 WHIRLWIND SLASH** (eroul, verde, lovituri pe cadrele 8 și 12) + **#B6-FX** (efectul, negru) în `PROMPTS_HERO.md`. Va înlocui skill-ul automat (acum animația veche hero_f1_ult). 🖼 Lipsesc: planșele #B6 și #B6-FX.
 
 ## 🧪 6 dec 2026 – preview v0.282.0 (branch `preview-hero-b1`): eroul ★1 complet (idle / walk / attack / HIT / KO) + pets / drone / boss cap. 1 „60 fps”. Metoda „60 fps” scrisă în `CLAUDE.md`. Așteaptă OK-ul lui Marius pentru live.

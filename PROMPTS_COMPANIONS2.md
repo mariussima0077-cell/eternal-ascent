@@ -174,3 +174,15 @@ Animation: the tortoise braces itself and fires its cannon HIGH into the sky thr
 Do NOT draw the flying crystals. Only the small muzzle flash.
 Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline; whole tortoise and raised cannon inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows.
 ```
+
+## 6 dec: mersul #GA2 „ciudat” (Marius) – golemul se răsucea spre cameră în cadrele 3-5, 12-13. Țestoasa: fără mers (stă pe loc oricum, Marius). → #GA2b cu 8 cadre + ghid de poze `art/ref/GA2b_golem_walk_guide.jpg`
+```
+#GA2b – RUNE GOLEM level 1 – WALK (loop, in place), 8 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached golem image #GA.
+Attached: 1) the golem reference #GA, 2) the pose guide #GA2b (8 simple grey figures). Draw the REAL golem from image 1 in the 8 poses of the guide – copy the leg and fist positions of each numbered figure exactly. Do NOT redesign the golem: same stone body, glowing blue eyes, blue runes, gold star crystal on the chest, big fists, short thick legs.
+Create ONE sprite sheet: 1536x1024, 4 columns x 2 rows = 8 frames of 384x512, read left to right, top to bottom, the same order as the guide.
+VERY IMPORTANT: pure SIDE VIEW facing RIGHT in ALL 8 frames. The head, chest and shoulders keep EXACTLY the same angle and the same size in every frame – the golem never turns toward the camera, never turns away, never twists. Only the legs and the fists move (arms swing opposite to the legs), and the whole body bobs up and down a little (lowest on frames 2 and 6, highest on frames 4 and 8).
+Both legs must always be clearly visible: the far leg (light grey in the guide) slightly behind the near leg (dark grey in the guide). It walks IN PLACE: the body stays in the center of every cell, it does not travel.
+Frame 1 = right foot forward / left foot back, frame 5 = the exact mirror (left foot forward / right foot back), frames 3 and 7 = one foot lifted passing the other leg. Frame 8 flows smoothly into frame 1.
+Rules for every cell: same camera, same scale; the foot on the ground always touches the same baseline at the bottom; whole golem inside the cell, nothing cut off; plain flat pure green background (#00FF00), identical in all cells; no grid lines, no text, no numbers, no shadows, no dust, no effects. Do NOT copy the grey figures' look – they are only a pose guide.
+```

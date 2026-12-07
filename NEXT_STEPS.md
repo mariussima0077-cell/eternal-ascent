@@ -1,3 +1,10 @@
+## ✅ 7 dec 2026 – v0.293.0 LIVE pe `main` (Marius: „rămâne vechiul sistem de Awakening, doar că acum avem alți eroi refăcuți – go live”)
+- Awakening cu stele REPUS (ce scosese v0.290): stelele ★1-★5, quests, SOUL TRIAL, bonusurile HP/ATK/DEF, efectele (bleed/burn, Wrath +25 %, Berserk +3 s, Indomitable), pagina AWAKENING din CHARACTER, aura. Hunk-urile din v0.290 care nu țin de Awakening (LOADING la dungeons, închiderea paginilor mari, `dgWarm`) au rămas.
+- Înfățișarea = eroii refăcuți (`AWN_NEW`): ★0-★1 = eroul ★1 (`HERO_B1`), ★2-★5 = eroul ★2 (`HERO_S2`, skill CRIMSON WAVE) până vin planșele ★3-★5. Aripile vechi și PHOENIX JUDGEMENT (desenate pe eroul vechi) OPRITE (`awWingKind` → null, `phxOn` → false), textul ★5 fără Phoenix.
+- SOUL TRIAL: umbra = eroul de acum în mov (`tools/make_shadow.py` → `assets/shadow_hero_b1t.webp` / `shadow_hero_s2t.webp`); `rivalT` merge și cu un singur atac. Pozele paginii `assets/ui/awn/hero_s1..5.webp` refăcute din foile noi (★3-★5 = ★2 deocamdată).
+- Testat (emulare 360 px): cont nou (★1, 0 erori), salvare avansată: pagina AWAKENING, Soul Trial ★2 câștigat → eroul ★2 cu CRIMSON WAVE, ★5 vechi în save → eroul ★2, fără Phoenix, 0 erori JS; `lag_audit.py 12`: max 119 MB, 0 erori. (404 vechi `assets/ui/sh_brute.webp` – exista și înainte.)
+- 🖼 Lipsesc: eroii ★3, ★4, ★5 (concept + planșe, ca la ★2), aripile noi (opțional), skill nou ★5.
+
 ## ✅ 7 dec 2026 – v0.292.0 LIVE pe `main` (Marius: „verifică la erou toate cadrele, câteodată mai mic, câteodată mai mare – ★1 și ★2 – refă și bagă pe live”)
 - `tools/fix_hero_scale.py` (SIFT față de idle cadrul 1, ca `fixscale` de la golem): ★1 – mersul era desenat +4 % (×0,96), atacul −9 % (×1,10), WHIRLWIND −6 % (×1,065) + cadre izolate; ★2 – mers ×1,03, atac ×1,07 (cadrul 6 era −11 %), CRIMSON WAVE cadrele 10-12 (până la −13 %), hit/KO ×0,966. După corectare toate cadrele în ±5 % (zgomotul măsurătorii).
 - Foile refăcute: `hero_b1.webp` → `hero_b1t.webp` (trim nou 75,80,247,225), `hero_b1_sk.webp`, `hero_s2t.webp` (67,76,258,235), `hero_s2_sk.webp`; `tools/apply_hero_skins.py` scrie în index.html cadrele, box-ul și HVIS_PRE.

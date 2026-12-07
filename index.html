@@ -307,7 +307,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.287.0';
+window.EA_VER='0.288.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -333,6 +333,8 @@ window.EA_VER='0.287.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
+
 
 
 
@@ -1555,6 +1557,10 @@ body.lowfx .opbeam,body.lowfx .opheal{box-shadow:none}
 .fieldname.on{animation:fname 2.4s ease forwards}
 @keyframes fname{0%{opacity:0;transform:translateY(10px)}18%,72%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
 /* v0.285: bannerul dintre etape (rama hud_stage a lui Marius), doar transform / opacity */
+.stgload{position:absolute;left:0;right:0;top:calc(39% + clamp(70px,22vw,124px));z-index:8;pointer-events:none;opacity:0;transition:opacity .2s;display:flex;align-items:center;justify-content:center;gap:5px}
+.stgload.on{opacity:1}.stgload b{margin-left:6px;font:900 12px var(--display);letter-spacing:.25em;color:#ffe9b0;text-shadow:0 1px 0 #000,0 0 8px #000}
+.stgload i{width:7px;height:7px;border-radius:50%;background:#ffd36a;box-shadow:0 0 6px #ff9a10;animation:stgld .9s ease-in-out infinite}.stgload i:nth-child(2){animation-delay:.15s}.stgload i:nth-child(3){animation-delay:.3s}
+@keyframes stgld{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1);opacity:1}}
 .stgban{position:absolute;left:0;right:0;top:39%;z-index:8;pointer-events:none;opacity:0;display:flex;align-items:center;justify-content:center;height:clamp(64px,20vw,116px)}
 .stgban>i{position:absolute;left:0;right:0;top:-34%;bottom:-34%;background:linear-gradient(90deg,transparent,rgba(6,3,10,.6) 20%,rgba(6,3,10,.6) 80%,transparent)}
 .stgban>div{position:relative;width:min(72vw,410px);aspect-ratio:478/136;background:url(assets/ui/hud_stage.webp) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:1%}
@@ -2492,8 +2498,8 @@ body.calm .layer:not(.base),body.calm .glow,body.calm .rune,body.calm .fall,body
 .tshot{position:absolute;width:calc(var(--cellh) * .42);aspect-ratio:1;z-index:61;pointer-events:none;background:url(assets/fx_c2shot.webp) 0 33.333%/400% 400% no-repeat;transform-origin:0 0;transform:rotate(var(--a)) translate(-62%,-50%);animation:dbolt .26s linear forwards,tshotf .2s steps(4) infinite}
 @keyframes tshotf{to{background-position-x:133.333%}}
 .c2fx{position:absolute;z-index:66;pointer-events:none;background-repeat:no-repeat;background-size:400% 400%;will-change:transform}
-.optk.golem{background-image:url(assets/golem_l1.webp);z-index:61;bottom:calc(var(--ground) + var(--cellh) * .05)}
-.glring{position:absolute;left:0;bottom:calc(var(--ground) + var(--cellh) * .05);z-index:60;pointer-events:none;display:none;opacity:0;transition:opacity .4s;will-change:transform}
+.optk.golem{background-image:url(assets/golem_l1.webp);z-index:61;bottom:calc(var(--ground) - var(--cellh) * .1)}   /* v0.288: mai jos (Marius) */
+.glring{position:absolute;left:0;bottom:calc(var(--ground) - var(--cellh) * .1);z-index:60;pointer-events:none;display:none;opacity:0;transition:opacity .4s;will-change:transform}
 .game.hasop .glring{display:block}.glring.on{opacity:1}
 .glring:before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 60%,rgba(140,230,255,.9) 64%,rgba(60,160,255,.35) 68%,transparent 72%);animation:glrp 2.4s ease-in-out infinite}
 .glring i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 11%,#e6fbff 11.5% 13%,transparent 13.5% 44%,#e6fbff 44.5% 46%,transparent 46.5% 77%,#e6fbff 77.5% 79%,transparent 79.5%);-webkit-mask:radial-gradient(circle,transparent 61%,#000 62% 67%,transparent 68%);mask:radial-gradient(circle,transparent 61%,#000 62% 67%,transparent 68%);animation:glrr 9s linear infinite}
@@ -3883,6 +3889,7 @@ button:active,.hit3:active,[role=button]:active{scale:.94}
   <div class="veil" id="veil"></div>
   <div class="fieldname" id="fieldName"><b id="fnTitle"></b><span id="fnSub"></span></div>
   <div class="stgban" id="stgBan" aria-hidden="true"><i></i><div><b></b><span></span></div></div>
+  <div class="stgload" id="stgLoad" aria-hidden="true"><i></i><i></i><i></i><b>LOADING</b></div>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4590,17 +4597,24 @@ function nextBattle(won,retry){
   if(won&&window.__v60) arMeasure();
   if(won){ const p=posOf(battle), first=battle>=(P_.best||1); reward(p.st,p.ch,first); if(p.st===p.len&&first) giveChest(p.ch) }
   if(won){ const p=posOf(battle); FARM.win(p) } else if(retry==='lost') FARM.lost();
-  const go=()=>{ if(!retry) battle++;
+  const go=()=>{ if(go._w) return; if(!retry) battle++;
     battle=P_.hold?P_.hold:FARM.pick(battle,retry); if(battle>totalStages()){ battle=totalStages(); if(!P_.allDone){ P_.allDone=1; toast('ALL 50 CHAPTERS CONQUERED!') } }
     const {ch:chapter,st:stage,len}=posOf(battle), CHD=chapterOf(chapter);
     try{ eaWarm(chapter,battle) }catch(e){}
+    /* v0.288 (Marius: „o mică pagină de loading înainte de battle”): monștrii etapei pornesc abia după ce foile lor sunt decodate (de obicei deja gata –
+       se pregătesc cu 2 etape înainte); dacă nu, „LOADING” mic peste bannerul STAGE, max 2 s, fără sacadat la intrarea monștrilor */
+    let need=[]; try{ need=[...eaStSheets(battle)].map(u=>EA_PIN[u]).filter(im=>im&&!im._ok) }catch(e){}
+    if(need.length&&!go._w){ go._w=1; if(run){ stageBanner(chapter,stage,len); go._b=1 } const ld=document.getElementById('stgLoad'); const tl=setTimeout(()=>ld&&ld.classList.add('on'),250);
+      Promise.race([Promise.all(need.map(im=>im._d)),new Promise(r=>setTimeout(r,2000))]).then(()=>{ clearTimeout(tl); if(ld) ld.classList.remove('on'); go2(chapter,stage,len,CHD) }); return }
+    go._w=0; go2(chapter,stage,len,CHD) };
+  const go2=(chapter,stage,len,CHD)=>{ go._w=0;
     const f=FIELDS.find(x=>x.id===stageFieldOf(chapter,stage))||FIELDS[0]; if(run&&current&&current.img!==f.img) fieldFade(); buildField(f);
     if(!P_.ult) P_.ult={c:0,auto:false,ch:0};
     if(stage===1 && !retry && P_.ult.ch!==chapter){ P_.ult.c=0 } P_.ult.ch=chapter;
     renderStage(chapter,stage); P_.battle=battle; saveP();
     veil.classList.remove('on');
     showName(f, stage===1 ? (CHD.title?`CHAPTER ${chapter} · ${CHD.title.toUpperCase()}`:`CHAPTER ${chapter}`) : stage===len ? 'BOSS BATTLE' : stage%10===0 ? 'GUARDIAN BATTLE' : retry ? 'TRY AGAIN' : null); startBattle(chapter,stage); switching=false;
-    if(run) stageBanner(chapter,stage,len) };
+    if(run&&!go._b) stageBanner(chapter,stage,len); go._b=0 };
   if(run) setTimeout(go,420); else setTimeout(go,600);   // v0.285: fără alergat afară / înăuntru – toți rămân pe loc, banner + fundal nou, monștrii intră din dreapta
 }
 /* v0.150 (Marius: „animații când trec de la o etapă la alta, să nu se mai facă ecranul negru”):
@@ -5000,7 +5014,7 @@ function startBattle(ch,st,sp){
   else if(CHD.mix){ const pair=(a,o)=>{ o=Math.floor(o); const b=(o+1+Math.floor(H(9)*Math.max(1,a.length-1)))%a.length; return [a[o%a.length],a[b===o%a.length?(b+1)%a.length:b]] };
     if(rk==='boss') list=pair(CHD.bosses,ch).map((b,j)=>({...b,rank:'boss',scale:j?.6:.64,hp:b.hp*.6,atk:b.atk*.65,slow:1.35,depth:j?-.34:.02}));
     else if(rk==='mini') list=pair(CHD.minis,ch+st/10|0).map((m,j)=>({...m,rank:'mini',scale:j?.8:.86,hp:m.hp*.65,atk:m.atk*.7,slow:1.3,depth:j?-.24:.02}));
-    else list=Array.from({length:stageCount(ch,st)},(_,j)=>({type:CHD.normals[(st+j)%CHD.normals.length],scale:.94+H(j)*.1,hp:1,atk:1}));
+    else list=Array.from({length:stageCount(ch,st)},(_,j)=>({type:CHD.normals[(st+(j%MIX_TYPES))%CHD.normals.length],scale:.94+H(j)*.1,hp:1,atk:1}));   // v0.288 (Marius: „modifică monștrii cum ai zis”): max MIX_TYPES tipuri pe etapă (memorie)
   }
   else if(rk==='boss') list=[{...CHD.boss,hp:CHD.boss.hp*BAL.bossHp,scale:1,rank:'boss'}];
   else if(rk==='mini') list=[{...CHD.mini,scale:1,rank:'mini'}];
@@ -5032,7 +5046,7 @@ function slotX(i,g){ // left edge of goblin i in the queue
     return (front||g.depth>=0)?Math.min(heroX()+cellW()*.34, vw()-w*.94):Math.min(heroX()+cellW()*.34+w*.5, vw()-w*.96) }
   // v0.176.0 (Marius: „să vină monștrii mai aproape, câteodată stau fix la colțul hărții”): coada e mai strânsă și stă toată pe ecran
   // (înainte al 2-lea / al 3-lea monstru stăteau pe jumătate în afara ecranului, la margine); primul tot nu e lipit de erou
-  const x0=heroX()+cellW()*.36, xMax=vw()-w*.97, step=Math.min(w*.2, i?Math.max(0,(xMax-x0)/Math.max(1,alive().length-1)):0);
+  const x0=glLow(g)?Math.max(heroX()+cellW()*.36,C.op.tx+C.op.tw*GM.right-w*.1):heroX()+cellW()*.36, xMax=vw()-w*.97, step=Math.min(w*.2, i?Math.max(0,(xMax-x0)/Math.max(1,alive().length-1)):0);
   return Math.min(x0+i*step, xMax) }   // big monsters stay on screen
 const SLOT_Y=[0,-14,10,-26,20];      // depth offsets so a crowd spreads up and down a little
 function slotY(i){return SLOT_Y[i%SLOT_Y.length]*heroH()/180}
@@ -5376,7 +5390,7 @@ function combatStep(dt){
     else if(!moving){ sq=1+Math.sin(g.bob)*.018; sx=1-Math.sin(g.bob)*.008 }
     if(g.hitT>0){ g.hitT=Math.max(0,g.hitT-dt); const k=g.hitT/.14; sq*=1-.07*k; sx*=1+.05*k }
     if(g.lean>0){ g.lean*=Math.exp(-dt*12); if(g.lean<.15) g.lean=0 }   // v0.175.0: monstrul lovit se apleacă puțin înapoi și revine lin (fără flash alb)
-    const dy=g.depth!=null?g.depth*heroH():slotY(i); g.y+=(dy-g.y)*Math.min(1,dt*4); g.el.style.zIndex=Math.round(60+dy)+(g.summoned?40:0);
+    const dy=g.depth!=null?g.depth*heroH():slotY(i)+(glLow(g)?heroH()*GL.low:0); g.y+=(dy-g.y)*Math.min(1,dt*4); g.el.style.zIndex=Math.round(60+dy)+(g.summoned?40:0);
     { const p=Math.max(0,g.hp)/g.max; if(g._p!==p){ g._p=p; g.hpF.style.setProperty('--p',p.toFixed(4)) }
       if(g.shF){ const s=Math.min(1,Math.max(0,g.shieldHp||0)/(g.shMax||g.max*.25)); if(g._s!==s){ g._s=s; g.shF.style.setProperty('--p',s.toFixed(4)) } } }
     g.el.style.transform=`translate3d(${g.x+(g.knock||0)+lx}px,${g.y}px,0)`;
@@ -8339,7 +8353,7 @@ function renderAwaken(){ const cur=P_.awk||0, have=P_.ac||0, A=AWK[cur];
 const C2={"golem":{"cw":222,"ch":184,"cols":18,"rows":7,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"walk":{"f":[32,33,34,35,36,37,38,39,40,41,42,43,44,45],"d":[0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7]},"atk":{"f":[46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"skill":{"f":[73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"hurt":{"f":[99,100,101,102],"d":[0.06,0.06,0.06,0.06],"src":[1,2,3,4]},"ko":{"f":[103,104,105,106,107,108,109,110,111,112,113,114],"d":[0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085],"src":[5,6,7,8,9,10,11,12,13,14,15,16]}},"foot":0.9561,"cx":0.4064,"bodyH":0.902,"bodyTop":0.0541,"right":0.6564},"tort":{"cw":163,"ch":185,"cols":24,"rows":4,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"atk":{"f":[32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"skill":{"f":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.1,0.04,0.04,0.04,0.04,0.1,0.08,0.08,0.1,0.04,0.04,0.04,0.04,0.08],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,8,8,9,9,10,11,12,13,14,14,15,15,16],"shots":[7,10,13]}},"foot":0.9821,"cx":0.5067,"bodyH":0.8304,"bodyTop":0.1518,"right":0.9259},"golem2":{"cw":196,"ch":171,"cols":20,"rows":6,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"walk":{"f":[32,33,34,35,36,37,38,39,40,41,42,43,44,45],"d":[0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7]},"atk":{"f":[46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70],"d":[0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,14,14,15,15,16],"hit":9},"skill":{"f":[71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93],"d":[0.04,0.04,0.08,0.08,0.08,0.08,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,3,4,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"hurt":{"f":[94,95,96,97],"d":[0.06,0.06,0.06,0.06],"src":[1,2,3,4]},"ko":{"f":[98,99,100,101,102,103,104,105,106,107,108,109],"d":[0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085],"src":[5,6,7,8,9,10,11,12,13,14,15,16]}},"foot":0.9386,"cx":0.399,"bodyH":0.8246,"bodyTop":0.114,"right":0.6957},"tort2":{"cw":168,"ch":170,"cols":23,"rows":4,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"atk":{"f":[32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"skill":{"f":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.1,0.04,0.04,0.04,0.04,0.1,0.08,0.08,0.1,0.04,0.04,0.04,0.04,0.08],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,8,8,9,9,10,11,12,13,14,14,15,15,16],"shots":[7,10,13]}},"foot":0.9824,"cx":0.4748,"bodyH":0.8299,"bodyTop":0.1554,"right":0.8783},"golem3":{"cw":182,"ch":160,"cols":21,"rows":6,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"walk":{"f":[32,33,34,35,36,37,38,39,40,41,42,43,44,45],"d":[0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7]},"atk":{"f":[46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065,0.065,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,14,15,15,16],"hit":9},"skill":{"f":[71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.08,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,5,6,7,8,9,10,10,11,11,12,12,13,14,14,15,15,16],"hit":9},"hurt":{"f":[95,96,97,98],"d":[0.06,0.06,0.06,0.06],"src":[1,2,3,4]},"ko":{"f":[99,100,101,102,103,104,105,106,107,108,109,110],"d":[0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085],"src":[5,6,7,8,9,10,11,12,13,14,15,16]}},"foot":0.9408,"cx":0.4077,"bodyH":0.8847,"bodyTop":0.0592,"right":0.6804},"tort3":{"cw":184,"ch":170,"cols":21,"rows":4,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"atk":{"f":[32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"skill":{"f":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.1,0.04,0.04,0.04,0.04,0.1,0.08,0.08,0.1,0.08,0.04,0.04,0.08],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,8,8,9,9,10,11,12,13,14,15,15,16],"shots":[7,10,13]}},"foot":0.9824,"cx":0.4201,"bodyH":0.7588,"bodyTop":0.2235,"right":0.7832},"lumi":{"cw":156,"ch":138,"cols":25,"rows":4,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"atk":{"f":[32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"heal":{"f":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84],"d":[0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.07,0.07,0.07,0.12,0.06,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.06],"src":[1,1,2,2,3,3,4,4,5,5,6,7,8,9,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9}},"foot":0.9819,"cx":0.4791,"bodyH":0.9058,"bodyTop":0.0761,"right":0.9357}};
 /* v0.285 (7 dec, Marius): forma 2 a țestoasei (#TB) și golemul nivel 2 (#GB) – foile se aleg după înfățișare; forma / nivelul 3 folosesc deocamdată foaia 2 */
 const C2S={golem:["assets/golem_l1.webp","assets/golem_l2.webp","assets/golem_l3.webp"],tort:["assets/tort_f1.webp","assets/tort_f2.webp","assets/tort_f3.webp"]}, C2K={golem:[1,1.12,1.22],tort:[1,1.1,1.2]};
-let TM=C2.tort, GM=C2.golem, TMi=0, GMi=0; const TORT={h:.5,eye:[.93,.17],sfMul:.8}, GL={h:.54,dx:.34,hpMul:.9,rev:10,slam:1.6};
+let TM=C2.tort, GM=C2.golem, TMi=0, GMi=0; const TORT={h:.5,eye:[.93,.17],sfMul:.8}, GL={h:.54,dx:.34,hpMul:.9,rev:10,slam:1.6,low:.16};
 function c2Set(el,M,k){ el.style.backgroundPosition=`${((k%M.cols)/Math.max(1,M.cols-1)*100).toFixed(3)}% ${(Math.floor(k/M.cols)/Math.max(1,M.rows-1)*100).toFixed(3)}%` }
 function c2Play(P,an,hit,end){ P.an=an; P.i=0; P.t=0; P.hit=hit||null; P.end=end||null; P.fired={} }
 function c2Tick(P,M,el,dt){ const A=M.anims[P.an]; if(!A) return; P.t+=dt; let g=0;
@@ -8542,8 +8556,12 @@ function opPlace(){ if(GMi!==glLook()) glSheet(); const o=C.op, hh=heroH(), th=h
   const rn=GMi===2&&!o.dead; if(o.rn!==rn){ o.rn=rn; glRing.classList.toggle('on',rn) } }
 /* golemul primește loviturile: monștrii de aproape se împart pe rând (golem / erou), cei de la distanță și boșii lovesc golemul,
    skill-urile mari (heavy===true) îi lovesc pe amândoi; golemul KO → toți pe erou până revine (GL.rev s) */
+function glTgt(g){ if(g.tgt==null){ const T=g.T||{}; g.tgt=(g.rank==='boss'||g.rank==='mini'||T.ranged||T.range||T.shoot)?'gl':((C.glN=(C.glN|0)+1)%2?'gl':'h') } return g.tgt }
+/* v0.288 (Marius: „golemul puțin mai jos să se poată împărți monștrii”): golemul stă mai jos (mai în față) decât eroul; monștrii de aproape care
+   îl atacă pe el stau pe rândul lui (mai jos) și în fața lui, ceilalți rămân pe rândul eroului */
+const glLow=g=>g&&g.depth==null&&!(g.T&&g.T.big)&&g.rank!=='boss'&&g.rank!=='mini'&&opOn()&&C.op&&!C.op.dead&&C.op.tw&&glTgt(g)==='gl';
 function glTake(g,heavy){ const o=C.op; if(!opOn()||!o||o.dead||o.hp==null||!C.hero) return false;
-  if(g.tgt==null){ const T=g.T||{}; g.tgt=(g.rank==='boss'||g.rank==='mini'||T.ranged||T.range||T.shoot)?'gl':((C.glN=(C.glN|0)+1)%2?'gl':'h') }
+  glTgt(g);
   const both=heavy===true; if(g.tgt!=='gl'&&!both) return false;
   let d=Math.round(g.atk*(g.raging>0?1.5:1)*(heavy===true?2.4:(heavy||1))*rnd(.85,1.15)); d=Math.max(1,Math.round(d*BAL.dk*C.k/(BAL.dk*C.k+C.hero.def)));
   glHurt(d); return !both }
@@ -11087,19 +11105,20 @@ function eaChSheets(ch){ const out=new Set(['assets/mon_goblin.webp','assets/mon
   return [...out] }
 /* v0.287 (Marius: „verifică lagul, aceeași problemă ca la Torque”): în capitolele MIX (5, 10+) eaChSheets = TOȚI monștrii (27 de foi ≈ 600 MB decodate)
    → telefonul le arunca și le re-decoda în luptă (sacadat). Acum se țin decodate doar foile etapei curente + următoarele 2 (aceeași alegere ca în startBattle). */
+const MIX_TYPES=4;   // v0.288: capitolele MIX – max 4 tipuri de monștri într-o etapă / hoardă (înainte până la 11 odată → lag)
 function eaStSheets(b){ const out=new Set(); try{ const {ch,st}=posOf(b), CHD=chapterOf(ch), rk=stageRank(ch,st), H=j=>hash(ch*1009+st*31+j);
     const add=t=>{ const T=t&&(MON_OK[t]?ENEMY[t]:ENEMY[rk==='boss'?'boss':rk==='mini'?'orc':'goblin']); if(T&&T.sheet) out.add(T.sheet) };
     const n=hordeStage(ch,st)?hordeCount(ch):stageCount(ch,st);
     if(CHD.mix){ const pair=(a,o)=>{ o=Math.floor(o); const b2=(o+1+Math.floor(H(9)*Math.max(1,a.length-1)))%a.length; return [a[o%a.length],a[b2===o%a.length?(b2+1)%a.length:b2]] };
       if(rk==='boss') pair(CHD.bosses,ch).forEach(x=>add(x&&x.type)); else if(rk==='mini') pair(CHD.minis,ch+st/10|0).forEach(x=>add(x&&x.type));
-      else for(let j=0;j<n;j++) add(CHD.normals[(st+j)%CHD.normals.length]) }
+      else for(let j=0;j<n;j++) add(CHD.normals[(st+(j%MIX_TYPES))%CHD.normals.length]) }
     else if(rk==='boss') add(CHD.boss&&CHD.boss.type); else if(rk==='mini') add(CHD.mini&&CHD.mini.type);
     else { const N=CHD.normals||[CHD.normal]; for(let j=0;j<n;j++) add(N[(st+j)%N.length]) }
     if(hordeStage(ch,st)&&ch>=ALLY_BAL.horde.eliteFrom&&ENEMY.mbrute) out.add(ENEMY.mbrute.sheet) }catch(e){}
   return out }
 function eaWarm(ch,b){ const b0=Math.max(1,b||P_.battle||1), want=new Set(['assets/mon_goblin.webp']);
   for(let i=0;i<3;i++) eaStSheets(b0+i).forEach(u=>want.add(u));
-  want.forEach(u=>{ if(EA_PIN[u]) return; const im=new Image(); im.decoding='async'; im.src=u; EA_PIN[u]=im; if(im.decode) im.decode().catch(()=>{}) });
+  want.forEach(u=>{ if(EA_PIN[u]) return; const im=new Image(); im.decoding='async'; im.src=u; EA_PIN[u]=im; im._d=im.decode?im.decode().then(()=>{ im._ok=1 },()=>{ im._ok=1 }):Promise.resolve(im._ok=1) });
   Object.keys(EA_PIN).forEach(u=>{ if(!want.has(u)) delete EA_PIN[u] }) }
 function eaWarmOld(ch){ let near=true; try{ const p=posOf(Math.max(1,P_.battle||1)); near=p.ch!==ch||p.st>=chLen(ch)-3 }catch(e){}   // v0.272: capitolul următor doar în ultimele 3 etape (memorie)
   const want=new Set([...eaChSheets(ch),...(near?eaChSheets(ch+1):[])]);

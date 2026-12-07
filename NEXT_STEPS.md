@@ -1,3 +1,9 @@
+## 🧪 7 dec 2026 – v0.289.0 PREVIEW (branch `preview-v289`) – EFECTE NOI: heal, rune shield, Berserk, Indomitable Shield
+- Primite #FXH1, #FXS1, #FXB1, #FXI1 (`art/fx2/`). `tools/build_fx2.py` → `assets/fx2_heal|rshield|berserk|indom.webp` (32 de cadre = 16 + amestec între ele, 8×4 de 256 px, negrul transformat în transparență – merg și în interiorul eroului). Liniile de sol în `art/fx2/fx2.json`.
+- Cod: `fx2Burst` (heal pe erou ȘI pe golem – înainte golemul nu avea efect), `fx2Shield` (scutul de rune al lui Lumi: se formează, stă în buclă cât ține `C.opSh`, se sparge), Berserk = aura nouă în buclă (`BSKAURA`), Indomitable Shield = scutul coboară + impact + dom (buclă 16-27, opacitate .5 ca eroul să se vadă), apoi se stinge (`SHDOME`).
+- Testat: salvare avansată cap. 12 – toate 4 efectele declanșate, 0 erori JS.
+- ⏭ OK de la Marius → merge pe `main` + fișa Ember.
+
 ## ✅ 7 dec 2026 – v0.288.0 LIVE pe `main` (Marius: „Go live”) – max 4 tipuri de monștri în etapele MIX, LOADING înainte de luptă (doar dacă foile nu sunt gata), golemul mai jos + monștrii împărțiți pe 2 rânduri. Detaliile în secțiunea „PREVIEW v0.288” de mai jos. Fișa Ember actualizată.
 - ⏭ Efectele noi: #FXH1, #FXS1, #FXB1, #FXI1 (`PROMPTS_FX2.md`).
 

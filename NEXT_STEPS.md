@@ -1,3 +1,8 @@
+## 🎨 7 dec 2026 – prompturi FORMA 2 / NIVEL 2 (Marius: „next prompt țestoasă și golem fps 60”) – `PROMPTS_COMPANIONS2.md`
+- Țestoasa T2: #TB1 idle, #TB3 tun, #TB4 Starfall (ref `art/ref/TB_tortoise_f2_ref.jpg`). Golemul L2: întâi #GB0 (golemul nivel 2 din profil, ref `art/ref/GB0_golem_l2_side_ref.jpg`), apoi #GB1-5 cu #GB0 ca referință.
+- ⏭ Când vin planșele: `sheet_anim.py` → verificare → `build_companions2.py` (foile T2 / L2) + `smooth60_c2.py` (60 fps) → preview, live doar cu OK-ul lui Marius.
+- 🖼 Lipsesc: #TB1, #TB3, #TB4, #GB0.
+
 ## ✅ 6 dec 2026 – v0.284.0 LIVE: doar 3 ÎNFĂȚIȘĂRI (Marius: „3 nivele, nu mai multe” → a ales „doar 3 aspecte”, progresul și puterea rămân)
 - Țestoasa: T1 Lv.1, T2 Lv.50 (și Lv.100, tot „Rune Tortoise”), T3 Lv.150. Golemul: STONE Lv.20 (și 50), CRYSTAL Lv.90 (și 130), TITAN Lv.170 – `GL_LOOK`, pagina arată 3 golemi, „GOLEM EVOLVED” doar când se schimbă înfățișarea. Puterea crește tot la cele 5 praguri.
 - ⏭ Planșele de luptă pentru T2 / T3 și golemul 2 / 3 (acum în luptă toți au forma 1).

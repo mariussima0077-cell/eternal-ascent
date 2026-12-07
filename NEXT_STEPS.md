@@ -1,3 +1,11 @@
+## ✅ 7 dec 2026 – v0.292.0 LIVE pe `main` (Marius: „verifică la erou toate cadrele, câteodată mai mic, câteodată mai mare – ★1 și ★2 – refă și bagă pe live”)
+- `tools/fix_hero_scale.py` (SIFT față de idle cadrul 1, ca `fixscale` de la golem): ★1 – mersul era desenat +4 % (×0,96), atacul −9 % (×1,10), WHIRLWIND −6 % (×1,065) + cadre izolate; ★2 – mers ×1,03, atac ×1,07 (cadrul 6 era −11 %), CRIMSON WAVE cadrele 10-12 (până la −13 %), hit/KO ×0,966. După corectare toate cadrele în ±5 % (zgomotul măsurătorii).
+- Foile refăcute: `hero_b1.webp` → `hero_b1t.webp` (trim nou 75,80,247,225), `hero_b1_sk.webp`, `hero_s2t.webp` (67,76,258,235), `hero_s2_sk.webp`; `tools/apply_hero_skins.py` scrie în index.html cadrele, box-ul și HVIS_PRE.
+- Eroul ★2 e în cod dar ASCUNS (se vede doar cu `index.html?hero=2`) până se decide deblocarea Awakening ★2.
+- Testat (emulare 360 px): cont nou cap. 1 (eroul ★1, 0 erori JS), salvare avansată cap. 12 `lag_audit.py 12` – toate scenariile 94-101 MB (≤ 120), 0 erori JS; ★2 cu `?hero=2` (atac, CRIMSON WAVE 2 unde, hurt), 0 erori.
+- Fișa Ember: neschimbată (doar corecție vizuală, nimic nou pentru jucători).
+- ⏭ Awakening ★2: deblocare + bonus (de decis cu Marius).
+
 ## 🧪 7 dec 2026 – PREVIEW erou ★2 pe branch `preview-hero-s2` (NU e pe live; nimic nu schimbă salvarea)
 - Marius la skill: varianta **A** (o lovitură, 2 unde). Unda #C6-FX primită ca PNG → `art/sheets/C6FX_crimson_wave_16.png` → `assets/fx_cwave.webp` (negrul = transparent).
 - `tools/build_hero_s2.py` (pe modelul ★1): `assets/hero_s2t.webp` (idle 28 / walk 40 / attack / hurt din #C5 cadrele 2-4 / KO, 60 fps, fără margini: 26 MB decodați ca ★1) + `assets/hero_s2_sk.webp` (CRIMSON WAVE, 28 cadre, unda 1 pe cadrul 9, unda 2 pe 11).

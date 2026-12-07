@@ -1,3 +1,10 @@
+## ✅ 7 dec 2026 – v0.286.0 LIVE: FEREASTRA DE RECOMPENSE reparată + poza #RW1 + 6 iconițe #RW2 (Marius: „go live”)
+- Bug (Sisyphus pe Discord: „The fast afk get us stuck since there's no confirmation nor exit button”): fereastra de recompense (`sysResult` / `rwShow` – FAST AFK, mail, shop…) avea doar un buton INVIZIBIL (`hit3`) peste poza `exr_bg.webp`, ștearsă la curățenia din 1 dec → nimic de apăsat.
+- Acum: poza lui Marius #RW1 (`art/rw1/RW1_reward_window.png` → `assets/ui/exr_bg.webp`, 1064x1478, benzile negre tăiate) cu titlu, bandă de text, 6 cartonașe și butonul auriu; codul scrie doar textul (`.rw1` în CSS, `RWC` în `sysResult`), STRETCH `exrBox` pe golurile pozei (39,9 / 57,2 / 75,1). Butonul CONTINUE (`#exrOk`), ✕ (`#exrX`), atingere în afara ferestrei = închide.
+- Iconițe noi #RW2 (`tools/cut_rw2.py` → `assets/ui/ic_es|ic_rt|ic_gsc|ic_evt|ic_dve|ic_ac.webp`, 256x256): Enhance Stone, Roulette Ticket, Summon Scroll, Event Token, Divine Essence, Awakening Stone (înainte cartonașele lor erau fără iconiță). Prompturile în `PROMPTS_REWARD.md`.
+- Testat: 360 px, salvare avansată: FAST AFK → CONTINUE / ✕ închid, 6 recompense cu iconițe, 0 erori.
+- 🖼 Lipsește: nimic pentru fereastra de recompense.
+
 ## ✅ 7 dec 2026 – v0.285.0 LIVE pe `main` (Marius: „Go Live”) + fișa Ember actualizată (repo-ul Torque Empire)
 Pachetul: eroul ★1 (din `preview-hero-b1`), golemul în locul petului (cu pozele #GE1–#GE5), țestoasa forma 2 + golemul nivel 2 la 60 fps, mersul golemului (Gemini), bannerul STAGE între etape, kill-urile pe dreapta + GODLIKE. Detaliile mai jos (secțiunile „PREVIEW” din 7 dec).
 - ⏭ Următorul: forma 3 a țestoasei (#TC) și nivelul 3 al golemului TITAN (#GC) – planșe 4×4 (idle / atac / skill / HIT+KO) + mers de la Gemini cu ghidul colorat `art/ref/GW_golem_walk_guide_color.jpg`.

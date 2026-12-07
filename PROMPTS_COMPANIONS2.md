@@ -417,3 +417,80 @@ Keep the level 3 design exactly: same grey-blue stone body, glowing blue eye, gl
 Do NOT draw the big glowing ring behind the golem and no glow around the fist (added separately).
 Size 1024x1024, ONE golem, centered, feet near the bottom, whole golem and all crystals inside the image, nothing cut off. Plain flat pure green background (#00FF00), no text, no numbers, no shadows, no effects, no ground.
 ```
+
+## 7 dec: primite #GC0 (golemul L3 din profil → `art/sheets/GC0_golem_l3_side.png`, ref `art/ref/GC_golem_l3_ref.jpg`) + #TC1/#TC3/#TC4 (verificate, foaia `assets/tort_f3.webp` cu `tools/build_companions2_lv3.py`). Urmează golemul L3:
+
+### #GC1 – GOLEM LEVEL 3 – IDLE (profil) – referință `art/ref/GC_golem_l3_ref.jpg`
+```
+#GC1 – RUNE GOLEM level 3 TITAN – IDLE (loop), 16 frames, SIDE VIEW
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #GC.
+Use the attached image as the exact character reference, in the SAME pure side view facing RIGHT. Do NOT redesign it: same stone golem with heavy gold armor, glowing blue eye, gold crown piece on the head, big blue crystal clusters on the back and shoulders, gold shoulder plate with the blue rune circle, gold star crystal on the chest, gold bands with blue gems on the arms and legs, blue rune circles and glowing cracks, big fists, short thick legs, same proportions in every frame.
+VERY IMPORTANT: pure SIDE VIEW in all 16 frames – the head, chest and shoulders keep exactly the same angle as the reference, the golem never turns toward the camera.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: heavy guardian IDLE, standing on both feet (front foot a little forward), fists down and ready.
+1-4: slow heavy breath in – shoulders and fists rise slightly
+5-8: the runes, the crystals and the chest star glow a little brighter, the eye flickers once
+9-12: slow breath out – shoulders and fists lower
+13-16: back to the exact pose of frame 1 (seamless loop)
+Movement is SMALL and heavy (a few pixels), the feet do NOT move.
+Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline at the bottom of each cell; whole golem and all crystals inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows, no extra effects, no ring behind the golem.
+```
+
+### #GC4 – GOLEM LEVEL 3 – BASIC PUNCH (profil, impact pe cadrul 9)
+```
+#GC4 – RUNE GOLEM level 3 TITAN – BASIC ATTACK (punch), 16 frames, SIDE VIEW
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #GC.
+Use the attached image as the exact character reference, in the SAME pure side view facing RIGHT. Do NOT redesign it: same stone golem with heavy gold armor, glowing blue eye, gold crown piece on the head, big blue crystal clusters on the back and shoulders, gold shoulder plate with the blue rune circle, gold star crystal on the chest, gold bands with blue gems on the arms and legs, blue rune circles and glowing cracks, big fists, short thick legs, same proportions in every frame.
+VERY IMPORTANT: pure SIDE VIEW in all 16 frames – the head, chest and shoulders keep exactly the same angle as the reference, the golem never turns toward the camera.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: one heavy straight PUNCH toward an enemy on the RIGHT.
+1-2: ready pose (same as the reference)
+3-6: wind-up (slow) – the golem leans back, pulls the near fist far back at shoulder height, the runes on that arm light up
+7-8: fast punch – step forward with the front foot, the fist shoots forward
+9: IMPACT – arm fully extended forward, body leaning into the hit, the fist glowing blue
+10-12: hold – the fist stays out for a moment, a little stone dust around the fist
+13-16: recovery – the arm comes back and the golem returns smoothly to the ready pose of frame 1
+Slow wind-up, very fast punch, clear impact pose on frame 9. No hit effect, no enemy.
+Rules for every cell: same camera, same scale, same pivot point (back foot stays fixed); feet on the same baseline; whole golem, crystals and extended fist inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows.
+```
+
+### #GC3 – GOLEM LEVEL 3 – SKILL GROUND SLAM (profil, impact pe cadrul 9)
+```
+#GC3 – RUNE GOLEM level 3 TITAN – SKILL GROUND SLAM, 16 frames, SIDE VIEW
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #GC.
+Use the attached image as the exact character reference, in the SAME pure side view facing RIGHT. Do NOT redesign it: same stone golem with heavy gold armor, glowing blue eye, gold crown piece on the head, big blue crystal clusters on the back and shoulders, gold shoulder plate with the blue rune circle, gold star crystal on the chest, gold bands with blue gems on the arms and legs, blue rune circles and glowing cracks, big fists, short thick legs, same proportions in every frame.
+VERY IMPORTANT: pure SIDE VIEW in all 16 frames – the head, chest and shoulders keep exactly the same angle as the reference, the golem never turns toward the camera.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: the golem raises both fists and slams the ground in front of it (to the RIGHT) – the slam sends a rune wave along the ground (the wave is added separately).
+1-2: ready pose (same as the reference)
+3-6: wind-up (slow) – the golem leans back, lifts both fists high above its head, the runes, crystals and the chest star light up brighter and brighter
+7-8: fast fall – both fists come down hard, body leaning forward
+9: IMPACT – both fists hit the ground in front of it, body bent forward, knees bent, runes at their brightest
+10-12: hold – fists stay on the ground, small stone chips bounce up around the fists
+13-16: recovery – the golem straightens up and returns smoothly to the ready pose of frame 1
+Slow wind-up, very fast slam, clear impact on frame 9. Do NOT draw the shockwave.
+Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline; whole golem with raised fists and all crystals inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows.
+```
+
+### #GC5 – GOLEM LEVEL 3 – HIT + KO (profil)
+```
+#GC5 – RUNE GOLEM level 3 TITAN – HIT + KO, 16 frames, SIDE VIEW
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #GC.
+Use the attached image as the exact character reference, in the SAME pure side view facing RIGHT. Do NOT redesign it: same stone golem with heavy gold armor, glowing blue eye, gold crown piece on the head, big blue crystal clusters on the back and shoulders, gold shoulder plate with the blue rune circle, gold star crystal on the chest, gold bands with blue gems on the arms and legs, blue rune circles and glowing cracks, big fists, short thick legs, same proportions in every frame.
+VERY IMPORTANT: pure SIDE VIEW in all 16 frames – the head, chest and shoulders keep exactly the same angle as the reference, the golem never turns toward the camera.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom. Two separate animations:
+HIT (frames 1-4): 1 ready pose, 2 hit from the RIGHT – the golem rocks back, head pushed back, a few small stone chips fly off the chest, 3 still leaning back, runes flicker dim, 4 back to the ready pose.
+KO (frames 5-16): 5 a heavy hit – the golem staggers back, 6-7 knees buckle, it drops to one knee, runes flicker, 8-9 the stone blocks and gold armor pieces start to crack apart and loosen, the eye dims, 10-12 the golem collapses into a pile of loose stones, gold armor pieces and crystals (head, fists and body blocks fall and roll a little), the chest star stays on top of the pile and glows faintly, 13-16 the pile settles, the runes fade out, only the star keeps a soft blue glow (frame 16 = calm pile of stones with the glowing star – it will rebuild from this pile).
+Rules for every cell: same camera, same scale, same pivot point; everything on the same baseline at the bottom; the whole golem / pile inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows, no enemy.
+```
+
+### #GC2 – GOLEM LEVEL 3 – WALK (în GEMINI, 8 cadre) – atașezi 2 poze: `art/ref/GC_golem_l3_ref.jpg` + ghidul `art/ref/GW_golem_walk_guide_color.jpg`
+```
+#GC2 – RUNE GOLEM level 3 TITAN – WALK (loop, in place), 8 frames, SIDE VIEW
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the first attached image #GC.
+Image 1 (#GC) = the exact character. Do NOT redesign it: same stone golem with heavy gold armor, glowing blue eye, gold crown piece on the head, big blue crystal clusters on the back and shoulders, gold shoulder plate with the blue rune circle, gold star crystal on the chest, gold bands with blue gems on the arms and legs, blue rune circles and glowing cracks, big fists, short thick legs, same proportions in every frame.
+Image 2 (#GW guide) = the exact POSE of the legs and arms in each of the 8 frames: BLUE = near leg / near arm, ORANGE = far leg / far arm. Copy these poses frame by frame.
+Create ONE sprite sheet: 1536x1024, a 4x2 grid (8 frames, 4 on top, 4 on the bottom), all cells the same size, read left to right, top to bottom.
+The golem walks IN PLACE to the RIGHT with heavy, slow steps, pure SIDE VIEW in all 8 frames (the head and chest never turn toward the camera), the body bobs down a little when a foot lands, frame 8 leads back to frame 1 (seamless loop).
+Rules for every cell: same camera, same scale, same size of the golem in all 8 frames; feet on the same baseline at the bottom of each cell; whole golem and all crystals inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows, no ring behind the golem.
+```

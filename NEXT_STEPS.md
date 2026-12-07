@@ -2,7 +2,9 @@
 - Țestoasa T3: #TC1 idle, #TC3 tun, #TC4 Starfall (ref `art/ref/TC_tortoise_f3_ref.jpg`, din #ST2 celula 3, cu aureola).
 - Golemul L3 TITAN: întâi #GC0 (profil, ref `art/ref/GC0_golem_l3_side_ref.jpg` = poza L2 din profil + designul L3 din #GL1; fără inelul din spate – îl pune codul). După #GC0: #GC1 idle, #GC4 pumn, #GC3 slam, #GC5 HIT+KO + mersul #GC2 în Gemini (ghid `art/ref/GW_golem_walk_guide_color.jpg`).
 - ⏭ Când vin planșele: `sheet_anim.py` → verificare → foile T3 / L3 + 60 fps → preview, live doar cu OK-ul lui Marius.
-- 🖼 Lipsesc: #TC1, #TC3, #TC4, #GC0 (apoi #GC1-5).
+- ✅ Primite #GC0, #TC1, #TC3, #TC4 (verificate cu `sheet_anim.py`, `check.png` OK). Foaia țestoasei T3: `tools/build_companions2_lv3.py` → `assets/tort_f3.webp` (cheia `tort3` în `art/comp2.json`, idle ×2, 84 cadre) – NU e încă în cod (`C2`/`tortLook` folosesc foaia 2 la forma 3).
+- Trimise prompturile golemului L3: #GC1 idle, #GC4 pumn, #GC3 slam, #GC5 HIT+KO (ref `art/ref/GC_golem_l3_ref.jpg`) + #GC2 mers în Gemini (ref + ghidul GW).
+- 🖼 Lipsesc: #GC1, #GC2, #GC3, #GC4, #GC5. Apoi: `build_companions2_lv3.py` (face și golem3) → cod (`C2`, `tortLook`, `glSheet`, `C2S` pentru forma / nivelul 3 + inelul TITAN din cod) → preview.
 
 ## ✅ 7 dec 2026 – v0.286.0 LIVE: FEREASTRA DE RECOMPENSE reparată + poza #RW1 + 6 iconițe #RW2 (Marius: „go live”)
 - Bug (Sisyphus pe Discord: „The fast afk get us stuck since there's no confirmation nor exit button”): fereastra de recompense (`sysResult` / `rwShow` – FAST AFK, mail, shop…) avea doar un buton INVIZIBIL (`hit3`) peste poza `exr_bg.webp`, ștearsă la curățenia din 1 dec → nimic de apăsat.

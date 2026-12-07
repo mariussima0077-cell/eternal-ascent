@@ -1,3 +1,10 @@
+## 🧪 7 dec 2026 – v0.288.0 PREVIEW (branch `preview-v288`) – mai puțin lag + LOADING + golemul mai jos + efecte noi (prompturi)
+- Marius: „mai are puțin lag, modifică monștrii cum ai zis” → soluția B: capitolele MIX au max `MIX_TYPES`=4 tipuri de monștri pe etapă / hoardă (înainte până la 11) → 8 foi ținute decodate în loc de 12.
+- „o mică pagină de loading înainte de battle” → în `nextBattle` monștrii pornesc abia când foile etapei sunt decodate (`eaWarm` ține promisiunea `im._d`); dacă nu sunt gata: bannerul STAGE + „LOADING” cu 3 puncte (`#stgLoad`), max 2 s. De obicei nu apare (foile se pregătesc cu 2 etape înainte).
+- „golemul puțin mai jos să se poată împărți monștrii” → `.optk.golem` și inelul mai jos (−.1 cellh în loc de +.05); monștrii de aproape care atacă golemul (`glLow`, `glTgt`) stau pe rândul lui (`GL.low` .16 × heroH mai jos) și în fața lui; ceilalți pe rândul eroului; dacă golemul e KO revin la erou.
+- „pasivele, shield, heal să fie mai vii” → prompturi #FXH1 HEAL LIGHT, #FXS1 RUNE SHIELD, #FXB1 BERSERK, #FXI1 INDOMITABLE SHIELD în `PROMPTS_FX2.md` (efecte 4×4 pe negru, 60 fps).
+- 🖼 Lipsesc: #FXH1, #FXS1, #FXB1, #FXI1.
+
 ## ✅ 7 dec 2026 – v0.287.0 LIVE pe `main` (Marius: „Ok go”) – țestoasa forma 3 + golemul TITAN (cu mers și inel), fără COMBO / kill-uri, lag (monștri 0,7×, doar etapele apropiate decodate), aceeași mărime între cadre, Lumi 60 fps. Detaliile în secțiunile „PREVIEW” de mai jos. Fișa Ember actualizată.
 - ⏭ Dacă tot e lag: soluția B (max 4-5 tipuri de monștri într-o hoardă MIX) – doar cu OK-ul lui Marius.
 

@@ -25,6 +25,14 @@
 - ✅ 7 dec: primit #C3d walk (`C3d_hero_s2_walk_16.png`) – mult mai bine: piciorul din spate se vede în 12 din 16 cadre (în 5-6 și 13-14 picioarele trec unul pe lângă altul = normal), pași în ambele jumătăți, sabia ca la idle. Tăiat cu `--anchor head`. MP4 normal + ×4 trimise.
 - 🖼 Lipsește: #C6-FX v2 PNG.
 
+## 🖼 7 dec 2026 – claritatea monștrilor 60 fps verificată + prompturi noi (nimic schimbat în joc)
+- Marius: „vezi care monștri au pierdut din claritate la 60 fps, dă-mi alte prompturi; trebuie animații pentru stun etc.”.
+- Verificat (`tools/mon_clarity.py` + cadru cu cadru, `art/ref/MV_compare.jpg`): cadrele intermediare sunt ~20-40 % mai moi unde planșa veche de 8 cadre are salturi mari → fantome: goblin (mers, picioare dublate), crawler (atac, bot moale), golem cap. 3 (atac, 2 pumni), Glacial Sentinel / igolem (atac), magma (mers), lizard (mers). Wolf / prowler: atac moale + mersul oricum pe 8 cadre. Ceilalți (boși cap. 5-9, orc, skel, bknight, geode, phoenix…) arată ok.
+- Prompturi noi `PROMPTS_MON60.md` #MV1–#MV15 (4×4, 1536x1024, pe verde, ref `art/ref/MV*_ref.jpg` = monstrul + cele 8 cadre vechi ca idee de mișcare; `tools/make_ref_mon60.py`). Ordinea: #MV1 goblin walk → #MV2 goblin attack → crawler → golem → lizard → igolem → magma → prowler → wolf.
+- Efecte de status `PROMPTS_STATUS.md`: #FXST1 STUN (stele care se învârt, buclă), #FXFR1 FROZEN (gheață care prinde + se sparge), #FXPO1 POISON, #FXBL1 BLIND, #FXSI1 SILENCE, #FXAM1 ARMOR MELT, #FXBD1 BLEED (monștri). Pe negru 1024x1024, Claude le pune mici după mărimea eroului / monstrului. SCORCHED = `fx_burn` existent.
+- ⏭ Când vin planșele: `sheet_anim.py` → `fixscale()` → 60 fps (`smooth60_mon.py` adaptat pe 16 cadre) → verificare → preview → live doar cu OK.
+- 🖼 Lipsesc: planșele #MV1–#MV15 și #FXST1–#FXBD1.
+
 ## ✅ 7 dec 2026 – v0.291.0 LIVE pe `main` (Marius: „Go live”) – golemul mai viu + 2 rânduri (erou sus, golem jos), 32 de monștri la 60 fps, deblocare treptată (Dungeons cap. 1, Rune Forge + Companion Trial cap. 2, Egg Merge + Boss Rush cap. 3, Spire cap. 4) cu ghiduri. Detaliile în „PREVIEW v0.291” de mai jos. Fișa Ember actualizată.
 - 🖼 Lipsesc (opțional): planșe noi de MERS 4×4 pentru wolf, prowler, cking, igolem, phoenix.
 

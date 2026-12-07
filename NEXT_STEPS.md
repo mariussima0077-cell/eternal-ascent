@@ -5,7 +5,7 @@
 - ✅ 7 dec: primit #C1 → `art/C1_hero_s2_concept.png` (platoșă de oțel, 2 umeri cu rubine, genunchiere, pelerină lungă ruptă, sabie cu rune roșii).
 - Prompt **#C2 IDLE** dat, ref `art/ref/C2_hero_s2_side_ref.jpg`.
 - ✅ 7 dec: primită `art/sheets/C2_hero_s2_idle_16.png` – verificată cu `sheet_anim.py`: tălpile fixe pe linia de sol, respiră ~7 px (înălțime 285–293 px), fără salturi de mărime. Cadrele 13-16 aproape identice (mică pauză la capăt). MP4 normal + încetinit ×4 trimise lui Marius.
-- ⏭ OK de la Marius pe idle → prompt #C3 WALK (ambele picioare, ca #B3b).
+- ✅ Marius: idle OK („Next”). Prompt **#C3 WALK** dat (2 poze: `art/ref/C3_hero_s2_ref.jpg` + `art/ref/C3_walk_pose_guide.png`).
 - 🖼 Lipsesc: #C3 walk, #C4 attack, #C5 hit/KO, skill.
 
 ## ✅ 7 dec 2026 – v0.291.0 LIVE pe `main` (Marius: „Go live”) – golemul mai viu + 2 rânduri (erou sus, golem jos), 32 de monștri la 60 fps, deblocare treptată (Dungeons cap. 1, Rune Forge + Companion Trial cap. 2, Egg Merge + Boss Rush cap. 3, Spire cap. 4) cu ghiduri. Detaliile în „PREVIEW v0.291” de mai jos. Fișa Ember actualizată.

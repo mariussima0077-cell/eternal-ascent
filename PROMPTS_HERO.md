@@ -1224,3 +1224,29 @@ Rules for every cell:
 - plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
 - no effects, only the soft red glow of the sword runes
 ```
+
+## ✅ #C2 primit (7 dec 2026) → `art/sheets/C2_hero_s2_idle_16.png`
+
+## #C3 – HERO ★2 WALK (buclă, pe loc, AMBELE picioare) – 1024x1024 – atașezi 2 poze: (1) `art/ref/C3_hero_s2_ref.jpg`, (2) `art/ref/C3_walk_pose_guide.png`
+```
+#C3 – HERO ★2 AWAKENING – WALK (loop), 16 frames, BOTH LEGS VISIBLE
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions, clean dark outlines, soft cel shading, dark fantasy – exactly like the first attached image.
+
+Image 1 = the character. Do NOT redesign him: same face, scar, silver hair, red eyes, red scarf, steel breastplate, two steel shoulder guards with red gems, steel knee guards and boots, long torn red cloak, steel longsword with glowing red runes, same chibi proportions in every frame.
+Image 2 = POSE GUIDE for the legs and arms, frame by frame (blue = near leg and arm, dark gray = far leg and arm). Copy the leg and arm positions of each numbered cell exactly. Do not copy its colors or shapes – draw the real character.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: calm, confident WALK cycle IN PLACE (no forward travel), facing RIGHT, pure side view.
+- The sword rests on his RIGHT shoulder (blade pointing up-back), held by one hand, so it never covers the legs.
+- The FAR leg (the other side of the body) must be CLEARLY VISIBLE in EVERY frame: draw it slightly darker (in shadow) and behind the near leg, but never hidden behind the near leg or the cloak.
+- The long cloak flows behind him and sways with each step, but it never covers the legs.
+- The two legs move in opposite directions: when the near leg is forward, the far leg is back, and they cross each other in frames 1 and 9.
+- The free arm swings opposite to the near leg. The body bobs slightly: lowest when both feet touch the ground, highest when one leg passes the other.
+- Every frame is a different pose: no two frames are the same. Frame 16 flows smoothly into frame 1 (seamless loop).
+
+Rules for every cell:
+- same camera, same scale, the body (head and torso) stays on the same spot in every cell, it does NOT travel
+- the foot on the ground always touches the same baseline at the bottom of each cell, full body, cloak and sword inside the cell, nothing cut off
+- plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
+- no effects, no dust, only the soft red glow of the sword runes
+```

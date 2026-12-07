@@ -435,6 +435,7 @@ window.EA_VER='0.290.0';
 
 
 
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Eternal Ascent</title>
@@ -4622,7 +4623,7 @@ function nextBattle(won,retry){
     renderStage(chapter,stage); P_.battle=battle; saveP();
     veil.classList.remove('on');
     showName(f, stage===1 ? (CHD.title?`CHAPTER ${chapter} · ${CHD.title.toUpperCase()}`:`CHAPTER ${chapter}`) : stage===len ? 'BOSS BATTLE' : stage%10===0 ? 'GUARDIAN BATTLE' : retry ? 'TRY AGAIN' : null); startBattle(chapter,stage); switching=false;
-    if(run&&!go._b) stageBanner(chapter,stage,len); go._b=0; clearTimeout(nextBattle._u); nextBattle._u=setTimeout(()=>eaUnderSet(battle+1),1600) };
+    if(run&&!go._b) stageBanner(chapter,stage,len); go._b=0; };
   if(run) setTimeout(go,420); else setTimeout(go,600);   // v0.285: fără alergat afară / înăuntru – toți rămân pe loc, banner + fundal nou, monștrii intră din dreapta
 }
 /* v0.150 (Marius: „animații când trec de la o etapă la alta, să nu se mai facă ecranul negru”):
@@ -4671,9 +4672,18 @@ let WALK=[0], ATK=[];
    bbox-ul cadrului idle din foaia skin-ului curent (măsurat o dată pe foaie, pe un canvas mic) → sus / jos / centru în px față de heroEl.
    Toate efectele de pe erou (heal, scut de rune, Berserk, Indomitable Shield) se scalează după înălțimea corpului. */
 const HVIS={};
-function heroVisMeasure(S){ if(HVIS[S.sheet]) return; HVIS[S.sheet]={t:.3,b:.97,cx:HERO_CX,ok:0}; const im=new Image(); im.src=S.sheet;
+/* v0.290 (audit lag): conturul cadrului idle 0 calculat DINAINTE pentru foile eroului (fracții din celulă: x0,y0,x1,y1) – fără nicio decodare în joc.
+   Foile noi de erou: se adaugă aici (calculul e în NEXT_STEPS / tools), altfel se măsoară în joc ca înainte. */
+const HVIS_PRE={"assets/hero_b1t.webp":[0.1562,0.0455,0.8333,0.9773],"assets/hero_f1.webp":[0.1979,0.2625,0.6562,0.9375],"assets/hero_s2.webp":[0.1875,0.25,0.6562,0.9375],"assets/hero_v2.webp":[0.1979,0.25,0.6667,0.9375],"assets/hero_s4.webp":[0.1875,0.2375,0.6458,0.9375],"assets/hero_v3.webp":[0.1979,0.2375,0.6458,0.9375]};
+function heroVisMeasure(S){ if(HVIS[S.sheet]) return; const P=HVIS_PRE[S.sheet];
+  if(P){ const b=S.box||{x:0,y:0,w:1,h:1}; HVIS[S.sheet]={t:b.y+P[1]*b.h,b:b.y+P[3]*b.h,cx:b.x+(P[0]+P[2])/2*b.w,ok:1}; return }
+  HVIS[S.sheet]={t:.3,b:.97,cx:HERO_CX,ok:0}; const im=new Image(); im.src=S.sheet;
+  /* v0.290 (audit lag): drawImage din foaia întreagă (până la 3840×3840) bloca jocul ~250 ms la fiecare formă nouă → acum doar celula, tăiată
+     și micșorată de createImageBitmap (în afara firului principal) */
   (im.decode?im.decode():new Promise(r=>im.onload=r)).then(()=>{ const cw=im.naturalWidth/S.cols, ch=im.naturalHeight/S.rows, f=S.idle[0], W=96, H=Math.round(96*ch/cw);
-    const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d'); x.drawImage(im,(f%S.cols)*cw,Math.floor(f/S.cols)*ch,cw,ch,0,0,W,H);
+    const sx=(f%S.cols)*cw, sy=Math.floor(f/S.cols)*ch;
+    return (window.createImageBitmap?createImageBitmap(im,Math.round(sx),Math.round(sy),Math.round(cw),Math.round(ch),{resizeWidth:W,resizeHeight:H,resizeQuality:'low'}):Promise.resolve(null)).then(bm=>[cw,ch,W,H,bm,sx,sy]) }).then(([cw,ch,W,H,bm,sx,sy])=>{
+    const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d'); if(bm){ x.drawImage(bm,0,0); bm.close&&bm.close() } else x.drawImage(im,sx,sy,cw,ch,0,0,W,H);
     const d=x.getImageData(0,0,W,H).data; let x0=W,x1=0,y0=H,y1=0; for(let y=0;y<H;y++) for(let i=0;i<W;i++) if(d[(y*W+i)*4+3]>60){ if(i<x0)x0=i; if(i>x1)x1=i; if(y<y0)y0=y; if(y>y1)y1=y }
     if(x1>x0&&y1>y0){ const b=S.box||{x:0,y:0,w:1,h:1}; HVIS[S.sheet]={t:b.y+y0/H*b.h,b:b.y+(y1+1)/H*b.h,cx:b.x+(x0+x1+1)/2/W*b.w,ok:1} } }).catch(()=>{}) }
 function heroVis(){ const S=SKIN; heroVisMeasure(S); const v=HVIS[S.sheet], hh=heroH(); return {top:v.t*hh, bot:v.b*hh, cx:v.cx*cellW(), h:(v.b-v.t)*hh} }
@@ -11155,22 +11165,6 @@ function eaWarm(ch,b){ const b0=Math.max(1,b||P_.battle||1), want=new Set(['asse
   eaFxSheets().forEach(u=>want.add(u));
   want.forEach(u=>{ if(EA_PIN[u]) return; const im=new Image(); im.decoding='async'; im.src=u; EA_PIN[u]=im; im._d=im.decode?im.decode().then(()=>{ im._ok=1 },()=>{ im._ok=1 }):Promise.resolve(im._ok=1) });
   Object.keys(EA_PIN).forEach(u=>{ if(!want.has(u)) delete EA_PIN[u] }) }
-/* v0.290 (lag la trecerea între etape): img.decode() nu ajunge – telefonul decodează foaia ABIA când o desenează în luptă (≈100 ms pe PC, mult mai
-   mult pe telefon). Acum foile etapei URMĂTOARE (monștri + fundal) se DESENEAZĂ dinainte, ascunse sub fundalul hărții (#eaUnder, sub #fieldBg),
-   la aceeași mărime ca în luptă → la trecere sunt deja decodate. Se reface la fiecare luptă (eaUnderSet), doar ce nu e deja pe ecran. */
-let EA_UNDER=null;
-function eaUnderSet(b){ try{ if(lowFx()) return; const fb=document.getElementById('fieldBg'); if(!fb) return;
-  if(!EA_UNDER||!EA_UNDER.isConnected){ EA_UNDER=document.createElement('div'); EA_UNDER.id='eaUnder'; EA_UNDER.setAttribute('aria-hidden','true');
-    EA_UNDER.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden;contain:strict'; EA_UNDER.className='eaunder'; fb.parentNode.insertBefore(EA_UNDER,fb) }
-  const want=new Set(eaStSheets(b)), fi=eaFieldOf(b), cur=current&&current.img; let h='', hm='';
-  if(fi&&fi!==cur){ const f=FIELDS.find(x=>x.img===fi); h+=`<i style="position:absolute;inset:0;background:url(${fi}) ${f&&f.bgs?'center top':'center'}/${(f&&f.bgs)||'cover'} no-repeat"></i>` }
-  want.forEach(u=>{ const T=Object.values(ENEMY).find(e=>e&&e.sheet===u); if(!T) return;
-    const g=T.grid?`left:${T.grid.box.x*100}%;top:${T.grid.box.y*100}%;width:${T.grid.box.w*100}%;height:${T.grid.box.h*100}%;background-size:${T.grid.cols*100}% ${T.grid.rows*100}%`:`inset:0;background-size:${T.frames*100}% 100%`;
-    hm+=`<i style="position:absolute;left:30%;bottom:20%;height:calc(var(--cellh) * ${T.h||1});aspect-ratio:${T.ar||'1'}"><i style="position:absolute;${g};background-image:url(${u})"></i></i>` });
-  if(EA_UNDER._h!==h){ EA_UNDER._h=h; EA_UNDER.innerHTML=h }
-  /* monștrii: în arenă (acolo e --cellh = aceeași mărime ca în luptă), aproape invizibili (opacitate .005), sub erou */
-  if(!EA_UNDER._m||!EA_UNDER._m.isConnected){ const m=EA_UNDER._m=document.createElement('div'); m.className='eaunderm'; m.setAttribute('aria-hidden','true'); m.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.005;z-index:1;contain:strict'; arena.appendChild(m) }
-  if(EA_UNDER._m._h!==hm){ EA_UNDER._m._h=hm; EA_UNDER._m.innerHTML=hm } }catch(e){} }
 function eaWarmOld(ch){ let near=true; try{ const p=posOf(Math.max(1,P_.battle||1)); near=p.ch!==ch||p.st>=chLen(ch)-3 }catch(e){}   // v0.272: capitolul următor doar în ultimele 3 etape (memorie)
   const want=new Set([...eaChSheets(ch),...(near?eaChSheets(ch+1):[])]);
   want.forEach(u=>{ if(EA_PIN[u]) return; const im=new Image(); im.src=u; EA_PIN[u]=im; if(im.decode) im.decode().catch(()=>{}) });

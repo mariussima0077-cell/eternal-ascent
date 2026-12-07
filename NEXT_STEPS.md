@@ -1,13 +1,20 @@
-## 🧪 7 dec 2026 – v0.290.0 PREVIEW (branch `preview-v290`, NU e pe live) – LAG la trecerea între etape și la DRAGON
-- Marius: „tot avem lag de la un stagiu la altul … când vine dragonul la fel, găsește soluții inteligente”.
-- Măsurat cu `tools/lag_trace.py 12` (trace Chrome, CPU ×4, salvare avansată cap. 12, 3 treceri + dragon). Cauza = DECODAREA pozelor în momentul în care apar:
-  dragonul (`fx_dragon`, `fx_dstream`, `fx_dragonfire`, `fx_burn` ≈ 140 ms), fundalul etapei noi, iar la trecere monștrii noi + eroul (foaia lui avea 59 MB decodați → telefonul o arunca și o re-decoda, ≈ 150 ms).
-- Făcut: (1) `eaWarm` ține decodate și fundalurile etapelor următoare + toate efectele dragonului (`eaFxSheets`, `eaFieldOf`); LOADING-ul așteaptă și fundalul;
-  (2) foaia eroului ★1 fără margini goale: `tools/trim_sheet.py` → `assets/hero_b1t.webp` (59 → 24 MB, 0 pixeli pierduți, eroul identic pe ecran – box nou, `abox` = vechiul box pentru aripi);
-  (3) dragonul: loviturile fiecărui val împărțite pe cadre (câte 4 monștri), nu toate într-un cadru; (4) `eaUnderSet`: foile etapei URMĂTOARE se desenează dinainte, invizibile (fundalul sub `#fieldBg`, monștrii în arenă la opacitate .005).
-- Rezultat (emulare, nu telefon real): dragon – 0 decodări la venire / foc (înainte 2 sacadări ≈ 140 ms); decodări totale −35…45 % (1000–1280 → 580–820 ms); la trecerea între etape încă ~150 ms de decodare în emulare (Chrome fără GPU decodează la fiecare mărime) – pe telefon (GPU) desenarea dinainte ar trebui să ajute mai mult, de verificat de Marius.
-- perf_phone story: 41,7 fps (main 40,4), 0 erori JS.
-- ⏭ Marius testează (APK / pagina) → OK → merge pe `main` (live). Dacă trecerea încă sacadează pe telefon: pasul următor = aceleași foi tăiate de margini și pentru monștri / golem / țestoasă.
+## 🧪 7 dec 2026 – v0.290.0 PREVIEW (branch `preview-v290`, NU e pe live) – LAG: dragon, trecerea între etape + AUDIT pe tot jocul
+- Marius: „tot avem lag de la un stagiu la altul / la dragon” → apoi „verifică tot, unde mai trebuie loading sau chestii inteligente, ca pe viitor să nu mai avem probleme”.
+- Unelte noi: `tools/lag_trace.py 12` (trecere + dragon) și **`tools/lag_audit.py 12 [filtru]`** = 34 de scenarii (pornire, etape, guardian, boss, capitol nou, dragon, Berserk, Awakening ★5, 5 dungeons, ieșire, 20 de pagini): decodări de poze, task-uri lungi, timpul paginii (pgIn) și **MB = memoria pozelor de pe ecran**.
+- CAUZA principală găsită: memoria pozelor de pe ecran e prea mare (luptă ★1 ≈ 160 MB, ★5 ≈ 175, Boss Rush ≈ 200) → telefonul aruncă și re-decodează foile (eroul, golemul…) exact când apare ceva nou (etapă, boss, dragon, pagină) = sacadare.
+- Făcut în v0.290:
+  1. foaia eroului ★1 fără margini goale (`tools/trim_sheet.py` → `assets/hero_b1t.webp`, 59 → 24 MB, 0 pixeli pierduți, eroul identic);
+  2. `eaWarm` ține decodate și fundalurile etapelor următoare + efectele dragonului (`eaFxSheets`, `eaFieldOf`), LOADING-ul așteaptă și fundalul → dragonul fără sacadare;
+  3. dragonul: loviturile fiecărui val împărțite pe cadre (câte 4 monștri);
+  4. **Awakening: schimbarea formei bloca jocul ~1 s (CPU ×4) – `heroVisMeasure` (v0.289) desena foaia întreagă 3840 px pe canvas** → acum conturul e calculat dinainte (`HVIS_PRE`), 0 task-uri lungi;
+  5. (încercat și SCOS: desenarea invizibilă a etapei următoare – mărea memoria, inclusiv în dungeons.)
+- Rezultate (emulare): luptă ★1 117 MB (era ~160), dragon 0 decodări la venire / foc, Awakening fără blocare, perf_phone story 38–42 fps (ca pe main), 0 erori JS.
+- PROPUNERI (NU făcute, așteaptă OK-ul lui Marius – schimbă puțin pozele / tranzițiile):
+  A. formele de Awakening ★2-★5 (55 MB fiecare) + ultimate (31 MB) + Phoenix (18 MB) la celule 0,8× (384×320, ca eroul ★1) → ★5 de la ~175 la ~120 MB;
+  B. LOADING scurt (ca la etape) la intrarea în dungeons (Boss Rush / Spire / Resource / Companion Trial: 140–160 MB, 200–580 ms decodări la intrare) + foi doar pentru primul val;
+  C. ieșirea paginilor: „fantoma” (`pgOut`) copiază toată pagina (bag cu 100 de obiecte → 60-80 ms); la paginile mari doar fade simplu;
+  D. regula pe viitor: buget de memorie pe ecran ≤ 120 MB în orice scenariu (`lag_audit.py`), orice foaie nouă trecută prin `trim_sheet.py`.
+- ⏭ Marius: „go live” pentru v0.290 și ce propuneri vrea (A, B, C, D).
 - 🖼 Lipsește: nimic.
 
 ## ✅ 7 dec 2026 – v0.289.0 LIVE pe `main` (Marius: „Go live”) – efectele noi #FXH1 heal (erou + golem), #FXS1 scutul de rune, #FXB1 Berserk, #FXI1 Indomitable Shield, toate după mărimea reală a eroului (`heroVis`). Detaliile în secțiunile „PREVIEW v0.289” de mai jos. Fișa Ember actualizată.

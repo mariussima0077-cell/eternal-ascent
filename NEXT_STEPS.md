@@ -1,3 +1,6 @@
+## ✅ 7 dec 2026 – v0.287.0 LIVE pe `main` (Marius: „Ok go”) – țestoasa forma 3 + golemul TITAN (cu mers și inel), fără COMBO / kill-uri, lag (monștri 0,7×, doar etapele apropiate decodate), aceeași mărime între cadre, Lumi 60 fps. Detaliile în secțiunile „PREVIEW” de mai jos. Fișa Ember actualizată.
+- ⏭ Dacă tot e lag: soluția B (max 4-5 tipuri de monștri într-o hoardă MIX) – doar cu OK-ul lui Marius.
+
 ## 🧪 7 dec 2026 (6) – v0.287.0 PREVIEW actualizat (`preview-c3-lv3`) – soluția A + mărimea cadrelor + LUMI 60 fps
 - Marius: „A” → foile monștrilor (33) la 0,7× (`art/mon_hd/` = originalele): memorie decodată 746 → 366 MB. Trace 5 s (aceeași mașină): decodări în luptă 974 ms (main) → ~200 ms.
 - Marius: „verifică bine cadrele, câteodată unul e mai mare, unul mai mic la golem” → `fixscale()` (SIFT) în `build_companions2*.py`: corectate mersul golemului L2 (era ×0,93) și L3 (×1,10), atacul țestoasei T1 (×0,94) + cadre izolate (golem L1 idle 7/9, T2 atac 6-7, T3 atac 9-10 / skill 5,6,10,11, golem L3 skill 8 / KO 6). Toate foile refăcute.

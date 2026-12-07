@@ -1,3 +1,6 @@
+## ✅ 7 dec 2026 – v0.288.0 LIVE pe `main` (Marius: „Go live”) – max 4 tipuri de monștri în etapele MIX, LOADING înainte de luptă (doar dacă foile nu sunt gata), golemul mai jos + monștrii împărțiți pe 2 rânduri. Detaliile în secțiunea „PREVIEW v0.288” de mai jos. Fișa Ember actualizată.
+- ⏭ Efectele noi: #FXH1, #FXS1, #FXB1, #FXI1 (`PROMPTS_FX2.md`).
+
 ## 🧪 7 dec 2026 – v0.288.0 PREVIEW (branch `preview-v288`) – mai puțin lag + LOADING + golemul mai jos + efecte noi (prompturi)
 - Marius: „mai are puțin lag, modifică monștrii cum ai zis” → soluția B: capitolele MIX au max `MIX_TYPES`=4 tipuri de monștri pe etapă / hoardă (înainte până la 11) → 8 foi ținute decodate în loc de 12.
 - „o mică pagină de loading înainte de battle” → în `nextBattle` monștrii pornesc abia când foile etapei sunt decodate (`eaWarm` ține promisiunea `im._d`); dacă nu sunt gata: bannerul STAGE + „LOADING” cu 3 puncte (`#stgLoad`), max 2 s. De obicei nu apare (foile se pregătesc cu 2 etape înainte).

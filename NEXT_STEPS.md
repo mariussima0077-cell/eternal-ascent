@@ -1,3 +1,9 @@
+## 🎨 7 dec 2026 – NOUL AWAKENING: eroul ★2 (Marius: „trecem la eroul de 2 stele pentru Awakening”)
+- Pasul 1 = conceptul: prompt **#C1** în `PROMPTS_HERO.md`, referință `art/ref/C1_hero_s2_ref.jpg` (cadrul 1 din idle-ul ★1 #B2, mărit). ★2 = cavaler antrenat: platoșă de oțel, 2 umeri de oțel cu rubine mici, pelerină până la genunchi, sabie de oțel cu rune roșii. Fără dragon / foc / aripi (pentru ★3-★5).
+- După poza #C1 (→ `art/C1_hero_s2_concept.png`): planșele 4×4 #C2 idle, #C3 walk (ambele picioare, ca #B3b), #C4 attack, #C5 hit/KO, apoi skill-ul. Apoi `sheet_anim.py` + `fixscale()` + 60 fps (`build_hero_b1.py` adaptat). Nimic în joc fără OK.
+- De decis cu Marius: cum se deblochează ★2 (sistemul nou: quests / boss / resursă) și ce bonus dă.
+- 🖼 Lipsește: poza #C1.
+
 ## ✅ 7 dec 2026 – v0.291.0 LIVE pe `main` (Marius: „Go live”) – golemul mai viu + 2 rânduri (erou sus, golem jos), 32 de monștri la 60 fps, deblocare treptată (Dungeons cap. 1, Rune Forge + Companion Trial cap. 2, Egg Merge + Boss Rush cap. 3, Spire cap. 4) cu ghiduri. Detaliile în „PREVIEW v0.291” de mai jos. Fișa Ember actualizată.
 - 🖼 Lipsesc (opțional): planșe noi de MERS 4×4 pentru wolf, prowler, cking, igolem, phoenix.
 

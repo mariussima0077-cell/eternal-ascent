@@ -1177,3 +1177,25 @@ Frames 9-16: a VERTICAL downward slash wave that hits the ground:
   9-10 thin bright line from top to bottom, 11-12 thick glowing arc + a small white shockwave on the ground with a few sparks and dust, 13-14 the shockwave spreads left and right, 15-16 fades out completely
 Rules: effect centered in each cell, same scale, nothing cut off; pure flat black background (#000000), identical in all cells, no grid lines, no text, no numbers; no fire, no smoke clouds, no character.
 ```
+
+## #C1 – HERO ★2 (noul Awakening) – CONCEPT (7 dec 2026) – referință `art/ref/C1_hero_s2_ref.jpg`
+Marius: „trecem la eroul de 2 stele pentru Awakening”. Noul sistem Awakening (v0.290 l-a șters pe cel vechi): fiecare stea = altă înfățișare, refăcută după metoda nouă (concept → planșe 4×4). ★2 = un pas peste ★1 (piele) – oțel, încă FĂRĂ dragon / foc / aripi (rămân pentru ★3-★5). Mărime: **1536x1024**, fond verde. Din poza primită (→ `art/C1_hero_s2_concept.png`) fac apoi planșele #C2 idle, #C3 walk, #C4 attack, #C5 hit/KO, skill.
+```
+#C1 – HERO ★2 AWAKENING – CHARACTER CONCEPT SHEET
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions (head about 1/4 of the body), clean dark outlines, soft cel shading, glossy highlights, dark fantasy – exactly the same art style as the attached image.
+
+Use the attached image for the character's identity: same face, same scar on the left cheek, same silver-white spiky hair, same glowing red eyes, same red scarf, same chibi proportions, same body size.
+This is the SAME young hero one step stronger (★2 Awakening) – a trained knight, no longer a beginner. Upgrade his gear, keep it clean and readable:
+- polished dark steel breastplate with thin silver trim, worn over the dark purple tunic
+- TWO steel shoulder guards (left one a bit bigger), small red gem on each
+- steel vambraces over dark gloves, a wide leather belt with a silver buckle
+- dark trousers, steel knee guards, steel-plated boots
+- red cloak to the knees, slightly torn at the bottom, thin silver edge
+- a better longsword: bright steel blade with faint glowing red runes along the middle, silver cross-guard with one red gem, wrapped dark grip
+- small amount of silver, very little gold
+- NO helmet, NO crown, NO wings, NO fire, NO big aura, NO dragon parts
+
+Layout: 3 full-body poses side by side – front 3/4 view, SIDE view facing RIGHT holding the sword in a ready fighting stance with both hands (this is the main pose for the animations, same stance as the attached image), back view with the sword on his back – plus a small face portrait in the top-right corner.
+All three poses at the same scale, feet on the same baseline, full body inside the image, nothing cut off.
+Background: plain flat pure green (#00FF00), no shadows, no text, no numbers, no grid lines.
+```

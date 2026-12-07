@@ -1,3 +1,30 @@
+## ✅ 7 dec 2026 – v0.290.0 LIVE pe `main` (Marius: „go live cu tot A B C D; la Awakening păstrăm doar eroul standard, restul delete tot ce ține de el” → „tot sistemul”)
+- AWAKENING SCOS COMPLET: formele ★2-★5, Phoenix, aripile, pagina nouă (stele / quests / Soul Trial) și vechiul Awakening (P_.awk, pagina awkscreen), bonusurile de stats; eroul = mereu ★1 standard (`FORM_SKIN` tot HERO_B1, `P_.awk=0` la încărcare). Cercul AWAKENING din CHARACTER = „SOON”. Salvările `P_.awn` / `P_.awk` rămân în save dar nu se mai folosesc. Șterse 25 de poze din `assets/` (hero_s2/v2/s4/v3 + _ult, hero_v3_phx, fx_phx*, aw_wings_*, aw_shadow, ui/awn/*, ui/awk2_bg, ui/awf0-3). Originalele lui Marius din `art/` și `PROMPTS_AWAKEN.md` rămân (pentru noul sistem).
+- B: LOADING la intrarea în dungeons – primul val pornește după ce foile + fundalul sunt decodate (max 2 s, lupta story oprită cât așteaptă).
+- C: închiderea paginilor mari (> 300 de elemente – Bag-ul) fără copia întregii pagini (doar rama se stinge).
+- D: regulile în `CLAUDE.md` (≤ 120 MB poze pe ecran, `lag_audit.py` după orice update mare).
+- Rezultate audit (emulare, CPU ×4): dungeons 137-160 → 90-104 MB, dragon fără decodări, luptă ~110-123 MB; perf_phone story 36 fps (main 17), rush 34 (main 29), 0 erori JS; jucător avansat cap. 12 cu Awakening ★5 vechi în save → eroul ★1, 0 erori.
+- Rămâne de urmărit: intrarea în etapa BOSS (decodări ~600 ms în emulare – foaia boss-ului 2688×1120 + fundalul boss), paginile DUNGEONS / RUNE FORGE / EGG MERGE intră în ~350 ms.
+
+### (istoric) v0.290.0 PREVIEW – LAG: dragon, trecerea între etape + AUDIT pe tot jocul
+- Marius: „tot avem lag de la un stagiu la altul / la dragon” → apoi „verifică tot, unde mai trebuie loading sau chestii inteligente, ca pe viitor să nu mai avem probleme”.
+- Unelte noi: `tools/lag_trace.py 12` (trecere + dragon) și **`tools/lag_audit.py 12 [filtru]`** = 34 de scenarii (pornire, etape, guardian, boss, capitol nou, dragon, Berserk, Awakening ★5, 5 dungeons, ieșire, 20 de pagini): decodări de poze, task-uri lungi, timpul paginii (pgIn) și **MB = memoria pozelor de pe ecran**.
+- CAUZA principală găsită: memoria pozelor de pe ecran e prea mare (luptă ★1 ≈ 160 MB, ★5 ≈ 175, Boss Rush ≈ 200) → telefonul aruncă și re-decodează foile (eroul, golemul…) exact când apare ceva nou (etapă, boss, dragon, pagină) = sacadare.
+- Făcut în v0.290:
+  1. foaia eroului ★1 fără margini goale (`tools/trim_sheet.py` → `assets/hero_b1t.webp`, 59 → 24 MB, 0 pixeli pierduți, eroul identic);
+  2. `eaWarm` ține decodate și fundalurile etapelor următoare + efectele dragonului (`eaFxSheets`, `eaFieldOf`), LOADING-ul așteaptă și fundalul → dragonul fără sacadare;
+  3. dragonul: loviturile fiecărui val împărțite pe cadre (câte 4 monștri);
+  4. **Awakening: schimbarea formei bloca jocul ~1 s (CPU ×4) – `heroVisMeasure` (v0.289) desena foaia întreagă 3840 px pe canvas** → acum conturul e calculat dinainte (`HVIS_PRE`), 0 task-uri lungi;
+  5. (încercat și SCOS: desenarea invizibilă a etapei următoare – mărea memoria, inclusiv în dungeons.)
+- Rezultate (emulare): luptă ★1 117 MB (era ~160), dragon 0 decodări la venire / foc, Awakening fără blocare, perf_phone story 38–42 fps (ca pe main), 0 erori JS.
+- PROPUNERI (NU făcute, așteaptă OK-ul lui Marius – schimbă puțin pozele / tranzițiile):
+  A. formele de Awakening ★2-★5 (55 MB fiecare) + ultimate (31 MB) + Phoenix (18 MB) la celule 0,8× (384×320, ca eroul ★1) → ★5 de la ~175 la ~120 MB;
+  B. LOADING scurt (ca la etape) la intrarea în dungeons (Boss Rush / Spire / Resource / Companion Trial: 140–160 MB, 200–580 ms decodări la intrare) + foi doar pentru primul val;
+  C. ieșirea paginilor: „fantoma” (`pgOut`) copiază toată pagina (bag cu 100 de obiecte → 60-80 ms); la paginile mari doar fade simplu;
+  D. regula pe viitor: buget de memorie pe ecran ≤ 120 MB în orice scenariu (`lag_audit.py`), orice foaie nouă trecută prin `trim_sheet.py`.
+- ⏭ Marius: „go live” pentru v0.290 și ce propuneri vrea (A, B, C, D).
+- 🖼 Lipsește: nimic.
+
 ## ✅ 7 dec 2026 – v0.289.0 LIVE pe `main` (Marius: „Go live”) – efectele noi #FXH1 heal (erou + golem), #FXS1 scutul de rune, #FXB1 Berserk, #FXI1 Indomitable Shield, toate după mărimea reală a eroului (`heroVis`). Detaliile în secțiunile „PREVIEW v0.289” de mai jos. Fișa Ember actualizată.
 
 ## 🧪 7 dec 2026 – v0.289.0 PREVIEW actualizat: efectele după mărimea REALĂ a eroului (Marius: „ce mari sunt față de erou… să facă live pe baza mărimii”)

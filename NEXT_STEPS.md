@@ -1,3 +1,7 @@
+## ✅ 7 dec 2026 – v0.285.0 LIVE pe `main` (Marius: „Go Live”) + fișa Ember actualizată (repo-ul Torque Empire)
+Pachetul: eroul ★1 (din `preview-hero-b1`), golemul în locul petului (cu pozele #GE1–#GE5), țestoasa forma 2 + golemul nivel 2 la 60 fps, mersul golemului (Gemini), bannerul STAGE între etape, kill-urile pe dreapta + GODLIKE. Detaliile mai jos (secțiunile „PREVIEW” din 7 dec).
+- ⏭ Următorul: forma 3 a țestoasei (#TC) și nivelul 3 al golemului TITAN (#GC) – planșe 4×4 (idle / atac / skill / HIT+KO) + mers de la Gemini cu ghidul colorat `art/ref/GW_golem_walk_guide_color.jpg`.
+
 ## 🧪 7 dec 2026 (3) – v0.285.0 PREVIEW: GOLEMUL ÎN LOCUL PETULUI (Marius: „Ok go”)
 - Golemul = fostul pet: apare când se deblochează petul (`opOn` = `petOn`), nivelul / forma lui = `P_.pet` (înfățișare `GL_FLOOK`: STONE / CRYSTAL / CRYSTAL / TITAN), puterea tancului (`opAtk`) din `petAtkPct`. Lupul nu mai apare (`petStep` oprit, `haspet` scos). Golemul face și loviturile petului: pumnul = MOON CLAW (acum RUNE FIST, `petClaw`), GROUND SLAM = LUNAR BARRIER (acum STONE BARRIER, `petBarrier`) – cronometrele petului merg în `opStep`. Damage-ul golemului primește bonusul GOLEM DMG (fost PET DMG).
 - Pagina PETS → GOLEM: nume (Stone Golem / Crystal Golem / Crystal Warden / Titan Golem), poze (`assets/ui/golem/gl_pgN.webp` din #GL1), skill-uri redenumite, „Golem Essence”, buton BATTLE (pagina golemului de luptă, mutată de pe pagina țestoasei), panoul NEW GOLEM. Iconițele lupului înlocuite temporar cu `ui/op/ic_golem|ic_fist|ic_slam`.

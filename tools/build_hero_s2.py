@@ -38,6 +38,8 @@ def main():
     meta['atk'] = [{'f': list(range(len(cells), len(cells) + len(seq))), 'hit': hit, 'd': .045, 'ds': [round(x, 4) for x in ds]}]
     cells += seq
     G = B.grid_cells('art/sheets/C5_hero_s2_hit_ko_16.png')
+    # tools/fix_hero_scale.py: planșa #C5 e desenată ~3,5 % mai mare decât idle → ×0,966 în jurul tălpilor
+    import build_companions2 as C2; r0 = B.load('/tmp/sheet_C2', 1); bb = C2.box(r0); G = [C2._rescale(g, 1 / 1.035, (bb[0] + bb[2]) / 2) for g in G]
     def even(idx, key):
         L = []
         for p, k in enumerate(idx):

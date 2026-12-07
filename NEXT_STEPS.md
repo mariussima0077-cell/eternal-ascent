@@ -1,3 +1,11 @@
+## 🧪 7 dec 2026 (5) – v0.287.0 PREVIEW actualizat (`preview-c3-lv3`) – mersul golemului L3 + fără COMBO / kill-uri + LAG
+- #GC2 (mers Gemini, `art/sheets/GC2_golem_l3_walk_8_gemini.png`) în `golem_l3.webp` (cadrele 1-7, ×0.789, 60 fps).
+- Marius: „scoate COMBO și tot ce ține de killing spree, penta kill” → `comboKill` face doar efectul de suflet, `killBanner` nu mai afișează nimic (și în Boss Rush). Pozele kill_* rămân în repo.
+- LAG (Marius: „aceeași problemă am avut și la Torque”): măsurat cu trace Chrome (salvare cap. 12, golem L3 + T3). Cauza: în capitolele MIX (5, 10, 11…) `eaWarm` ținea decodate TOATE foile de monștri (27 foi ≈ 600 MB) + lupul și drona (≈ 60 MB, `uiWarm`) → telefonul le arunca și le re-decoda în luptă (decodări de 50-100 ms = sacadat, ca la Torque v16-489). Acum: `eaStSheets(b)` = foile etapei curente + următoarele 2 (aceeași alegere ca în startBattle), loading-ul decodează doar etapa curentă + următoarea, lupul / drona scoase din `uiWarm`. Trace 5 s: decodări 750 ms → 180 ms, 12 foi ținute în loc de 27.
+- Propuneri pentru Marius (NU făcute): (A) foile monștrilor la 0,7× (memorie ×0,5, ca STANDARD la Torque); (B) hoarda din capitolele MIX cu max 4-5 tipuri de monștri pe etapă (acum până la 11 tipuri odată).
+- Lumi 60 fps: prompturi #LU1 idle, #LU2 STAR ORB, #LU3 HEAL LIGHT în `PROMPTS_SUPPORT.md` (ref `art/ref/LU_lumi_ref.jpg`).
+- 🖼 Lipsesc: #LU1, #LU2, #LU3.
+
 ## 🧪 7 dec 2026 (4) – v0.287.0 PREVIEW (branch `preview-c3-lv3`, NU e pe live) – țestoasa FORMA 3 + golemul NIVEL 3 TITAN
 - Primite #GC1 idle, #GC4 pumn, #GC3 slam, #GC5 HIT+KO (`art/sheets/GC*`), verificate cu `sheet_anim.py`. `tools/build_companions2_lv3.py` → `assets/golem_l3.webp` (97 cadre) + `assets/tort_f3.webp` (84 cadre), cheile `golem3` / `tort3` în `art/comp2.json` și în `C2`.
 - Cod: `C2S` are a 3-a foaie; `tortLook` / `glSheet` aleg foaia 3 la forma / nivelul 3; inelul TITAN din cod (`.glring`, în spatele golemului, doar transform/opacity, dispare la KO).

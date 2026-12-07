@@ -40,12 +40,12 @@
 - ✅ 7 dec: primit #C3d walk (`C3d_hero_s2_walk_16.png`) – mult mai bine: piciorul din spate se vede în 12 din 16 cadre (în 5-6 și 13-14 picioarele trec unul pe lângă altul = normal), pași în ambele jumătăți, sabia ca la idle. Tăiat cu `--anchor head`. MP4 normal + ×4 trimise.
 - 🖼 Lipsește: #C6-FX v2 PNG.
 
-## 🧪 7 dec 2026 – v0.294.0 PREVIEW (branch `preview-v293`, NU e pe live) – goblinul #MV1 + STUN #FXST1
+## ✅ 7 dec 2026 – v0.294.0 LIVE pe `main` (Marius: „Go live”) – goblinul #MV1 + STUN #FXST1
 - #MV1 (mers goblin 4×4, `art/sheets/MV1_goblin_walk_16.png`) → `tools/mon_newanim.py goblin walk …` (nou: sheet_anim → aceeași mărime ca goblinul din joc prin SIFT + fixscale → celule HD 480×400 → `art/mon_hd/mon_goblin_v2.webp` = originalul + cadrele noi, originalul neatins; sursa ENEMY de dinainte de 60 fps în `art/mon_src.json`) → `smooth60_mon.build` → `apply_mon60.py`. Mersul: 16 cadre reale ×3 = 48 (înainte 8 cadre + intermediare cu fantome).
 - `smooth60_mon.py`: intermediar FĂRĂ amestec când ar ieși fantomă (piciorul care apare dintr-un cadru în altul, `inter_safe`, prag 3,2× pixeli semi-transparenți) – la goblin trecerile 1→2 și 6→7.
 - STUN #FXST1 (`art/fx3/FXST1_stun_16.png` → `tools/build_fx3.py` → `assets/fx3_stun.webp`, 4×4 de 200 px, negru → alfa): eroul = inelul de stele pe capul VIZIBIL (`heroVis`, pus la `stunHero`), monștrii (`gstun`) = `.gstfx` pe cap; cadrul se schimbă din bucla luptei (`stunFx`, 0,055 s, fără animație CSS infinită). Scoase punctele vechi + textul STUNNED + „✦ ✦”. FROZEN ascunde stelele (vine #FXFR1). Foaia decodată dinainte (`eaFxSheets`).
 - Testat (emulare 360 px, salvare avansată): cap. 1 mers / stun erou + monștri, cap. 8, 0 erori; perf story ≈ ca pe main (zgomot).
-- ⏭ Marius se uită la video → OK → merge pe `main` + fișa Ember (nimic nou de spus jucătorilor în afară de „animații mai clare”).
+- Fișa Ember: nu s-a schimbat nimic de gameplay (doar animații) – de completat la următorul update din repo-ul Torque Empire (acces de scriere refuzat în chatul ăsta).
 - 🖼 Lipsesc: #MV2–#MV15, #FXFR1–#FXBD1.
 
 ## 🖼 7 dec 2026 – claritatea monștrilor 60 fps verificată + prompturi noi (nimic schimbat în joc)

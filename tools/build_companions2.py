@@ -59,30 +59,33 @@ def pack(name, anims, scale, out_png):
     meta['bodyTop']=round((ib[1]-y0)/(y1-y0),4); meta['right']=round((ib[2]-x0)/(x1-x0),4)
     sheet.save(out_png,'WEBP',quality=86,method=6); print(name,sheet.size,n,'frames', os.path.getsize(out_png)//1024,'KB')
     return meta
-os.makedirs('/tmp/c2',exist_ok=True); M={}
-# ---------- GOLEM ----------
-gi=run_sa('GA1b_golem_l1_idle_side_16.png','gi'); b=box(gi[0]); ref_h=b[3]-b[1]; ref_cx=(b[0]+b[2])/2
-gi,_=norm(gi,ref_h,ref_cx)
-gw,kw=norm(run_sa('GA2b_golem_l1_walk_8.png','gw',4,2,'head'),ref_h,ref_cx,'median'); print('walk scale',round(kw,3))
-gp,_=norm(run_sa('GA4b_golem_l1_punch_side_16.png','gp'),ref_h,ref_cx)
-gs,_=norm(run_sa('GA3b_golem_l1_slam_side_16.png','gs'),ref_h,ref_cx)
-gk,_=norm(run_sa('GA5_golem_l1_hit_ko_side_16.png','gk'),ref_h,ref_cx)
-A={}
-A['idle']={'seq':seq(gi,'gi',[.07]*16,True)[0]}
-A['walk']={'seq':seq(gw,'gw',[.11]*8,True)[0]}
-A['atk']={'seq':seq(gp,'gp',atk_durs(16,9),False,9)[0],'hit':9}
-A['skill']={'seq':seq(gs,'gs',atk_durs(16,9),False,9)[0],'hit':9}
-A['hurt']={'seq':[(gk[i],.06,i) for i in range(4)]}
-A['ko']={'seq':[(gk[i],.085,i) for i in range(4,16)]}
-M['golem']=pack('golem',A,.62,f'{R}/assets/golem_l1.webp')
-# ---------- TORTOISE ----------
-ti=run_sa('TA1_tortoise_f1_idle_16.png','ti'); b=box(ti[0]); th=b[3]-b[1]; tcx=(b[0]+b[2])/2
-ti,_=norm(ti,th,tcx); tc,_=norm(run_sa('TA3_tortoise_f1_cannon_16.png','tc'),th,tcx); tk,_=norm(run_sa('TA4_tortoise_f1_starfall_16.png','tk'),th,tcx)
-B={}
-B['idle']={'seq':seq(ti,'ti',[.075]*16,True)[0]}
-B['atk']={'seq':seq(tc,'tc',atk_durs(16,9),False,9)[0],'hit':9}
-kd=[.08]*16; kd[6]=kd[9]=kd[12]=.1
-B['skill']={'seq':seq(tk,'tk',kd,False,13)[0],'shots':[7,10,13]}
-M['tort']=pack('tort',B,.55,f'{R}/assets/tort_f1.webp')
-json.dump(M,open(f'{R}/art/comp2.json','w'))
-print(json.dumps({k:{a:len(v['f']) for a,v in m['anims'].items()}|{'foot':m['foot'],'cx':m['cx'],'bodyH':m['bodyH']} for k,m in M.items()}))
+def main():
+    os.makedirs('/tmp/c2',exist_ok=True); M={}
+    # ---------- GOLEM ----------
+    gi=run_sa('GA1b_golem_l1_idle_side_16.png','gi'); b=box(gi[0]); ref_h=b[3]-b[1]; ref_cx=(b[0]+b[2])/2
+    gi,_=norm(gi,ref_h,ref_cx)
+    gw,kw=norm(run_sa('GA2b_golem_l1_walk_8.png','gw',4,2,'head'),ref_h,ref_cx,'median'); print('walk scale',round(kw,3))
+    gp,_=norm(run_sa('GA4b_golem_l1_punch_side_16.png','gp'),ref_h,ref_cx)
+    gs,_=norm(run_sa('GA3b_golem_l1_slam_side_16.png','gs'),ref_h,ref_cx)
+    gk,_=norm(run_sa('GA5_golem_l1_hit_ko_side_16.png','gk'),ref_h,ref_cx)
+    A={}
+    A['idle']={'seq':seq(gi,'gi',[.07]*16,True)[0]}
+    A['walk']={'seq':seq(gw,'gw',[.11]*8,True)[0]}
+    A['atk']={'seq':seq(gp,'gp',atk_durs(16,9),False,9)[0],'hit':9}
+    A['skill']={'seq':seq(gs,'gs',atk_durs(16,9),False,9)[0],'hit':9}
+    A['hurt']={'seq':[(gk[i],.06,i) for i in range(4)]}
+    A['ko']={'seq':[(gk[i],.085,i) for i in range(4,16)]}
+    M['golem']=pack('golem',A,.62,f'{R}/assets/golem_l1.webp')
+    # ---------- TORTOISE ----------
+    ti=run_sa('TA1_tortoise_f1_idle_16.png','ti'); b=box(ti[0]); th=b[3]-b[1]; tcx=(b[0]+b[2])/2
+    ti,_=norm(ti,th,tcx); tc,_=norm(run_sa('TA3_tortoise_f1_cannon_16.png','tc'),th,tcx); tk,_=norm(run_sa('TA4_tortoise_f1_starfall_16.png','tk'),th,tcx)
+    B={}
+    B['idle']={'seq':seq(ti,'ti',[.075]*16,True)[0]}
+    B['atk']={'seq':seq(tc,'tc',atk_durs(16,9),False,9)[0],'hit':9}
+    kd=[.08]*16; kd[6]=kd[9]=kd[12]=.1
+    B['skill']={'seq':seq(tk,'tk',kd,False,13)[0],'shots':[7,10,13]}
+    M['tort']=pack('tort',B,.55,f'{R}/assets/tort_f1.webp')
+    json.dump(M,open(f'{R}/art/comp2.json','w'))
+    print(json.dumps({k:{a:len(v['f']) for a,v in m['anims'].items()}|{'foot':m['foot'],'cx':m['cx'],'bodyH':m['bodyH']} for k,m in M.items()}))
+
+if __name__=='__main__': main()

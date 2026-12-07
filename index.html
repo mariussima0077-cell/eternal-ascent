@@ -307,7 +307,7 @@ body.lowfx .htrail{filter:none}
 </style>
 <div id="eaUpd"><div class="b"><h3>UPDATE</h3><p>Downloading the new version…</p><div class="t"><div class="f"></div></div><div class="n">0%</div></div></div>
 <script>
-window.EA_VER='0.284.0';
+window.EA_VER='0.285.0';
 (function(){
   var K='eaup_files';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
@@ -333,6 +333,7 @@ window.EA_VER='0.284.0';
 })();
 </script>
 <!-- /EA-UPDATER -->
+
 
 
 
@@ -1543,6 +1544,17 @@ body.lowfx .opbeam,body.lowfx .opheal{box-shadow:none}
 .fieldname span{font-family:var(--display);letter-spacing:.4em;font-size:12px;color:var(--bone);text-shadow:0 1px 4px #000}
 .fieldname.on{animation:fname 2.4s ease forwards}
 @keyframes fname{0%{opacity:0;transform:translateY(10px)}18%,72%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+/* v0.285: bannerul dintre etape (rama hud_stage a lui Marius), doar transform / opacity */
+.stgban{position:absolute;left:0;right:0;top:39%;z-index:8;pointer-events:none;opacity:0;display:flex;align-items:center;justify-content:center;height:clamp(64px,20vw,116px)}
+.stgban>i{position:absolute;left:0;right:0;top:-34%;bottom:-34%;background:linear-gradient(90deg,transparent,rgba(6,3,10,.6) 20%,rgba(6,3,10,.6) 80%,transparent)}
+.stgban>div{position:relative;width:min(72vw,410px);aspect-ratio:478/136;background:url(assets/ui/hud_stage.webp) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:1%}
+.stgban b{font-family:var(--display);font-weight:900;letter-spacing:.14em;font-size:clamp(17px,5.6vw,30px);line-height:1;color:#fff1cf;text-shadow:0 2px 0 #3a2208,0 0 10px rgba(255,200,110,.5);white-space:nowrap}
+.stgban span{font-family:var(--display);letter-spacing:.26em;font-size:clamp(7px,2.2vw,11px);color:#e8c27a;margin-top:3px;white-space:nowrap;text-shadow:0 1px 2px #000}
+.stgban span:empty{display:none}
+.stgban.on{animation:stgB 1.45s ease forwards}
+.stgban.on>div{animation:stgD 1.45s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes stgB{0%{opacity:0}14%,74%{opacity:1}100%{opacity:0}}
+@keyframes stgD{0%{transform:scale(.72)}18%{transform:scale(1.04)}26%,80%{transform:scale(1)}100%{transform:scale(1.05)}}
 
 body.calm .scene *,body.calm .bar .spark{animation:none!important}
 @media (prefers-reduced-motion:reduce){.scene *{animation:none!important}}
@@ -3831,6 +3843,7 @@ button:active,.hit3:active,[role=button]:active{scale:.94}
   </div>
   <div class="veil" id="veil"></div>
   <div class="fieldname" id="fieldName"><b id="fnTitle"></b><span id="fnSub"></span></div>
+  <div class="stgban" id="stgBan" aria-hidden="true"><i></i><div><b></b><span></span></div></div>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4548,12 +4561,17 @@ function nextBattle(won,retry){
     renderStage(chapter,stage); P_.battle=battle; saveP();
     veil.classList.remove('on');
     showName(f, stage===1 ? (CHD.title?`CHAPTER ${chapter} · ${CHD.title.toUpperCase()}`:`CHAPTER ${chapter}`) : stage===len ? 'BOSS BATTLE' : stage%10===0 ? 'GUARDIAN BATTLE' : retry ? 'TRY AGAIN' : null); startBattle(chapter,stage); switching=false;
-    if(run) runIn() };
-  if(run) runOut(go); else setTimeout(go,600);
+    if(run) stageBanner(chapter,stage,len) };
+  if(run) setTimeout(go,420); else setTimeout(go,600);   // v0.285: fără alergat afară / înăuntru – toți rămân pe loc, banner + fundal nou, monștrii intră din dreapta
 }
 /* v0.150 (Marius: „animații când trec de la o etapă la alta, să nu se mai facă ecranul negru”):
    după victorie eroul (cu petul și drona) iese alergând pe dreapta, apoi intră alergând din stânga la locul lui; harta nouă vine cu fade, fără negru. */
 const RUN={out:.75,in:.8};
+/* v0.285 (Marius, 7 dec): trecerea între etape = bannerul STAGE X-Y (rama hud_stage a lui Marius) peste o fâșie întunecată, ~1,3 s; doar transform / opacity */
+const stgBan=document.getElementById('stgBan');
+function stageBanner(ch,st,len){ if(!stgBan) return; stgBan.querySelector('b').textContent=`STAGE ${ch}-${st}`;
+  stgBan.querySelector('span').textContent=st===len?'BOSS BATTLE':st%10===0?'GUARDIAN BATTLE':st===1?(chapterOf(ch).title||'').toUpperCase():'';
+  stgBan.classList.remove('on'); void stgBan.offsetWidth; stgBan.classList.add('on'); clearTimeout(stgBan._t); stgBan._t=setTimeout(()=>stgBan.classList.remove('on'),1500) }
 function runOut(done){ C.run={ph:'out',t:0,x0:C.hx,x1:vw()+cellW()*.7,done}; play('idle') }
 const PET_DX=.26;
 function runIn(){ C.run={ph:'in',t:0,x0:-cellW()*.6,x1:C.hx}; C.hx=C.run.x0; if(C.pt) C.pt.x=C.hx+cellW()*PET_DX; if(C.dr_) C.dr_.x=C.hx-cellW()*.92 }
@@ -4925,7 +4943,7 @@ function startBattle(ch,st,sp){
   const s=heroStats(); C.hero={...s,hp:s.maxHp,shield:0,shieldMax:Math.round(s.maxHp*skillShield().pct),cd:.5};
   heroEl.classList.remove('dead','hurt','stunned','poisoned','melted','scorched','frozen','silenced','blinded'); C.silence=0; C.blind=0; C.stun=0; C.poison=null; C.melt=0; C.scorch=0; document.getElementById('stun').hidden=true; document.getElementById('tele').classList.remove('on');
   if(C.anim&&C.anim.name==='ko') play('idle');
-  C.shUsed=false; C.skc=0; C.skT=0; C.phxCd=PHX.cd*.6; C.phxT=0; C.hx=Math.max(vw()*.26,vw()*.5-cellW()*.42); updateBars();   // v0.199: lupta la mijlocul ecranului (eroul puțin în stânga, monștrii vin spre centru)
+  C.shUsed=false; C.skc=0; C.skT=0; C.phxCd=PHX.cd*.6; C.phxT=0; C.hx=C.hxH=Math.max(vw()*.26,vw()*.5-cellW()*.42); C.hx=C.hxH=Math.max(C.hx,vw()*.5); updateBars();   // v0.285: eroul pornește direct de unde ajungea mergând (mijlocul ecranului)   // v0.199: lupta la mijlocul ecranului (eroul puțin în stânga, monștrii vin spre centru)
   C.ultT=0; C.rage=0; bskReset(); heroEl.classList.remove('raging','ulting'); document.getElementById('ultFire').classList.remove('on'); heroBody.style.visibility=''; ultEl.style.display='none'; renderUlt();
   px(heroEl,heroX()-cellW()*HERO_CX);
   // each stage: one more goblin and a little stronger (stage 5 = mini boss, stage 10 = boss)
@@ -4942,7 +4960,7 @@ function startBattle(ch,st,sp){
   else if(rk==='mini') list=[{...CHD.mini,scale:1,rank:'mini'}];
   else { const N=CHD.normals||[CHD.normal]; list=Array.from({length:stageCount(ch,st)},(_,j)=>({type:N[(st+j)%N.length],scale:.94+H(j)*.1,hp:1,atk:1})) }
   C.k=k; list.forEach((d,i)=>spawnEnemy(d,i,d.x0!=null?vw()*d.x0:vw()+30+i*55,false));
-  if(DG&&DG.kind==='gboss'){ C.hx=vw()*.3; px(heroEl,heroX()-cellW()*HERO_CX) }   // v60: room for the huge guild boss
+  if(DG&&DG.kind==='gboss'){ C.hx=C.hxH=vw()*.3; px(heroEl,heroX()-cellW()*HERO_CX) }   // v60: room for the huge guild boss
   C.state='fight'; play('idle'); petBattleReset(); droneReset(); if(window.__v60){ dwReset(); C.ft=0; C.dmgSum=0 } C.dr=0; C.ccImm=0; heroEl.classList.remove('dragonguard');
 }
 /* monștrii care au poze noi (ceilalți devin goblin / orc / boss până vin pozele) – adaugă aici tipul când e gata */
@@ -4963,7 +4981,7 @@ function spawnEnemy(d,i,x0,front){ const k=C.k;
 }
 function alive(){return C.gobs.filter(g=>!g.dead)}
 function slotX(i,g){ // left edge of goblin i in the queue
-  const w=elW(g); if(g.T.big) return Math.max(heroX()+cellW()*.18,vw()-w*.9);
+  const w=elW(g); if(g.T.big) return Math.max(heroX()+cellW()*.18,Math.min(vw()-w*.9,heroX()+cellW()*.3));   // v0.285: bossul mare vine el la erou (eroul nu mai merge)
   if(g.depth!=null){ const alive_=alive(); const front=alive_.length<2;   // paired bosses: front one near the hero, back one at the far right
     return (front||g.depth>=0)?Math.min(heroX()+cellW()*.34, vw()-w*.94):Math.min(heroX()+cellW()*.34+w*.5, vw()-w*.96) }
   // v0.176.0 (Marius: „să vină monștrii mai aproape, câteodată stau fix la colțul hărții”): coada e mai strânsă și stă toată pe ecran
@@ -5240,8 +5258,9 @@ function combatStep(dt){
   let walking=false;
   if(C.state==='fight' && front && !busy){
     const gap=front.x-slotX(0,front);
-    if(gap>3 && C.hx<Math.min(vw()*.5, vw()*1.04-elW(front)-cellW()*.3)){ C.hx+=Math.min(gap,vw()*.14*dt); walking=true }
+    /* v0.285 (Marius, 7 dec: „toată lumea este pe loc și doar monștrii vin”): eroul nu mai merge spre monștri – bossii mari vin ei aproape (slotX) */
   }
+  if(C.hxH!=null && C.hx<C.hxH-.5 && !busy) C.hx=Math.min(C.hxH, C.hx+vw()*.35*dt);   // după ce e împins înapoi alunecă la locul lui, fără mers
   if(walking){ C.walkT+=dt; setFrame(WALK[Math.floor(C.walkT/SKIN.walkD)%WALK.length]) } else if(C.walkT){ C.walkT=0; if(!C.anim||C.anim.name==='idle') play('idle') }
   C.breath=(C.breath||0)+dt;
   if(stunned){ C.walkT+=dt*5; heroBody.style.transform=`rotate(${Math.sin(C.walkT)*3}deg)`; }
@@ -8246,7 +8265,10 @@ function renderAwaken(){ const cur=P_.awk||0, have=P_.ac||0, A=AWK[cur];
    Marius, 6 dec 2026: „drona și tancul nu au legătură cu jocul” → țestoasă cu tun de rune (stă pe loc, trage de la distanță) + golem de piatră
    pe linia eroului (HP, monștrii se împart, KO + revine după 10 s). Planșele lui (art/sheets: GA..., TA...), aceeași mărime în toate animațiile,
    cadre intermediare „60 fps” calculate dinainte: tools/build_companions2.py → assets/golem_l1.webp, tort_f1.webp. Efecte: fx_c2shot / fx_c2star / fx_c2wave. */
-const C2={"golem":{"cw":222,"ch":184,"cols":18,"rows":7,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"walk":{"f":[32,33,34,35,36,37,38,39],"d":[0.11,0.11,0.11,0.11,0.11,0.11,0.11,0.11],"src":[1,2,3,4,5,6,7,8]},"atk":{"f":[40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"skill":{"f":[67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"hurt":{"f":[93,94,95,96],"d":[0.06,0.06,0.06,0.06],"src":[1,2,3,4]},"ko":{"f":[97,98,99,100,101,102,103,104,105,106,107,108],"d":[0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085],"src":[5,6,7,8,9,10,11,12,13,14,15,16]}},"foot":0.9561,"cx":0.4064,"bodyH":0.902,"bodyTop":0.0541,"right":0.6564},"tort":{"cw":155,"ch":174,"cols":25,"rows":4,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"atk":{"f":[32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"skill":{"f":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.1,0.04,0.04,0.04,0.04,0.1,0.08,0.08,0.1,0.04,0.04,0.04,0.04,0.08],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,8,8,9,9,10,11,12,13,14,14,15,15,16],"shots":[7,10,13]}},"foot":0.9842,"cx":0.5036,"bodyH":0.8829,"bodyTop":0.1013,"right":0.9466}}, TM=C2.tort, GM=C2.golem, TORT={h:.5,eye:[.93,.17],sfMul:.8}, GL={h:.54,dx:.34,hpMul:.9,rev:10,slam:1.6};
+const C2={"golem":{"cw":222,"ch":184,"cols":18,"rows":7,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"walk":{"f":[32,33,34,35,36,37,38,39],"d":[0.11,0.11,0.11,0.11,0.11,0.11,0.11,0.11],"src":[1,2,3,4,5,6,7,8]},"atk":{"f":[40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"skill":{"f":[67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"hurt":{"f":[93,94,95,96],"d":[0.06,0.06,0.06,0.06],"src":[1,2,3,4]},"ko":{"f":[97,98,99,100,101,102,103,104,105,106,107,108],"d":[0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085],"src":[5,6,7,8,9,10,11,12,13,14,15,16]}},"foot":0.9561,"cx":0.4064,"bodyH":0.902,"bodyTop":0.0541,"right":0.6564},"tort":{"cw":155,"ch":174,"cols":25,"rows":4,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"atk":{"f":[32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"skill":{"f":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.1,0.04,0.04,0.04,0.04,0.1,0.08,0.08,0.1,0.04,0.04,0.04,0.04,0.08],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,8,8,9,9,10,11,12,13,14,14,15,15,16],"shots":[7,10,13]}},"foot":0.9842,"cx":0.5036,"bodyH":0.8829,"bodyTop":0.1013,"right":0.9466,"eye":[0.93,0.17]},"golem2":{"cw":196,"ch":154,"cols":20,"rows":6,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035,0.035],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"walk":{"f":[32,33,34,35,36,37,38,39,40,41,42,43,44,45],"d":[0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625,0.0625],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7]},"atk":{"f":[46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70],"d":[0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,14,14,15,15,16],"hit":9},"skill":{"f":[71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93],"d":[0.04,0.04,0.08,0.08,0.08,0.08,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,3,4,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"hurt":{"f":[94,95,96,97],"d":[0.06,0.06,0.06,0.06],"src":[1,2,3,4]},"ko":{"f":[98,99,100,101,102,103,104,105,106,107,108,109],"d":[0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085,0.085],"src":[5,6,7,8,9,10,11,12,13,14,15,16]}},"foot":0.9739,"cx":0.399,"bodyH":0.9186,"bodyTop":0.0554,"right":0.6957},"tort2":{"cw":161,"ch":158,"cols":24,"rows":4,"anims":{"idle":{"f":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31],"d":[0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375,0.0375],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16]},"atk":{"f":[32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.08,0.04,0.04,0.14,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.0325,0.065],"src":[1,1,2,2,3,3,4,4,5,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15,16],"hit":9},"skill":{"f":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84],"d":[0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.1,0.04,0.04,0.04,0.04,0.1,0.08,0.08,0.1,0.04,0.04,0.04,0.04,0.08],"src":[1,1,2,2,3,3,4,4,5,5,6,6,7,8,8,9,9,10,11,12,13,14,14,15,15,16],"shots":[7,10,13]}},"foot":0.9842,"cx":0.4814,"bodyH":0.8956,"bodyTop":0.0918,"right":0.9037,"eye":[0.88,0.18]}};
+/* v0.285 (7 dec, Marius): forma 2 a țestoasei (#TB) și golemul nivel 2 (#GB) – foile se aleg după înfățișare; forma / nivelul 3 folosesc deocamdată foaia 2 */
+const C2S={golem:["assets/golem_l1.webp","assets/golem_l2.webp"],tort:["assets/tort_f1.webp","assets/tort_f2.webp"]}, C2K={golem:[1,1.12,1.22],tort:[1,1.1,1.2]};
+let TM=C2.tort, GM=C2.golem, TMi=0, GMi=0; const TORT={h:.5,eye:[.93,.17],sfMul:.8}, GL={h:.54,dx:.34,hpMul:.9,rev:10,slam:1.6};
 function c2Set(el,M,k){ el.style.backgroundPosition=`${((k%M.cols)/Math.max(1,M.cols-1)*100).toFixed(3)}% ${(Math.floor(k/M.cols)/Math.max(1,M.rows-1)*100).toFixed(3)}%` }
 function c2Play(P,an,hit,end){ P.an=an; P.i=0; P.t=0; P.hit=hit||null; P.end=end||null; P.fired={} }
 function c2Tick(P,M,el,dt){ const A=M.anims[P.an]; if(!A) return; P.t+=dt; let g=0;
@@ -8269,6 +8291,7 @@ const DRONE_EVO=[{dg:1500,gold:rnd2(goldCost(60)*15)},{dg:6000,gold:rnd2(goldCos
 if(P_.dg==null) P_.dg=0;
 function droneOn(){ return !!(P_.drone&&P_.drone.lv) }
 function droneForm(){ return DRONE_FORMS[droneOn()?P_.drone.f:0] }
+const tortLook=()=>[0,1,1,2][droneOn()?P_.drone.f|0:0]||0;   // v0.285: T1 / T2 / T3 (forma 3 = foaia 2 până vin planșele)
 function droneAtkPct(lv=P_.drone.lv,f=P_.drone.f){ return (.30+.0018*(lv-1))*[1,1.3,1.65,2.1][f] }
 function droneCd(f=P_.drone.f){ return [2.2,2.0,1.8,1.6][f] }
 function droneBond(){ if(!droneOn()) return 0; const {lv,f}=P_.drone; return (.01+.0005*(lv-1))*(1+.5*f) }   // +ATK %
@@ -8286,7 +8309,7 @@ const DRONE_SK=[
 const DSK_ICON=Object.fromEntries(['bolt','chain','lens','beam'].map(k=>[k,`<i class="dski" style="background-image:url(assets/ui/drone/dsk_${k}.webp)"></i>`]));   // v0.92.0: iconițele lui Marius (#D4)
 const droneEl=document.getElementById('droneW'), droneImg=document.getElementById('droneImg'); _GX.push(droneEl);
 function droneSync(){ const on=droneOn()&&!away('drone'); gameEl.classList.toggle('hasdrone',on); if(!on) return;   // v0.283: țestoasa
-  droneEl.classList.add('tort'); droneImg.style.backgroundImage='url(assets/tort_f1.webp)'; droneImg.style.backgroundSize=`${TM.cols*100}% ${TM.rows*100}%`; droneEl.style.aspectRatio=`${TM.cw}/${TM.ch}`;
+  droneEl.classList.add('tort'); const tl=tortLook(), ti=Math.min(1,tl); TM=ti?C2.tort2:C2.tort; TMi=tl; if(C.dr_&&C.dr_.P&&C.dr_.ti!==ti){ c2Play(C.dr_.P,'idle') } if(C.dr_) C.dr_.ti=ti; droneImg.style.backgroundImage=`url(${C2S.tort[ti]})`; droneImg.style.backgroundSize=`${TM.cols*100}% ${TM.rows*100}%`; droneEl.style.aspectRatio=`${TM.cw}/${TM.ch}`;
   if(!C.dr_) C.dr_={cd:1.5,ov:6,n:0,x:null,t:0,i:0}; if(!C.dr_.P){ C.dr_.P={}; c2Play(C.dr_.P,'idle') } C.dr_.hk=null; c2Set(droneImg,TM,TM.anims.idle.f[0]) }
 function droneReset(){ if(!droneOn()||away('drone')) return; droneSync(); Object.assign(C.dr_,{cd:1.2,ov:6,n:0}) }
 const DHITFX={sheet:"assets/fx_dhit.webp",cols:4,rows:2,frames:8,fd:.05,h:.95};   // impactul boltului (#D8), lumină pe monstru
@@ -8308,7 +8331,7 @@ function droneChainFx(x0,y0,x1,y1){ if(lowFx()) return; const L=Math.hypot(x1-x0
   arena.appendChild(el); let i=0; const step=()=>{ if(i>=8){ el.remove(); return } el.style.backgroundPosition=`${i*100/7}% 0`; i++; setTimeout(step,45) }; step() }
 function droneBolt(){ const live=alive().filter(onStage); if(!live.length||!C.hero) return; const D=C.dr_; D.n++;
   const dmg=C.hero.atk*droneAtkPct(), chain=P_.drone.f>=1&&D.n%3===0, list=[live[0],...(chain?live.slice(1,3):[])];
-  const r=droneEl.getBoundingClientRect(), a=arena.getBoundingClientRect(), E=TORT.eye, sx=r.left-a.left+r.width*E[0], sy=r.top-a.top+r.height*E[1]; tortFlash(sx,sy);
+  const r=droneEl.getBoundingClientRect(), a=arena.getBoundingClientRect(), E=TM.eye||TORT.eye, sx=r.left-a.left+r.width*E[0], sy=r.top-a.top+r.height*E[1]; tortFlash(sx,sy);
   const pt=t=>[t.x+elW(t)*.45+(t.knock||0), oT(t.el)+(t.y||0)+oH(t.el)*.45], [fx,fy]=pt(list[0]);
   const hit=(t,j,tx,ty)=>{ if(t.dead||C.state!=='fight') return; droneHitFx(tx,ty,t); if(chain&&j===0) addTrauma(.22); const crit=Math.random()<C.hero.crit;
     hitEnemy(t,Math.max(1,Math.round(dmg*(j?.6:1)*(crit?C.hero.critDmg:1)*rnd(.9,1.1))),crit,false,'drone') };
@@ -8319,7 +8342,7 @@ function droneBolt(){ const live=alive().filter(onStage); if(!live.length||!C.he
   list.slice(1).forEach((t,k)=>{ setTimeout(()=>{ if(t.dead||C.state!=='fight') return; const [tx,ty]=pt(t), [ox,oy]=k?pt(list[k]):[fx,fy];
     droneChainFx(ox,oy,tx,ty); setTimeout(()=>hit(t,k+1,tx,ty),110) },260+k*150) }) }
 function droneBeam(){ const live=alive().filter(onStage); if(!live.length||!C.hero) return; const dmg=C.hero.atk*2.5;
-  const r=droneEl.getBoundingClientRect(), a=arena.getBoundingClientRect(), E=TORT.eye, sx=r.left-a.left+r.width*E[0], sy=r.top-a.top+r.height*E[1];
+  const r=droneEl.getBoundingClientRect(), a=arena.getBoundingClientRect(), E=TM.eye||TORT.eye, sx=r.left-a.left+r.width*E[0], sy=r.top-a.top+r.height*E[1];
   const b=document.createElement('div'); b.className='dbeam'; b.style.left=sx+'px'; b.style.top=sy+'px'; const t0=live[0], ty=t0.el.offsetTop+(t0.y||0)+t0.el.offsetHeight*.5, tx=t0.x+t0.el.offsetWidth*.5+(t0.knock||0), ang=Math.atan2(ty-sy,Math.max(40,tx-sx)); b.style.width=((vw()-sx)/Math.cos(ang))+'px'; b.style.transform=`translateY(-50%) rotate(${ang*180/Math.PI}deg)`; arena.appendChild(b); setTimeout(()=>b.remove(),650);
   popup('ARCANE OVERDRIVE','drone',sx+60,aH()-sy+20); sfxShield();
   setTimeout(()=>{ if(C.state!=='fight') return; live.forEach(t=>{ const crit=Math.random()<C.hero.crit; hitEnemy(t,Math.round(dmg*(crit?C.hero.critDmg:1)*rnd(.92,1.08)),crit,true,'drone') }); chargeUlt(25) },220) }
@@ -8340,7 +8363,7 @@ function bladeTick(D,dt){ const S=D.dash; S.t+=dt; const t=S.tg, G=BLADE.go, Hd=
   else { D.dash=null; return false }
   D.x=x; const w=oW(droneEl); droneEl.style.transform=`translate3d(${(x-w*.5).toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(0)}deg)`; return true }
 function droneStep(dt){ if(!droneOn()||away('drone')||!C.hero||!C.dr_) return; const D=C.dr_, P=D.P||(D.P={},c2Play(D.P,'idle'),D.P);   // v0.283: țestoasa stă pe sol în spatele eroului
-  const hh=heroH(), th=hh*TORT.h/TM.bodyH, k=th.toFixed(1); if(D.hk!==k){ D.hk=k; droneEl.style.height=k+'px'; droneEl.style.marginBottom=(-(1-TM.foot)*th).toFixed(1)+'px' }
+  if(TMi!==tortLook()) droneSync(); const hh=heroH(), th=hh*TORT.h*C2K.tort[TMi]/TM.bodyH, k=th.toFixed(1); if(D.hk!==k){ D.hk=k; droneEl.style.height=k+'px'; droneEl.style.marginBottom=(-(1-TM.foot)*th).toFixed(1)+'px' }
   c2Tick(P,TM,droneImg,dt);
   if(C.state==='fight'){ D.cd-=dt; if(P_.drone.f>=3) D.ov-=dt; D.bd=(D.bd??3)-dt; const front=alive()[0], free=P.an==='idle';
     if(free&&D.bd<=0&&front&&front.el&&onStage(front)){ D.bd=BLADE.cd; c2Play(P,'skill',sr=>{ if(C.state==='fight') tortStar([7,10,13].indexOf(sr)) },()=>c2Play(P,'idle')) }
@@ -8431,11 +8454,12 @@ const opTk=document.createElement('div'); _GX.push(opTk); opTk.className='optk';
 arena.appendChild(opTk);
 const opTkPos=i=>opTk.style.backgroundPosition=`${(i/7*100).toFixed(3)}% ${(opTier()/4*100).toFixed(3)}%`;
 function opSync(){ const on=opOn(); gameEl.classList.toggle('hasop',on); if(!on) return;   // v0.283: RUNE GOLEM
-  if(!opTk.classList.contains('golem')){ opTk.classList.add('golem'); opTk.style.backgroundSize=`${GM.cols*100}% ${GM.rows*100}%`; opTk.innerHTML='<div class="glbar"><i></i></div>'; opTk._bar=opTk.firstChild.firstChild }
+  glSheet(); if(!opTk.classList.contains('golem')){ opTk.classList.add('golem'); opTk.innerHTML='<div class="glbar"><i></i></div>'; opTk._bar=opTk.firstChild.firstChild }
   if(!C.op) C.op={cd:1.2,hc:3,sc:6,P:null,hp:null,dead:false,rev:0}; if(!C.op.P){ C.op.P={}; c2Play(C.op.P,'idle') } C.op.k=null }
+function glSheet(){ const l=glLook(), i=Math.min(1,l); GMi=l; const M=i?C2.golem2:C2.golem; if(M!==GM||!opTk.style.backgroundImage){ GM=M; opTk.style.backgroundImage=`url(${C2S.golem[i]})`; opTk.style.backgroundSize=`${GM.cols*100}% ${GM.rows*100}%`; if(C.op){ C.op.k=null; if(C.op.P){ if(C.op.dead) C.op.P.an='down'; else c2Play(C.op.P,'idle') } } } }   // v0.285: STONE (L1) / CRYSTAL (L2) / TITAN (deocamdată L2)
 const glMax=()=>C.hero?Math.round(C.hero.maxHp*GL.hpMul*(1+.15*opTier())):1;
 function glBar(){ const o=C.op; if(o) opTk.classList.toggle('full',(o.hp||0)>=(o.max||1)); if(o&&opTk._bar) opTk._bar.style.transform=`scaleX(${Math.max(0,Math.min(1,(o.hp||0)/Math.max(1,o.max||1))).toFixed(3)})` }
-function opPlace(){ const o=C.op, hh=heroH(), th=hh*GL.h/GM.bodyH, tw=th*GM.cw/GM.ch, gx=C.hx+cellW()*GL.dx, tx=gx-tw*GM.cx;
+function opPlace(){ if(GMi!==glLook()) glSheet(); const o=C.op, hh=heroH(), th=hh*GL.h*C2K.golem[GMi]/GM.bodyH, tw=th*GM.cw/GM.ch, gx=C.hx+cellW()*GL.dx, tx=gx-tw*GM.cx;
   const k=`${th.toFixed(1)}|${tx.toFixed(1)}`; if(o.k!==k){ o.k=k;
     opTk.style.height=th.toFixed(1)+'px'; opTk.style.width=tw.toFixed(1)+'px'; opTk.style.marginBottom=(-(1-GM.foot)*th).toFixed(1)+'px'; opTk.style.transform=`translate3d(${tx.toFixed(1)}px,0,0)`;
     o.tx=tx; o.tw=tw; o.th=th; o.gx=gx } }

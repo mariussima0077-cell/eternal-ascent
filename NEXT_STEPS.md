@@ -1,3 +1,10 @@
+## 🧪 7 dec 2026 – v0.285.0 PREVIEW (branch `preview-c2-lv2`, NU e pe live) – așteaptă OK-ul lui Marius
+- Țestoasa forma 2 (#TB1/#TB3/#TB4) și golemul nivel 2 (#GB1/#GB4/#GB3/#GB5) în luptă, la 60 fps: `tools/build_companions2_lv2.py` → `assets/tort_f2.webp`, `assets/golem_l2.webp` (cheile `tort2` / `golem2` în `art/comp2.json` și în `C2`). Foaia se alege după înfățișare (`tortLook`, `glSheet`, `C2S`); forma / nivelul 3 folosesc deocamdată foaia 2; mărimea crește puțin pe nivel (`C2K`).
+- Marius: „toată lumea este pe loc și doar monștrii vin” → nimeni nu mai merge: eroul pornește direct la mijloc (`C.hxH`), nu mai aleargă afară / înăuntru între etape; trecerea = bannerul `STAGE X-Y` (`stageBanner`, rama `hud_stage`), fundalul nou cu fade, monștrii intră din dreapta. Bossii mari vin ei la erou (`slotX`). După ce e împins înapoi, eroul alunecă la locul lui (fără cadre de mers).
+- Mersul golemului: ChatGPT n-a reușit (3 încercări); Gemini da (`art/sheets/GB2_golem_l2_walk_8_gemini.png`, `GA2c_golem_l1_walk_8_gemini.png`, ghidul colorat `art/ref/GW_golem_walk_guide_color.jpg`). Acum nu mai e nevoie de mers (rămân în repo).
+- Testat (emulare 360 px): salvare avansată (golem L2 + țestoasa T2), cont nou, trecerea între etape, Boss Rush, Spire – 0 erori JS; perf_phone story 56–57 fps / 2,5–2,9 ms (ca înainte).
+- ⏭ După OK: merge pe `main` (live) + fișa Ember. Apoi forma 3 / nivelul 3 (prompturi #TC / #GC).
+
 ## 🎨 7 dec 2026 – prompturi FORMA 2 / NIVEL 2 (Marius: „next prompt țestoasă și golem fps 60”) – `PROMPTS_COMPANIONS2.md`
 - Țestoasa T2: #TB1 idle, #TB3 tun, #TB4 Starfall (ref `art/ref/TB_tortoise_f2_ref.jpg`). Golemul L2: întâi #GB0 (golemul nivel 2 din profil, ref `art/ref/GB0_golem_l2_side_ref.jpg`), apoi #GB1-5 cu #GB0 ca referință.
 - ⏭ Când vin planșele: `sheet_anim.py` → verificare → `build_companions2.py` (foile T2 / L2) + `smooth60_c2.py` (60 fps) → preview, live doar cu OK-ul lui Marius.

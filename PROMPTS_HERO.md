@@ -1423,3 +1423,27 @@ Rules for every cell:
 - plain flat pure green background (#00FF00), no grid lines, no text, no numbers, no shadows, no simple shapes left from the guide
 - no effects, no dust, only the soft red glow of the sword runes
 ```
+
+## ✅ #C5 primit (7 dec 2026) → `art/sheets/C5_hero_s2_hit_ko_16.png` (cadrul 1 cu sabia orizontală ≠ idle → în joc pornește de la cadrul 2; căderea și KO bune, corpul întreg în celulă).
+
+## #C6-FX (v2) – CRIMSON WAVE efectul, PNG mare (prima dată ChatGPT a dat GIF de 309 px) – referință `art/ref/C6FX_glow_ref.jpg` – 1024x1024
+```
+#C6-FX – CRIMSON WAVE – EFFECT ONLY – ONE still PNG image (a sprite sheet), NOT a GIF, NOT an animation, NOT a video
+Make ONE single still image of 1024x1024 pixels that shows all 16 frames at once, side by side, in a 4x4 grid. Do NOT animate it and do NOT export a GIF.
+
+Style: polished painted 2D mobile RPG effect, glossy dark-fantasy magic, soft glow, clean shapes – the same red rune glow color as the sword in the attached image.
+
+Draw ONLY the magic effect: NO character, NO sword, NO hands.
+The effect: a tall crescent-shaped wave of crimson energy (like a big sword slash turned into a flying wave), curved like ")" and facing RIGHT, bright white-pink core, crimson-red edges, small glowing red rune symbols floating inside the wave, a few tiny red sparks trailing behind it on the left.
+
+The 16 cells, read left to right, top to bottom. The wave stays in the CENTER of each cell (it does NOT travel inside the sheet – the game moves it).
+1-3: birth – a thin bright horizontal slash line appears and quickly opens into the crescent
+4: the crescent is fully formed (full size)
+5-12: flying loop – the same crescent at the same size, the energy ripples, the runes flicker and the sparks behind it change a little each frame (frame 12 flows into frame 5)
+13-16: fade – the wave breaks into red sparks and small rune pieces and disappears (frame 16 almost empty)
+
+Rules for every cell:
+- all 16 cells the same size (256x256), same camera, same scale, the wave centered on the same point in every cell, the full wave inside its cell, nothing cut off
+- the wave is about 70% of the cell height, thin (about 25% of the cell width)
+- plain flat pure black background (#000000), identical in all cells (the effect will be drawn with light blending), no grid lines, no text, no numbers
+```

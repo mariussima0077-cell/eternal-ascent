@@ -14,7 +14,8 @@
 - ✅ 7 dec: primit #C6-FX ca GIF (16 cadre, 309 px, 0,18 s/cadru) → `art/sheets/C6FX_crimson_wave_16.gif` + planșa 4×4 refăcută din el `C6FX_crimson_wave_16.png`. Desenul e bun (naștere 1-3, plin 4, buclă 5-12, se stinge 13-16). Rezoluție mică (GIF, 256 de culori) – cerut PNG-ul mare dacă există.
 - Marius: și #C3c nu reușește → ghid nou **#C3d** (`art/ref/C3d_walk_pose_guide.jpg`: bustul real al eroului ★2 din idle + picioare desenate din cod pe un ciclu de mers, deschis = față, închis = spate; `tools/make_walk_guide_c3d.py`). De încercat și în Gemini.
 - Prompt **#C5 HIT + KO** dat (ref `art/ref/C5_hero_s2_ref.jpg`).
-- 🖼 Lipsesc: #C3d walk, #C5 hit/KO, (opțional) #C6-FX în PNG mare.
+- ✅ 7 dec: primit #C5 HIT + KO (`C5_hero_s2_hit_ko_16.png`): căderea + KO bune, corpul întreg în celulă; cadrul 1 are sabia orizontală (≠ idle) → în joc animația pornește de la cadrul 2. Prompt **#C6-FX v2** dat (PNG mare, „NOT a GIF”).
+- 🖼 Lipsesc: #C3d walk, #C6-FX v2 PNG.
 
 ## ✅ 7 dec 2026 – v0.291.0 LIVE pe `main` (Marius: „Go live”) – golemul mai viu + 2 rânduri (erou sus, golem jos), 32 de monștri la 60 fps, deblocare treptată (Dungeons cap. 1, Rune Forge + Companion Trial cap. 2, Egg Merge + Boss Rush cap. 3, Spire cap. 4) cu ghiduri. Detaliile în „PREVIEW v0.291” de mai jos. Fișa Ember actualizată.
 - 🖼 Lipsesc (opțional): planșe noi de MERS 4×4 pentru wolf, prowler, cking, igolem, phoenix.

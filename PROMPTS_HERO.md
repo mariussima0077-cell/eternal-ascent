@@ -1275,3 +1275,54 @@ Rules for every cell:
 - plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
 - NO slash trail, no sparks, no big glow (only the soft red glow of the sword runes – the effect is added separately in the game)
 ```
+
+## ✅ #C4 primit (7 dec 2026) → `art/sheets/C4_hero_s2_attack_16.png` (impact real pe cadrul 8-9). #C3 primit → `art/sheets/C3_hero_s2_walk_16.png` – Marius: „nu merge bine cu sabia” (sabia pe umăr arată ciudat) → #C3b.
+
+## #C3b – HERO ★2 WALK cu sabia ca la idle – 1024x1024 – atașezi 2 poze: (1) `art/ref/C3_hero_s2_ref.jpg`, (2) `art/ref/C3_walk_pose_guide.png`
+```
+#C3b – HERO ★2 AWAKENING – WALK (loop), 16 frames, SWORD HELD LIKE IN IDLE
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions, clean dark outlines, soft cel shading, dark fantasy – exactly like the first attached image.
+
+Image 1 = the character. Do NOT redesign him: same face, scar, silver hair, red eyes, red scarf, steel breastplate, two steel shoulder guards with red gems, steel knee guards and boots, long torn red cloak, steel longsword with glowing red runes, same chibi proportions in every frame.
+Image 2 = POSE GUIDE for the LEGS ONLY, frame by frame (blue = near leg, dark gray = far leg). Copy the leg positions of each numbered cell exactly. Ignore the arms of the guide. Do not copy its colors or shapes – draw the real character.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: steady, ready-to-fight WALK cycle IN PLACE (no forward travel), facing RIGHT, side view.
+- He holds the sword EXACTLY like in image 1: both hands on the grip in front of his chest, blade pointing up and forward. The sword and hands stay in this grip in every frame and only move a little with the steps. The sword never goes on the shoulder or behind the head.
+- The FAR leg must be CLEARLY VISIBLE in EVERY frame: slightly darker (in shadow) and behind the near leg, never hidden behind the near leg or the cloak.
+- The two legs move in opposite directions and cross each other in frames 1 and 9.
+- The long cloak flows behind him and sways with each step, but it never covers the legs.
+- The body bobs slightly: lowest when both feet touch the ground, highest when one leg passes the other.
+- Every frame is a different pose: no two frames are the same. Frame 16 flows smoothly into frame 1 (seamless loop).
+
+Rules for every cell:
+- same camera, same scale, the body (head and torso) stays on the same spot in every cell, it does NOT travel
+- the foot on the ground always touches the same baseline at the bottom of each cell, full body, cloak and sword inside the cell, nothing cut off
+- plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
+- no effects, no dust, only the soft red glow of the sword runes
+```
+
+## #C6 – HERO ★2 skill CRIMSON WAVE (eroul, verde; unda vine separat pe negru, #C6-FX) – referință `art/ref/C4_hero_s2_ref.jpg` – 1024x1024 – unda pleacă pe cadrul 9
+```
+#C6 – HERO ★2 AWAKENING – SKILL "CRIMSON WAVE", 16 frames
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions, clean dark outlines, soft cel shading, dark fantasy – exactly like the attached image.
+
+Use the attached image as the exact character reference. Do NOT redesign the character: same face, scar, silver hair, red eyes, red scarf, steel breastplate, two steel shoulder guards with red gems, steel knee guards and boots, long torn red cloak, steel longsword with glowing red runes, same chibi proportions in every frame.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: one wide HORIZONTAL sword sweep that releases a wave, facing RIGHT, side view.
+Frames:
+1-2: ready stance, sword in both hands in front (same as the attached image)
+3-6: charge (slow) – he steps back with the back foot, lowers his body, pulls the sword back low behind his hip with both hands, blade pointing backwards; the red runes on the blade glow brighter frame by frame
+7-8: fast sweep – big step forward with the front foot, the sword swings horizontally from behind to the front at chest height
+9: RELEASE – sword fully extended straight forward at chest height, arms stretched, body leaning forward, cloak and scarf flying backwards (the wave leaves the blade here – it is drawn separately)
+10-12: follow-through – he holds the extended pose, the rune glow on the blade slowly fades back to normal
+13-16: recovery – he steps back and returns smoothly to the ready stance of frame 1
+Keep the motion readable: slow charge, very fast sweep, clear release pose on frame 9, smooth return.
+
+Rules for every cell:
+- same camera, same scale, character centered on the same pivot point
+- feet on the same baseline at the bottom of each cell, full body, cloak and the whole sword inside the cell, nothing cut off
+- plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
+- NO wave, NO slash trail, no sparks: only the red glow of the sword runes (the wave is added separately in the game)
+```

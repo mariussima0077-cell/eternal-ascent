@@ -1,4 +1,12 @@
-## 🧪 7 dec 2026 – v0.290.0 PREVIEW (branch `preview-v290`, NU e pe live) – LAG: dragon, trecerea între etape + AUDIT pe tot jocul
+## ✅ 7 dec 2026 – v0.290.0 LIVE pe `main` (Marius: „go live cu tot A B C D; la Awakening păstrăm doar eroul standard, restul delete tot ce ține de el” → „tot sistemul”)
+- AWAKENING SCOS COMPLET: formele ★2-★5, Phoenix, aripile, pagina nouă (stele / quests / Soul Trial) și vechiul Awakening (P_.awk, pagina awkscreen), bonusurile de stats; eroul = mereu ★1 standard (`FORM_SKIN` tot HERO_B1, `P_.awk=0` la încărcare). Cercul AWAKENING din CHARACTER = „SOON”. Salvările `P_.awn` / `P_.awk` rămân în save dar nu se mai folosesc. Șterse 25 de poze din `assets/` (hero_s2/v2/s4/v3 + _ult, hero_v3_phx, fx_phx*, aw_wings_*, aw_shadow, ui/awn/*, ui/awk2_bg, ui/awf0-3). Originalele lui Marius din `art/` și `PROMPTS_AWAKEN.md` rămân (pentru noul sistem).
+- B: LOADING la intrarea în dungeons – primul val pornește după ce foile + fundalul sunt decodate (max 2 s, lupta story oprită cât așteaptă).
+- C: închiderea paginilor mari (> 300 de elemente – Bag-ul) fără copia întregii pagini (doar rama se stinge).
+- D: regulile în `CLAUDE.md` (≤ 120 MB poze pe ecran, `lag_audit.py` după orice update mare).
+- Rezultate audit (emulare, CPU ×4): dungeons 137-160 → 90-104 MB, dragon fără decodări, luptă ~110-123 MB; perf_phone story 36 fps (main 17), rush 34 (main 29), 0 erori JS; jucător avansat cap. 12 cu Awakening ★5 vechi în save → eroul ★1, 0 erori.
+- Rămâne de urmărit: intrarea în etapa BOSS (decodări ~600 ms în emulare – foaia boss-ului 2688×1120 + fundalul boss), paginile DUNGEONS / RUNE FORGE / EGG MERGE intră în ~350 ms.
+
+### (istoric) v0.290.0 PREVIEW – LAG: dragon, trecerea între etape + AUDIT pe tot jocul
 - Marius: „tot avem lag de la un stagiu la altul / la dragon” → apoi „verifică tot, unde mai trebuie loading sau chestii inteligente, ca pe viitor să nu mai avem probleme”.
 - Unelte noi: `tools/lag_trace.py 12` (trecere + dragon) și **`tools/lag_audit.py 12 [filtru]`** = 34 de scenarii (pornire, etape, guardian, boss, capitol nou, dragon, Berserk, Awakening ★5, 5 dungeons, ieșire, 20 de pagini): decodări de poze, task-uri lungi, timpul paginii (pgIn) și **MB = memoria pozelor de pe ecran**.
 - CAUZA principală găsită: memoria pozelor de pe ecran e prea mare (luptă ★1 ≈ 160 MB, ★5 ≈ 175, Boss Rush ≈ 200) → telefonul aruncă și re-decodează foile (eroul, golemul…) exact când apare ceva nou (etapă, boss, dragon, pagină) = sacadare.

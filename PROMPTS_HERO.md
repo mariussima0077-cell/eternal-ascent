@@ -1403,3 +1403,23 @@ Rules for every cell:
 - plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
 - no blood, no effects, no stars, only the soft red glow of the sword runes (fading out after the fall)
 ```
+
+## #C3d – HERO ★2 WALK cu ghid nou (Marius: „alt prompt cu altă poză de referință, nu reușește”) – 1024x1024 – atașezi: (1) `art/ref/C3_hero_s2_ref.jpg`, (2) `art/ref/C3d_walk_pose_guide.jpg` (eroul ★2 real cu picioare desenate: deschis = piciorul din față, ÎNCHIS = cel din spate; generat cu `tools/make_walk_guide_c3d.py`)
+```
+#C3d – HERO ★2 AWAKENING – WALK (loop), 16 frames – FOLLOW THE POSE GUIDE
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions, clean dark outlines, soft cel shading, dark fantasy – exactly like the first attached image.
+
+Image 1 = the real character. Do NOT redesign him: same face, scar, silver hair, red eyes, red scarf, steel breastplate, two steel shoulder guards with red gems, steel knee guards with red gems, steel-plated boots, long torn red cloak, steel longsword with glowing red runes.
+Image 2 = POSE GUIDE, 16 numbered cells. The upper body is already the real hero. The legs are simple shapes: the LIGHT GRAY leg is his near leg, the DARK GRAY leg is his far leg. Redraw each cell as the real hero with his real armored legs in EXACTLY the leg positions of the guide: same angles, same knee bends, same feet positions, same order 1 to 16. Draw the far leg in his real armor but a bit darker (in shadow) – it must stay visible like in the guide.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom, facing RIGHT, side view, walking IN PLACE.
+- Upper body, head and sword grip like in the guide in every frame (both hands on the grip in front of the chest, blade up). Only a small bob.
+- The cloak hangs behind his back and sways a little; it must NOT cover the legs.
+- Frame 16 flows smoothly into frame 1 (seamless loop).
+
+Rules for every cell:
+- same camera, same scale, the head and torso on the same spot in every cell
+- the foot on the ground touches the same baseline at the bottom of each cell, full body, cloak and sword inside the cell, nothing cut off
+- plain flat pure green background (#00FF00), no grid lines, no text, no numbers, no shadows, no simple shapes left from the guide
+- no effects, no dust, only the soft red glow of the sword runes
+```

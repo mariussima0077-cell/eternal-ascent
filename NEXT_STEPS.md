@@ -12,8 +12,9 @@
 - ✅ 7 dec: primite #C6 CRIMSON WAVE eroul (`C6_hero_s2_crimson_wave_16.png`, verificat: încărcare 3-8, eliberare cadrul 9 cu sabia întinsă, revenire 13-16) și #C3b walk (`C3b_hero_s2_walk_16.png`, sabia ca la idle, `--anchor head`; a doua jumătate 9-16 are pași mai mici decât 1-8 → de văzut în MP4 dacă șchiopătează). Prompt **#C6-FX** (unda, negru, ref `art/ref/C6FX_glow_ref.jpg`) dat.
 - Marius la #C3b: „tot nu vedem piciorul din spate așa bine” → prompt **#C3c** (ref 2 = mersul ★1 #B3b ca model de mișcare a picioarelor, `art/ref/C3c_walk_motion_ref.jpg`; pași egali în ambele jumătăți; pelerina deasupra genunchilor). Dacă ChatGPT nu reușește → Gemini.
 - ✅ 7 dec: primit #C6-FX ca GIF (16 cadre, 309 px, 0,18 s/cadru) → `art/sheets/C6FX_crimson_wave_16.gif` + planșa 4×4 refăcută din el `C6FX_crimson_wave_16.png`. Desenul e bun (naștere 1-3, plin 4, buclă 5-12, se stinge 13-16). Rezoluție mică (GIF, 256 de culori) – cerut PNG-ul mare dacă există.
+- Marius: și #C3c nu reușește → ghid nou **#C3d** (`art/ref/C3d_walk_pose_guide.jpg`: bustul real al eroului ★2 din idle + picioare desenate din cod pe un ciclu de mers, deschis = față, închis = spate; `tools/make_walk_guide_c3d.py`). De încercat și în Gemini.
 - Prompt **#C5 HIT + KO** dat (ref `art/ref/C5_hero_s2_ref.jpg`).
-- 🖼 Lipsesc: #C3c walk, #C5 hit/KO, (opțional) #C6-FX în PNG mare.
+- 🖼 Lipsesc: #C3d walk, #C5 hit/KO, (opțional) #C6-FX în PNG mare.
 
 ## ✅ 7 dec 2026 – v0.291.0 LIVE pe `main` (Marius: „Go live”) – golemul mai viu + 2 rânduri (erou sus, golem jos), 32 de monștri la 60 fps, deblocare treptată (Dungeons cap. 1, Rune Forge + Companion Trial cap. 2, Egg Merge + Boss Rush cap. 3, Spire cap. 4) cu ghiduri. Detaliile în „PREVIEW v0.291” de mai jos. Fișa Ember actualizată.
 - 🖼 Lipsesc (opțional): planșe noi de MERS 4×4 pentru wolf, prowler, cking, igolem, phoenix.

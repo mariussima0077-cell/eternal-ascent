@@ -1,3 +1,10 @@
+## 🧪 7 dec 2026 – PREVIEW erou ★2 pe branch `preview-hero-s2` (NU e pe live; nimic nu schimbă salvarea)
+- Marius la skill: varianta **A** (o lovitură, 2 unde). Unda #C6-FX primită ca PNG → `art/sheets/C6FX_crimson_wave_16.png` → `assets/fx_cwave.webp` (negrul = transparent).
+- `tools/build_hero_s2.py` (pe modelul ★1): `assets/hero_s2t.webp` (idle 28 / walk 40 / attack / hurt din #C5 cadrele 2-4 / KO, 60 fps, fără margini: 26 MB decodați ca ★1) + `assets/hero_s2_sk.webp` (CRIMSON WAVE, 28 cadre, unda 1 pe cadrul 9, unda 2 pe 11).
+- Cod: skin `HERO_S2` (după `HERO_B1`), `cwaveFx()` (unda zboară din sabie până după ultimul monstru, în spatele eroului, doar transform), damage-ul la 0,12 s după fiecare undă. **Se vede doar cu `index.html?hero=2`** (`S2PREV`) – jocul normal rămâne ★1.
+- Testat (emulare, 360 px, salvare avansată cap. 8): idle / atac / skill cu 2 unde / hurt, 0 erori JS. Video: `tools/rec_hero_s2.py`.
+- ⏭ De decis cu Marius: cum se deblochează ★2 în noul Awakening (quests / boss / resursă) și ce bonus dă → apoi butonul în CHARACTER (cercul AWAKENING „SOON”) și live.
+
 ## 🎨 7 dec 2026 – NOUL AWAKENING: eroul ★2 (Marius: „trecem la eroul de 2 stele pentru Awakening”)
 - Pasul 1 = conceptul: prompt **#C1** în `PROMPTS_HERO.md`, referință `art/ref/C1_hero_s2_ref.jpg` (cadrul 1 din idle-ul ★1 #B2, mărit). ★2 = cavaler antrenat: platoșă de oțel, 2 umeri de oțel cu rubine mici, pelerină până la genunchi, sabie de oțel cu rune roșii. Fără dragon / foc / aripi (pentru ★3-★5).
 - După poza #C1 (→ `art/C1_hero_s2_concept.png`): planșele 4×4 #C2 idle, #C3 walk (ambele picioare, ca #B3b), #C4 attack, #C5 hit/KO, apoi skill-ul. Apoi `sheet_anim.py` + `fixscale()` + 60 fps (`build_hero_b1.py` adaptat). Nimic în joc fără OK.

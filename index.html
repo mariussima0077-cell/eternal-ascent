@@ -4615,6 +4615,10 @@ const HERO_SKINS=[{"sheet": "assets/hero_f1.webp", "cols": 8, "rows": 9, "bsk": 
    box = tăietura în fracții din vechiul box, abox = vechiul box (ancorele aripilor sunt în celula veche) */
 HERO_SKINS.push(Object.assign({"sheet": "assets/hero_b1t.webp", "cols": 10, "rows": 12, "idle": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], "idleD": 0.05, "walk": [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67], "walkD": 0.0187, "atk": [{"f": [68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93], "hit": 13, "d": 0.045, "ds": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.06, 0.03, 0.03, 0.035, 0.035, 0.12, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.045, 0.0225, 0.0225, 0.0225, 0.0225, 0.045]}], "hurt": [94, 94, 95, 96, 97, 97, 98], "hurtD": 0.045, "ko": [99, 100, 101, 101, 102, 102, 103, 104, 105, 105, 106, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117], "koD": 0.045},{box:(b=>({x:b.x+b.w*.19531,y:b.y+b.h*.27812,w:b.w*.61198,h:b.h*.67188}))(HERO_SKINS[0].box),abox:HERO_SKINS[0].box,drawnIdle:true,ult:{"sheet": "assets/hero_b1_sk.webp", "frames": 22, "cols": 8, "rows": 3, "fd": 0.06, "ds": [0.035, 0.035, 0.07, 0.04, 0.04, 0.04, 0.04, 0.08, 0.04, 0.04, 0.12, 0.05, 0.07, 0.035, 0.14, 0.035, 0.035, 0.035, 0.035, 0.03, 0.03, 0.06], "hit": 10, "hits": [10, 14], "fxs": [{"at": 8, "f0": 0, "k": "arc"}, {"at": 13, "f0": 8, "k": "ground"}], "box": HERO_SKINS[0].box, "name": "WHIRLWIND SLASH"}}));   // v0.282: skill-ul automat = #B6 WHIRLWIND SLASH (2 lovituri + efectul #B6-FX)
 const HERO_B1=HERO_SKINS.length-1;
+/* PREVIEW ★2 (Marius, 7 dec 2026 – noul Awakening): eroul ★2 din planșele #C2 idle / #C3d walk / #C4 attack / #C5 hit+KO (tools/build_hero_s2.py, „60 fps”),
+   foaia fără margini (trim_sheet: crop 64,96,246,224 din 384×320). Skill-ul = #C6 CRIMSON WAVE: 2 unde (varianta A) din vârful sabiei, efectul #C6-FX (fx_cwave.webp). */
+HERO_SKINS.push(Object.assign({"idle": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], "idleD": 0.05, "walk": [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67], "walkD": 0.02, "atk": [{"f": [68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92], "hit": 13, "d": 0.045, "ds": [0.03, 0.03, 0.03, 0.03, 0.06, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.035, 0.035, 0.12, 0.045, 0.0225, 0.0225, 0.0225, 0.0225, 0.045, 0.0225, 0.0225, 0.0225, 0.0225, 0.045]}], "hurt": [93, 93, 94, 94, 95], "hurtD": 0.05, "ko": [96, 96, 97, 97, 98, 98, 99, 100, 101, 101, 102, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113], "koD": 0.045, "cols": 10, "rows": 12, "sheet": "assets/hero_s2t.webp"},{box:(b=>({x:b.x+b.w*.16667,y:b.y+b.h*.3,w:b.w*.64062,h:b.h*.7}))(HERO_SKINS[0].box),abox:HERO_SKINS[0].box,drawnIdle:true,ult:{"frames": 28, "cols": 8, "rows": 4, "fd": 0.06, "ds": [0.03, 0.03, 0.03, 0.03, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.08, 0.07, 0.035, 0.05, 0.05, 0.045, 0.045, 0.045, 0.045, 0.04, 0.04, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.06], "hit": 13, "hits": [13, 17], "sheet": "assets/hero_s2_sk.webp", "name": "CRIMSON WAVE", "fxs": [{"at": 13, "k": "wave"}, {"at": 17, "k": "wave"}], "box": HERO_SKINS[0].box}}));
+const HERO_S2=HERO_SKINS.length-1;
 function gridPos(i,cols,rows){ return `${(i%cols)*100/Math.max(1,cols-1)}% ${Math.floor(i/cols)*100/Math.max(1,rows-1)}%` }
 let SKIN=HERO_SKINS[0], SKIN_I=-1;
 const ANIM={idle:{f:[0],d:.2,loop:true},attack:{f:[0],d:.052,hit:1},cast:{f:[0],d:.13},hurt:{f:[0],d:.055}};
@@ -4625,7 +4629,7 @@ let WALK=[0], ATK=[];
 const HVIS={};
 /* v0.290 (audit lag): conturul cadrului idle 0 calculat DINAINTE pentru foile eroului (fracții din celulă: x0,y0,x1,y1) – fără nicio decodare în joc.
    Foile noi de erou: se adaugă aici (calculul e în NEXT_STEPS / tools), altfel se măsoară în joc ca înainte. */
-const HVIS_PRE={"assets/hero_b1t.webp":[0.1562,0.0455,0.8333,0.9773],"assets/hero_f1.webp":[0.1979,0.2625,0.6562,0.9375]};
+const HVIS_PRE={"assets/hero_s2t.webp":[0.1179,0.0402,0.7805,0.9107],"assets/hero_b1t.webp":[0.1562,0.0455,0.8333,0.9773],"assets/hero_f1.webp":[0.1979,0.2625,0.6562,0.9375]};
 function heroVisMeasure(S){ if(HVIS[S.sheet]) return; const P=HVIS_PRE[S.sheet];
   if(P){ const b=S.box||{x:0,y:0,w:1,h:1}; HVIS[S.sheet]={t:b.y+P[1]*b.h,b:b.y+P[3]*b.h,cx:b.x+(P[0]+P[2])/2*b.w,ok:1}; return }
   HVIS[S.sheet]={t:.3,b:.97,cx:HERO_CX,ok:0}; const im=new Image(); im.src=S.sheet;
@@ -6788,13 +6792,30 @@ function wwHit(k,n){ const h=C.hero, list=alive().filter(onStage); if(!list.leng
     hitEnemy(t,Math.round(h.atk*(C.ovc>0?1+C.ovcA:1)*SKILL.mult*C.ultN/n*(crit?h.critDmg:1)*rnd(.92,1.08)),crit,true); }) }
 const WWFX={sheet:'assets/fx_whirlwind.webp',cols:4,rows:4,fd:38,ar:193/183};
 let wwLive=0;
-function wwFx(x){ if(lowFx()||wwLive>3) return; const t=alive().filter(onStage)[0]; if(!t||!t.el) return; const F=WWFX, el=document.createElement('div'); el.className='ultfx wwfx';
+function wwFx(x){ if(x.k==='wave') return cwaveFx(); if(lowFx()||wwLive>3) return; const t=alive().filter(onStage)[0]; if(!t||!t.el) return; const F=WWFX, el=document.createElement('div'); el.className='ultfx wwfx';
   const mh=oH(t.el), hx=heroX(), tx=t.x+(t.knock||0)+elW(t)*.5, ground=oT(t.el)+(t.y||0)+mh*.97;
   let w, hh, L, T;
   if(x.k==='arc'){ w=Math.max(cellW()*1.1,(tx-hx)*1.25); hh=w*F.ar; L=hx+(tx-hx)*.55-w/2; T=oT(heroEl)+oH(heroEl)*.5-hh*.5 }
   else { hh=Math.max(mh*1.15,oH(heroEl)*1.1); w=hh/F.ar; L=tx-w/2; T=ground-hh*.93 }
   el.style.cssText=`width:${w}px;height:${hh}px;left:${L}px;top:${T}px;background-image:url(${F.sheet});background-size:${F.cols*100}% ${F.rows*100}%`;
   arena.appendChild(el); wwLive++; let i=0; const step=()=>{ if(i>=8){ el.remove(); wwLive--; return } el.style.backgroundPosition=gridPos(x.f0+i,F.cols,F.rows); i++; setTimeout(step,F.fd) }; step() }
+/* PREVIEW ★2 CRIMSON WAVE (#C6-FX): unda pleacă din vârful sabiei (cadrul de eliberare), zboară spre dreapta până după ultimul monstru
+   (~0,32 s), la mijlocul eroului; nașterea 0-3, bucla 4-11 cât zboară, se stinge 12-15 la capăt. În spatele eroului (z 61), doar transform. */
+const CWAVE={sheet:'assets/fx_cwave.webp',cols:4,rows:4,birth:[0,1,2,3],loop:[4,5,6,7,8,9,10,11],fade:[12,13,14,15],fd:.035,fly:.34};
+let cwLive=0;
+function cwaveFx(){ if(cwLive>3) return; const L=alive().filter(onStage); const F=CWAVE, el=document.createElement('div'); el.className='ultfx cwfx';
+  const hh=oH(heroEl)*1.05, w=hh, hx=heroX(), x0=hx+cellW()*.25-w*.5, far=L.length?L.reduce((a,g)=>g.x>a.x?g:a,L[0]):null,
+    x1=Math.min(vw()+w*.2,(far?far.x+(far.knock||0)+elW(far):hx+cellW()*2.5)-w*.3), y=oT(heroEl)+oH(heroEl)*.52-hh*.5;
+  el.style.cssText=`position:absolute;z-index:61;pointer-events:none;left:0;top:${y}px;width:${w}px;height:${hh}px;background:url(${F.sheet}) 0 0/${F.cols*100}% ${F.rows*100}% no-repeat;will-change:transform`;
+  arena.appendChild(el); cwLive++; let t=0, last=performance.now();
+  const tick=now=>{ if(!el.isConnected){ cwLive--; return } t+=Math.min(.05,(now-last)/1000); last=now;
+    const nb=F.birth.length*F.fd, k=Math.min(1,Math.max(0,(t-nb*.5)/F.fly)), e=1-(1-k)*(1-k), x=x0+(x1-x0)*e; let f;
+    if(t<nb) f=F.birth[Math.floor(t/F.fd)];
+    else if(k<1) f=F.loop[Math.floor((t-nb)/F.fd)%F.loop.length];
+    else { const j=Math.floor((t-nb*.5-F.fly)/F.fd); if(j>=F.fade.length){ el.remove(); cwLive--; return } f=F.fade[j] }
+    el.style.backgroundPosition=gridPos(f,F.cols,F.rows); el.style.transform=`translate3d(${x.toFixed(1)}px,0,0)`;
+    requestAnimationFrame(tick) };
+  requestAnimationFrame(tick) }
 /* v0.169: DRAGONFIRE WRATH cu timp pe fiecare cadru (ULT.ds): dragonul ținut la vârf, saltul rapid, impactul ținut */
 function ultLen(from){ return ULT.ds?ULT.ds.slice(from).reduce((a,b)=>a+b,0):(ULT.frames-from)*ULT.fd }
 function ultFrame(e){ if(!ULT.ds) return Math.min(ULT.frames-1,Math.floor(e/ULT.fd)); let t=0; for(let k=0;k<ULT.frames;k++){ t+=ULT.ds[k]; if(e<t) return k } return ULT.frames-1 }
@@ -6803,7 +6824,7 @@ function ultStep(dt){ C.ultT-=dt;
   C.ultE+=dt; const i=ultFrame(C.ultE);   // elapsed time only moves forward
   if(i!==C.ultI){ C.ultI=i; ultEl.style.backgroundPosition=gridPos(i,ULT.cols||ULT.frames,ULT.rows||1); }   // holds the last frame while swords are still flying
   if(ULT.fxs) ULT.fxs.forEach((x,k)=>{ if(i>=x.at && !(C.ultFB&(1<<k))){ C.ultFB|=1<<k; wwFx(x) } });
-  if(ULT.hits){ ULT.hits.forEach((f,k)=>{ if(i>=f && !(C.ultHB&(1<<k))){ C.ultHB|=1<<k; C.ultHit=true; C.hstop=Math.max(C.hstop||0,k?.11:.08); wwHit(k,ULT.hits.length) } }) }   // v0.282 #B6: 2 lovituri
+  if(ULT.hits){ ULT.hits.forEach((f,k)=>{ if(i>=f && !(C.ultHB&(1<<k))){ C.ultHB|=1<<k; C.ultHit=true; C.hstop=Math.max(C.hstop||0,k?.11:.08); if(ULT.fxs&&ULT.fxs[0].k==='wave'){ const n=ULT.hits.length; setTimeout(()=>{ if(C.state==='fight') wwHit(k,n) },120) } else wwHit(k,ULT.hits.length) } }) }   // v0.282 #B6: 2 lovituri
   else if(!C.ultHit && i>=ULT.hitFrame){ C.ultHit=true; C.hstop=Math.max(C.hstop||0,.09); ultVolley() }   // v0.169: hit-stop când sabia lovește pământul
   if(C.ultT<=0){ C.ultT=0; ultEl.style.display='none'; heroBody.style.visibility=''; heroEl.classList.remove('ulting'); document.getElementById('ultFire').classList.remove('on');
     C.hero.cd=Math.min(C.hero.cd,.2); play('idle') } }   // v0.142: fără RAGE după skill
@@ -8232,7 +8253,8 @@ var AWS=[
   {ult:1.6,uB:{t:10,d:.18},  uV:{v:.20,t:8},  uS:0,   bN:6,bM:1.14,bH:.35,bS:.25,bD:10,bA:.60,bL:.15,bI:false, sP:.10,dr:.25,drT:5,ccT:2,rf:0,  cr:{k:'burn',p:.30,t:5,d:.08}},
   {ult:2.0,uB:{t:12,d:.24},  uV:{v:.30,t:10}, uS:1.5, bN:7,bM:1.43,bH:.40,bS:.40,bD:12,bA:.70,bL:.20,bI:true,  sP:.15,dr:.30,drT:6,ccT:3,rf:.15,cr:{k:'burn',p:.40,t:6,d:.10,v:.15}},
   {ult:2.5,uB:{t:12,d:.30},  uV:{v:.35,t:10}, uS:2,   bN:8,bM:1.7, bH:.45,bS:.45,bD:14,bA:.85,bL:.25,bI:true,  sP:.20,dr:.35,drT:7,ccT:4,rf:.20,cr:{k:'burn',p:.50,t:6,d:.12,v:.20}}];
-const FORM_SKIN=[HERO_B1,HERO_B1,HERO_B1,HERO_B1,HERO_B1];   // v0.290: Awakening scos – mereu eroul ★1 standard        // which hero sheets each state uses
+const FORM_SKIN=[HERO_B1,HERO_B1,HERO_B1,HERO_B1,HERO_B1];
+const S2PREV=/[?&]hero=2/.test(location.search); if(S2PREV) FORM_SKIN.fill(HERO_S2);   // PREVIEW ★2: ?hero=2 (doar pentru test, nu schimbă salvarea)   // v0.290: Awakening scos – mereu eroul ★1 standard        // which hero sheets each state uses
 const ULT_SETS=FORM_SKIN.map(k=>HERO_SKINS[k].ult);
 P_.awk=0; if(P_.ac==null) P_.ac=0;   // v0.290: vechiul Awakening scos (eroul standard)
 const awS=()=>AWS[P_.awk||0];
@@ -11119,7 +11141,7 @@ function eaStSheets(b){ const out=new Set(); try{ const {ch,st}=posOf(b), CHD=ch
   return out }
 /* v0.290 (Marius, 7 dec: „tot avem lag de la un stagiu la altul și când vine dragonul”): trace Chrome → la trecere telefonul decoda FUNDALUL
    etapei noi (≈100 ms), la dragon foile dragonului / jetului / focului / burn (≈300 ms în 2 bucăți). Acum se țin decodate dinainte și ele. */
-function eaFxSheets(){ const out=[DRAGON_FX.sheet,DSTREAM.sheet,BURN.sheet]; try{ const F=ULTFX[P_.awk||0]; if(F&&F.sheet) out.push(F.sheet); if(drgTier()>=3) out.push('assets/fx_whirlwind.webp') }catch(e){} return out }
+function eaFxSheets(){ const out=[DRAGON_FX.sheet,DSTREAM.sheet,BURN.sheet]; if(typeof S2PREV!=='undefined'&&S2PREV) out.push(CWAVE.sheet); try{ const F=ULTFX[P_.awk||0]; if(F&&F.sheet) out.push(F.sheet); if(drgTier()>=3) out.push('assets/fx_whirlwind.webp') }catch(e){} return out }
 function eaFieldOf(b){ try{ const {ch,st}=posOf(b), id=stageFieldOf(ch,st), f=FIELDS.find(x=>x.id===id); return f&&f.img }catch(e){ return null } }
 function eaWarm(ch,b){ const b0=Math.max(1,b||P_.battle||1), want=new Set(['assets/mon_goblin_s.webp']);
   for(let i=0;i<3;i++){ eaStSheets(b0+i).forEach(u=>want.add(u)); const fi=eaFieldOf(b0+i); if(fi) want.add(fi) }

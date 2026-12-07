@@ -1374,3 +1374,32 @@ Rules for every cell:
 - plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
 - no effects, no dust, only the soft red glow of the sword runes
 ```
+
+## ✅ #C6-FX primit (7 dec 2026) ca GIF → `art/sheets/C6FX_crimson_wave_16.gif` / `.png`
+
+## #C5 – HERO ★2 HIT + KO – referință `art/ref/C5_hero_s2_ref.jpg` – 1024x1024
+```
+#C5 – HERO ★2 AWAKENING – HIT + KO, 16 frames
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions, clean dark outlines, soft cel shading, dark fantasy – exactly like the attached image.
+
+Use the attached image as the exact character reference. Do NOT redesign the character: same face, scar, silver hair, red eyes, red scarf, steel breastplate, two steel shoulder guards with red gems, steel knee guards and boots, long torn red cloak, steel longsword with glowing red runes, same chibi proportions in every frame.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Facing RIGHT, side view (the enemy is on the right).
+Frames:
+1: ready stance with the sword in both hands in front (same as the attached image)
+2: HIT – head and upper body snap backwards, eyes squeezed shut in pain, sword pushed back, cloak and scarf flying forward
+3: recoil – small step back with one foot, body still leaning back
+4: recovering – back to the ready stance of frame 1, gritting his teeth
+5-6: heavy hit – he staggers backwards, knees bending, sword dropping low
+7-8: he loses balance, falls backwards to the LEFT, one hand reaching back, sword slipping from his hand
+9-10: back hits the ground, small bounce, legs lifted
+11-12: lying on his back on the ground (head on the LEFT, feet on the RIGHT), sword on the ground next to him, the rune glow fades out
+13-16: lying still, eyes closed, only the cloak and scarf settle slowly (frame 16 = final pose that stays on screen)
+
+Rules for every cell:
+- same camera, same scale, the character's feet / body always touch the same baseline at the bottom of each cell
+- the fallen body in frames 9-16 stays INSIDE the cell (lying flat, not cut off), centered on the same spot as the standing pose
+- plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
+- no blood, no effects, no stars, only the soft red glow of the sword runes (fading out after the fall)
+```

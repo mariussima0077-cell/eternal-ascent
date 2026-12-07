@@ -1,3 +1,5 @@
+## ✅ 7 dec 2026 – v0.289.0 LIVE pe `main` (Marius: „Go live”) – efectele noi #FXH1 heal (erou + golem), #FXS1 scutul de rune, #FXB1 Berserk, #FXI1 Indomitable Shield, toate după mărimea reală a eroului (`heroVis`). Detaliile în secțiunile „PREVIEW v0.289” de mai jos. Fișa Ember actualizată.
+
 ## 🧪 7 dec 2026 – v0.289.0 PREVIEW actualizat: efectele după mărimea REALĂ a eroului (Marius: „ce mari sunt față de erou… să facă live pe baza mărimii”)
 - `heroVis()`: bbox-ul cadrului idle din foaia skin-ului curent (măsurat o dată pe foaie, canvas 96 px) → sus / jos / centru în px; se schimbă singur la Awakening (alt skin = altă măsurătoare). Heal 1,15 × corpul, scutul de rune 1,3 ×, Berserk 1,25 ×, Indomitable 1,35 × (înainte 1,4-1,55 × celula, mult mai mare decât eroul desenat). Heal-ul golemului după `GM.bodyH`.
 

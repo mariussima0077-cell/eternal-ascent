@@ -7,7 +7,8 @@
 - ✅ 7 dec: primită `art/sheets/C2_hero_s2_idle_16.png` – verificată cu `sheet_anim.py`: tălpile fixe pe linia de sol, respiră ~7 px (înălțime 285–293 px), fără salturi de mărime. Cadrele 13-16 aproape identice (mică pauză la capăt). MP4 normal + încetinit ×4 trimise lui Marius.
 - ✅ Marius: idle OK („Next”). Prompt **#C3 WALK** dat (2 poze: `art/ref/C3_hero_s2_ref.jpg` + `art/ref/C3_walk_pose_guide.png`).
 - Marius: „trimite direct attack” → prompt **#C4 ATTACK** dat (ref `art/ref/C4_hero_s2_ref.jpg`, impact cadrul 9); #C3 walk rămâne pentru mai târziu (prompt + ghid gata).
-- 🖼 Lipsesc: #C4 attack, #C5 hit/KO, skill, #C3 walk.
+- Marius: skill-ul ★2 trebuie să fie ALTUL decât la ★1 (nu WHIRLWIND SLASH) → ales **CRIMSON WAVE**: tăietură largă, din sabie pleacă o undă roșie de rune care trece prin toți monștrii din față. Planșe: #C6 eroul (verde) + #C6-FX unda (negru), după #C4 / #C5.
+- 🖼 Lipsesc: #C4 attack, #C5 hit/KO, #C6 + #C6-FX CRIMSON WAVE, #C3 walk.
 
 ## ✅ 7 dec 2026 – v0.291.0 LIVE pe `main` (Marius: „Go live”) – golemul mai viu + 2 rânduri (erou sus, golem jos), 32 de monștri la 60 fps, deblocare treptată (Dungeons cap. 1, Rune Forge + Companion Trial cap. 2, Egg Merge + Boss Rush cap. 3, Spire cap. 4) cu ghiduri. Detaliile în „PREVIEW v0.291” de mai jos. Fișa Ember actualizată.
 - 🖼 Lipsesc (opțional): planșe noi de MERS 4×4 pentru wolf, prowler, cking, igolem, phoenix.

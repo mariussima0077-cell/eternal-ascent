@@ -20,7 +20,19 @@ import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
 import smooth60
-from smooth60 import Sheet, warp_err, inter, ERR_MAX
+from smooth60 import Sheet, warp_err, inter, ERR_MAX, flows, remap, pm, unpm
+
+def _semi(a): return int(((a[..., 3] > .12) & (a[..., 3] < .8)).sum())
+def inter_ng(i, j, A, B, t):
+    """intermediar FĂRĂ amestec (7 dec, goblin #MV1): un picior care apare / dispare ar ieși „fantomă” transparentă →
+    prima jumătate = doar A împins spre B, a doua = doar B tras înapoi (forma se schimbă dintr-o dată, dar curat)."""
+    fab, fba = flows(i, j, A, B)
+    return unpm(remap(pm(A), fab, t)) if t < .5 else unpm(remap(pm(B), fba, 1 - t))
+def inter_safe(s, i, j, t, log):
+    a = inter(i, j, s.c[i], s.c[j], t); base = max(1, (_semi(s.c[i]) + _semi(s.c[j])) / 2)
+    if _semi(a) > 3.2 * base:
+        log.append(f'{i}->{j} fantomă ({_semi(a)/base:.1f}×) → fără amestec'); return inter_ng(i, j, s.c[i], s.c[j], t)
+    return a
 
 SC = .7
 EMAX = {'sover': 13.5}   # verificat cadru cu cadru (7 dec): fără fantome. wolf / prowler / cking la 13.5 aveau picioare dublate → mersul original
@@ -45,7 +57,7 @@ class MSheet(Sheet):
         r = []
         for n, i in enumerate(frames):
             j = frames[(n + 1) % len(frames)]; r.append(s.addsrc(i))
-            r += [s.add(inter(i, j, s.c[i], s.c[j], q / k)) for q in range(1, k)]
+            r += [s.add(inter_safe(s, i, j, q / k, s.log)) for q in range(1, k)]
         return r, k
     def oncem(s, frames, ds, k=2, clean=()):
         r, nd, mp = [], [], {}
@@ -70,7 +82,7 @@ class MSheet(Sheet):
 def build(E, typ):
     smooth60._F.clear()   # cache-ul de flux e pe indici de cadre → golit pentru fiecare monstru
     T = E[typ]; g = T['grid']; name = os.path.basename(T['sheet']).replace('_s.webp', '.webp')
-    src = f'art/mon_hd/{name}'
+    src = T.get('src') or f'art/mon_hd/{name}'
     n = g['cols'] * g['rows']
     S = MSheet(src, g['cols'], n, rows=g['rows'])
     out = {}; seen = {}

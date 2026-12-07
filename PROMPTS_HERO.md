@@ -1199,3 +1199,28 @@ Layout: 3 full-body poses side by side – front 3/4 view, SIDE view facing RIGH
 All three poses at the same scale, feet on the same baseline, full body inside the image, nothing cut off.
 Background: plain flat pure green (#00FF00), no shadows, no text, no numbers, no grid lines.
 ```
+
+## ✅ #C1 primit (7 dec 2026) → `art/C1_hero_s2_concept.png`
+
+## #C2 – HERO ★2 IDLE (buclă) – referință `art/ref/C2_hero_s2_side_ref.jpg` (poza din mijloc din #C1) – 1024x1024
+```
+#C2 – HERO ★2 AWAKENING – IDLE (loop), 16 frames
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions, clean dark outlines, soft cel shading, dark fantasy – exactly like the attached image.
+
+Use the attached image as the exact character reference. Do NOT redesign the character: same face, scar, silver hair, red eyes, red scarf, steel breastplate, two steel shoulder guards with red gems, steel knee guards and boots, long torn red cloak, steel longsword with glowing red runes, same chibi proportions in every frame.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: IDLE battle stance, facing RIGHT, side view, sword held in both hands in front, ready to fight (same stance as the attached image).
+Frames:
+1-4: slow breath in – chest and shoulders rise slightly, sword tip lifts a little
+5-8: top of the breath – hair, scarf and cloak drift gently backwards
+9-12: slow breath out – shoulders lower, sword tip lowers a little
+13-16: back to the exact pose of frame 1 (the loop must be seamless: frame 16 flows into frame 1)
+Movement is SMALL and soft (a few pixels), feet do NOT move.
+
+Rules for every cell:
+- same camera, same scale, character centered on the same pivot point
+- feet on the same baseline at the bottom of each cell, full body, cloak and sword inside the cell, nothing cut off
+- plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
+- no effects, only the soft red glow of the sword runes
+```

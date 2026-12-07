@@ -1,3 +1,9 @@
+## 🧪 7 dec 2026 (2) – v0.285.0 PREVIEW actualizat (`preview-c2-lv2`)
+- Marius: „eroul poate umbla, adaugă eroul de ieri (cel mic standard)” → `preview-hero-b1` (eroul ★1, HIT/KO, Whirlwind Slash, petii/boss 60 fps) unit cu acest branch. Eroul pornește puțin în stânga și MERGE spre monștri; golemul merge cu el (mersurile de la Gemini: L1 `GA2c` și L2 `GB2`, cadrele 1-7, 60 fps). Între etape: doar bannerul STAGE (fără alergat afară / înăuntru).
+- Marius: „triple kill se suprapune cu stage” → bannerele DOUBLE…PENTA KILL și seriile (KILLING SPREE / RAMPAGE / UNSTOPPABLE) pe dreapta, sub COMBO, intră din dreapta; seria nouă **GODLIKE** la 50 de kill-uri (aur + sclipire); seria continuă între etapele câștigate.
+- ⏭ Marius: „petul dispare de peste tot, îl înlocuim cu golemul; rămân aceleași bonusuri, schimbă iconița, numele” → planul trimis lui Marius, așteaptă OK.
+- 🖼 Opțional: banner GODLIKE ca poză (ca kill_penta).
+
 ## 🧪 7 dec 2026 – v0.285.0 PREVIEW (branch `preview-c2-lv2`, NU e pe live) – așteaptă OK-ul lui Marius
 - Țestoasa forma 2 (#TB1/#TB3/#TB4) și golemul nivel 2 (#GB1/#GB4/#GB3/#GB5) în luptă, la 60 fps: `tools/build_companions2_lv2.py` → `assets/tort_f2.webp`, `assets/golem_l2.webp` (cheile `tort2` / `golem2` în `art/comp2.json` și în `C2`). Foaia se alege după înfățișare (`tortLook`, `glSheet`, `C2S`); forma / nivelul 3 folosesc deocamdată foaia 2; mărimea crește puțin pe nivel (`C2K`).
 - Marius: „toată lumea este pe loc și doar monștrii vin” → nimeni nu mai merge: eroul pornește direct la mijloc (`C.hxH`), nu mai aleargă afară / înăuntru între etape; trecerea = bannerul `STAGE X-Y` (`stageBanner`, rama `hud_stage`), fundalul nou cu fade, monștrii intră din dreapta. Bossii mari vin ei la erou (`slotX`). După ce e împins înapoi, eroul alunecă la locul lui (fără cadre de mers).

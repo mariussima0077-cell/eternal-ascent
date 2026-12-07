@@ -1,4 +1,7 @@
-## 🧪 7 dec 2026 – v0.291.0 PREVIEW (branch `preview-v291`, NU e pe live) – golem mai viu + 2 rânduri, TOȚI monștrii 60 fps, deblocare treptată cu ghid
+## ✅ 7 dec 2026 – v0.291.0 LIVE pe `main` (Marius: „Go live”) – golemul mai viu + 2 rânduri (erou sus, golem jos), 32 de monștri la 60 fps, deblocare treptată (Dungeons cap. 1, Rune Forge + Companion Trial cap. 2, Egg Merge + Boss Rush cap. 3, Spire cap. 4) cu ghiduri. Detaliile în „PREVIEW v0.291” de mai jos. Fișa Ember actualizată.
+- 🖼 Lipsesc (opțional): planșe noi de MERS 4×4 pentru wolf, prowler, cking, igolem, phoenix.
+
+## (istoric) 7 dec 2026 – v0.291.0 PREVIEW (branch `preview-v291`, NU e pe live) – golem mai viu + 2 rânduri, TOȚI monștrii 60 fps, deblocare treptată cu ghid
 - Marius: „golemul mai viu; unul mai sus, unul mai jos, eroul sus normal și monștrii așa se împart; toți monștrii și boșii 60 fps; Dungeon deblocat treptat cu tutorial, la fel Egg Merge și Rune Forge”.
 - POZIȚII: cu golem, eroul urcă pe rândul de sus (`.game.hasop .arena .knight` +.30 cellh), golemul pe rândul de jos (−.14) și puțin în față (`GL.dx` .46). Monștrii care atacă golemul stau pe rândul lui (`GL.low` .2), ceilalți pe rândul eroului (`GL.up` .17 mai sus); zigzagul `SLOT_Y` ×.45 ca rândurile să se vadă clar.
 - GOLEM MAI VIU (din cod, fără poze noi): respiră (proprietatea `scale`, doar compozitor), lumină de rune pe sol sub el + 4 scântei care urcă (`.glglow`, dispare la KO), avânt înainte la pumn / slam și recul când e lovit (proprietatea `translate`, `glKick`).

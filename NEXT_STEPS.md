@@ -1,3 +1,11 @@
+## 🧪 7 dec 2026 (4) – v0.287.0 PREVIEW (branch `preview-c3-lv3`, NU e pe live) – țestoasa FORMA 3 + golemul NIVEL 3 TITAN
+- Primite #GC1 idle, #GC4 pumn, #GC3 slam, #GC5 HIT+KO (`art/sheets/GC*`), verificate cu `sheet_anim.py`. `tools/build_companions2_lv3.py` → `assets/golem_l3.webp` (97 cadre) + `assets/tort_f3.webp` (84 cadre), cheile `golem3` / `tort3` în `art/comp2.json` și în `C2`.
+- Cod: `C2S` are a 3-a foaie; `tortLook` / `glSheet` aleg foaia 3 la forma / nivelul 3; inelul TITAN din cod (`.glring`, în spatele golemului, doar transform/opacity, dispare la KO).
+- Mersul golemului L3 lipsește (Gemini #GC2): până vine, golemul L3 stă în idle când merge (`GM.anims.walk` verificat).
+- Testat: salvare avansată cap. 12 cu pet f3 / drone f3 (golem L3 + T3), luptă, KO, 0 erori; perf_phone story ≈ ca pe main (49,7 vs 47,8 fps pe aceeași mașină).
+- ⏭ #GC2 (mers Gemini) → rebuild `build_companions2_lv3.py` → OK de la Marius → merge pe `main` (live) + fișa Ember.
+- 🖼 Lipsește: #GC2.
+
 ## 🎨 7 dec 2026 – prompturi FORMA 3 / NIVEL 3 (Marius: „continuăm cu Eternal, trimite next prompts”) – `PROMPTS_COMPANIONS2.md`
 - Țestoasa T3: #TC1 idle, #TC3 tun, #TC4 Starfall (ref `art/ref/TC_tortoise_f3_ref.jpg`, din #ST2 celula 3, cu aureola).
 - Golemul L3 TITAN: întâi #GC0 (profil, ref `art/ref/GC0_golem_l3_side_ref.jpg` = poza L2 din profil + designul L3 din #GL1; fără inelul din spate – îl pune codul). După #GC0: #GC1 idle, #GC4 pumn, #GC3 slam, #GC5 HIT+KO + mersul #GC2 în Gemini (ghid `art/ref/GW_golem_walk_guide_color.jpg`).

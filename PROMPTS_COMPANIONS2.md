@@ -349,3 +349,71 @@ Draw the LEVEL 2 golem (design from part 2) in EXACTLY the pose, angle and camer
 Keep the level 2 design exactly: same grey-blue stone body, glowing blue eye, glowing blue rune circles and cracks, blue crystal shards growing from the shoulders and back, gold crown piece on the head, gold star crystal on the chest, gold bands on both arms, big fists, short thick legs. A little bigger and bulkier than level 1, same chibi proportions.
 Size 1024x1024, ONE golem, centered, feet near the bottom, whole golem and all crystals inside the image, nothing cut off. Plain flat pure green background (#00FF00), no text, no numbers, no shadows, no effects, no ground.
 ```
+
+## 7 dec 2026 – FORMA 3 / NIVELUL 3 (ultimele înfățișări, 60 fps după) – Marius: „continuăm, trimite next prompts”
+Țestoasa T3 (Celestial Tortoise, cu aureola aurie): #TC1 idle, #TC3 tun, #TC4 Starfall – referință `art/ref/TC_tortoise_f3_ref.jpg` (din #ST2, celula 3). Efectele FXT1 / FXT2 rămân aceleași (mărite din cod).
+Golemul L3 (TITAN): întâi **#GC0 = golemul nivel 3 din PROFIL** (referință `art/ref/GC0_golem_l3_side_ref.jpg`: stânga poza/unghiul nivelului 2, dreapta designul nivelului 3). Inelul mare albastru din spate NU se desenează (îl pune Claude din cod, ca să nu tremure între cadre). Apoi #GC1 idle, #GC4 pumn, #GC3 slam, #GC5 HIT+KO cu #GC0 ca referință + mersul #GC2 în Gemini (ghidul colorat `art/ref/GW_golem_walk_guide_color.jpg`).
+
+### #TC1 – TORTOISE FORM 3 – IDLE
+```
+#TC1 – CRYSTAL TORTOISE form 3 – IDLE (loop), 16 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #TC.
+Use the attached image as the exact character reference. Do NOT redesign it: same tortoise, same face, eyes, gold crown, skin colors, dark blue shell with the big gold star, gold armor plates and blue gems, crystal shards on the back and tail, same huge bronze-and-gold rune cannon with the big crystal flower muzzle and the glowing star inside, the small gold halo floating above the cannon, gold armor on the legs, same proportions in every frame.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: calm, proud IDLE, facing RIGHT, side 3/4 view, standing on its 4 legs.
+1-4: slow breath in – shell rises a tiny bit, head lifts slightly, the halo floats up a little
+5-8: blinks once (frames 6-7 eyes closed), the star in the cannon muzzle, the shell star and the gems pulse a little brighter
+9-12: slow breath out – shell lowers, head lowers slightly, the halo floats down
+13-16: back to the exact pose of frame 1 (seamless loop)
+Movement is SMALL and soft (a few pixels), the feet do NOT move, the cannon stays fixed on the shell, the halo always stays the same size above the cannon.
+Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline at the bottom of each cell; the whole tortoise, the long cannon and the halo inside the cell, nothing cut off; plain flat pure green background (#00FF00), identical in all cells; no grid lines, no text, no numbers, no shadows, no extra effects.
+```
+
+### #TC3 – TORTOISE FORM 3 – CANNON SHOT (tir pe cadrul 9)
+```
+#TC3 – CRYSTAL TORTOISE form 3 – CANNON ATTACK, 16 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #TC.
+Use the attached image as the exact character reference. Do NOT redesign it: same tortoise, face, eyes, gold crown, skin colors, shell with the big gold star, gold armor plates and gems, crystal shards on the back and tail, same huge rune cannon with the crystal flower muzzle, the small gold halo above the cannon, same proportions in every frame.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: the tortoise fires its rune cannon to the RIGHT, side 3/4 view.
+1-2: ready pose (same as the reference)
+3-6: aim (slow) – the tortoise plants its feet and lowers its body, the cannon tilts up slightly, the runes on the cannon light up one by one from back to front, the star in the muzzle glows brighter and brighter, focused eyes
+7-8: last charge – the muzzle star is at its brightest
+9: FIRE – strong recoil: the cannon kicks backwards, the shell is pushed back, the front legs lift a little, a small bright blue-white flash right at the muzzle
+10-12: recoil settles – the cannon slides back to its place, a small puff of blue sparkle smoke at the muzzle, proud smile
+13-16: recovery – runes dim, back smoothly to the ready pose of frame 1
+Slow charge, very fast shot, clear recoil on frame 9. The halo moves together with the cannon. Do NOT draw the flying projectile (it is added separately).
+Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline; whole tortoise, cannon and halo inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows.
+```
+
+### #TC4 – TORTOISE FORM 3 – SKILL STARFALL BARRAGE (tiruri pe cadrele 7, 10, 13)
+```
+#TC4 – CRYSTAL TORTOISE form 3 – SKILL "STARFALL BARRAGE", 16 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #TC.
+Use the attached image as the exact character reference. Do NOT redesign it: same tortoise, face, eyes, gold crown, skin colors, shell with the big gold star, gold armor plates and gems, crystal shards on the back and tail, same huge rune cannon, the small gold halo above the cannon, same proportions in every frame.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: the tortoise braces itself and fires its cannon HIGH into the sky three times in a row (the crystals rain down on the enemies far to the RIGHT – added separately). Side 3/4 view, facing RIGHT.
+1-2: ready pose (same as the reference)
+3-5: brace – digs its feet in, lowers its body, the cannon turns UP to a steep angle (about 60 degrees), all runes, gems and the shell star light up, determined face
+6: the muzzle star glows very bright
+7: SHOT 1 – recoil: the cannon kicks back, the shell is pushed down, a bright blue-white flash at the muzzle
+8-9: quick reload – the cannon slides back, the muzzle glows again
+10: SHOT 2 – same recoil and flash
+11-12: quick reload
+13: SHOT 3 – the strongest recoil and the biggest flash, front legs lift a little
+14: blue sparkle smoke at the muzzle, proud smile
+15-16: the cannon lowers and the tortoise returns smoothly to the ready pose of frame 1
+The halo moves together with the cannon. Do NOT draw the flying crystals. Only the small muzzle flash.
+Rules for every cell: same camera, same scale, same pivot point; feet on the same baseline; whole tortoise, raised cannon and halo inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows.
+```
+
+### #GC0 – GOLEM LEVEL 3 (TITAN) – SIDE VIEW (concept, 1 poză) – referință `art/ref/GC0_golem_l3_side_ref.jpg`
+```
+#GC0 – RUNE GOLEM level 3 (TITAN) – SIDE VIEW reference, Eternal Ascent
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image.
+The attached image has 2 parts: 1) LEFT = the level 2 golem in the exact POSE and pure SIDE VIEW facing RIGHT that I want; 2) RIGHT = the DESIGN of the level 3 golem (front 3/4 view).
+Draw the LEVEL 3 golem (design from part 2) in EXACTLY the pose, angle and camera of part 1: pure side view facing RIGHT, the head, chest and shoulders turned to the right, never toward the camera, near fist in front, front foot a little forward.
+Keep the level 3 design exactly: same grey-blue stone body, glowing blue eye, glowing blue rune circles and cracks, big blue crystal clusters on the shoulders and back, heavy gold armor (shoulder plates, crown piece on the head, star crystal on the chest, gold bands and gems on the arms and legs), big fists, short thick legs. Bigger and bulkier than level 2, same chibi proportions.
+Do NOT draw the big glowing ring behind the golem and no glow around the fist (added separately).
+Size 1024x1024, ONE golem, centered, feet near the bottom, whole golem and all crystals inside the image, nothing cut off. Plain flat pure green background (#00FF00), no text, no numbers, no shadows, no effects, no ground.
+```

@@ -1,3 +1,9 @@
+## 🎨 7 dec 2026 – prompturi FORMA 3 / NIVEL 3 (Marius: „continuăm cu Eternal, trimite next prompts”) – `PROMPTS_COMPANIONS2.md`
+- Țestoasa T3: #TC1 idle, #TC3 tun, #TC4 Starfall (ref `art/ref/TC_tortoise_f3_ref.jpg`, din #ST2 celula 3, cu aureola).
+- Golemul L3 TITAN: întâi #GC0 (profil, ref `art/ref/GC0_golem_l3_side_ref.jpg` = poza L2 din profil + designul L3 din #GL1; fără inelul din spate – îl pune codul). După #GC0: #GC1 idle, #GC4 pumn, #GC3 slam, #GC5 HIT+KO + mersul #GC2 în Gemini (ghid `art/ref/GW_golem_walk_guide_color.jpg`).
+- ⏭ Când vin planșele: `sheet_anim.py` → verificare → foile T3 / L3 + 60 fps → preview, live doar cu OK-ul lui Marius.
+- 🖼 Lipsesc: #TC1, #TC3, #TC4, #GC0 (apoi #GC1-5).
+
 ## ✅ 7 dec 2026 – v0.286.0 LIVE: FEREASTRA DE RECOMPENSE reparată + poza #RW1 + 6 iconițe #RW2 (Marius: „go live”)
 - Bug (Sisyphus pe Discord: „The fast afk get us stuck since there's no confirmation nor exit button”): fereastra de recompense (`sysResult` / `rwShow` – FAST AFK, mail, shop…) avea doar un buton INVIZIBIL (`hit3`) peste poza `exr_bg.webp`, ștearsă la curățenia din 1 dec → nimic de apăsat.
 - Acum: poza lui Marius #RW1 (`art/rw1/RW1_reward_window.png` → `assets/ui/exr_bg.webp`, 1064x1478, benzile negre tăiate) cu titlu, bandă de text, 6 cartonașe și butonul auriu; codul scrie doar textul (`.rw1` în CSS, `RWC` în `sysResult`), STRETCH `exrBox` pe golurile pozei (39,9 / 57,2 / 75,1). Butonul CONTINUE (`#exrOk`), ✕ (`#exrX`), atingere în afara ferestrei = închide.

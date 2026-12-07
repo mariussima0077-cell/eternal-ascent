@@ -1,3 +1,15 @@
+## 🧪 7 dec 2026 – v0.290.0 PREVIEW (branch `preview-v290`, NU e pe live) – LAG la trecerea între etape și la DRAGON
+- Marius: „tot avem lag de la un stagiu la altul … când vine dragonul la fel, găsește soluții inteligente”.
+- Măsurat cu `tools/lag_trace.py 12` (trace Chrome, CPU ×4, salvare avansată cap. 12, 3 treceri + dragon). Cauza = DECODAREA pozelor în momentul în care apar:
+  dragonul (`fx_dragon`, `fx_dstream`, `fx_dragonfire`, `fx_burn` ≈ 140 ms), fundalul etapei noi, iar la trecere monștrii noi + eroul (foaia lui avea 59 MB decodați → telefonul o arunca și o re-decoda, ≈ 150 ms).
+- Făcut: (1) `eaWarm` ține decodate și fundalurile etapelor următoare + toate efectele dragonului (`eaFxSheets`, `eaFieldOf`); LOADING-ul așteaptă și fundalul;
+  (2) foaia eroului ★1 fără margini goale: `tools/trim_sheet.py` → `assets/hero_b1t.webp` (59 → 24 MB, 0 pixeli pierduți, eroul identic pe ecran – box nou, `abox` = vechiul box pentru aripi);
+  (3) dragonul: loviturile fiecărui val împărțite pe cadre (câte 4 monștri), nu toate într-un cadru; (4) `eaUnderSet`: foile etapei URMĂTOARE se desenează dinainte, invizibile (fundalul sub `#fieldBg`, monștrii în arenă la opacitate .005).
+- Rezultat (emulare, nu telefon real): dragon – 0 decodări la venire / foc (înainte 2 sacadări ≈ 140 ms); decodări totale −35…45 % (1000–1280 → 580–820 ms); la trecerea între etape încă ~150 ms de decodare în emulare (Chrome fără GPU decodează la fiecare mărime) – pe telefon (GPU) desenarea dinainte ar trebui să ajute mai mult, de verificat de Marius.
+- perf_phone story: 41,7 fps (main 40,4), 0 erori JS.
+- ⏭ Marius testează (APK / pagina) → OK → merge pe `main` (live). Dacă trecerea încă sacadează pe telefon: pasul următor = aceleași foi tăiate de margini și pentru monștri / golem / țestoasă.
+- 🖼 Lipsește: nimic.
+
 ## ✅ 7 dec 2026 – v0.289.0 LIVE pe `main` (Marius: „Go live”) – efectele noi #FXH1 heal (erou + golem), #FXS1 scutul de rune, #FXB1 Berserk, #FXI1 Indomitable Shield, toate după mărimea reală a eroului (`heroVis`). Detaliile în secțiunile „PREVIEW v0.289” de mai jos. Fișa Ember actualizată.
 
 ## 🧪 7 dec 2026 – v0.289.0 PREVIEW actualizat: efectele după mărimea REALĂ a eroului (Marius: „ce mari sunt față de erou… să facă live pe baza mărimii”)

@@ -1326,3 +1326,28 @@ Rules for every cell:
 - plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
 - NO wave, NO slash trail, no sparks: only the red glow of the sword runes (the wave is added separately in the game)
 ```
+
+## ✅ #C6 primit (7 dec 2026) → `art/sheets/C6_hero_s2_crimson_wave_16.png` (unda pleacă pe cadrul 9). ✅ #C3b primit → `art/sheets/C3b_hero_s2_walk_16.png` (sabia ca la idle).
+
+## #C6-FX – CRIMSON WAVE efectul (negru) – referință `art/ref/C6FX_glow_ref.jpg` (doar culoarea) – 1024x1024
+Unda stă pe loc în celulă; jocul o mută spre dreapta peste monștri (pornește la cadrul 9 al eroului din vârful sabiei).
+```
+#C6-FX – CRIMSON WAVE – EFFECT ONLY, 16 frames
+Style: polished painted 2D mobile RPG effect, glossy dark-fantasy magic, soft glow, clean shapes – the same red rune glow color as the sword in the attached image.
+
+Draw ONLY the magic effect: NO character, NO sword, NO hands.
+The effect: a tall crescent-shaped wave of crimson energy (like a big sword slash turned into a flying wave), curved like ")" and facing RIGHT, bright white-pink core, crimson-red edges, small glowing red rune symbols floating inside the wave, a few tiny red sparks trailing behind it on the left.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+The wave stays in the CENTER of each cell (it does NOT travel inside the sheet – the game moves it).
+Frames:
+1-3: birth – a thin bright horizontal slash line appears and quickly opens into the crescent
+4: the crescent is fully formed (full size)
+5-12: flying loop – the same crescent at the same size, the energy ripples, the runes flicker and the sparks behind it change a little each frame (frame 12 flows into frame 5)
+13-16: fade – the wave breaks into red sparks and small rune pieces and disappears (frame 16 almost empty)
+
+Rules for every cell:
+- same camera, same scale, the wave centered on the same point in every cell, the full wave inside the cell, nothing cut off
+- the wave is about 70% of the cell height, thin (about 25% of the cell width)
+- plain flat pure black background (#000000), identical in all cells (the effect will be drawn with light blending), no grid lines, no text, no numbers
+```

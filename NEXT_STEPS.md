@@ -9,7 +9,8 @@
 - Marius: „trimite direct attack” → prompt **#C4 ATTACK** dat (ref `art/ref/C4_hero_s2_ref.jpg`, impact cadrul 9); #C3 walk rămâne pentru mai târziu (prompt + ghid gata).
 - Marius: skill-ul ★2 trebuie să fie ALTUL decât la ★1 (nu WHIRLWIND SLASH) → ales **CRIMSON WAVE**: tăietură largă, din sabie pleacă o undă roșie de rune care trece prin toți monștrii din față. Planșe: #C6 eroul (verde) + #C6-FX unda (negru), după #C4 / #C5.
 - ✅ 7 dec: primite #C4 attack (`art/sheets/C4_hero_s2_attack_16.png`, verificat: tălpile pe sol, impactul real pe cadrul 8-9, MP4 trimis) și #C3 walk (`C3_hero_s2_walk_16.png`) – Marius: mersul „nu merge bine cu sabia” → prompt **#C3b** (sabia ținută ca la idle, cu ambele mâini în față). Prompt **#C6 CRIMSON WAVE** (eroul) dat; #C6-FX (unda, negru) după ce vine #C6.
-- 🖼 Lipsesc: #C3b walk, #C6, #C6-FX, #C5 hit/KO.
+- ✅ 7 dec: primite #C6 CRIMSON WAVE eroul (`C6_hero_s2_crimson_wave_16.png`, verificat: încărcare 3-8, eliberare cadrul 9 cu sabia întinsă, revenire 13-16) și #C3b walk (`C3b_hero_s2_walk_16.png`, sabia ca la idle, `--anchor head`; a doua jumătate 9-16 are pași mai mici decât 1-8 → de văzut în MP4 dacă șchiopătează). Prompt **#C6-FX** (unda, negru, ref `art/ref/C6FX_glow_ref.jpg`) dat.
+- 🖼 Lipsesc: #C6-FX, #C5 hit/KO.
 
 ## ✅ 7 dec 2026 – v0.291.0 LIVE pe `main` (Marius: „Go live”) – golemul mai viu + 2 rânduri (erou sus, golem jos), 32 de monștri la 60 fps, deblocare treptată (Dungeons cap. 1, Rune Forge + Companion Trial cap. 2, Egg Merge + Boss Rush cap. 3, Spire cap. 4) cu ghiduri. Detaliile în „PREVIEW v0.291” de mai jos. Fișa Ember actualizată.
 - 🖼 Lipsesc (opțional): planșe noi de MERS 4×4 pentru wolf, prowler, cking, igolem, phoenix.

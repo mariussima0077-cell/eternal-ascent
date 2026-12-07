@@ -1250,3 +1250,28 @@ Rules for every cell:
 - plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
 - no effects, no dust, only the soft red glow of the sword runes
 ```
+
+## #C4 – HERO ★2 BASIC ATTACK (impact pe cadrul 9) – referință `art/ref/C4_hero_s2_ref.jpg` – 1024x1024 (Marius: „trimite direct attack” – walk #C3 lăsat pentru mai târziu)
+```
+#C4 – HERO ★2 AWAKENING – BASIC ATTACK, 16 frames
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions, clean dark outlines, soft cel shading, dark fantasy – exactly like the attached image.
+
+Use the attached image as the exact character reference. Do NOT redesign the character: same face, scar, silver hair, red eyes, red scarf, steel breastplate, two steel shoulder guards with red gems, steel knee guards and boots, long torn red cloak, steel longsword with glowing red runes, same chibi proportions in every frame.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: one strong diagonal sword SLASH, facing RIGHT, side view.
+Frames:
+1-2: ready stance, sword in both hands in front (same as the attached image)
+3-6: anticipation (slow) – hero steps back a little, raises the sword high over his right shoulder, body twisted back, knees bent
+7-8: fast swing – big step forward with the front foot, sword cuts from high-back down to low-front
+9: IMPACT – sword fully extended forward and down, body leaning into the hit, cloak and scarf flying forward
+10-12: follow-through – sword continues low behind the front leg, hero holds the pose for a moment
+13-16: recovery – hero steps back and returns smoothly to the ready stance of frame 1
+Keep the motion readable: slow wind-up, very fast strike, clear impact pose on frame 9, smooth return.
+
+Rules for every cell:
+- same camera, same scale, character centered on the same pivot point
+- feet on the same baseline at the bottom of each cell, full body, cloak and the whole sword inside the cell, nothing cut off
+- plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
+- NO slash trail, no sparks, no big glow (only the soft red glow of the sword runes – the effect is added separately in the game)
+```

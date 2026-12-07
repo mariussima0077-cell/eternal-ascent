@@ -431,6 +431,7 @@ window.EA_VER='0.289.0';
 
 
 
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Eternal Ascent</title>
@@ -4661,7 +4662,17 @@ function gridPos(i,cols,rows){ return `${(i%cols)*100/Math.max(1,cols-1)}% ${Mat
 let SKIN=HERO_SKINS[0], SKIN_I=-1;
 const ANIM={idle:{f:[0],d:.2,loop:true},attack:{f:[0],d:.052,hit:1},cast:{f:[0],d:.13},hurt:{f:[0],d:.055}};
 let WALK=[0], ATK=[];
-function applySkin(k){ if(k===SKIN_I) return; SKIN_I=k; SKIN=HERO_SKINS[k]; const S=SKIN, b=S.box;
+/* v0.290 (Marius: „efectele sunt prea mari față de erou… să facă live pe baza mărimii”): mărimea REALĂ a eroului desenat (nu a celulei):
+   bbox-ul cadrului idle din foaia skin-ului curent (măsurat o dată pe foaie, pe un canvas mic) → sus / jos / centru în px față de heroEl.
+   Toate efectele de pe erou (heal, scut de rune, Berserk, Indomitable Shield) se scalează după înălțimea corpului. */
+const HVIS={};
+function heroVisMeasure(S){ if(HVIS[S.sheet]) return; HVIS[S.sheet]={t:.3,b:.97,cx:HERO_CX,ok:0}; const im=new Image(); im.src=S.sheet;
+  (im.decode?im.decode():new Promise(r=>im.onload=r)).then(()=>{ const cw=im.naturalWidth/S.cols, ch=im.naturalHeight/S.rows, f=S.idle[0], W=96, H=Math.round(96*ch/cw);
+    const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d'); x.drawImage(im,(f%S.cols)*cw,Math.floor(f/S.cols)*ch,cw,ch,0,0,W,H);
+    const d=x.getImageData(0,0,W,H).data; let x0=W,x1=0,y0=H,y1=0; for(let y=0;y<H;y++) for(let i=0;i<W;i++) if(d[(y*W+i)*4+3]>60){ if(i<x0)x0=i; if(i>x1)x1=i; if(y<y0)y0=y; if(y>y1)y1=y }
+    if(x1>x0&&y1>y0){ const b=S.box||{x:0,y:0,w:1,h:1}; HVIS[S.sheet]={t:b.y+y0/H*b.h,b:b.y+(y1+1)/H*b.h,cx:b.x+(x0+x1+1)/2/W*b.w,ok:1} } }).catch(()=>{}) }
+function heroVis(){ const S=SKIN; heroVisMeasure(S); const v=HVIS[S.sheet], hh=heroH(); return {top:v.t*hh, bot:v.b*hh, cx:v.cx*cellW(), h:(v.b-v.t)*hh} }
+function applySkin(k){ if(k===SKIN_I) return; SKIN_I=k; SKIN=HERO_SKINS[k]; const S=SKIN, b=S.box; try{ heroVisMeasure(S) }catch(e){}
   heroBody.style.cssText=`inset:auto;left:${b.x*100}%;top:${b.y*100}%;width:${b.w*100}%;height:${b.h*100}%;background-image:url(${S.sheet});background-size:${S.cols*100}% ${S.rows*100}%;transform-origin:${((HERO_CX-b.x)/b.w*100).toFixed(1)}% ${((.96-b.y)/b.h*100).toFixed(1)}%`;
   ANIM.idle={f:S.idle,d:S.idleD,loop:true};
   ATK=S.atk.map(a=>({f:[...a.f,S.idle[0]],d:a.d,ds:a.ds?[...a.ds,.03]:null,hit:a.hit,hits:a.hits}));   // v0.166: ds = durata fiecărui cadru (pregătire ținută, tăietura rapidă, impact ținut)   // v0.133: hits = cadrele în care sabia lovește (double 2, triple 3)
@@ -7480,16 +7491,16 @@ function petShFx(){ const F=PETSH[P_.pet.f]; if(!F||lowFx()||!heroEl) return 0;
   return F.impact*F.fd*1000 }
 let PETSH_FOOT=.97;
 /* v0.116 (#U4): aura BERSERK a lui Marius (8 cadre în buclă, flăcări în jurul eroului) cât ține Berserk – în locul strălucirii roșii CSS */
-const BSKAURA={sheet:"assets/fx2_berserk.webp",cols:8,rows:4,frames:32,fd:.045,h:1.5,gy:0.934,ar:1};   // v0.289: #FXB1 (16 cadre → 32, buclă)
+const BSKAURA={sheet:"assets/fx2_berserk.webp",cols:8,rows:4,frames:32,fd:.045,h:1.25,gy:0.934,ar:1};   // v0.289: #FXB1 (16 cadre → 32, buclă)
 const bskAuraEl=(()=>{ const e=document.createElement('div'); e.className='bskaura'; e.style.backgroundImage=`url(${BSKAURA.sheet})`; e.style.backgroundSize=`${BSKAURA.cols*100}% ${BSKAURA.rows*100}%`; heroEl.insertBefore(e,heroEl.firstChild); return e })();
 let bskAuraI=0;
 setInterval(()=>{ const on=heroEl.classList.contains('berserk')&&!lowFx(); if(!on){ if(bskAuraEl.style.display!=='none') bskAuraEl.style.display='none'; return }
-  const B=BSKAURA, hh=oH(heroEl), hw=oW(heroEl), fh=hh*B.h, fw=fh*(B.ar||.75);
-  bskAuraEl.style.cssText+=`;display:block;width:${fw}px;height:${fh}px;left:${hw*HERO_CX-fw/2}px;top:${hh*.97-fh*B.gy}px`;
+  const B=BSKAURA, V=heroVis(), fh=V.h*B.h, fw=fh*(B.ar||.75);
+  bskAuraEl.style.cssText+=`;display:block;width:${fw}px;height:${fh}px;left:${V.cx-fw/2}px;top:${V.bot-fh*B.gy}px`;
   bskAuraEl.style.backgroundPosition=gridPos(bskAuraI++%B.frames,B.cols,B.rows) },BSKAURA.fd*1000);
 
 /* v0.119 (#U6): domul INDOMITABLE SHIELD al lui Marius (8 cadre) – se ridică la pasiv, stă (cadrele 5-6, pe jumătate transparent) cât există scut, apoi dispare (7-8). În locul scutului vechi care se rotea + cercului CSS. */
-const SHDOME={sheet:"assets/fx2_indom.webp",cols:8,rows:4,h:1.55,gy:0.932};   // v0.289: #FXI1 (scutul coboară + impact + dom, buclă 16-27, apoi se stinge)
+const SHDOME={sheet:"assets/fx2_indom.webp",cols:8,rows:4,h:1.35,gy:0.932};   // v0.289: #FXI1 (scutul coboară + impact + dom, buclă 16-27, apoi se stinge)
 const shDomeEl=(()=>{ const e=document.createElement('div'); e.className='shdome'; e.style.backgroundImage=`url(${SHDOME.sheet})`; e.style.backgroundSize=`${SHDOME.cols*100}% ${SHDOME.rows*100}%`; heroEl.appendChild(e); return e })();
 const shDome={ph:null,i:0,t:0};
 function shDomeStart(){ if(lowFx()) return; shDome.ph='in'; shDome.i=0; shDome.t=0 }
@@ -7500,8 +7511,8 @@ setInterval(()=>{ const D=shDome, h=C.hero, has=!!h&&h.shield>0&&C.state==='figh
   if(D.ph==='in'){ f=D.i++; op=f<10?.8:.65; if(D.i>15) D.ph='hold', D.i=16 }
   else if(D.ph==='hold'){ f=16+(D.t++%12); op=.5; if(!has){ D.ph='out'; D.i=28 } }
   else { f=D.i++; op=.5*(1-(f-28)/4); if(D.i>31){ D.ph=null; shDomeEl.style.display='none'; return } }
-  const S=SHDOME, hh=oH(heroEl), hw=oW(heroEl), fh=hh*S.h, fw=fh;
-  shDomeEl.style.cssText+=`;display:block;opacity:${op.toFixed(2)};width:${fw}px;height:${fh}px;left:${hw*HERO_CX-fw/2}px;top:${hh*.97-fh*S.gy}px`;
+  const S=SHDOME, V=heroVis(), fh=V.h*S.h, fw=fh;
+  shDomeEl.style.cssText+=`;display:block;opacity:${op.toFixed(2)};width:${fw}px;height:${fh}px;left:${V.cx-fw/2}px;top:${V.bot-fh*S.gy}px`;
   shDomeEl.style.backgroundPosition=gridPos(f,S.cols,S.rows) },45);
 
 function petBarrier(){ const w=petShFx(); w?setTimeout(petBarrier0,w):petBarrier0() }
@@ -8573,7 +8584,7 @@ function glHurt(d){ const o=C.op; o.hp-=d; glBar(); popup('-'+fmt(d),'enemy',o.g
   if(o.hp<=0){ o.hp=0; o.dead=true; o.rev=GL.rev; opTk.classList.add('down'); c2Play(o.P,'ko',null,()=>{ o.P.an='down' }); sfxBlock&&sfxBlock(); return }
   if(o.P.an==='idle'||o.P.an==='walk') c2Play(o.P,'hurt',null,()=>c2Play(o.P,'idle')) }
 function glHeal(pct){ const o=C.op; if(!opOn()||!o||o.dead||o.hp==null||o.hp>=o.max) return false; const a=Math.min(o.max-o.hp,Math.round(o.max*pct)); if(a<=0) return false;
-  setTimeout(()=>{ if(o.dead) return; o.hp=Math.min(o.max,o.hp+a); glBar(); popup('+'+fmt(a),'heal',o.gx,aH()-oT(opTk)-o.th*.3); fx2Burst('heal',o.tx+o.tw*GM.cx,oT(opTk)+o.th*GM.foot,o.th*1.25,34,.85) },260); return true }
+  setTimeout(()=>{ if(o.dead) return; o.hp=Math.min(o.max,o.hp+a); glBar(); popup('+'+fmt(a),'heal',o.gx,aH()-oT(opTk)-o.th*.3); fx2Burst('heal',o.tx+o.tw*GM.cx,oT(opTk)+o.th*GM.foot,o.th*GM.bodyH*1.15,34,.8) },260); return true }
 function glPunchFx(){ const o=C.op; if(!o||C.state!=='fight') return; const z=heroH()*.55; c2Fx('assets/fx_c2shot.webp',[8,9,10,11,12],o.tx+o.tw*(GM.right+.08),oT(opTk)+o.th*.42,z,z,40) }
 function glPunch(){ const t=alive().filter(onStage)[0], o=C.op; if(!t||C.state!=='fight') return; const z=heroH()*.55;
   c2Fx('assets/fx_c2shot.webp',[8,9,10,11,12],o.tx+o.tw*(GM.right+.08),oT(opTk)+o.th*.42,z,z,40); opDmg(t,1); C.hstop=Math.max(C.hstop||0,.04) }
@@ -8594,7 +8605,7 @@ function fx2Burst(k,x,fy,size,fd,op){ if(lowFx()||FX2N>5) return null; const F=F
   arena.appendChild(el); FX2N++; let i=0; const st=()=>{ if(i>=32||!el.isConnected){ el.remove(); FX2N--; return } el.style.backgroundPosition=gridPos(i++,8,4); setTimeout(st,fd||34) }; st(); return el }
 function fx2Shield(){ if(lowFx()) return; const old=document.querySelector('.fx2.rsh'); if(old) old.remove();
   const el=document.createElement('div'); el.className='fx2 rsh'; el.style.backgroundImage=`url(${FX2.rshield.s})`; arena.appendChild(el); let i=0;
-  const pos=()=>{ const s=heroH()*1.45; el.style.cssText+=`;left:${(heroX()-s/2).toFixed(1)}px;top:${(oT(heroEl)+heroH()*.5-s/2).toFixed(1)}px;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px`; };
+  const pos=()=>{ const V=heroVis(), s=V.h*1.3; el.style.cssText+=`;left:${(heroX()-cellW()*HERO_CX+V.cx-s/2).toFixed(1)}px;top:${(oT(heroEl)+(V.top+V.bot)/2-s/2).toFixed(1)}px;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px`; };
   const st=()=>{ if(!el.isConnected) return; if(i===24&&C.opSh>0&&C.state==='fight') i=10; if(i>=32){ el.remove(); return } if(i%8===0) pos(); el.style.backgroundPosition=gridPos(i++,8,4); setTimeout(st,40) }; pos(); st() }
 function opTgt(n){ return alive().filter(onStage).slice(0,n) }
 function opTpt(t){ return {x:t.x+(t.knock||0)+elW(t)*.45, y:oT(t.el)+(t.y||0)+oH(t.el)*.5} }
@@ -8623,7 +8634,7 @@ function opHeal(pct,sx,sy){ const h=C.hero; if(!h||h.hp>=h.maxHp) return false; 
   const b=document.createElement('div'); b.className='opheal'; const ex=heroX(), ey=oT(heroEl)+heroH()*.45; const dx=ex-sx, dy=ey-sy, len=Math.hypot(dx,dy);
   b.style.cssText=`left:${sx.toFixed(1)}px;top:${sy.toFixed(1)}px;width:${len.toFixed(1)}px;transform:rotate(${Math.atan2(dy,dx)}rad)`; arena.appendChild(b); setTimeout(()=>b.remove(),650);
   setTimeout(()=>{ if(!C.hero) return; h.hp=Math.min(h.maxHp,h.hp+a); updateBars(); popup('+'+fmt(a),'heal',heroX()+16,aH()-oT(heroEl)-heroH()*.2);
-    fx2Burst('heal',heroX(),oT(heroEl)+heroH()*.97,heroH()*1.4,34,.9) },260); return true }
+    { const V=heroVis(); fx2Burst('heal',heroX()-cellW()*HERO_CX+V.cx,oT(heroEl)+V.bot,V.h*1.15,34,.85) } },260); return true }
 /* OVERCHARGE: tancul îi dă eroului +ATK (Titan și +CRIT) pentru OP.bfT secunde – raza albastră */
 function opBuff(){ const o=C.op, t=opTier(); C.ovc=OP.bfT; C.ovcA=opBuffPct(); C.ovcC=t>=4?OP.bfCrit:0; opBeam(o.tx+o.tw*.5,oT(opTk)+o.th*.2,'buff');
   setTimeout(()=>{ if(!C.hero) return; heroEl.classList.add('ovc'); popup(`OVERCHARGE +${Math.round(C.ovcA*100)}% ATK`,'rage',heroX(),aH()-oT(heroEl)+10);

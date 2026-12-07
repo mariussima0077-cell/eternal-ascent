@@ -1351,3 +1351,26 @@ Rules for every cell:
 - the wave is about 70% of the cell height, thin (about 25% of the cell width)
 - plain flat pure black background (#000000), identical in all cells (the effect will be drawn with light blending), no grid lines, no text, no numbers
 ```
+
+## #C3c – HERO ★2 WALK (Marius: „tot nu vedem piciorul din spate așa bine” la #C3b) – 1024x1024 – atașezi 2 poze: (1) `art/ref/C3_hero_s2_ref.jpg`, (2) `art/ref/C3c_walk_motion_ref.jpg` (mersul ★1 #B3b, unde ambele picioare se văd)
+```
+#C3c – HERO ★2 AWAKENING – WALK (loop), 16 frames, BOTH LEGS ALWAYS SEPARATE
+Style: polished painted 2D mobile RPG art, chibi-heroic proportions, clean dark outlines, soft cel shading, dark fantasy – exactly like the first attached image.
+
+Image 1 = the character. Do NOT redesign him: same face, scar, silver hair, red eyes, red scarf, steel breastplate, two steel shoulder guards with red gems, steel knee guards and boots, long torn red cloak, steel longsword with glowing red runes, same chibi proportions in every frame.
+Image 2 = MOTION REFERENCE: a walk sheet of the same hero in lighter armor where BOTH legs are clearly visible in every frame. Copy its LEG motion frame by frame (same leg positions, same stride length, same rhythm). Do NOT copy its armor, cloak or sword pose.
+
+Create ONE sprite sheet: a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: steady, ready-to-fight WALK cycle IN PLACE (no forward travel), facing RIGHT, side view turned very slightly toward the viewer so both legs are seen.
+- He holds the sword like in image 1: both hands on the grip in front of his chest, blade pointing up and forward. The sword never goes on the shoulder.
+- THE FAR LEG (behind) MUST BE CLEARLY VISIBLE IN ALL 16 FRAMES: draw it a bit darker (in shadow), with its boot and knee guard fully visible. The two legs are apart (one forward, one back) in every frame and only cross briefly in frames 1 and 9. Never stack the two legs on top of each other.
+- Long, even strides in BOTH halves of the cycle: frames 1-8 = step with the near leg, frames 9-16 = the same step with the far leg, same stride length (no small steps, no limping).
+- The cloak stays BEHIND his back and above the knees of the far leg, it never covers the legs.
+- The body bobs slightly. Every frame is a different pose. Frame 16 flows smoothly into frame 1 (seamless loop).
+
+Rules for every cell:
+- same camera, same scale, the head and torso stay on the same spot in every cell, it does NOT travel
+- the foot on the ground always touches the same baseline at the bottom of each cell, full body, cloak and sword inside the cell, nothing cut off
+- plain flat pure green background (#00FF00), identical in all cells, no grid lines, no text, no numbers, no shadows
+- no effects, no dust, only the soft red glow of the sword runes
+```

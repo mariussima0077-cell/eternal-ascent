@@ -72,3 +72,54 @@ Marius (2 dec, 11:03): „totul îmi place – la dragon mai fă poze de ce ai n
 6 SUPPORT – a small gold shield-shaped badge with a blue star and a tiny wing.
 No text, no letters, no numbers, no shadow on the background, crisp clean edges, high detail, no watermark.
 ```
+
+## 7 dec 2026 – LUMI la 60 fps (Marius: „pet helper trebuie și lui animații 60 fps”) – planșe 4×4 dintr-o generare, 1024x1024, verde. Referință `art/ref/LU_lumi_ref.jpg` (din #SP1, celula 2). Steaua (fx_star) și lumina de heal rămân efecte din cod.
+
+### #LU1 – LUMI – IDLE (plutire, buclă)
+```
+#LU1 – LUMI, the Star Owl – IDLE (hover loop), 16 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #LU.
+Use the attached image as the exact character reference. Do NOT redesign her: same small celestial owl, big blue eyes, gold crown with the blue crescent moon, lavender-white feathers, deep blue wings full of glowing star sparkles, gold collar with the blue star gem, small gold talons, same proportions in every frame.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: Lumi hovers in the air facing RIGHT (3/4 view), flapping her wings softly – one full, smooth wing beat per loop.
+1-4: wings go up slowly (the body sinks a tiny bit)
+5-8: wings beat down (the body rises a tiny bit), tail feathers sway
+9-12: wings go up again, she blinks once (frames 10-11 eyes closed)
+13-16: wings come back to the exact pose of frame 1 (seamless loop)
+Soft, small movement; the head and body stay in the same place, only the wings, tail and a tiny up/down bob move.
+Rules for every cell: same camera, same scale, same center point (the body in the middle of each cell); the whole owl and both wing tips inside the cell, nothing cut off; plain flat pure green background (#00FF00), identical in all cells; no grid lines, no text, no numbers, no shadows, no ground, no extra effects.
+```
+
+### #LU2 – LUMI – STAR ORB (aruncare, steaua pleacă pe cadrul 9)
+```
+#LU2 – LUMI, the Star Owl – STAR ORB ATTACK, 16 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #LU.
+Use the attached image as the exact character reference. Do NOT redesign her: same small celestial owl, big blue eyes, gold crown with the blue crescent moon, lavender-white feathers, deep blue starry wings, gold collar with the blue star gem, small gold talons, same proportions in every frame.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: hovering and facing RIGHT, Lumi throws a magic star toward the enemies on the RIGHT.
+1-2: hover pose (same as the reference)
+3-6: wind-up (slow) – she leans back, both wings sweep back and up, a small glowing blue star forms between her wing tips in front of her chest, focused eyes
+7-8: the star glows brightest, wings ready to push forward
+9: THROW – both wings snap forward, body leaning forward, beak open, the star leaves her (only a small flash right in front of her, the flying star is added separately)
+10-12: follow-through – wings stay forward, a few tiny sparkles, happy face
+13-16: recovery – she returns smoothly to the hover pose of frame 1
+Slow wind-up, very fast throw on frame 9. Do NOT draw the flying star.
+Rules for every cell: same camera, same scale, same center point; the whole owl and both wing tips inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows, no ground.
+```
+
+### #LU3 – LUMI – HEAL LIGHT (lumina pleacă pe cadrul 9)
+```
+#LU3 – LUMI, the Star Owl – HEAL LIGHT, 16 frames
+Style: glossy painted chibi dark-fantasy mobile RPG art, clean dark outlines, soft cel shading – exactly like the attached image #LU.
+Use the attached image as the exact character reference. Do NOT redesign her: same small celestial owl, big blue eyes, gold crown with the blue crescent moon, lavender-white feathers, deep blue starry wings, gold collar with the blue star gem, small gold talons, same proportions in every frame.
+Create ONE sprite sheet: 1024x1024, a 4x4 grid (16 frames), all cells the same size, read left to right, top to bottom.
+Animation: hovering and facing RIGHT, Lumi sends a healing light down to her hero (in front of her, lower RIGHT).
+1-2: hover pose (same as the reference)
+3-6: she closes her eyes calmly, spreads both wings wide and high, the stars in her wings and the gem on her collar glow brighter and brighter (soft blue-white glow)
+7-8: wings fully open, the glow at its brightest
+9: RELEASE – she opens her eyes and bows her head toward the lower right, wings fold half forward, a small soft flash at her collar gem (the healing light itself is added separately)
+10-12: gentle smile, the glow in the wings fades slowly
+13-16: back smoothly to the hover pose of frame 1
+Calm and graceful movement, release on frame 9.
+Rules for every cell: same camera, same scale, same center point; the whole owl and both wing tips inside the cell, nothing cut off; plain flat pure green background (#00FF00); no grid lines, no text, no numbers, no shadows, no ground.
+```

@@ -1,3 +1,11 @@
+## 🧪 7 dec 2026 (6) – v0.287.0 PREVIEW actualizat (`preview-c3-lv3`) – soluția A + mărimea cadrelor + LUMI 60 fps
+- Marius: „A” → foile monștrilor (33) la 0,7× (`art/mon_hd/` = originalele): memorie decodată 746 → 366 MB. Trace 5 s (aceeași mașină): decodări în luptă 974 ms (main) → ~200 ms.
+- Marius: „verifică bine cadrele, câteodată unul e mai mare, unul mai mic la golem” → `fixscale()` (SIFT) în `build_companions2*.py`: corectate mersul golemului L2 (era ×0,93) și L3 (×1,10), atacul țestoasei T1 (×0,94) + cadre izolate (golem L1 idle 7/9, T2 atac 6-7, T3 atac 9-10 / skill 5,6,10,11, golem L3 skill 8 / KO 6). Toate foile refăcute.
+- Lumi 60 fps: #LU1 / #LU2 / #LU3 primite → `tools/build_lumi60.py` → `assets/lumi60.webp` (cheia `lumi` în `C2`); în cod `c2Play` / `c2Tick`: idle, STAR ORB (steaua pleacă pe cadrul 9), HEAL LIGHT (heal-ul pe cadrul 9, animație nouă). Pagina lui Lumi rămâne pe foaia veche `sp_lumi.webp`.
+- Testat: salvare avansată cap. 12 (golem L3, T3, Lumi), 0 erori JS.
+- ⏭ OK de la Marius → merge pe `main` (live) + fișa Ember (fără COMBO / kill-uri, golem / țestoasă formele 3).
+- 🖼 Lipsește: nimic.
+
 ## 🧪 7 dec 2026 (5) – v0.287.0 PREVIEW actualizat (`preview-c3-lv3`) – mersul golemului L3 + fără COMBO / kill-uri + LAG
 - #GC2 (mers Gemini, `art/sheets/GC2_golem_l3_walk_8_gemini.png`) în `golem_l3.webp` (cadrele 1-7, ×0.789, 60 fps).
 - Marius: „scoate COMBO și tot ce ține de killing spree, penta kill” → `comboKill` face doar efectul de suflet, `killBanner` nu mai afișează nimic (și în Boss Rush). Pozele kill_* rămân în repo.

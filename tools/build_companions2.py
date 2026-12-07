@@ -24,6 +24,43 @@ def norm(frames, ref_h, ref_cx, use='f1'):
         cv.alpha_composite(im,(round(ref_cx-cx*k),round(base-base*k)))
         out.append(np.array(cv).astype(np.float32)/255)
     return out,k
+
+# v0.287 (Marius: „verifică bine cadrele, câteodată unul e mai mare, unul mai mic la golem”): ChatGPT / Gemini nu desenează mereu la aceeași
+# scară. SIFT pe părțile rigide (cristale, armură, steaua) → scara fiecărui cadru față de idle-ul cadrul 1; se corectează (1) toată animația
+# după mediană, (2) cadrele care sar > 5 % față de mediană. Scalarea se face în jurul tălpilor (sol y=360, centrul cadrului 1).
+import cv2
+_SIFT=cv2.SIFT_create()
+def _feat(f):
+    a=(f*255).astype(np.uint8); g=cv2.cvtColor(a[...,:3],cv2.COLOR_RGB2GRAY); m=(a[...,3]>80).astype(np.uint8)*255
+    return _SIFT.detectAndCompute(g,m)
+def frame_scale(ref,f):
+    k1,d1=ref; k2,d2=_feat(f)
+    if d1 is None or d2 is None or len(k2)<8: return None,0
+    mt=cv2.BFMatcher().knnMatch(d1,d2,k=2); good=[m for m,n in mt if m.distance<.75*n.distance]
+    if len(good)<10: return None,len(good)
+    p1=np.float32([k1[m.queryIdx].pt for m in good]); p2=np.float32([k2[m.trainIdx].pt for m in good])
+    M,inl=cv2.estimateAffinePartial2D(p1,p2,ransacReprojThreshold=4)
+    if M is None: return None,0
+    return float(np.hypot(M[0,0],M[1,0])),int(inl.sum())
+def _rescale(f,k,cx):
+    H,W=f.shape[:2]; im=Image.fromarray((f*255).astype(np.uint8),'RGBA').resize((round(W*k),round(H*k)),Image.LANCZOS)
+    cv=Image.new('RGBA',(W,H),(0,0,0,0)); base=360; cv.alpha_composite(im,(round(cx-cx*k),round(base-base*k)))
+    return np.array(cv).astype(np.float32)/255
+def fixscale(frames,ref_frame,name,anim_fix=True,frame_fix=True,minin=25,tol=.05,only=None):
+    ref=_feat(ref_frame); b=box(ref_frame); cx=(b[0]+b[2])/2
+    S_=[frame_scale(ref,f) for f in frames]; v=[s for s,n in S_ if s and n>=minin]
+    med=float(np.median(v)) if len(v)>=3 else 1.0
+    if not anim_fix or abs(med-1)<.03: med_k=1.0
+    else: med_k=med
+    out=[]; log=[]
+    for i,(f,(s,n)) in enumerate(zip(frames,S_)):
+        k=1/med_k
+        if frame_fix and s and n>=minin and (only is None or i in only):
+            r=s/med_k
+            if abs(r-1)>tol: k=1/s; log.append(f'{i+1}:{s:.2f}')
+        out.append(_rescale(f,k,cx) if abs(k-1)>.005 else f)
+    print(f'  scalefix {name}: mediana {med:.3f} ({"corectată" if med_k!=1 else "ok"}), cadre corectate: {" ".join(log) or "-"}')
+    return out
 def seq(fr,name,durs,loop,impact=0,K=2):
     S._F.clear(); n=len(fr); res=[]
     pairs=[(i,(i+1)%n if loop else i+1) for i in range(n)]
@@ -68,6 +105,7 @@ def main():
     gp,_=norm(run_sa('GA4b_golem_l1_punch_side_16.png','gp'),ref_h,ref_cx)
     gs,_=norm(run_sa('GA3b_golem_l1_slam_side_16.png','gs'),ref_h,ref_cx)
     gk,_=norm(run_sa('GA5_golem_l1_hit_ko_side_16.png','gk'),ref_h,ref_cx)
+    r0=gi[0]; gi=fixscale(gi,r0,'golem1 idle',anim_fix=False); gw=fixscale(gw,r0,'golem1 walk'); gp=fixscale(gp,r0,'golem1 atk'); gs=fixscale(gs,r0,'golem1 skill'); gk=fixscale(gk,r0,'golem1 hit/ko',anim_fix=False,only=range(0,8))
     A={}
     A['idle']={'seq':seq(gi,'gi',[.07]*16,True)[0]}
     A['walk']={'seq':seq(gw,'gw',[.125]*7,True)[0]}
@@ -79,6 +117,7 @@ def main():
     # ---------- TORTOISE ----------
     ti=run_sa('TA1_tortoise_f1_idle_16.png','ti'); b=box(ti[0]); th=b[3]-b[1]; tcx=(b[0]+b[2])/2
     ti,_=norm(ti,th,tcx); tc,_=norm(run_sa('TA3_tortoise_f1_cannon_16.png','tc'),th,tcx); tk,_=norm(run_sa('TA4_tortoise_f1_starfall_16.png','tk'),th,tcx)
+    r0=ti[0]; ti=fixscale(ti,r0,'tort1 idle',anim_fix=False); tc=fixscale(tc,r0,'tort1 atk'); tk=fixscale(tk,r0,'tort1 skill')
     B={}
     B['idle']={'seq':seq(ti,'ti',[.075]*16,True)[0]}
     B['atk']={'seq':seq(tc,'tc',atk_durs(16,9),False,9)[0],'hit':9}

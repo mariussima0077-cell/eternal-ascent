@@ -417,6 +417,7 @@ window.EA_VER='0.285.0';
 
 
 
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Eternal Ascent</title>
@@ -3151,6 +3152,12 @@ button.ex-slot{cursor:pointer}
 .gd-st{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.4cqw;font:700 2.2cqw var(--display);color:#8a8098}.gd-st .ok{color:#8ff09a}.gd-st small{color:#9fdcff!important}
 .lvbtn#gbRank{display:block;margin:2cqw auto 0;font-size:2.6cqw;padding:1.4cqw 3cqw}
 
+/* v0.285: golemul pe paginile fostului pet */
+.petsprite.glsp{background-size:contain!important;background-position:50% 100%!important;background-repeat:no-repeat!important;animation:none}
+.petsprite.glsp.glbr{transform-origin:50% 100%;animation:glBr 2.6s ease-in-out infinite}
+@keyframes glBr{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.025)}}
+.poster.glposter{display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse at 50% 70%,rgba(80,150,255,.35),transparent 65%)}
+.poster.glposter i{display:block;height:92%;aspect-ratio:356/374;background:50% 100%/contain no-repeat}
 /* v0.127 (#P24): pagina PETS nouă pe tot ecranul – assets/ui/pet_bg3.webp (728x1536), pozițiile în % din poză */
 .ps.ps3{background-image:url(assets/ui/pet_bg3.webp)!important;aspect-ratio:728/1536!important;width:min(100vw,calc((100dvh - var(--sat) - var(--sab)) * .474))!important}
 .petscreen:has(.ps3){--pbg:url(assets/ui/pet_bg3.webp)}
@@ -3884,7 +3891,7 @@ button:active,.hit3:active,[role=button]:active{scale:.94}
   </div>
 </div>
 
-<div class="petscreen" id="petscreen" hidden role="dialog" aria-modal="true" aria-label="Pets"><div class="ps" id="psBox"></div><div class="egw" id="psGear"></div></div>
+<div class="petscreen" id="petscreen" hidden role="dialog" aria-modal="true" aria-label="Golem"><div class="ps" id="psBox"></div><div class="egw" id="psGear"></div></div>
 <div class="xscreen dgrscreen" id="dgrscreen" hidden role="dialog" aria-modal="true" aria-label="Dungeon result"><div class="dgr" id="dgrBox"></div></div>
 <div class="xscreen pskscreen" id="pskscreen" hidden role="dialog" aria-modal="true" aria-label="Pet skills"><div class="pskw" id="pskBox"></div></div>
 <div class="xscreen bagscreen" id="bagscreen" hidden role="dialog" aria-modal="true" aria-label="Bag"><div class="bg3" id="bagBox"></div></div>
@@ -5037,7 +5044,7 @@ function heroHit(mul){ const t=alive()[0]; if(!t) return; const h=C.hero; mul=mu
 function hitEnemy(t,dmg,crit,big,src){ if(t.dead) return;
   dmg=setDmgIn(t,dmg,src);   // v0.244: WARLORD 4
   if((src==='pet'||src==='drone')&&window.__arOK){ dmg=Math.round(dmg*(1+compBonus()[src])) }
-  if(src==='pet'||src==='drone'){ const cb=cgTotals()[src+'Dmg']; if(cb) dmg=Math.round(dmg*(1+cb)); const rb=rlTotals()[src+'Dmg']; if(rb) dmg=Math.round(dmg*(1+rb)) }   // v0.225: + RELICS   // v0.194: Companion Gear (PET DMG / DRONE DMG)   // v55: artifacts, relics, collection
+  if(src==='pet'||src==='drone'){ const cb=cgTotals()[src+'Dmg']; if(cb) dmg=Math.round(dmg*(1+cb)); const rb=rlTotals()[src+'Dmg']; if(rb) dmg=Math.round(dmg*(1+rb)) }   // v0.225: + RELICS   // v0.194: Companion Gear (GOLEM DMG / DRONE DMG)   // v55: artifacts, relics, collection
   if(t.vuln&&t.vuln.t>0) dmg=Math.round(dmg*(1+t.vuln.v));
   if(t.armor>0) dmg=Math.max(1,Math.round(dmg*.4));
   if(t.shieldHp>0){ const a=Math.min(t.shieldHp,dmg); t.shieldHp-=a; dmg-=a; if(t.shieldHp<=0){ t.el.classList.remove('barrier','gemshell'); popup('BARRIER BROKEN','block',t.x+elW(t)/2,topOf(t.el)+6) } if(dmg<=0){ popup('-'+a,'block',t.x+elW(t)/2,topOf(t.el)-10); return } }
@@ -5140,7 +5147,7 @@ function grant(c){ const o=ODDS[c.type]; if(o.w) rollW(c);
   if(o.kind==='res'){ const r=resGift(RES_TIERS[c.t].k,c.ch); P_.xp+=r.xp; P_.stones=(P_.stones||0)+r.stones; P_.es=(P_.es||0)+r.es; P_.pe=(P_.pe||0)+r.pe; P_.dg=(P_.dg||0)+r.dg; return {res:r,tier:c.t,gold:0} }
   const it=rollItem(pick(SLOTS),c.t,c.ch); P_.bag.push(it); return {item:it,gold:0} }
 
-function resRow(r){ return `<div class="resgot">${[['xp','XP',r.xp],['stone','Promotion',r.stones],['pet','Pet Essence',r.pe],['gear','Drone Gears',r.dg]].filter(x=>x[2]).map(([k,n,v])=>`<div class="rg"><i class="uimg u-ic_${k}"></i><b>+${fmt(v)}</b><span>${n}</span></div>`).join('')}</div>` }
+function resRow(r){ return `<div class="resgot">${[['xp','XP',r.xp],['stone','Promotion',r.stones],['pet','Golem Essence',r.pe],['gear','Drone Gears',r.dg]].filter(x=>x[2]).map(([k,n,v])=>`<div class="rg"><i class="uimg u-ic_${k}"></i><b>+${fmt(v)}</b><span>${n}</span></div>`).join('')}</div>` }
 function showLoot(items,gold,res,title){ items.sort((a,b)=>b.r-a.r);
   openPanel(`<h2>${title||'REWARDS'}</h2>${gold?`<div class="gold-reveal small">${RES_ICON.gold}<b>+${fmt(gold)}</b><span>Gold</span></div>`:''}${res&&(res.xp||res.es||res.stones||res.pe||res.dg)?resRow(res):''}
     ${items.length?`<div class="swaprow center">${items.map(it=>`<button class="pick" data-sw="${it.id}" aria-label="${it.name}">${iconHtml(it)}</button>`).join('')}</div><p class="empty">Tap an item to see it. All items went to your bag.</p>`:''}`);
@@ -5406,7 +5413,7 @@ const TUT=[
   {el:'stPill',t:'STAGES',d:'Tap the stage bar to <em>pick any stage you already beat</em> and farm it. CONTINUE takes you back to your best stage.'},
   {el:'ultBtn',t:'ULTIMATE',d:'When the bar is full, tap <em>ULT</em> to call the dragon: DRAGON\'S INFERNO burns every monster.'},
   {el:'tabChar',t:'CHARACTER',d:'Your <em>gear</em>, stats, <em>pets</em>, <em>drones</em> and bag. Better items equip themselves (AUTO in the bag).'},
-  {el:'tabDung',t:'DUNGEONS',d:'<em>Eternal Spire</em>, <em>Boss Rush</em>, the <em>Resource Dungeon</em> and the <em>Companion Trial</em> (gear for your pet and drone).'},
+  {el:'tabDung',t:'DUNGEONS',d:'<em>Eternal Spire</em>, <em>Boss Rush</em>, the <em>Resource Dungeon</em> and the <em>Companion Trial</em> (gear for your golem and drone).'},
   {el:'spdChip',t:'SPEED',d:'Switch the fight between <em>×1</em> and <em>×2</em>.'},
   {t:'AFK REWARDS',d:'Even when the game is closed your hero keeps fighting: come back for <em>gold, XP and items</em> (up to 6 h).'}];
 let tutI=-1, tutEl=null;
@@ -5429,7 +5436,7 @@ function tutEnd(){ P_[tutK||'tut']=1; tutL=null; tutK='tut'; saveP(); if(tutEl){
    4 la rând = BLAST (explodează 3×3), 5 la rând = DRAGON (focul dragonului arde rândul + coloana, în culoarea dragonului tău),
    2 speciale schimbate între ele = combo mare. Lanțurile cresc multiplicatorul (COMBO ×n), combo ≥4 = +2 s.
    Încercări: 3 pe zi + 1 la fiecare boss bătut (max 5). Recompense: Relic Dust (pentru relicve, pasul 2), gold, Promotion Stones,
-   Pet Essence / Drone Parts (dacă sunt deblocate), Dragon Embers la scor mare. Save: P_.rf, P_.rdust. Ranking = pasul 3. */
+   Golem Essence / Drone Parts (dacă sunt deblocate), Dragon Embers la scor mare. Save: P_.rf, P_.rdust. Ranking = pasul 3. */
 const RF_N=7, RF_C=5, RF_TIME=60, RF_MOVES=20, RF_MAXT=5, RF_DAILY=3, RF_BOSS=2;   // v0.228: max +2 tries / day from bosses (Discord, Sisyphus)
 const RF_COL=[{n:'fire',a:'#ffb070',b:'#ff3a1a',d:'#7a0d00'},{n:'ice',a:'#d8fbff',b:'#36c8ff',d:'#063a6b'},{n:'blood',a:'#ffb0d8',b:'#d0206a',d:'#4a0420'},
   {n:'nature',a:'#d6ffb0',b:'#3fcf4a',d:'#0b4a12'},{n:'gold',a:'#fff6c0',b:'#ffc21a',d:'#6b4300'}];
@@ -5578,7 +5585,7 @@ function rfMenu(){ const r=rfInit();
     <div class="rf-leg"><span><i class="rf-g rfc0 rf-blast"><i style="--a:${RF_COL[0].a};--b:${RF_COL[0].b};--d:${RF_COL[0].d}"></i></i>4 = BLAST</span><span><i class="rf-g rfc0 rf-dragon"><i style="--a:${RF_COL[0].a};--b:${RF_COL[0].b};--d:${RF_COL[0].d}"></i></i>5 = DRAGON</span></div>
     <p>Swap two special runes together for a <em>huge</em> combo. <em>20 moves</em>, free score – a combo ×4 gives +1 move.</p>
     <p style="font-size:11px;opacity:.8"><em>AUTO ×2</em> plays for you, twice as fast. <em>EXIT</em> anytime – your round is saved and you continue the same game.</p>
-    <p style="opacity:.8">Rewards: <em>Relic Dust</em>, gold, Promotion Stones${petOn()?', Pet Essence':''}${droneOn()?', Drone Parts':''} and Dragon Embers.</p>
+    <p style="opacity:.8">Rewards: <em>Relic Dust</em>, gold, Promotion Stones${petOn()?', Golem Essence':''}${droneOn()?', Drone Parts':''} and Dragon Embers.</p>
     <div class="rf-rw"><div>TRIES<b>${r.t} / ${RF_MAXT}</b></div><div>BEST<b>${fmt(r.best|0)}</b></div><div>TODAY<b>${fmt(r.bd|0)}</b></div><div>RELIC DUST<b>${fmt(P_.rdust|0)}</b></div></div>
     <p style="font-size:11px;opacity:.7">+${RF_DAILY} tries every day. +1 for every boss or mini boss you beat (max +${RF_BOSS} a day, today ${r.bb}/${RF_BOSS}). Max ${RF_MAXT} tries.</p>
     ${r.cur?`<p style="font-size:11px;color:#8ff09a">Your round is saved: <em>${fmt(r.cur.sc|0)}</em> points, <em>${r.cur.mv|0}</em> moves left.</p>`:''}
@@ -5802,12 +5809,12 @@ function rfResult(){ const sc=RF.score, r=rfInit(), nb=sc>(r.best|0); delete r.c
    SET: 2 / 4 relicve echipate cu același element dau bonus în plus. Iconițele = runele lui Marius (#RF1) în rama culorii gradului (provizoriu, până la poze #RL).
    Save: P_.rlx {inv:[{id,o,e,g}], eq:{h1,h2,p1,p2,d1,d2}, n}. Datele sunt `var` (heroStats poate fi chemat înainte de blocul ăsta). */
 var RL_E=['fire','ice','blood','nature','gold'], RL_EN=['FIRE','ICE','BLOOD','NATURE','GOLD'];
-var RL_O={hero:{n:'HERO',slots:['h1','h2']},pet:{n:'PET',slots:['p1','p2']},drone:{n:'DRONE',slots:['d1','d2']}};
+var RL_O={hero:{n:'HERO',slots:['h1','h2']},pet:{n:'GOLEM',slots:['p1','p2']},drone:{n:'DRONE',slots:['d1','d2']}};
 var RL_NAME={hero:['Ember Heart','Frost Sigil','Blood Chalice','Warden Bark','Sun Idol'],pet:['Flame Fang','Frost Fang','Blood Fang','Thorn Fang','Gold Fang'],drone:['Flame Core','Frost Core','Blood Core','Verdant Core','Gold Core']};
 var RL_HERO_ST=['atkPct','hpPct','critDmg','defPct','crit'];
 var RL_V={atkPct:[.02,.035,.055,.08,.11,.15],hpPct:[.02,.035,.055,.08,.11,.15],defPct:[.03,.05,.08,.12,.16,.22],critDmg:[.05,.08,.12,.18,.25,.35],crit:[.005,.009,.014,.02,.028,.038],
   petDmg:[.05,.09,.14,.21,.3,.42],droneDmg:[.05,.09,.14,.21,.3,.42]};
-var RL_SN={atkPct:'ATK',hpPct:'HP',defPct:'DEF',critDmg:'CRIT DMG',crit:'CRIT RATE',petDmg:'PET DMG',droneDmg:'DRONE DMG',dragonDmg:'DRAGON FIRE',goldPct:'GOLD'};
+var RL_SN={atkPct:'ATK',hpPct:'HP',defPct:'DEF',critDmg:'CRIT DMG',crit:'CRIT RATE',petDmg:'GOLEM DMG',droneDmg:'DRONE DMG',dragonDmg:'DRAGON FIRE',goldPct:'GOLD'};
 var RL_SET=[{2:{atkPct:.04},4:{atkPct:.10,dragonDmg:.25}},{2:{hpPct:.05},4:{hpPct:.12,defPct:.10}},{2:{critDmg:.08},4:{critDmg:.20,crit:.02}},
   {2:{petDmg:.06,droneDmg:.06},4:{petDmg:.15,droneDmg:.15}},{2:{goldPct:.08},4:{goldPct:.20,atkPct:.04}}];
 var RL_IMG={hero:1,pet:1,drone:1};   // v0.227: pozele lui Marius pentru relicve (#RL1 hero; pet / drone urmează – până atunci runa)
@@ -7250,6 +7257,8 @@ const UI={hero_pg:"assets/ui/hero_pg.webp",hero_pg2:"assets/ui/hero_pg2.webp",hi
   slot_weapon:"assets/ui/slot_weapon.webp",slot_ring:"assets/ui/slot_ring.webp",slot_amulet:"assets/ui/slot_amulet.webp",slot_cape:"assets/ui/slot_cape.webp",
   fr_0:"assets/ui/fr_0.webp",fr_e:"assets/ui/fr_e.webp",eg_collar:"assets/ui/eg_collar.webp",eg_charm:"assets/ui/eg_charm.webp",eg_core:"assets/ui/eg_core.webp",eg_module:"assets/ui/eg_module.webp",exp_bg:"assets/ui/exp_bg.webp",exr_bg:"assets/ui/exr_bg.webp",plate:"assets/ui/plate.webp",dg_tab:"assets/ui/dg_tab.webp",eg_top:"assets/ui/eg_top.webp",fr_1:"assets/ui/fr_1.webp",fr_2:"assets/ui/fr_2.webp",fr_3:"assets/ui/fr_3.webp",fr_4:"assets/ui/fr_4.webp",fr_5:"assets/ui/fr_5.webp",fr_6:"assets/ui/fr_6.webp",ann_banner:"assets/ui/ann_banner.webp",ann_emblem:"assets/ui/ann_emblem.webp",ann_card:"assets/ui/ann_card.webp",rbox:"assets/ui/rbox.webp",rc_xp:"assets/ui/rc_xp.webp",rc_gold:"assets/ui/rc_gold.webp",rc_stone:"assets/ui/rc_stone.webp",rc_es:"assets/ui/rc_es.webp",ps_title:"assets/ui/ps_title.webp",ps_med:"assets/ui/ps_med.webp",btn_char:"assets/ui/btn_char.webp",btn_dung:"assets/ui/btn_dung.webp",cs_header:"assets/ui/cs_header.webp",cs_lvpanel:"assets/ui/cs_lvpanel.webp",profile_bg:"assets/ui/profile_bg.webp",ic_pet:"assets/ui/ic_pet.webp",pet_poster:"assets/ui/pet_poster.webp",mn_pets:"assets/ui/mn_pets.webp",mn_drones:"assets/ui/mn_drones.webp",mn_skills:"assets/ui/mn_skills.webp",mn_enhance:"assets/ui/mn_enhance.webp",mn_awaken:"assets/ui/mn_awaken.webp",mn_bag:"assets/ui/mn_bag.webp",mn_artefacts:"assets/ui/mn_artefacts.webp",mn_relics:"assets/ui/mn_relics.webp"};
 const cscreen=document.getElementById('cscreen');
+/* v0.285: petul → golemul – iconițele lupului înlocuite deocamdată cu ale golemului (până vin pozele noi ale lui Marius, #GE) */
+Object.assign(UI,{ic_pet:'assets/ui/op/ic_golem.webp',hi_pets:'assets/ui/op/ic_golem.webp',psk_claw:'assets/ui/op/ic_fist.webp',psk_barrier:'assets/ui/op/ic_slam.webp'});
 (()=>{ const st=document.createElement('style'); st.textContent=Object.entries(UI).map(([k,v])=>`.u-${k}{background-image:url(${v})}`).join('\n'); document.head.appendChild(st) })();
 const SLOTS_L=[['helm','Helmet'],['armor','Armor'],['gloves','Gloves'],['boots','Boots']], SLOTS_R=[['weapon','Weapon'],['ring','Ring'],['amulet','Amulet'],['cape','Cape']];
 function slotHtml([k,n]){return `<button class="slot3" aria-label="${n} slot, empty" data-n="${n}" data-k="${k}"><i class="s3art uimg u-it_${k}"></i><i class="s3fr uimg"></i><span class="s3stars"></span><b class="s3enh"></b><span class="s3fg"></span><em class="s3plus">+</em></button>`}
@@ -7330,7 +7339,7 @@ function hpHero(){ const S=SKIN, e=document.getElementById("csHero"), fr=S.idle|
   e.style.backgroundPosition=gridPos(fr[hpF%fr.length],S.cols,S.rows) }
 function hpAnim(on){ clearInterval(hpTimer); if(!on) return; const S=SKIN;   /* v0.260: forma de acum (Awakening) */
   hpTimer=setInterval(()=>{ if(cscreen.hidden){ clearInterval(hpTimer); return } hpF++; const fr=S.idle||[0]; document.getElementById('csHero').style.backgroundPosition=gridPos(fr[hpF%fr.length],S.cols,S.rows) },(S.idleD||.15)*1000) }
-const RAIL=[['pets','Pets'],['drones','Drones'],['bag','Bag']];   // v0.99: doar Pets, Drones, Bag (Marius)   // v0.99: doar Pets, Drones, Bag (Marius)
+const RAIL=[['pets','Golem'],['drones','Drones'],['bag','Bag']];   // v0.99: doar Pets, Drones, Bag (Marius)   // v0.99: doar Pets, Drones, Bag (Marius)
 document.getElementById('csRail').innerHTML=RAIL.map(([k,n,soon])=>`<button class="rl ${soon?'locked soon':''}" data-d="${k}" aria-label="${n}${soon?', coming soon':''}"><i class="uimg u-hi_${k}"></i><span>${n}</span><b class="nbadge" hidden>!</b>${soon?'<em class="rsoon">SOON</em>':''}</button>`).join('');
 function skillsSheet(){ const st=heroStats(), SK=skillShield(), sh=Math.round(st.maxHp*SK.pct);
   const row=(ic,name,tag,txt)=>`<div class="sk3-row"><i class="sk3-ic uimg u-${ic}"></i><div class="sk3-tx"><div class="sk3-n">${name}</div>${tag?`<span class="sk3-tag">${tag}</span>`:''}<p>${txt}</p></div></div>`;
@@ -7346,7 +7355,7 @@ function statsPanel(){ const st=heroStats(), SK=skillShield();
 const noTitle=h=>h.replace(/<div class="ptitle">[\s\S]*?<\/span><\/div>/,'');
 document.querySelectorAll('.rl').forEach(b=>b.onclick=()=>{ sfxClick(); const d=b.dataset.d;
   if(b.classList.contains('soon')){ toast(`${b.querySelector('span').textContent} arrives in a later update`); return }
-  if(d==='pets'){ if(!petOn()){ toast('Clear Stage 1-1 to meet your first pet'); return } openPets(); return }
+  if(d==='pets'){ if(!petOn()){ toast('Clear Stage 1-1 to meet your golem'); return } openPets(); return }
   if(d==='drones'){ if(!droneOn()){ toast('Clear Chapter 1 to unlock your drone'); return } openDrones(); return }
   if(d==='sets'){ openSets(); return }   // v0.244
   if(d==='awaken'){ openAwaken(); return }
@@ -7364,16 +7373,16 @@ document.getElementById('csClose').onclick=closeChar;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!cscreen.hidden&&wrapEl.hidden&&!xOpen()&&petscreen.hidden)closeChar()});
 
 /* ===================== PETS (v44) =====================
-   One pet for now: Moonlight Pup. Levels cost Pet Essence (from Resource Boxes).
+   One pet for now: Moonlight Pup. Levels cost Golem Essence (from Resource Boxes).
    Evolves at Lv.30 / 60 / 100. Every number is a percentage of the hero's stats. */
 const PET_FORMS=[
-  {n:'Moonlight Pup',lv:1,cap:50,stars:1,sheet:"assets/pet1_f1.webp",cols:8,fw:230,fh:262,nf:32,h:.66,foot:.094,   // v0.73: new chibi pup (Marius #P1-#P5), 8 frames per animation
+  {n:'Stone Golem',lv:1,cap:50,stars:1,sheet:"assets/pet1_f1.webp",cols:8,fw:230,fh:262,nf:32,h:.66,foot:.094,   // v0.73: new chibi pup (Marius #P1-#P5), 8 frames per animation
    A:{idle:[0,1,2,3,4,5,6,7],walk:[8,9,10,11,12,13,14,15],attack:[16,17,18,19,20,21,22,23],hit:3,skill:[24,25,26,27,28,29,30,31],sk:4},D:{idle:.14,walk:.07,attack:.07,skill:.11},pv:[0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7,24,25,26,27,28,29,30,31]},
-  {n:'Lunar Wolf',lv:50,cap:100,stars:3,sheet:"assets/pet2_f2.webp",cols:8,fw:230,fh:262,nf:32,h:.74,foot:.094,   // v0.9x: Lunar Wolf nou (Marius #P11-#P14)
+  {n:'Crystal Golem',lv:50,cap:100,stars:3,sheet:"assets/pet2_f2.webp",cols:8,fw:230,fh:262,nf:32,h:.74,foot:.094,   // v0.9x: Lunar Wolf nou (Marius #P11-#P14)
    A:{idle:[0,1,2,3,4,5,6,7],walk:[8,9,10,11,12,13,14,15],attack:[16,17,18,19,20,21,22,23],hit:3,skill:[24,25,26,27,28,29,30,31],sk:4},D:{idle:.14,walk:.07,attack:.07,skill:.11},pv:[0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7,24,25,26,27,28,29,30,31]},
-  {n:'Moon Guardian',lv:100,cap:150,stars:5,sheet:"assets/pet3_f3.webp",cols:8,fw:230,fh:262,nf:32,h:.95,foot:.094,   // Moon Guardian nou (Marius #P15-#P18)
+  {n:'Crystal Warden',lv:100,cap:150,stars:5,sheet:"assets/pet3_f3.webp",cols:8,fw:230,fh:262,nf:32,h:.95,foot:.094,   // Moon Guardian nou (Marius #P15-#P18)
    A:{idle:[0,1,2,3,4,5,6,7],walk:[8,9,10,11,12,13,14,15],attack:[16,17,18,19,20,21,22,23],hit:3,skill:[24,25,26,27,28,29,30,31],sk:4},D:{idle:.14,walk:.07,attack:.07,skill:.11},pv:[0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7,24,25,26,27,28,29,30,31]},
-  {n:'Celestial Moon Wolf',lv:150,cap:300,stars:6,sheet:"assets/pet4_f4.webp",cols:8,fw:230,fh:262,nf:32,h:1.08,foot:.094,   // Celestial Moon Wolf nou (Marius #P19-#P22)
+  {n:'Titan Golem',lv:150,cap:300,stars:6,sheet:"assets/pet4_f4.webp",cols:8,fw:230,fh:262,nf:32,h:1.08,foot:.094,   // Celestial Moon Wolf nou (Marius #P19-#P22)
    A:{idle:[0,1,2,3,4,5,6,7],walk:[8,9,10,11,12,13,14,15],attack:[16,17,18,19,20,21,22,23],hit:3,skill:[24,25,26,27,28,29,30,31],sk:4},D:{idle:.14,walk:.07,attack:.07,skill:.11},pv:[0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7,24,25,26,27,28,29,30,31]}];
 /* v0.282 „60 fps” (Marius, 6 dec): foi doar pentru luptă cu cadre intermediare (tools/smooth60.py petN). Paginile rămân pe foaia veche.
    Doar buclele / atacurile unde fluxul nu face fantome (petii: idle; walk / attack / skill au salturi prea mari → originale). */
@@ -7401,7 +7410,7 @@ function canEvolve(){ if(!petOn()||P_.pet.f>=3||P_.pet.lv<petCap()) return false
 function petAlert(){ return canPetUp()||canEvolve() }
 const pctS=v=>(Math.round(v*1000)/10).toString()+'%';
 const petEl=document.getElementById('petW'), petImg=document.getElementById('petImg'); _GX.push(petEl);
-function petSync(){ const on=petOn()&&!away('pet'); gameEl.classList.toggle('haspet',on); if(!on) return; const F=petBF();
+function petSync(){ const on=petOn()&&!away('pet'); gameEl.classList.toggle('haspet',false); if(!on) return; const F=petBF();
   petImg.style.backgroundImage=`url(${F.sheet})`; petImg.style.backgroundSize=shSize(petNF(F),F.cols);
   petEl.style.height=`calc(var(--cellh) * ${F.h})`; petEl.style.aspectRatio=`${F.fw}/${F.fh}`;
   petEl.style.marginBottom=`calc(var(--cellh) * ${-(F.h*F.foot+.07).toFixed(3)})`; petEl.style.setProperty('--pfoot',(F.foot*100).toFixed(1)+'%');
@@ -7461,7 +7470,8 @@ function petBarrier0(){ const h=C.hero; if(!h||C.state!=='fight') return; const 
   popup('+'+fmt(amt),'pet',heroX()-20,y); const hp=petHealPct();
   if(hp>0){ const a=Math.min(h.maxHp-h.hp,Math.round(h.maxHp*hp)); if(a>0){ h.hp+=a; setTimeout(()=>popup('+'+fmt(a),'heal',heroX()+16,y+20),200) } }
   updateBars(); sfxShield() }
-function petStep(dt){ if(!petOn()||away('pet')||!C.hero||!C.pt) return; const P=C.pt, F=petBF(), A=F.A;
+function petStep(dt){ return;   // v0.285: lupul nu mai apare – golemul face loviturile lui (opStep)
+  if(!petOn()||away('pet')||!C.hero||!C.pt) return; const P=C.pt, F=petBF(), A=F.A;
   P.t+=dt; let guard=0;
   while(P.t>=petDur(F,P.a) && guard++<8){ P.t-=petDur(F,P.a); P.i++;
     if(P.a==='attack'&&P.i===A.hit) petClaw();
@@ -7486,12 +7496,15 @@ function petStep(dt){ if(!petOn()||away('pet')||!C.hero||!C.pt) return; const P=
 function tryPetUnlock(){ if(petOn()||(P_.wins||0)<1||gameEl.hidden) return;
   if(!wrapEl.hidden||C.lock||!cscreen.hidden||switching){ setTimeout(tryPetUnlock,1500); return } petUnlock() }
 function petUnlock(){ if(petOn()) return; P_.pet={lv:1,f:0}; P_.pe=(P_.pe||0)+PET_STARTER; saveP(); petSync(); petBattleReset(); renderPowerChip(); sfxStart();
-  openPanel(`<h2>NEW PET!</h2><div class="poster uimg u-pet_poster" role="img" aria-label="Moonlight Pup, your first pet. Evolves at Lv.50, Lv.100 and Lv.150"></div>
-    <p class="gift"><i class="uimg u-ic_pet"></i>+${PET_STARTER} Pet Essence</p>
-    <p style="text-align:center;margin:0">Moonlight Pup now fights at your side. Upgrade it in <b>Character › Pets</b>.</p>
-    <button class="lvbtn promo" id="petGo">OPEN PETS</button>`,'petnew');
+  P_.tutOp=1; openPanel(`<h2>NEW GOLEM!</h2><div class="poster glposter" role="img" aria-label="Stone Golem, your guardian. Evolves at Lv.50, Lv.100 and Lv.150"><i style="background-image:url(assets/ui/golem/gl_pg0.webp)"></i></div>
+    <p class="gift"><i class="uimg u-ic_pet"></i>+${PET_STARTER} Golem Essence</p>
+    <p style="text-align:center;margin:0">A <b>Stone Golem</b> now fights in front of your hero and takes hits for him. Upgrade it in <b>Character › Golem</b>.</p>
+    <button class="lvbtn promo" id="petGo">OPEN GOLEM</button>`,'petnew');
   document.getElementById('petGo').onclick=()=>{ sfxClick(); closePanel(); openPets() } }
-function petSprite(f,anim,frame=0){ const F=PET_FORMS[f];
+/* v0.285: pe pagini golemul (pozele #GL1 ale lui Marius, decupate) în locul lupului */
+const GL_PG=[{L:0,fw:356,fh:374,h:.74},{L:1,fw:484,fh:534,h:.9},{L:1,fw:484,fh:534,h:.96},{L:2,fw:477,fh:560,h:1.08}];
+function petSprite(f,anim){ const G=GL_PG[f]||GL_PG[0]; return `<i class="petsprite glsp ${anim?'glbr':''}" data-f="${f}" style="background-image:url(assets/ui/golem/gl_pg${G.L}.webp);aspect-ratio:${G.fw}/${G.fh}"></i>` }
+function petSprite0(f,anim,frame=0){ const F=PET_FORMS[f];
   const n=petNF(F); return `<i class="petsprite ${anim?'anim':''}" data-f="${f}" style="background-image:url(${F.sheet});background-size:${shSize(n,F.cols)};aspect-ratio:${F.fw}/${F.fh};${anim?`--pd:${(16*.14).toFixed(2)}s`:`background-position:${shPos(frame,n,F.cols)}`}"></i>` }
 
 let petView=null, petTab='up';
@@ -7667,7 +7680,7 @@ function openOdds(){ const ch=posOf(Math.max(battle,1)).ch, CHD=chapterOf(ch), c
     return `<div class="odd-r"><h4>${n}</h4><p>Item drop: <b>${pctTxt(d.p*100)}</b>${extra||''}${rank==='boss'?` · Pity: Legendary+ at most every <b>${PITY_N}</b> bosses (${P_.pity||0}/${PITY_N})`:''} · Gold <b>${fmt(base[1]*cs)}–${fmt(base[1]*cs*1.72)}</b> · XP <b>${fmt(base[0]*cs)}–${fmt(base[0]*cs*1.72)}</b></p>${oddsTable({w:w.map((p,i)=>[i,p]).filter(x=>x[1]>0),kind:'item'})}</div>` };
   openPanel(`<h2>DROP RATES</h2><p class="empty">Chapter ${ch}${CHD.mix?' (Gauntlet: x2 gold, XP and stones)':''}. This chapter has ${chLen(ch)} stages. Gold and XP grow with every stage.</p>
     ${row('Monster','normal')}${row('Guardian (every 10th stage)','mini',ch>=5?' at X-40 (X-10 25% · X-20 50% · X-30 75%)':'')}${row('Chapter Boss (last stage)','boss',' + 50% for a 2nd item')}
-    <p class="empty">Promotion Stones: monsters 3% · guardian 1–2 · boss 3–5. Chapter end: XP, Promotion and Enhance Stones, Pet Essence and Drone Gears (given straight away).</p>`,'odds') }
+    <p class="empty">Promotion Stones: monsters 3% · guardian 1–2 · boss 3–5. Chapter end: XP, Promotion and Enhance Stones, Golem Essence and Drone Gears (given straight away).</p>`,'odds') }
 
 /* ---------- NEWS (empty for now: update notes will go here) ---------- */
 const newsscreen=document.getElementById('newsscreen');
@@ -7680,12 +7693,12 @@ document.getElementById('nwX').onclick=()=>{ sfxClick(); xHide(newsscreen) };
 function renderPets(){ const pt=P_.pet, f=pt.f, F=PET_FORMS[f], cap=petCap(), view=petView??f, V=PET_FORMS[view];
   const pe=P_.pe||0, cost=petLvCost(pt.lv), atMax=pt.lv>=PET_MAX&&f>=3, atCap=pt.lv>=cap, evo=f<3?PET_EVO[f]:null, canUp=canPetUp();
   const tags=['Base Form','Evolved','Evolved','Final Form'], EX=[16.2,38.8,61.4,83.8];
-  const bh=27*V.h/1.08, bw=bh*(1536/728)*(V.fw/V.fh);
+  const G=GL_PG[view], bh=27*G.h/1.08, bw=bh*(1536/728)*(G.fw/G.fh);
   psBox.classList.add('ps3');
   psBox.innerHTML=`
-    <b class="p3t p3-title">PETS</b><button class="hit3 p3-x" id="psX" aria-label="Close"></button><button class="cg-open" id="psCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button><button class="cg-open sp2" id="psLumi" aria-label="Lumi, support pet"><i style="background-image:url(assets/ui/sp/sp_lumi.webp)"></i><b>LUMI</b></button>
+    <b class="p3t p3-title">GOLEM</b><button class="hit3 p3-x" id="psX" aria-label="Close"></button><button class="cg-open" id="psCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button><button class="cg-open sp2" id="psLumi" aria-label="Lumi, support pet"><i style="background-image:url(assets/ui/sp/sp_lumi.webp)"></i><b>LUMI</b></button><button class="cg-open sp2 sp3" id="psOp" aria-label="Golem in battle"><i style="background-image:url(assets/ui/op/ic_slam.webp);background-size:contain;background-position:center"></i><b>BATTLE</b></button>
     <b class="p3t p3-name">${V.n.toUpperCase()}</b><b class="p3t p3-stars">${'★'.repeat(V.stars)}</b>
-    <div class="p3-big ${view>f?'locked':''}" style="height:${bh.toFixed(2)}%;width:${bw.toFixed(2)}%;top:${(42.6-bh*(1-V.foot)).toFixed(2)}%">${petSprite(view,true)}</div>
+    <div class="p3-big ${view>f?'locked':''}" style="height:${bh.toFixed(2)}%;width:${bw.toFixed(2)}%;top:${(42.6-bh*.98).toFixed(2)}%">${petSprite(view,true)}</div>
     ${view>f?`<div class="p3-lock"><i class="i7 lock big"></i><br>EVOLVES AT LV.${V.lv}</div>`:''}
     <button class="hit3 p3-arr l" id="psL" aria-label="Previous form"></button><button class="hit3 p3-arr r" id="psR" aria-label="Next form"></button>
     ${PET_FORMS.map((x,i)=>`<button class="p3-evo ${i===view?'on':''} ${i>f?'lock':''}" data-ev="${i}" style="left:${EX[i]}%" aria-label="${x.n}, Lv.${x.lv}"><i class="p3-ec">${petSprite(i,false)}</i><span>Lv.${x.lv}</span></button>`).join('')}
@@ -7698,7 +7711,7 @@ function renderPets(){ const pt=P_.pet, f=pt.f, F=PET_FORMS[f], cap=petCap(), vi
     <div class="p3-ev">${PET_FORMS.map((x,i)=>`<div class="${i<=f?'done':i===f+1?'cur':''}"><i>${i<=f?'<b class="i7 check"></b>':''}</i>Lv.${x.lv} <small>${i===f?'CURRENT':tags[i].toUpperCase()}</small></div>`).join('')}</div>
     ${evo?`<button class="hit3 p3t p3-evb ${canEvolve()?'go':'off'}" id="ppEvo" ${canEvolve()?'':'disabled'}>${atCap?`EVOLVE <small><span class="${pe>=evo.pe?'':'short'}">${fmt(evo.pe)}</span> · <span class="${P_.gold>=evo.gold?'':'short'}">${fmt(evo.gold)}</span> gold</small>`:`🔒 REACH Lv.${cap}`}</button>`
       :`<b class="p3t p3-evb off">FINAL FORM</b>`}
-    <button class="hit3 p3t p3-sk" id="psSk" aria-label="Pet skills"><i class="uimg u-psk_claw"></i>PET SKILLS</button>
+    <button class="hit3 p3t p3-sk" id="psSk" aria-label="Golem skills"><i class="uimg u-psk_claw"></i>GOLEM SKILLS</button>
     <div class="p3t p3-pe"><i class="uimg u-ic_pet"></i><b>${fmt(pe)}</b></div>`;
   fitText(psBox.querySelector('.p3-name'),4.6);
   const q=id=>document.getElementById(id);
@@ -7706,10 +7719,10 @@ function renderPets(){ const pt=P_.pet, f=pt.f, F=PET_FORMS[f], cap=petCap(), vi
   q('psL').onclick=()=>{ sfxClick(); petView=(view+3)%4; renderPets() }; q('psR').onclick=()=>{ sfxClick(); petView=(view+1)%4; renderPets() };
   q('psSk').onclick=()=>{ sfxClick(); openPetSkills() };
   q('psCg').onclick=()=>{ sfxClick(); closePets(); openCG() };
-  q('psLumi').onclick=()=>{ sfxClick(); openLumi() };
+  q('psLumi').onclick=()=>{ sfxClick(); openLumi() }; q('psOp').onclick=()=>{ sfxClick(); openOutpost() };
   psBox.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{ sfxClick(); petView=+b.dataset.ev; renderPets() });
   const up=n=>{ let k=0; while(canPetUp()&&(n===0||k<n)){ P_.pe-=petLvCost(P_.pet.lv); P_.pet.lv++; k++ }
-    if(k){ saveP(); renderPowerChip(); toast(k>1?`Pet +${k} levels · Lv.${P_.pet.lv}`:`Pet Lv.${P_.pet.lv}`); if(C.hero) refreshHeroStats() } renderPets(); if(k) evoMini('#psBox .p3-big',evoLvTxt(k,P_.pet.lv),EVO_C[P_.pet.f+1]); if(k&&P_.pet.lv>=LUMI.unlock&&P_.pet.lv-k<LUMI.unlock) setTimeout(()=>lumiTut(),250) };
+    if(k){ saveP(); renderPowerChip(); toast(k>1?`Golem +${k} levels · Lv.${P_.pet.lv}`:`Golem Lv.${P_.pet.lv}`); if(C.hero) refreshHeroStats() } renderPets(); if(k) evoMini('#psBox .p3-big',evoLvTxt(k,P_.pet.lv),EVO_C[P_.pet.f+1]); if(k&&P_.pet.lv>=LUMI.unlock&&P_.pet.lv-k<LUMI.unlock) setTimeout(()=>lumiTut(),250) };
   q('ppUp').onclick=()=>up(1); q('ppMax').onclick=()=>up(0);
   const ev=q('ppEvo'); if(ev) ev.onclick=()=>{ if(!canEvolve()) return; const c=PET_EVO[P_.pet.f];
     P_.pe-=c.pe; P_.gold-=c.gold; P_.pet.f++; petView=null; saveP(); renderTop(true); petSync(); if(C.hero) refreshHeroStats();
@@ -7718,14 +7731,14 @@ function renderPets(){ const pt=P_.pet, f=pt.f, F=PET_FORMS[f], cap=petCap(), vi
 }
 const pskscreen=document.getElementById('pskscreen'), pskBox=document.getElementById('pskBox');
 function openPetSkills(){ const f=P_.pet.f, Y=[333,514,696,877,1059,1240].map(y=>y/15.36);
-  const SK=[['claw','MOON CLAW','BASIC',`Every <em>${petClawCd()}s</em> claws the front enemy for <em>${pctS(petAtkPct())}</em> of your ATK.${compBonus().pet>0?` Artifacts, relics and collection: <em>+${pctS(compBonus().pet)}</em> pet damage.`:''}`,0],
-    ['barrier','LUNAR BARRIER','SKILL',`Every <em>${petShieldCd()}s</em> howls at the moon: shield of <em>${pctS(petShieldPct())}</em> Max HP.`,0],
-    ['bond','MOONBOND','PASSIVE',`Your <em>ATK</em> and <em>HP +${pctS(petBond())}</em>.`,0],
-    ['twin','TWIN FANG','PASSIVE',`Moon Claw also hits the <em>2nd enemy</em> for <em>60%</em>.`,1],
-    ['heal','GUARDIAN LIGHT','PASSIVE',`Lunar Barrier also <em>heals ${pctS(f>=3?.08:.05)}</em> Max HP.`,2],
-    ['star','CELESTIAL JUDGMENT','PASSIVE',`Moon Claw: <em>20%</em> chance to strike for <em>300%</em>.`,3]];
+  const SK=[['claw','RUNE FIST','BASIC',`Every <em>${petClawCd()}s</em> punches the front enemy for <em>${pctS(petAtkPct())}</em> of your ATK.${compBonus().pet>0?` Artifacts, relics and collection: <em>+${pctS(compBonus().pet)}</em> golem damage.`:''}`,0],
+    ['barrier','STONE BARRIER','SKILL',`Every <em>${petShieldCd()}s</em> slams the ground and shields your hero for <em>${pctS(petShieldPct())}</em> Max HP.`,0],
+    ['bond','STONE BOND','PASSIVE',`Your <em>ATK</em> and <em>HP +${pctS(petBond())}</em>.`,0],
+    ['twin','SHOCKWAVE','PASSIVE',`Rune Fist also hits the <em>2nd enemy</em> for <em>60%</em>.`,1],
+    ['heal','CRYSTAL LIGHT','PASSIVE',`Stone Barrier also <em>heals ${pctS(f>=3?.08:.05)}</em> Max HP.`,2],
+    ['star','TITAN SMASH','PASSIVE',`Rune Fist: <em>20%</em> chance to strike for <em>300%</em>.`,3]];
   pskBox.innerHTML=SK.map(([ic,n,tg,t,need],i)=>{ const lk=f<need;
-    return `<div class="psk-r ${lk?'psk-off':''}" style="top:${Y[i].toFixed(2)}%"><i class="psk-ic" style="background-image:url(assets/ui/pet/psk_${ic}.webp)"></i>
+    return `<div class="psk-r ${lk?'psk-off':''}" style="top:${Y[i].toFixed(2)}%"><i class="psk-ic" style="background-image:url(${({claw:'assets/ui/op/ic_fist.webp',barrier:'assets/ui/op/ic_slam.webp',bond:'assets/ui/op/ic_golem.webp',twin:'assets/ui/op/ic_fist.webp'})[ic]||`assets/ui/pet/psk_${ic}.webp`})"></i>
       <div class="psk-tx"><b class="psk-n">${n}<i class="psk-tg ${tg==='PASSIVE'?'psk-ps':''}">${tg}</i></b><span class="psk-x">${t}</span></div>${lk?`<b class="psk-lk"><i class="i7 lock"></i> LV.${PET_FORMS[need].lv}</b>`:''}</div>` }).join('')+
     `<button class="xbtn" id="pskX" aria-label="Close">✕</button>`;
   document.getElementById('pskX').onclick=()=>{ sfxClick(); xHide(pskscreen) };
@@ -7756,7 +7769,7 @@ const CG_SOCK=[1,1,2,2,3,4];                // locașuri de orb după grad
 const CG_DW=[100,30,10,3,1];                // greutatea fiecărui grad la drop (doar gradele deblocate)
 const CG_STAT={hpPct:['HP',1,[.02,.035,.055,.08,.11,.15]],atkPct:['ATK',1,[.02,.035,.055,.08,.11,.15]],defPct:['DEF',1,[.03,.05,.08,.12,.16,.22]],
   crit:['CRIT RATE',1,[.004,.007,.011,.016,.022,.03]],critDmg:['CRIT DMG',1,[.04,.07,.11,.16,.22,.30]],
-  petDmg:['PET DMG',1,[.06,.1,.16,.24,.33,.45]],droneDmg:['DRONE DMG',1,[.06,.1,.16,.24,.33,.45]],spd:['SPEED',0,[1,2,3,4,6,8]],
+  petDmg:['GOLEM DMG',1,[.06,.1,.16,.24,.33,.45]],droneDmg:['DRONE DMG',1,[.06,.1,.16,.24,.33,.45]],spd:['SPEED',0,[1,2,3,4,6,8]],
   /* v0.263 (Marius: „go live” la ideea cu orbe pentru tanc și Lumi): 4 sub-stats noi, doar pe SOUL ORBS */
   tankDmg:['TANK DMG',1,[.03,.05,.08,.12,.16,.22]],ovcPct:['OVERCHARGE',1,[.005,.01,.015,.022,.03,.04]],healPct:['LUMI HEAL',1,[.04,.07,.11,.16,.22,.30]],shieldPct:['LUMI SHIELD',1,[.005,.01,.015,.02,.03,.04]]};
 const ORB_T=['atkPct','hpPct','defPct','crit','critDmg','petDmg','droneDmg','spd','tankDmg','ovcPct','healPct','shieldPct'];
@@ -7863,7 +7876,7 @@ function renderCG(){ const c=cgInit(), T=cgTotals();
     <button class="hit3 b4t b4-auto" id="cgSynB" aria-label="Synthesis">SYNTHESIS</button>
     ${keys.map((k,i)=>`<button class="b4-f ${cgFilter===k?'on':''}" data-cf="${k}" aria-pressed="${cgFilter===k}" aria-label="${i===0?'All':k==='orbs'?'Soul orbs':k==='bond'?'Bonds':CG_S[k].n}" style="left:${FX[i]}%">${i===0?'<b>ALL</b>':k==='orbs'?'<i style="background-image:url(assets/ui/cg/orb_petDmg.webp)"></i>':k==='bond'?'<i style="background-image:url(assets/ui/cg/cgi_bond.webp)"></i>':`<i style="background-image:url(${CG_S[k].ic})"></i>`}</button>`).join('')}
     <div class="cg-board">
-      <div class="cg-row"><b class="cg-who">PET</b>${CG_SLOTS.slice(0,3).map(cgSlotBox).join('')}</div>
+      <div class="cg-row"><b class="cg-who">GOLEM</b>${CG_SLOTS.slice(0,3).map(cgSlotBox).join('')}</div>
       <div class="cg-links">${CG_BOND.map(B=>{ const a=cgEqItem(B.a), b=cgEqItem(B.b), g=a&&b?Math.min(a.g,b.g):-1; return `<i class="cg-ln ${g>=0?'on':''}" style="${g>=0?`--rc:${RAR[g].c}`:''}" title="Bond"></i>` }).join('')}</div>
       <div class="cg-row"><b class="cg-who">DRONE</b>${CG_SLOTS.slice(3).map(cgSlotBox).join('')}</div>
       <div class="cg-sum">${sum||'<span>Equip gear to power up your hero, pet and drone</span>'}</div>
@@ -7994,7 +8007,7 @@ function renderDungeons(){ const day=dgDay(), left=dgLeft;
       sm:`Best floor <em>${b}</em> / ${SPIRE_MAX}`,go:b>=SPIRE_MAX?'CONQUERED':`ENTER FLOOR ${Math.min(b+1,SPIRE_MAX)}`},
     rush:{map:'map_rush.jpg',t:'BOSS RUSH',d:`Bosses one after another. Your HP <em>carries over</em> between fights – how far can you go?`,
       sm:`Best <em>${P_.rush||0}</em>/${RUSH_MAX} · Start ${rushCp()+1} · Entries <span class="${left('rush')?'':'no'}">${left('rush')}/${DG_TRIES}</span>`,go:'ENTER'},
-    res:{map:'map_resdg.jpg',t:'RESOURCE DUNGEON',d:`Pick a <em>mine level</em>: a higher mine gives <em>much more loot</em> for every golem level (after golem Lv.10 the loot per level drops). Gold, XP, Pet Essence and Drone Gears.`,
+    res:{map:'map_resdg.jpg',t:'RESOURCE DUNGEON',d:`Pick a <em>mine level</em>: a higher mine gives <em>much more loot</em> for every golem level (after golem Lv.10 the loot per level drops). Gold, XP, Golem Essence and Drone Gears.`,
       sm:`Best golem <em>Lv.${P_.resBest||0}</em> · Entries <span class="${left('res')?'':'no'}">${left('res')}/${DG_TRIES}</span>`,go:'ENTER'},
     comp:{map:'map_comp.jpg',t:'COMPANION TRIAL',d:`Your hero, <em>pet</em> and <em>drone</em> fight together. Win <em>Companion Gear</em> and <em>Soul Orbs</em>. Higher level = more drops.`,
       sm:cgOn()?`Best <em>Lv.${P_.cgBest||0}</em> · Entries <span class="${left('comp')?'':'no'}">${left('comp')}/${DG_TRIES}</span>`:'Unlock the <em>pet</em> and the <em>drone</em> first',go:cgOn()?'ENTER':'🔒 LOCKED'}}[dgTab];
@@ -8410,7 +8423,7 @@ function droneStep(dt){ if(!droneOn()||away('drone')||!C.hero||!C.dr_) return; c
   droneEl.style.transform=`translate3d(${(D.x-w*.5).toFixed(1)}px,${(-Math.abs(Math.sin(D.b*3))*4*mv).toFixed(1)}px,0)` }
 /* ===================== v0.197: PET DE SUPORT „LUMI, THE STAR OWL” (Marius: „pet de support dar să atace de la distanță”) =====================
    Al doilea pet: stă în SPATELE eroului, plutește și aruncă STAR ORB (#SP2 idle, #SP3 atac, #SP4 steaua) de la distanță.
-   Se deblochează când petul principal ajunge la Lv.50. Damage = 55 % din damage-ul petului principal (urcă odată cu el) + PET DMG din Companion Gear. */
+   Se deblochează când petul principal ajunge la Lv.50. Damage = 55 % din damage-ul petului principal (urcă odată cu el) + GOLEM DMG din Companion Gear. */
 const LUMI={sheet:'assets/sp_lumi.webp',nf:16,idle:8,atk:8,throwF:3,ar:233/200,h:.6,cd:2.6,mult:.3,unlock:10,healCd:8,shLv:100,   // v0.262: Lumi = suport (heal + RUNE SHIELD), steaua 55 % → 30 %
   star:'assets/fx_star.webp',fly:.42};
 const lumiOn=()=>petOn()&&(P_.pet.lv|0)>=LUMI.unlock;
@@ -8420,8 +8433,8 @@ const lumiShOn=()=>lumiOn()&&(P_.pet.lv|0)>=LUMI.shLv;
 /* v0.242 (Marius: „Lumi support pet să vină mai repede cu un mic tutorial”): Lumi la Pet Lv.10 (înainte 50) + ghid în 3 pași o dată (P_.tutLumi) */
 const LUMI_TUT=[
   {t:'NEW SUPPORT PET: LUMI',d:`Your pet reached <em>Lv.${LUMI.unlock}</em>! <em>Lumi, the Star Owl</em> now flies behind your hero and fights with you.`},
-  {el:'psLumi',t:'MEET LUMI',d:'Tap <em>LUMI</em> on the <em>PETS</em> page anytime to see her skill.'},
-  {t:'STAR ORB',d:`Every <em>${LUMI.cd}s</em> Lumi throws a star: <em>${Math.round(LUMI.mult*100)}%</em> of your pet's damage, and every <em>${LUMI.healCd}s</em> she <em>heals</em> your hero (at Pet Lv.${LUMI.shLv} also a <em>RUNE SHIELD</em>). Level up your pet and get <em>PET DMG</em> from Companion Gear to make her stronger!`}];
+  {el:'psLumi',t:'MEET LUMI',d:'Tap <em>LUMI</em> on the <em>GOLEM</em> page anytime to see her skill.'},
+  {t:'STAR ORB',d:`Every <em>${LUMI.cd}s</em> Lumi throws a star: <em>${Math.round(LUMI.mult*100)}%</em> of your golem's damage, and every <em>${LUMI.healCd}s</em> she <em>heals</em> your hero (at Pet Lv.${LUMI.shLv} also a <em>RUNE SHIELD</em>). Level up your pet and get <em>GOLEM DMG</em> from Companion Gear to make her stronger!`}];
 function lumiTut(boot){ if(P_.tutLumi||!lumiOn()) return; if(boot&&(P_.pet.lv|0)>=50){ P_.tutLumi=1; saveP(); return }
   if(tutEl||(typeof DG!=='undefined'&&DG)||(boot&&(!P_.tut||xOpen()||!wrapEl.hidden||switching))){ setTimeout(()=>lumiTut(boot),3000); return }
   lumiSync(); tutL=LUMI_TUT; tutK='tutLumi'; tutOpen() }
@@ -8461,7 +8474,7 @@ function openLumi(){ const on=lumiOn(), lv=P_.pet?P_.pet.lv|0:0;
   openPanel(`<div class="sp-p"><div class="sp-h"><i class="sp-por"></i><div><b>LUMI</b><small>the Star Owl</small><em class="sp-badge">SUPPORT PET</em></div></div>
     <div class="sp-show"><i class="sp-owl"></i></div>
     <p class="sp-st ${on?'on':''}">${on?'<i class="i7 check"></i> Fights with you':`<i class="i7 lock"></i> Unlocks at <em>Pet Lv.${LUMI.unlock}</em> (now Lv.${lv})`}</p>
-    <div class="sp-sk"><i class="sp-ic star"></i><div><b>STAR ORB</b><p>Every ${LUMI.cd}s Lumi throws a star from behind the hero: <em>${Math.round(LUMI.mult*100)}%</em> of your pet's damage${petOn()?` (<em>${pctS(petAtkPct()*LUMI.mult)}</em> ATK)`:''}. Grows with your pet's level and with <em>PET DMG</em> from Companion Gear.</p></div></div>
+    <div class="sp-sk"><i class="sp-ic star"></i><div><b>STAR ORB</b><p>Every ${LUMI.cd}s Lumi throws a star from behind the hero: <em>${Math.round(LUMI.mult*100)}%</em> of your golem's damage${petOn()?` (<em>${pctS(petAtkPct()*LUMI.mult)}</em> ATK)`:''}. Grows with your pet's level and with <em>GOLEM DMG</em> from Companion Gear.</p></div></div>
     <div class="sp-sk op-sk"><i class="op-ic" style="background-image:url(assets/ui/op/ic_heal.webp)"></i><div><b>HEAL LIGHT</b><p>Every <em>${LUMI.healCd}s</em> Lumi heals your hero for <em>${(lumiHealPct()*100).toFixed(1)}%</em> max HP (3% → 7% with your pet's level${cgT('healPct')?`, <em>+${Math.round(cgT('healPct')*100)}%</em> from Soul Orbs`:''}).</p></div></div>
     <div class="sp-sk op-sk ${lumiShOn()?'':'lk'}"><i class="op-ic" style="background-image:url(assets/ui/op/ic_shield.webp)"></i><div><b>RUNE SHIELD</b><p>${lumiShOn()?`Every <em>${OP.shCd}s</em> your hero takes <em>-${(lumiShRed()*100).toFixed(1).replace(/\.0$/,'')}%</em> damage for <em>${OP.shT}s</em>.`:`Unlocks at <em>Pet Lv.${LUMI.shLv}</em>: every ${OP.shCd}s, -${OP.shRed*100}% damage for ${OP.shT}s.`}</p></div></div></div>`,'spp') }
 function openBlade(){ openPanel(`<div class="sp-p"><div class="sp-h"><i class="sp-ic blade big" style="background-image:url(assets/ui/sp/sp_starfall.webp)"></i><div><b>STARFALL BARRAGE</b><small>Tortoise skill · all forms</small></div></div>
@@ -8479,10 +8492,12 @@ const OP={unlock:20,cd:4,bfCd:10,bfT:4,bf:[.10,.14,.18,.22,.25],bfCrit:.1,shCd:1
          {lv:90,tank:'CRYSTAL GOLEM',w:'rockets',sk:'GROUND SLAM',heal:.05},{lv:130,tank:'CRYSTAL GOLEM',w:'plasma',sk:'GROUND SLAM',heal:.06},
          {lv:170,tank:'TITAN GOLEM',w:'titan',sk:'GROUND SLAM',heal:.075}],
   tmul:[1,1.1,1.2,1.35,1.5], tar:253/220, th:.66, fireF:3, fd:.07};
-const opOn=()=>droneOn()&&(P_.drone.lv|0)>=OP.unlock&&!away('drone');
-const opTier=(lv=droneOn()?P_.drone.lv|0:0)=>{ let t=0; OP.tiers.forEach((T,i)=>{ if(lv>=T.lv) t=i }); return t };
-const opAtk=()=>droneAtkPct()*OP.mult*OP.tmul[opTier()];
-const GL_LOOK=[0,0,1,1,2], GL_LOOKT=[0,2,4], glLook=(t=opTier())=>GL_LOOK[t];
+/* v0.285 (Marius, 7 dec: „petul dispare de peste tot, îl înlocuim cu golemul; rămân aceleași bonusuri”): golemul = fostul pet – apare când se deblochează petul,
+   crește cu nivelul / forma petului (P_.pet), face și loviturile petului (MOON CLAW → pumnul, LUNAR BARRIER → GROUND SLAM). Lupul nu mai apare. */
+const opOn=()=>petOn()&&!away('pet');
+const opTier=(lv=petOn()?P_.pet.lv|0:0)=>{ let t=0; OP.tiers.forEach((T,i)=>{ if(lv>=T.lv) t=i }); return t };
+const opAtk=()=>petAtkPct()*OP.mult*OP.tmul[opTier()];
+const GL_LOOK=[0,0,1,1,2], GL_LOOKT=[0,2,4], GL_FLOOK=[0,1,1,2], glLook=()=>petOn()?GL_FLOOK[P_.pet.f|0]||0:0;   // v0.285: înfățișarea după forma golemului (fostul pet): STONE / CRYSTAL / CRYSTAL / TITAN
 const opBuffPct=()=>OP.bf[opTier()]+cgT('ovcPct');
 
 const opTk=document.createElement('div'); _GX.push(opTk); opTk.className='optk'; opTk.setAttribute('aria-hidden','true');
@@ -8510,6 +8525,7 @@ function glHurt(d){ const o=C.op; o.hp-=d; glBar(); popup('-'+fmt(d),'enemy',o.g
   if(o.P.an==='idle'||o.P.an==='walk') c2Play(o.P,'hurt',null,()=>c2Play(o.P,'idle')) }
 function glHeal(pct){ const o=C.op; if(!opOn()||!o||o.dead||o.hp==null||o.hp>=o.max) return false; const a=Math.min(o.max-o.hp,Math.round(o.max*pct)); if(a<=0) return false;
   setTimeout(()=>{ if(o.dead) return; o.hp=Math.min(o.max,o.hp+a); glBar(); popup('+'+fmt(a),'heal',o.gx,aH()-oT(opTk)-o.th*.3) },260); return true }
+function glPunchFx(){ const o=C.op; if(!o||C.state!=='fight') return; const z=heroH()*.55; c2Fx('assets/fx_c2shot.webp',[8,9,10,11,12],o.tx+o.tw*(GM.right+.08),oT(opTk)+o.th*.42,z,z,40) }
 function glPunch(){ const t=alive().filter(onStage)[0], o=C.op; if(!t||C.state!=='fight') return; const z=heroH()*.55;
   c2Fx('assets/fx_c2shot.webp',[8,9,10,11,12],o.tx+o.tw*(GM.right+.08),oT(opTk)+o.th*.42,z,z,40); opDmg(t,1); C.hstop=Math.max(C.hstop||0,.04) }
 function glSlam(){ const o=C.op; if(C.state!=='fight') return; const z=heroH()*1.05, x0=o.tx+o.tw*(GM.right+.05), gy=oT(opTk)+o.th*GM.foot-z*.38;
@@ -8526,7 +8542,7 @@ function opTgt(n){ return alive().filter(onStage).slice(0,n) }
 function opTpt(t){ return {x:t.x+(t.knock||0)+elW(t)*.45, y:oT(t.el)+(t.y||0)+oH(t.el)*.5} }
 function opMuzzle(){ const o=C.op; return {x:o.tx+o.tw*.96, y:oT(opTk)+o.th*.4} }
 function opDmg(t,mul){ if(!t||t.dead||C.state!=='fight'||!C.hero) return; const h=C.hero, crit=Math.random()<h.crit, boss=t.rank==='boss'||t.rank==='mini';
-  hitEnemy(t,Math.max(1,Math.round(h.atk*opAtk()*(1+cgT('tankDmg'))*mul*(crit?h.critDmg:1)*rnd(.92,1.08))),crit,mul>=1,'drone') }
+  hitEnemy(t,Math.max(1,Math.round(h.atk*opAtk()*(1+cgT('tankDmg'))*mul*(crit?h.critDmg:1)*rnd(.92,1.08))),crit,mul>=1,'pet') }   // v0.285: golemul = fostul pet → bonusurile GOLEM DMG (fost PET DMG)
 function opBoom(p,s){ const z=heroH()*s*1.35; opFx('boom',p.x,p.y-z*.12,z*.75,z,[0,1,1,2,2,3],65); sfxHit(true) }
 function opShell(frame,t,mul,arc,sc){ const M=opMuzzle(), P=opTpt(t), s=heroH()*.46*(sc||1), el=document.createElement('div'); el.className='opfx proj';
   el.style.cssText=`left:${(M.x-s*.375).toFixed(1)}px;top:${(M.y-s/2).toFixed(1)}px;width:${(s*.75).toFixed(1)}px;height:${s.toFixed(1)}px;background-position:${gridPos(frame,4,2)}`; arena.appendChild(el);
@@ -8562,17 +8578,18 @@ function opStep(dt){ if(!opOn()||!C.hero){ if(gameEl.classList.contains('hasop')
   if(C.ovc>0){ C.ovc-=dt; if(C.ovc<=0){ C.ovc=0; heroEl.classList.remove('ovc') } }
   if(o.dead){ o.rev-=dt; if(o.rev<=0&&P.an==='down'){ const K=GM.anims.ko; GM.anims.rise=GM.anims.rise||{f:[...K.f].reverse(),d:[...K.d].reverse().map(x=>x*.8),src:[...K.src].reverse()};
       c2Play(P,'rise',null,()=>{ o.dead=false; o.max=glMax(); o.hp=o.max; opTk.classList.remove('down'); glBar(); c2Play(P,'idle') }) } }
-  else if(C.state==='fight'){ o.cd-=dt; o.hc-=dt; const front=alive()[0], free=P.an==='idle'||P.an==='walk'||P.an==='hurt';
-    if(free&&o.hc<=0&&front&&onStage(front)){ o.hc=OP.bfCd; c2Play(P,'skill',()=>glSlam(),()=>c2Play(P,'idle')) }
-    else if(free&&o.cd<=0&&front&&onStage(front)){ o.cd=OP.cd; c2Play(P,'atk',()=>glPunch(),()=>c2Play(P,'idle')) } }
+  else if(C.state==='fight'){ o.cd-=dt; o.hc-=dt; const Q=C.pt; if(Q){ Q.cd-=dt; Q.sk-=dt }   // v0.285: și cronometrele fostului pet (MOON CLAW / LUNAR BARRIER)
+    const front=alive()[0], free=P.an==='idle'||P.an==='walk'||P.an==='hurt', ok=free&&front&&onStage(front);
+    if(ok&&(o.hc<=0||(Q&&Q.sk<=0))){ const a=o.hc<=0, b=!!Q&&Q.sk<=0; if(a) o.hc=OP.bfCd; if(b) Q.sk=petShieldCd(); c2Play(P,'skill',()=>{ if(a) glSlam(); if(b) petBarrier() },()=>c2Play(P,'idle')) }
+    else if(ok&&(o.cd<=0||(Q&&Q.cd<=0))){ const a=o.cd<=0, b=!!Q&&Q.cd<=0; if(a) o.cd=OP.cd; if(b) Q.cd=petClawCd(); c2Play(P,'atk',()=>{ if(a) glPunch(); else glPunchFx(); if(b) petClaw() },()=>c2Play(P,'idle')) } }
   if(!o.dead){ const mv=(!!C.run&&C.state!=='fight')||(C.walkT>0&&C.state==='fight'); if(mv&&P.an==='idle') c2Play(P,'walk'); else if(!mv&&P.an==='walk') c2Play(P,'idle') }
   if(P.an!=='down') c2Tick(P,GM,opTk,dt); else c2Set(opTk,GM,GM.anims.ko.f[GM.anims.ko.f.length-1]) }
 
 /* ---------- deblocare + ghid ---------- */
 const OP_TUT=[
-  {t:'NEW: STONE GOLEM',d:`Your tortoise reached <em>Lv.${OP.unlock}</em>! A <em>stone golem</em> now fights in front of your hero and takes hits for him.`},
-  {t:'THE GOLEM',d:`It has its own <em>HP</em>: enemies split between the golem and your hero. Every <em>${OP.cd}s</em> it punches, and every <em>${OP.bfCd}s</em> its <em>GROUND SLAM</em> hits all enemies and gives your hero <em>+ATK</em>. Knocked out? It rebuilds itself after <em>${GL.rev}s</em>.`},
-  {t:'MAKE IT STRONGER',d:'It grows with your <em>tortoise</em>: level it up and get <em>DRONE DMG</em> from Companion Gear. At <em>Lv.50, 90, 130, 170</em> the golem gets stronger, with a new look at <em>Lv.90</em> and <em>Lv.170</em>.'}];
+  {t:'YOUR PET IS NOW A GOLEM',d:`Your wolf became a <em>Rune Golem</em>! Same level, same bonuses: it fights in front of your hero and takes hits for him.`},
+  {t:'THE GOLEM',d:`It has its own <em>HP</em>: enemies split between the golem and your hero. Every <em>${OP.cd}s</em> it punches, and every <em>${OP.bfCd}s</em> its <em>GROUND SLAM</em> hits all enemies. It also strikes with <em>MOON CLAW</em> and shields your hero with <em>LUNAR BARRIER</em>. Knocked out? It rebuilds itself after <em>${GL.rev}s</em>.`},
+  {t:'MAKE IT STRONGER',d:'Level it up in <em>Character › Golem</em> with <em>Golem Essence</em>. It gets stronger at <em>Lv.20, 50, 90, 130, 170</em> and changes its look when it evolves.'}];
 function tryOpUnlock(){ if(P_.tutOp||!opOn()||gameEl.hidden) return;
   if(!wrapEl.hidden||C.lock||!cscreen.hidden||switching||tutEl||(typeof DG!=='undefined'&&DG)){ setTimeout(tryOpUnlock,2500); return }
   C.op=null; opSync(); sfxStart(); setTimeout(()=>{ if(tutEl) return; tutL=OP_TUT; tutK='tutOp'; tutOpen() },900) }
@@ -8583,7 +8600,7 @@ const opTankImg=(t,cls='')=>`<i class="op-timg ${cls}" style="background-positio
 let _opPg=null;
 function openOutpost(){ const on=opOn(), dl=droneOn()?P_.drone.lv|0:0, first=wrapEl.hidden||!document.querySelector('.op-p');
   const t=opTier(), T=OP.tiers[t], nx=OP.tiers[t+1];
-  const sk=[['fist','STONE FIST',`Every <em>${OP.cd}s</em> a heavy punch on the first enemy: <em>${Math.round(OP.mult*OP.tmul[t]*100)}%</em> of your tortoise's damage${droneOn()?` (<em>${pctS(opAtk())}</em> ATK)`:''}.`],
+  const sk=[['fist','STONE FIST',`Every <em>${OP.cd}s</em> a heavy punch on the first enemy: <em>${Math.round(OP.mult*OP.tmul[t]*100)}%</em> of your golem's damage${petOn()?` (<em>${pctS(opAtk())}</em> ATK)`:''}.`],
     ['slam','GROUND SLAM',`Every <em>${OP.bfCd}s</em> a rune wave hits <em>all enemies</em> for <em>${Math.round(GL.slam*100)}%</em> and gives your hero <em>+${Math.round(opBuffPct()*100)}% ATK</em> for <em>${OP.bfT}s</em> (+10% → +25% with each golem).`],
     ['golem','STONE GUARD',`It has <em>${Math.round(GL.hpMul*(1+.15*t)*100)}%</em> of your hero's HP. Enemies split between the golem and your hero; bosses and ranged enemies hit the golem. If it falls, it rebuilds itself after <em>${GL.rev}s</em>. Lumi heals it too.`],
     ...(cgT('tankDmg')||cgT('ovcPct')?[['rockets','SOUL ORBS',`From your equipped Companion Gear orbs: <em>TANK DMG +${(cgT('tankDmg')*100).toFixed(1)}%</em>, <em>OVERCHARGE +${(cgT('ovcPct')*100).toFixed(1)}% ATK</em>.`]]:[]),
@@ -8591,11 +8608,11 @@ function openOutpost(){ const on=opOn(), dl=droneOn()?P_.drone.lv|0:0, first=wra
   openPanel(`<div class="op-p">
     <h2><i class="op-h"></i>${T.tank}</h2>
     <div class="op-show">${opTankImg(t,'anim')}</div>
-    <p class="sp-st ${on?'on':''}">${on?'<i class="i7 check"></i> Fights with you':`<i class="i7 lock"></i> Unlocks at <em>Tortoise Lv.${OP.unlock}</em> (now Lv.${dl})`}</p>
+    <p class="sp-st ${on?'on':''}">${on?'<i class="i7 check"></i> Fights with you':`<i class="i7 lock"></i> Unlocks with your golem`}</p>
     <div class="op-tiers">${GL_LOOKT.map((i,j)=>{ const X=OP.tiers[i]; return `<span class="${on&&i<=t?'on':''} ${on&&glLook(t)===j?'cur':''}">${opTankImg(i)}<small>${on&&i<=t?X.tank.replace(' GOLEM',''):'Lv.'+X.lv}</small></span>` }).join('')}</div>
-    ${nx?`<p class="drg-tx">At <em>Tortoise Lv.${nx.lv}</em>: ${nx.tank!==T.tank?`<b>${nx.tank}</b> – new look, `:''}more HP and damage${nx.w==='titan'?' + TITAN CORE':''}.</p>`:''}
+    ${nx?`<p class="drg-tx">At <em>Golem Lv.${nx.lv}</em>: more HP and damage${nx.w==='titan'?' + TITAN CORE':''}.</p>`:''}
     ${sk.map(([ic_,n,d,lk])=>`<div class="sp-sk op-sk ${lk?'lk':''}"><i class="op-ic" style="background-image:url(assets/ui/op/ic_${ic_}.webp)"></i><div><b>${n}</b><p>${d}</p></div></div>`).join('')}
-    <p class="drg-note">The golem grows with your <em>tortoise</em>: its level and <em>DRONE DMG</em> from Companion Gear.</p></div>`,'drg opp');
+    <p class="drg-note">The golem grows with its <em>level</em> and <em>form</em> (Character › Golem) and with <em>GOLEM DMG</em> from Companion Gear.</p></div>`,'drg opp');
   const p=document.querySelector('.op-p'); if(!p) return; if(first){ panel.scrollTop=0; requestAnimationFrame(()=>panel.scrollTop=0); setTimeout(()=>panel.scrollTop=0,60) }
   const tk=p.querySelector('.op-timg.anim'); let f=0; clearInterval(_opPg); _opPg=setInterval(()=>{ if(!document.body.contains(tk)){ clearInterval(_opPg); return } f=(f+1)%24; tk.style.backgroundPosition=`${((f<8?f:0)/7*100).toFixed(3)}% ${(t/4*100).toFixed(3)}%` },OP.fd*1000) }
 /* evoluția tancului când drona trece pragul (Drone Lv.50 / 90 / 130 / 170) */
@@ -8621,7 +8638,7 @@ function renderDrones(){ const d=P_.drone, f=d.f, F=DRONE_FORMS[f], view=droneVi
   const atCap=d.lv>=cap, atMax=d.lv>=DRONE_MAX&&f>=3, evo=f<3?DRONE_EVO[f]:null, cost=droneLvCost(d.lv), canUp=canDroneUp(), canEvo=canDroneEvo();
   const PH=V.ph*1.25, bh=PH/15.36, bw=PH*V.fw/V.fh/7.36, prev=f?DRONE_FORMS[f-1].cap:0, pct=atMax?100:Math.min(100,(d.lv-prev)/Math.max(1,cap-prev)*100);
   dnBox.classList.add('dn3');   /* v0.175 (#D17): pagina DRONES nouă PE TOT ECRANUL – assets/ui/drone_bg3.webp (736x1536) */
-  dnBox.innerHTML=`<button class="cg-open" id="dnCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button><button class="cg-open sp2" id="dnBlade" aria-label="Starfall Barrage"><i style="background-image:url(assets/ui/sp/sp_starfall.webp)"></i><b>STARFALL</b></button>${opOn()?`<button class="cg-open sp2 sp3" id="dnOp" aria-label="Golem"><i style="background-image:url(assets/golem_pg.webp);background-size:100% 500%;background-position:0 0"></i><b>GOLEM</b></button>`:''}<b class="dn-t dn-title">TORTOISE</b><button class="hit3" id="dnX" style="left:88.7%;top:3.4%;width:9.5%;height:4.6%;border-radius:50%" aria-label="Close"></button>
+  dnBox.innerHTML=`<button class="cg-open" id="dnCg" aria-label="Companion gear"><i style="background-image:url(assets/ui/cg/cgi_gear.webp)"></i><b>GEAR</b></button><button class="cg-open sp2" id="dnBlade" aria-label="Starfall Barrage"><i style="background-image:url(assets/ui/sp/sp_starfall.webp)"></i><b>STARFALL</b></button><b class="dn-t dn-title">TORTOISE</b><button class="hit3" id="dnX" style="left:88.7%;top:3.4%;width:9.5%;height:4.6%;border-radius:50%" aria-label="Close"></button>
     <b class="dn-t dn-name">${V.n.toUpperCase()}</b><b class="dn-t dn-stars">${'★'.repeat(V.stars)}</b>
     <div class="dn-big ${view>f?'locked':''}" style="width:${bw.toFixed(2)}%;height:${bh.toFixed(2)}%;left:${(50-bw/2).toFixed(2)}%;top:${((520-PH/2)/15.36).toFixed(2)}%">${droneSprite(view)}</div>
     ${view>f?`<div class="dn-lock"><i class="i7 lock big"></i><br>UPGRADES AT LV.${V.lv}</div>`:''}
@@ -8643,7 +8660,6 @@ function renderDrones(){ const d=P_.drone, f=d.f, F=DRONE_FORMS[f], view=droneVi
   q('dnX').onclick=()=>{ sfxClick(); xHide(dronescreen); if(!cscreen.hidden) renderChar() };
   q('dnCg').onclick=()=>{ sfxClick(); xHide(dronescreen); openCG() };
   q('dnBlade').onclick=()=>{ sfxClick(); openBlade() };
-  { const b=q('dnOp'); if(b) b.onclick=()=>{ sfxClick(); openOutpost() } }
   q('dnL').onclick=()=>{ sfxClick(); droneView=(view+3)%4; renderDrones() }; q('dnR').onclick=()=>{ sfxClick(); droneView=(view+1)%4; renderDrones() };
   dnBox.querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>{ sfxClick(); const i=+b.dataset.dv; droneView=i===f?null:i; renderDrones() });
   const skills=()=>{ sfxClick(); openPanel(`<h2>DRONE SKILLS</h2><div class="dsk-list">${DRONE_SK.map((s,i)=>`<div class="dsk ${P_.drone.f>=i?'':'lock'}"><i class="dn-ic">${DSK_ICON[s.ic]}</i><div><b>${s.n}</b> <small>${P_.drone.f>=i?'ACTIVE':'Unlocks at Lv.'+s.lv}</small><p>${s.t()}</p></div></div>`).join('')}</div>`,'dskp') };
@@ -8668,13 +8684,13 @@ droneSync();
    Slots: 1 = pet, 2 = drone, 3 = locked (EXP_SLOTS[2].gems, bought with gems in a later update - P_.exp.s3).
    The board changes every 6 h (EXP_PER): 3 missions for each companion + 1 DUO (both go, powers add up, rewards +25%).
    chance = Power / Required Power x 75% (+ gear), between 10% and 95%. Success: 10% (+ gear) GREAT SUCCESS = x2. Failed = 30% of the rewards.
-   Rewards (no boxes): companion XP (levels them up), Awakening Stones (main source), Pet Essence / Drone Gears, a little gold, Expedition Gear.
+   Rewards (no boxes): companion XP (levels them up), Awakening Stones (main source), Golem Essence / Drone Gears, a little gold, Expedition Gear.
    Every number is in EXP_BAL. Save: P_.exp = {board:{per,list}, run:{pet,drone,x3}, inv:[gear], eq:{pet:{collar,charm},drone:{core,module}}, nid, s3, n} */
 const EXP_H=3600e3, EXP_PER=6*EXP_H, EXP_DUR=[1,3,6];
 const EXP_BAL={
   st:{1:.015,3:.045,6:.09},      // Awakening Stone: expected stones per mission (x great / fail / duo / gear). 2-3 rounds a day -> ~0.35-0.55 stones/day = ~1 year to Ultimate (150) with the dungeon bosses
   xp:{1:.05,3:.14,6:.25},        // companion XP = this share of one level (at its current level)
-  mat:{1:12,3:30,6:55},          // Pet Essence / Drone Gears (x 1+30% per region chapter)
+  mat:{1:12,3:30,6:55},          // Golem Essence / Drone Gears (x 1+30% per region chapter)
   gold:{1:8,3:20,6:35},          // gold = this many chapter monsters
   gear:{1:.15,3:.35,6:.6},       // chance of one Expedition Gear
   duo:1.25, duoReq:1.7, great:.10, fail:.30, base:.75, min:.10, max:.95};
@@ -8814,7 +8830,7 @@ function renderExp(){ const now=Date.now(), B=expBoard(now), E=P_.exp;
   expBox.querySelectorAll('[data-x3]').forEach(b=>b.onclick=()=>{ sfxClick(); toast('The 3rd slot can be bought with Gems in a later update') });
 }
 /* result page = the Resource Dungeon result frame (title + cards emptied, filled from code) */
-const EXR_CARDS=[['petxp','Pet XP','ic_xp'],['dronexp','Drone XP','ic_xp'],['pe','Pet Essence','ic_pet'],['dg','Drone Gears','ic_gear'],['gold','Gold','ic_gold']];
+const EXR_CARDS=[['petxp','Golem XP','ic_xp'],['dronexp','Drone XP','ic_xp'],['pe','Golem Essence','ic_pet'],['dg','Drone Gears','ic_gear'],['gold','Gold','ic_gold']];
 function openExpResult(r){ const T={great:'GREAT SUCCESS!',ok:'SUCCESS!',fail:'FAILED'}[r.outcome];
   const who=r.who==='duo'?`${PET_FORMS[P_.pet.f].n} and ${DRONE_FORMS[P_.drone.f].n}`:compName(r.who);
   const ups=['pet','drone'].filter(w=>r.up[w]).map(w=>`${compName(w)} +${r.up[w]} Lv`).join(' · ');
@@ -8856,7 +8872,7 @@ function egRender(w){ const host=document.getElementById(w==='pet'?'psGear':'dnG
     if(a==='auto'){ const n=egAuto(w); toast(n?`Equipped ${n} piece${n>1?'s':''} of gear`:'Your best gear is already on'); egArm=null; egRender(w); return }
     if(a==='salv'){ const list=P_.exp.inv.filter(g=>EG_OWN[g.k]===w&&g.r<=1&&!egIsEq(g)); if(!list.length){ toast('No Normal or Rare gear to salvage'); egArm=null; egRender(w); return }
       if(egArm!==w){ egArm=w; egRender(w); toast(`Tap SALVAGE again: ${list.length} Normal/Rare piece${list.length>1?'s':''}`); return }
-      egArm=null; const s=egSalvage(list); renderTop(true); toast(`Salvaged ${s.n}: +${fmt(s.pe||s.dg)} ${s.pe?'Pet Essence':'Drone Gears'}`); egRender(w); if(w==='pet') renderPets(); else renderDrones() } }) }
+      egArm=null; const s=egSalvage(list); renderTop(true); toast(`Salvaged ${s.n}: +${fmt(s.pe||s.dg)} ${s.pe?'Golem Essence':'Drone Gears'}`); egRender(w); if(w==='pet') renderPets(); else renderDrones() } }) }
 /* tap on a piece: the same ITEM STATS page as equipment */
 function openGearSheet(g){ if(!g) return; isArm=false; xShow(itemscreen); renderGearSheet(g); itemscreen.scrollTop=0 }
 function renderGearSheet(g){ const eqd=egIsEq(g), w=EG_OWN[g.k], R_=RAR[g.r], cur=egEq(w,g.k);
@@ -8977,7 +8993,7 @@ function renderAR(k){ const A=arK(k), G=AR_GEO[k], box=document.getElementById(k
         `<img src="${arImg(k,r,i)}" alt="" draggable="false">${lv?'':'<i class="uimg u-lock"></i>'}<b class="col-b">${lv?'✓ ':''}+${COL_B[r]}%</b></button>` }
     const pc=v=>(v*100).toFixed(v<.1?2:1)+'%';
     h+=`<div class="ar-sum col" style="${k==='a'?arPx(50,1452,841,196):arPx(50,1262,841,196)}"><b>COLLECTION ${mine} / ${all} · ${rows.filter(n=>n>=6).length} full rows</b>`+
-      `<span>All pieces (artifacts + relics): Hero ATK &amp; HP <em>+${pc(c.hero)}</em> · Pet DMG <em>+${pc(c.pet)}</em> · Drone DMG <em>+${pc(c.drone)}</em></span>`+
+      `<span>All pieces (artifacts + relics): Hero ATK &amp; HP <em>+${pc(c.hero)}</em> · Golem DMG <em>+${pc(c.pet)}</em> · Drone DMG <em>+${pc(c.drone)}</em></span>`+
       `<span>Every piece found gives Hero, Pet and Drone a permanent bonus: ${AR_R.map((R,r)=>`${R.n} +${COL_B[r]}%`).join(' · ')}. Full row (all 6 grades) +${COL_ROW*100}%, full page +${COL_ALL*100}%.</span></div>`;
   } else if(tab==='res'){ const R=resonance(), into=R.L%RES_STEP, rb=resBonus();
     h+=`<div class="ar-res" style="${arPx(52,322,837,927)}"><div class="rs-t">RELIC RESONANCE</div><div class="rs-lv">TIER <b>${R.tier}</b></div>
@@ -9006,14 +9022,14 @@ function openArDetail(k,id){ closeArDetail(); const A=arK(k), [r,i]=id.split('_'
     <div class="ard-lv">${lv?`Level <b>${lv}</b> / ${mx}`:'Not found yet'}</div>
     <div class="ard-sec"><h4>PASSIVE BONUS${lv?'':' (once found)'}</h4>
       ${row('','HERO',arTxt(k,i,cur),arTxt(k,i,nxt))}
-      ${row('p','PET',pc(arComp(r,L))+' Pet DMG',pc(arComp(r,lv+1))+' Pet DMG')}
+      ${row('p','PET',pc(arComp(r,L))+' Golem DMG',pc(arComp(r,lv+1))+' Golem DMG')}
       ${row('d','DRONE',pc(arComp(r,L))+' Drone DMG',pc(arComp(r,lv+1))+' Drone DMG')}
       <div class="ard-max">At Lv.${mx}: ${arTxt(k,i,arVal(k,i,r,mx))} · ${pc(arComp(r,mx))} Pet &amp; Drone DMG</div></div>
     ${up?`<div class="ard-btns"><button id="ardUp" ${have>=cost?'':'disabled'}><b>UPGRADE</b><span class="${have>=cost?'':'no'}">${fmt(cost)} ${k==='a'?'shards':'dust'}</span></button><button id="ardMax" ${have>=cost?'':'disabled'}><b>MAX</b><span>as far as you can</span></button></div>`:''}
     <div class="ard-sec"><h4>COLLECTION ${lv?'<span class="ard-ok">✓ UNLOCKED</span>':'<span class="ard-no">LOCKED</span>'}</h4>
-      <div class="ard-row ${lv?'':'off'}"><b>ALL</b><span>+${COL_B[r]}% Hero ATK &amp; HP · +${COL_B[r]}% Pet DMG · +${COL_B[r]}% Drone DMG</span></div>
+      <div class="ard-row ${lv?'':'off'}"><b>ALL</b><span>+${COL_B[r]}% Hero ATK &amp; HP · +${COL_B[r]}% Golem DMG · +${COL_B[r]}% Drone DMG</span></div>
       <div class="ard-max">Permanent from the moment you find it. Collect all 6 grades of this ${A.what.toLowerCase()}: +${COL_ROW*100}% more (${colRows(k)[i]}/6).</div></div>
-    <div class="ard-sec"><h4>EVERY GRADE</h4><table class="ard-gt"><tr><th>GRADE</th><th>HERO (Lv.1 → MAX)</th><th>PET / DRONE</th><th>COLL.</th><th>MAX</th></tr>${grades}</table></div>
+    <div class="ard-sec"><h4>EVERY GRADE</h4><table class="ard-gt"><tr><th>GRADE</th><th>HERO (Lv.1 → MAX)</th><th>GOLEM / DRONE</th><th>COLL.</th><th>MAX</th></tr>${grades}</table></div>
     <p class="ard-src">${k==='a'?'Drops from story bosses: guardians every 10 stages (12%) and every chapter boss (100%). Rarer artifacts drop more often in later chapters.':'Drops from dungeon bosses: Eternal Spire guardians (40%, floors 50/100/... 100%) and Boss Rush bosses (10%). Higher floors give rarer relics.'}
     Duplicates give <em>${AR_DUP[r]} ${A.curN}</em>. Every ${A.what.toLowerCase()} you own is always active.</p></div>`;
   scr.appendChild(d);
@@ -9287,7 +9303,7 @@ function shopRows(kind){ const list=SYS_BAL.shop[kind], cur=kind==='arena'?'arc'
       <button class="lvbtn promo sx-buy" data-buy="${kind}:${j}" ${left>0&&P_[cur]>=it.p?'':'disabled'}><i class="uimg u-ic_${cur}"></i>${it.p}</button></div>` }).join('') }
 function shopInfo(it,ch){ const T=['Epic','Legendary','Mythic'];
   if(it.k==='frag'){ const ws=DW.filter(w=>dwT(w)===it.t); return {ic:`<span class="ibox" style="--rc:${RAR[it.t+2].c}"><i class="ic uimg u-ic_dwf"></i><i class="ifr uimg u-fr_${it.t+2}"></i></span>`,n:`${T[it.t]} Weapon Fragment`,d:`For the weapon you have selected (${ws.map(w=>w.n).join(' / ')}): +1 fragment`} }
-  const amt=shopAmt(it,ch); const M={dve:['ic_dve','Divine Essence'],stones:['ic_stone','Promotion Stones'],gold:['ic_gold','Gold'],es:['ic_es','Enhance Stones'],ac:['ic_ac','Awakening Stone'],pe:['ic_pet','Pet Essence'],dg:['ic_gear','Drone Gears']}[it.k];
+  const amt=shopAmt(it,ch); const M={dve:['ic_dve','Divine Essence'],stones:['ic_stone','Promotion Stones'],gold:['ic_gold','Gold'],es:['ic_es','Enhance Stones'],ac:['ic_ac','Awakening Stone'],pe:['ic_pet','Golem Essence'],dg:['ic_gear','Drone Gears']}[it.k];
   return {ic:`<i class="uimg u-${M[0]} sx-ic"></i>`,n:`${M[1]} ×${fmt(amt)}`,d:it.k==='ac'?'Unlocks the next Awakening state':'Delivered at once'} }
 function shopAmt(it,ch){ return it.k==='dve'?it.n:it.k==='stones'?Math.max(2,Math.round(4*Math.pow(1.3,ch-1))):it.k==='gold'?Math.round(12*incOf(ch-1)*120):it.k==='es'?Math.round(12*(1+.15*(ch-1))):it.k==='ac'?1:Math.round(45*(1+.3*(ch-1))) }
 let shopPick={};   // which weapon a fragment purchase goes to, per tier
@@ -9564,7 +9580,7 @@ Object.assign(UI,{sd_vip:"assets/ui/sd_vip.webp",sd_quest:"assets/ui/sd_quest.we
 (()=>{ const st=document.createElement('style'); st.textContent=['sd_vip','sd_quest','sd_cal','sd_pass','sd_shop','ic_rt','ic_gsc','ic_evt','ic_gem'].map(k=>`.u-${k}{background-image:url(${UI[k]})}`).join('\n'); document.head.appendChild(st) })();
 
 /* ---------- rewards ---------- */
-const RW_KEYS=[['gems','ic_gem','Diamonds'],['gold','ic_gold','Gold'],['xp','ic_xp','XP'],['stones','ic_stone','Promotion'],['es','ic_es','Enhance'],['pe','ic_pet','Pet Essence'],['dg','ic_gear','Drone Gears'],
+const RW_KEYS=[['gems','ic_gem','Diamonds'],['gold','ic_gold','Gold'],['xp','ic_xp','XP'],['stones','ic_stone','Promotion'],['es','ic_es','Enhance'],['pe','ic_pet','Golem Essence'],['dg','ic_gear','Drone Gears'],
   ['rt','ic_rt','Roulette Tickets'],['gsc','ic_gsc','Summon Scrolls'],['evt','ic_evt','Event Tokens'],['dve','ic_dve','Divine Essence'],['ac','ic_ac','Awakening Stone'],['arc','ic_arc','Arena Coins'],['gc','ic_gc','Guild Coins'],
   ['frag','ic_dwf','Weapon Fragments'],['vip','sd_vip','VIP XP'],['pxp','sd_pass','Pass XP'],['gue','ic_gue','Guardian Essence']];
 function rwMake(s){ if(!s) return {}; const x=Math.max(0,sysX()), o={};
@@ -10473,7 +10489,7 @@ function renderCp(keep){ const c=cpOf(cpSel), o=cpOwn(c.id), R_=RAR[c.r], need=c
   const list=CP.filter(x=>x.k===cpK), tot=cpBonus();
   const cards=list.map(x=>{ const q=cpOwn(x.id), R=RAR[x.r]; return `<button class="dw-card ${cpSel===x.id?'sel':''} ${q?'':'locked'}" data-cp="${x.id}"><span class="ibox" style="--rc:${R.c}"><i class="ic uimg u-${(x.k==='pet'?'cp_':'cd_')+x.id}"></i><i class="ifr uimg u-fr_${x.r}"></i>${q?`<i class="enh">${q.lv}</i>`:''}</span>
     ${q?starRow(q.st):'<i class="uimg u-lock dw-lk"></i>'}${(cpK==='pet'?P_.cps.ap:P_.cps.ad)===x.id?'<em class="dw-eqm">A</em>':''}${cpCanStar(x)?'<b class="tdot">!</b>':''}<small>${x.n}</small></button>` }).join('');
-  const body=`<div class="dw-res">${resChip('ic_scr',P_.scr,'Spirit Cores')}${resChip(cpK==='pet'?'ic_pet':'ic_gear',P_[cpK==='pet'?'pe':'dg'],cpK==='pet'?'Pet Essence':'Drone Gears')}${resChip('ic_gold',P_.gold,'Gold')}</div>
+  const body=`<div class="dw-res">${resChip('ic_scr',P_.scr,'Spirit Cores')}${resChip(cpK==='pet'?'ic_pet':'ic_gear',P_[cpK==='pet'?'pe':'dg'],cpK==='pet'?'Golem Essence':'Drone Gears')}${resChip('ic_gold',P_.gold,'Gold')}</div>
     <div class="dw-show" style="--dwc:${c.c};--rc:${R_.c}"><div class="dw-stage cp-stage evo${ev}"><i class="dw-glow"></i><i class="dw-big ${o?'':'off'}" style="background-image:url(${UI[(c.k==='pet'?'cp_':'cd_')+c.id]})"></i><i class="dw-sp"></i><i class="dw-sp b"></i></div>
       <div class="dw-info"><b class="dw-name">${c.n}</b><span class="dw-rar" style="color:${R_.c}">${R_.n.toUpperCase()} ${c.k==='pet'?'PET':'DRONE'} · ${['BASE','EVOLVED','ASCENDED'][ev]}</span>${o?starRow(o.st):'<span class="dw-lock">LOCKED</span>'}
         ${o?`<span class="dw-lv">Lv. <b>${o.lv}</b> / ${cpCap(o)}</span>`:''}
@@ -10486,7 +10502,7 @@ function renderCp(keep){ const c=cpOf(cpSel), o=cpOwn(c.id), R_=RAR[c.r], need=c
       <div class="dw-sl ${o&&o.st>=3?'on':''}">${starRow(3)}<span>${c.e3} · <em>EVOLVED</em> look</span></div><div class="dw-sl ${o&&o.st>=5?'on':''}">${starRow(5)}<span>${c.e5} · <em>ASCENDED</em> look</span></div>
       <p class="ex-note" style="margin-top:1cqw">Every star: skill +25%. Every level: skill +2.5%.</p></div>
     <h4 class="ex-st">${cpK==='pet'?'PET':'DRONE'} COLLECTION</h4><div class="dw-grid">${cards}</div>
-    <p class="ex-note">The ASSIST ${cpK==='pet'?'pet runs':'drone flies'} next to ${cpK==='pet'?'Moonlight Pup':'your Arcane Sphere'} and casts its skill. Every companion you own gives its collection bonus (all companions now: <b>+${pctS(tot.atkPct||0)}</b> ATK / HP).
+    <p class="ex-note">The ASSIST ${cpK==='pet'?'pet runs':'drone flies'} next to ${cpK==='pet'?'your golem':'your Arcane Sphere'} and casts its skill. Every companion you own gives its collection bonus (all companions now: <b>+${pctS(tot.atkPct||0)}</b> ATK / HP).
       Spirit Cores: weekly quests, events, Season Pass, the roulette, bosses and the Diamond Shop.</p>`;
   sxFrame(cpBox,cpK==='pet'?'PET COLLECTION':'DRONE HANGAR',sxTabs(cpK,[['pet','PETS',cpAlert('pet')]],'cpk')+body,()=>xHide(cpscreen),keep);
   cpBox.querySelectorAll('[data-cpk]').forEach(b=>b.onclick=()=>{ const k=b.dataset.cpk; if(!cpOn(k)){ toast(k==='drone'?'Clear Chapter 1 to unlock drones':'No pet yet'); return } sfxClick(); cpK=k; cpSel=null; openCp(k) });

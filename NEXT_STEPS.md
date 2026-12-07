@@ -1,3 +1,10 @@
+## 🧪 7 dec 2026 (3) – v0.285.0 PREVIEW: GOLEMUL ÎN LOCUL PETULUI (Marius: „Ok go”)
+- Golemul = fostul pet: apare când se deblochează petul (`opOn` = `petOn`), nivelul / forma lui = `P_.pet` (înfățișare `GL_FLOOK`: STONE / CRYSTAL / CRYSTAL / TITAN), puterea tancului (`opAtk`) din `petAtkPct`. Lupul nu mai apare (`petStep` oprit, `haspet` scos). Golemul face și loviturile petului: pumnul = MOON CLAW (acum RUNE FIST, `petClaw`), GROUND SLAM = LUNAR BARRIER (acum STONE BARRIER, `petBarrier`) – cronometrele petului merg în `opStep`. Damage-ul golemului primește bonusul GOLEM DMG (fost PET DMG).
+- Pagina PETS → GOLEM: nume (Stone Golem / Crystal Golem / Crystal Warden / Titan Golem), poze (`assets/ui/golem/gl_pgN.webp` din #GL1), skill-uri redenumite, „Golem Essence”, buton BATTLE (pagina golemului de luptă, mutată de pe pagina țestoasei), panoul NEW GOLEM. Iconițele lupului înlocuite temporar cu `ui/op/ic_golem|ic_fist|ic_slam`.
+- Tabel damage însoțitori (40 s, salvarea avansată, înainte = main v0.284 / după): cap.1 1,9K → 7,2K (golemul apare de la început), cap.4 94K → 90K, cap.8 1,58M → 2,04M, cap.12 15,8M → 13,9M.
+- 🖼 Lipsesc (prompturi în `PROMPTS_GOLEM.md`): #GE1 Golem Essence, #GE2 butonul GOLEM, #GE3 pagina GOLEM SKILLS (acum scrie PET SKILLS pe poză), #GE4 fundalul paginii GOLEM (are laba de lup sus), #GE5 cele 6 iconițe de skill.
+- ⏭ OK de la Marius → live (main) + fișa Ember.
+
 ## 🧪 7 dec 2026 (2) – v0.285.0 PREVIEW actualizat (`preview-c2-lv2`)
 - Marius: „eroul poate umbla, adaugă eroul de ieri (cel mic standard)” → `preview-hero-b1` (eroul ★1, HIT/KO, Whirlwind Slash, petii/boss 60 fps) unit cu acest branch. Eroul pornește puțin în stânga și MERGE spre monștri; golemul merge cu el (mersurile de la Gemini: L1 `GA2c` și L2 `GB2`, cadrele 1-7, 60 fps). Între etape: doar bannerul STAGE (fără alergat afară / înăuntru).
 - Marius: „triple kill se suprapune cu stage” → bannerele DOUBLE…PENTA KILL și seriile (KILLING SPREE / RAMPAGE / UNSTOPPABLE) pe dreapta, sub COMBO, intră din dreapta; seria nouă **GODLIKE** la 50 de kill-uri (aur + sclipire); seria continuă între etapele câștigate.

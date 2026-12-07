@@ -1,3 +1,6 @@
+## 🧪 7 dec 2026 – v0.289.0 PREVIEW actualizat: efectele după mărimea REALĂ a eroului (Marius: „ce mari sunt față de erou… să facă live pe baza mărimii”)
+- `heroVis()`: bbox-ul cadrului idle din foaia skin-ului curent (măsurat o dată pe foaie, canvas 96 px) → sus / jos / centru în px; se schimbă singur la Awakening (alt skin = altă măsurătoare). Heal 1,15 × corpul, scutul de rune 1,3 ×, Berserk 1,25 ×, Indomitable 1,35 × (înainte 1,4-1,55 × celula, mult mai mare decât eroul desenat). Heal-ul golemului după `GM.bodyH`.
+
 ## 🧪 7 dec 2026 – v0.289.0 PREVIEW (branch `preview-v289`) – EFECTE NOI: heal, rune shield, Berserk, Indomitable Shield
 - Primite #FXH1, #FXS1, #FXB1, #FXI1 (`art/fx2/`). `tools/build_fx2.py` → `assets/fx2_heal|rshield|berserk|indom.webp` (32 de cadre = 16 + amestec între ele, 8×4 de 256 px, negrul transformat în transparență – merg și în interiorul eroului). Liniile de sol în `art/fx2/fx2.json`.
 - Cod: `fx2Burst` (heal pe erou ȘI pe golem – înainte golemul nu avea efect), `fx2Shield` (scutul de rune al lui Lumi: se formează, stă în buclă cât ține `C.opSh`, se sparge), Berserk = aura nouă în buclă (`BSKAURA`), Indomitable Shield = scutul coboară + impact + dom (buclă 16-27, opacitate .5 ca eroul să se vadă), apoi se stinge (`SHDOME`).

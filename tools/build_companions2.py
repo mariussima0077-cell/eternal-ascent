@@ -64,13 +64,13 @@ def main():
     # ---------- GOLEM ----------
     gi=run_sa('GA1b_golem_l1_idle_side_16.png','gi'); b=box(gi[0]); ref_h=b[3]-b[1]; ref_cx=(b[0]+b[2])/2
     gi,_=norm(gi,ref_h,ref_cx)
-    gw,kw=norm(run_sa('GA2b_golem_l1_walk_8.png','gw',4,2,'head'),ref_h,ref_cx,'median'); print('walk scale',round(kw,3))
+    gw,kw=norm(run_sa('GA2c_golem_l1_walk_8_gemini.png','gw',4,2,'head')[:7],ref_h,ref_cx,'median'); print('walk scale',round(kw,3))   # v0.285: mersul de la Gemini (cadrul 8 ≈ 7, scos)
     gp,_=norm(run_sa('GA4b_golem_l1_punch_side_16.png','gp'),ref_h,ref_cx)
     gs,_=norm(run_sa('GA3b_golem_l1_slam_side_16.png','gs'),ref_h,ref_cx)
     gk,_=norm(run_sa('GA5_golem_l1_hit_ko_side_16.png','gk'),ref_h,ref_cx)
     A={}
     A['idle']={'seq':seq(gi,'gi',[.07]*16,True)[0]}
-    A['walk']={'seq':seq(gw,'gw',[.11]*8,True)[0]}
+    A['walk']={'seq':seq(gw,'gw',[.125]*7,True)[0]}
     A['atk']={'seq':seq(gp,'gp',atk_durs(16,9),False,9)[0],'hit':9}
     A['skill']={'seq':seq(gs,'gs',atk_durs(16,9),False,9)[0],'hit':9}
     A['hurt']={'seq':[(gk[i],.06,i) for i in range(4)]}
